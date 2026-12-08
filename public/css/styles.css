@@ -877,13 +877,14 @@ body[data-mode='kihon'] .kata-only {
 }
 .kiaifx {
   position: absolute;
+  z-index: 4;
   left: 50%;
   top: 24%;
   transform: translate(-50%, -50%) scale(0.85);
   font-family: var(--serif);
   font-weight: 800;
   font-size: clamp(64px, 13vh, 150px);
-  color: var(--beni);
+  color: #dc2438;
   opacity: 0;
   pointer-events: none;
   transition:

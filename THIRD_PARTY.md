@@ -29,3 +29,9 @@ MPFB's program code is GPL-3.0-or-later. That code is external authoring tooling
 `public/vendor/three/GLTFLoader.js` is the unmodified loader from the Three.js 0.128.0 npm package. Its MIT license is included in `public/vendor/three/LICENSE.txt`.
 
 The application continues to load the matching Three.js runtime from its existing CDN URL.
+
+## Japanese pronunciation audio
+
+`public/audio/ja/*.mp3` contains synthesized Japanese pronunciation generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `jf_alpha`. The model and voice weights are Apache-2.0 licensed. The model weights and inference dependencies are authoring tools and are not shipped with the website. `tools/generate-pronunciation.py` documents regeneration.
+
+`kiai.mp3` is a generated Japanese “えいっ!” vocal effect, normalized for the kata impact cue. It is not a recording of a martial arts instructor.

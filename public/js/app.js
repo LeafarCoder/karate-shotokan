@@ -9,7 +9,7 @@ import { COUNT, COUNT_ROM, KATA_INFO } from './data/kata.js';
 import { phon } from './pronunciation.js';
 
 import { createScene } from './scene/index.js';
-import { createKataPlayback } from './core/kata-playback.js';
+import { createKataPlayback, crossedKiai } from './core/kata-playback.js';
 import { createPronunciationAudio } from './pronunciation-audio.js';
 const kataPlayback = createKataPlayback(KATA.steps);
 /* ================= state ================= */
@@ -93,6 +93,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  const previousClock = clock;
   if (state.mode === 'kata') {
     const wasPlaying = state.playing;
     clock = kataPlayback.update(dt, state.speed);
@@ -115,7 +116,9 @@ function loop(now) {
       kStep = k;
       onStep(true);
     }
-    if (r.idx !== lastIdx && r.kime && !r.moving && FR[r.idx].kiai) showKiai();
+    // The frame index changes at the START of a strike, before its kime.
+    // Trigger once when forward playback crosses the actual impact timestamp.
+    if (crossedKiai(KATA.frames, previousClock, clock)) showKiai();
   }
   if (r.idx !== lastIdx) {
     lastIdx = r.idx;
@@ -447,8 +450,9 @@ let kiaiT = 0;
 function showKiai() {
   const e = $('kiaiFx');
   e.classList.add('on');
+  pronunciation.playKiai();
   clearTimeout(kiaiT);
-  kiaiT = setTimeout(() => e.classList.remove('on'), 750);
+  kiaiT = setTimeout(() => e.classList.remove('on'), 1000);
 }
 const ICON_PLAY =
     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',

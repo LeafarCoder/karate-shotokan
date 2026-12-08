@@ -1,4 +1,7 @@
 // Playback time runs forwards continuously, or towards a paused navigation target.
+export const crossedKiai = (frames, from, to) =>
+  frames.some((frame) => frame.kiai && from < frame.ta && to >= frame.ta);
+
 export function createKataPlayback(steps) {
   const end = steps.at(-1).tA;
   const playback = { time: 0, playing: false, target: null };

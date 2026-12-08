@@ -1,80 +1,76 @@
-import { phon } from './pronunciation.js';
+import { pronunciationClips } from './pronunciation-clips.js';
 
+export const pronunciationKey = (text) => text.replace(/[\s、,。！!]/gu, '');
+
+// Ordinary same-origin MP3 playback works without Brave's system TTS voices.
 export function createPronunciationAudio({ host = window, onStatus, onSpeaking }) {
-  const synth = host.speechSynthesis;
-  let utterance = null;
+  const audio = host.Audio ? new host.Audio() : null;
+  if (audio) {
+    audio.preload = 'auto';
+    if (host.document) {
+      audio.id = 'pronunciationAudio';
+      audio.hidden = true;
+      host.document.body.append(audio);
+    }
+  }
   let active = null;
   function cancel() {
     active = null;
-    utterance = null;
-    synth?.cancel();
+    if (audio) {
+      audio.onplaying = audio.onended = audio.onerror = null;
+      audio.pause();
+      try {
+        audio.currentTime = 0;
+      } catch {}
+    }
     onSpeaking(false);
   }
-  function speak(text, rate = 0.85) {
+  function playClip(file, rate = 0.85) {
     cancel();
-    if (!synth || !host.SpeechSynthesisUtterance) {
+    if (!audio || !file) {
       onStatus(
-        'Este navegador não disponibiliza áudio de pronúncia. Experimenta no Safari, Chrome ou Edge.',
+        'Não foi possível encontrar o áudio japonês desta técnica. Atualiza a página e tenta novamente.',
       );
       return;
     }
     const request = {};
     active = request;
-    try {
-      // Voices can arrive after page load. Refresh on each user-initiated play.
-      const voices = synth.getVoices();
-      const japanese = voices.find((voice) => /^ja(?:-|$)/i.test(voice.lang));
-      const fallback =
-        voices.find((voice) => /^pt(?:-|$)/i.test(voice.lang)) ||
-        voices.find((voice) => voice.default) ||
-        voices[0];
-      const voice = japanese || fallback;
-      const approximate = !japanese && Boolean(voice);
-      utterance = new host.SpeechSynthesisUtterance(
-        approximate ? phon(text).replace(/[·、]/g, ' ') : text.replace(/ /g, '、'),
-      );
-      utterance.lang = voice?.lang || 'ja-JP';
-      if (voice) utterance.voice = voice;
-      utterance.rate = rate;
-      utterance.volume = 1;
-      utterance.onstart = () => {
-        if (active !== request) return;
-        onSpeaking(true);
-        onStatus(
-          approximate
-            ? 'Sem voz japonesa instalada: a ouvir uma aproximação. Instala uma voz japonesa para uma pronúncia mais fiel.'
-            : '',
-        );
-      };
-      utterance.onend = () => {
-        if (active !== request) return;
-        active = null;
-        utterance = null;
-        onSpeaking(false);
-      };
-      utterance.onerror = (event) => {
-        if (active !== request) return;
-        active = null;
-        utterance = null;
-        onSpeaking(false);
-        if (!['canceled', 'interrupted'].includes(event.error)) {
-          onStatus(
-            'Não foi possível reproduzir a voz. Verifica o som do separador e as vozes de texto para fala do dispositivo.',
-          );
-        }
-      };
-      // cancel() does not reset a paused synthesis queue in every browser.
-      synth.resume();
-      synth.speak(utterance);
-      synth.resume();
-    } catch {
+    const fail = (error) => {
+      if (active !== request) return;
       active = null;
-      utterance = null;
       onSpeaking(false);
       onStatus(
-        'Não foi possível iniciar a pronúncia neste navegador. Verifica as vozes de texto para fala do dispositivo.',
+        error?.name === 'NotAllowedError'
+          ? 'O Brave bloqueou o áudio. Nas definições deste site, permite Som e volta a tocar no altifalante.'
+          : 'Não foi possível carregar o áudio. Verifica a ligação e tenta novamente.',
       );
+    };
+    audio.onplaying = () => {
+      if (active !== request) return;
+      onStatus('');
+      onSpeaking(true);
+    };
+    audio.onended = () => {
+      if (active !== request) return;
+      active = null;
+      onSpeaking(false);
+    };
+    audio.onerror = fail;
+    audio.src = new URL('../audio/ja/' + file, import.meta.url).href;
+    audio.playbackRate = Math.max(0.5, Math.min(1.5, rate / 0.85));
+    audio.preservesPitch = true;
+    audio.volume = 1;
+    audio.muted = false;
+    // Call play synchronously in the speaker/Play click, before awaiting anything.
+    try {
+      audio.play()?.catch(fail);
+    } catch (error) {
+      fail(error);
     }
   }
-  return { speak, cancel };
+  return {
+    speak: (text, rate = 0.85) => playClip(pronunciationClips[pronunciationKey(text)], rate),
+    playKiai: () => playClip('kiai.mp3'),
+    cancel,
+  };
 }
