@@ -20,89 +20,219 @@
         <div class="kiaifx" id="kiaiFx" aria-hidden="true">気合</div>
         <div class="phase" id="phase"><span class="dot"></span><span id="phaseTxt"></span></div>
         <button class="stagesay" id="stageSay" aria-label="Ouvir o nome da técnica">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
-            <path d="M15.5 9a4 4 0 0 1 0 6" />
-            <path d="M18 6.5a7.5 7.5 0 0 1 0 11" /></svg
-          ><span id="stageName"></span>
+          <svg data-lucide="volume-2" aria-hidden="true"></svg><span id="stageName"></span>
         </button>
         <div class="legend">
           <span><i style="background: var(--beni)"></i>Superfície de impacto</span>
           <span><i style="background: var(--ai)"></i>Hikite (mão que puxa)</span>
-          <span>Cada quadrado do chão ≈ 25 cm</span>
         </div>
-        <div class="viewbar">
-          <div class="views" role="group" aria-label="Vistas">
-            <button class="vbtn" data-az="0" data-el="10">Frente</button>
-            <button class="vbtn" data-az="90" data-el="10">Esquerda</button>
-            <button class="vbtn" data-az="180" data-el="10">Costas</button>
-            <button class="vbtn" data-az="270" data-el="10">Direita</button>
-            <button class="vbtn" data-az="20" data-el="78">De cima</button>
-            <button class="vbtn" id="autoRot" aria-pressed="false">Rodar sozinho</button>
-          </div>
-          <div class="rot">
-            <span>Rotação</span
-            ><input
-              type="range"
-              id="rotIn"
-              min="0"
-              max="359"
-              value="25"
-              aria-label="Rotação da câmara em graus"
-            /><output id="rotOut">25°</output>
-          </div>
-        </div>
-      </section>
-
-      <aside class="panel">
-        <div class="sec modebar">
-          <div class="seg" id="modeSeg">
-            <button data-mode="kihon">Kihon<small>técnicas soltas</small></button>
-            <button data-mode="kata">Kata<small>formas</small></button>
-          </div>
-        </div>
-        <div class="sec kihon-only">
-          <div class="tabs" role="tablist" id="tabs"></div>
-          <div class="list" id="list"></div>
-        </div>
-        <div class="sec opts kihon-only">
-          <div class="row">
-            <label>Nível</label>
-            <div class="seg" id="lvSeg"></div>
-          </div>
-          <div class="row">
-            <label>Lado</label>
-            <div class="seg" id="sideSeg">
-              <button data-side="hidari">Hidari<small>esquerda</small></button>
-              <button data-side="migi">Migi<small>direita</small></button>
+        <div class="scene-tools" role="group" aria-label="Controlos da demonstração">
+          <div class="tool-group">
+            <button
+              class="tool-button"
+              data-tray="techniqueTray"
+              data-icon="book-open"
+              data-mode-trigger="kihon"
+              aria-label="Escolher técnica"
+              title="Técnicas"
+              aria-expanded="false"
+              aria-controls="techniqueTray"
+            ></button>
+            <div class="tool-tray technique-tray" id="techniqueTray" hidden>
+              <h2>Técnicas</h2>
+              <div class="sec kihon-only">
+                <div class="tabs" role="tablist" id="tabs"></div>
+                <div class="technique-list-heading">
+                  <span>Técnica</span>
+                  <button
+                    class="random-technique"
+                    id="rndBtn"
+                    title="Técnica ao acaso"
+                    aria-label="Técnica ao acaso"
+                  >
+                    <svg data-lucide="dice-5" aria-hidden="true"></svg><span>Ao acaso</span>
+                  </button>
+                </div>
+                <div class="list" id="list" role="group" aria-label="Técnicas"></div>
+              </div>
+              <div class="sec opts kihon-only">
+                <div class="row">
+                  <label>Altura</label>
+                  <div class="seg" id="lvSeg"></div>
+                </div>
+                <div class="row">
+                  <label>Lado</label>
+                  <div class="seg" id="sideSeg">
+                    <button data-side="hidari">Hidari<small>esquerda</small></button>
+                    <button data-side="migi">Migi<small>direita</small></button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="row">
-            <label>Velocidade</label
-            ><input
+          <div class="tool-group">
+            <button
+              class="tool-button"
+              data-tray="kataTray"
+              data-icon="route"
+              aria-label="Escolher kata"
+              title="Kata"
+              aria-expanded="false"
+              aria-controls="kataTray"
+            ></button>
+            <div class="tool-tray kata-tray" id="kataTray" hidden>
+              <h2>Kata</h2>
+              <div class="list kata-list" role="group" aria-label="Kata disponíveis">
+                <button class="tech" id="kataSelect" aria-pressed="false">
+                  <span>Heian Shodan</span><em lang="ja">平安初段</em>
+                  <small>21 movimentos · 2 kiai</small>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="tool-group">
+            <button
+              class="tool-button"
+              data-tray="environmentTray"
+              data-icon="mountain"
+              aria-label="Escolher cenário"
+              title="Cenário"
+              aria-expanded="false"
+              aria-controls="environmentTray"
+            ></button>
+            <div class="tool-tray" id="environmentTray" hidden>
+              <h2>Cenário</h2>
+              <div class="row">
+                <label>Cenário</label>
+                <div class="seg envseg" id="envSeg">
+                  <button data-env="vazio">Vazio</button><button data-env="dojo">Dojo</button
+                  ><button data-env="natureza">Natureza</button
+                  ><button data-env="praia">Praia</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tool-group">
+            <button
+              class="tool-button"
+              data-tray="cameraTray"
+              data-icon="camera"
+              aria-label="Posicionar câmara"
+              title="Câmara"
+              aria-expanded="false"
+              aria-controls="cameraTray"
+            ></button>
+            <div class="tool-tray" id="cameraTray" hidden>
+              <h2>Câmara</h2>
+              <div class="views" role="group" aria-label="Vistas">
+                <button class="vbtn" data-az="0" data-el="10">Frente</button>
+                <button class="vbtn" data-az="90" data-el="10">Esquerda</button>
+                <button class="vbtn" data-az="180" data-el="10">Costas</button>
+                <button class="vbtn" data-az="270" data-el="10">Direita</button>
+                <button class="vbtn" data-az="20" data-el="78">De cima</button>
+                <button class="vbtn" id="autoRot" aria-pressed="false">Rodar sozinho</button>
+              </div>
+              <div class="row orbit-speed">
+                <label for="orbitSpeed">Velocidade da órbita</label>
+                <input type="range" id="orbitSpeed" min="0.25" max="3" step="0.25" value="1" />
+                <output id="orbitSpeedOut" for="orbitSpeed">1×</output>
+              </div>
+              <p>Arrasta a cena para ajustar a vista.</p>
+            </div>
+          </div>
+          <div class="tool-group">
+            <button
+              class="tool-button"
+              data-tray="settingsTray"
+              data-icon="sliders-horizontal"
+              aria-label="Opções de visualização"
+              title="Opções"
+              aria-expanded="false"
+              aria-controls="settingsTray"
+            ></button>
+            <div class="tool-tray settings-tray" id="settingsTray" hidden>
+              <h2>Opções</h2>
+              <div class="actions kihon-only">
+                <button class="btn" id="autoSay" aria-pressed="false">
+                  Dizer o nome ao escolher
+                </button>
+              </div>
+              <div class="row character-row">
+                <span id="characterLabel">Modelo</span>
+                <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
+                  <button data-character="mpfb" aria-pressed="false">Humano</button>
+                  <button data-character="legacy" aria-pressed="true">Figura</button>
+                </div>
+              </div>
+              <p id="characterStatus" class="character-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <section
+          class="kata-movements kata-only"
+          id="kataMovements"
+          aria-labelledby="kataMovementsTitle"
+          hidden
+        >
+          <header class="movement-header">
+            <div>
+              <h2 id="kataMovementsTitle">Heian Shodan</h2>
+              <p>Escolhe um movimento para começar daí.</p>
+            </div>
+            <button
+              class="icon-action"
+              id="closeMovements"
+              aria-label="Fechar movimentos"
+              data-icon="x"
+            ></button>
+          </header>
+          <ol class="steplist" id="stepList" aria-label="Movimentos de Heian Shodan"></ol>
+          <details class="playback-options">
+            <summary>Opções do kata</summary>
+            <div class="actions">
+              <button class="btn" id="kRepeat">Repetir movimento</button>
+              <button class="btn" id="kVoice" aria-pressed="false">Contagem em voz alta</button>
+              <button class="btn" id="kRestart">Recomeçar</button>
+            </div>
+          </details>
+        </section>
+        <div class="animation-controls" role="group" aria-label="Reprodução da animação">
+          <button
+            class="icon-action kata-only"
+            id="kPrev"
+            aria-label="Movimento anterior"
+            data-icon="chevron-left"
+          ></button>
+          <button
+            class="tool-button tool-play"
+            id="playBtn"
+            aria-label="Reproduzir"
+            title="Reproduzir"
+          ></button>
+          <button
+            class="icon-action kata-only"
+            id="kNext"
+            aria-label="Movimento seguinte"
+            data-icon="chevron-right"
+          ></button>
+          <div class="counter kata-only"><b id="kNum">0</b><span>/ 21</span></div>
+          <div class="playback-speed">
+            <label for="spd">Velocidade</label>
+            <input
               type="range"
               id="spd"
               min="0.2"
               max="1.5"
               step="0.05"
               value="0.8"
-              aria-label="Velocidade"
-            /><output id="spdOut">0,8×</output>
-          </div>
-          <div class="actions">
-            <button class="btn" id="playBtn">Reproduzir</button>
-            <button class="btn" id="rndBtn">Técnica ao acaso</button>
-            <button class="btn" id="quizBtn" aria-pressed="false">Esconder nomes</button>
-            <button class="btn" id="autoSay" aria-pressed="false">Dizer o nome ao escolher</button>
+              aria-label="Velocidade da animação"
+            />
+            <output id="spdOut" for="spd">0,8×</output>
           </div>
         </div>
+      </section>
+
+      <aside class="panel" aria-label="Explicação da técnica">
         <div class="sec info kihon-only" id="info">
           <div class="head">
             <div id="nameBox">
@@ -121,40 +251,22 @@
                 aria-label="Ouvir a pronúncia em japonês"
                 title="Ouvir em japonês"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
-                  <path d="M15.5 9a4 4 0 0 1 0 6" />
-                  <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
-                </svg>
+                <svg data-lucide="volume-2" aria-hidden="true"></svg>
               </button>
               <button class="slow" id="slowBtn">Devagar</button>
             </div>
           </div>
           <div class="vhint hidden" id="vhint" role="status" aria-live="polite"></div>
-          <div id="quizCover" class="quizcover hidden">
-            Que técnica é esta? Diz o nome em voz alta e depois<br /><button
-              class="btn primary"
-              id="revealBtn"
-              style="margin-top: 10px"
-            >
-              Mostrar a resposta
-            </button>
-          </div>
           <div id="details">
             <p id="ds"></p>
             <div class="alvo" id="alvo"></div>
             <h3>Pontos-chave</h3>
             <ul id="pts"></ul>
-            <h3>Vocabulário</h3>
+            <h3>Vocabulário japonês</h3>
             <div class="terms" id="terms"></div>
             <div class="def hidden" id="def"></div>
+            <h3>Ver demonstrações</h3>
+            <div class="video-links" id="techVideos"></div>
           </div>
         </div>
         <div class="sec kata-only" id="kataSec">
@@ -168,70 +280,9 @@
               </div>
             </div>
             <button class="say" id="kataSay" aria-label="Ouvir o nome do kata">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
-                <path d="M15.5 9a4 4 0 0 1 0 6" />
-                <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
-              </svg>
+              <svg data-lucide="volume-2" aria-hidden="true"></svg>
             </button>
           </div>
-          <div class="transport">
-            <button class="tbtn" id="kPrev" aria-label="Movimento anterior">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
-            </button>
-            <button class="tbtn big" id="kPlay" aria-label="Reproduzir"></button>
-            <button class="tbtn" id="kNext" aria-label="Movimento seguinte">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-            <div class="counter"><b id="kNum">0</b>/ 21</div>
-          </div>
-          <div class="kopts">
-            <div class="row">
-              <label>Velocidade</label
-              ><input
-                type="range"
-                id="kSpd"
-                min="0.2"
-                max="1.5"
-                step="0.05"
-                value="0.8"
-                aria-label="Velocidade do kata"
-              /><output id="kSpdOut">0,8×</output>
-            </div>
-            <div class="actions">
-              <button class="btn" id="kRepeat">Repetir este movimento</button>
-              <button class="btn" id="kVoice" aria-pressed="false">Contagem em voz alta</button>
-              <button class="btn" id="kRestart">Recomeçar</button>
-            </div>
-          </div>
-          <p class="vhint">
-            Reproduz o kata completo. Em pausa, usa as setas para avançar ou recuar com animação.
-          </p>
           <div class="vhint hidden" id="kataVoiceHint" role="status" aria-live="polite"></div>
           <div class="stepcard" id="stepCard">
             <div class="top">
@@ -243,18 +294,7 @@
                 <div class="phon">Lê-se: <b id="scPh"></b></div>
               </div>
               <button class="say" id="scSay" aria-label="Ouvir este movimento">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
-                  <path d="M15.5 9a4 4 0 0 1 0 6" />
-                  <path d="M18 6.5a7.5 7.5 0 0 1 0 11" />
-                </svg>
+                <svg data-lucide="volume-2" aria-hidden="true"></svg>
               </button>
             </div>
             <dl class="facts">
@@ -264,36 +304,23 @@
               <dd id="scDir"></dd>
             </dl>
             <p id="scHow"></p>
+            <h3 class="detail-heading">Pontos-chave</h3>
             <ul id="scPts"></ul>
+            <h3 class="detail-heading">Vocabulário japonês</h3>
+            <dl class="kata-vocabulary" id="kataVocabulary"></dl>
           </div>
-          <div class="lh">Todos os movimentos</div>
-          <ol class="steplist" id="stepList"></ol>
+          <h3 class="detail-heading">Ver demonstrações</h3>
+          <div class="video-links" id="kataVideos"></div>
         </div>
-        <div class="sec">
-          <div class="row character-row">
-            <span id="characterLabel">Modelo</span>
-            <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
-              <button data-character="mpfb" aria-pressed="true">MPFB</button>
-              <button data-character="legacy" aria-pressed="false">Clássico</button>
-            </div>
-          </div>
-          <p id="characterStatus" class="character-status" role="status" aria-live="polite"></p>
-          <div class="row">
-            <label>Cenário</label>
-            <div class="seg envseg" id="envSeg">
-              <button data-env="vazio">Vazio</button><button data-env="dojo">Dojo</button
-              ><button data-env="natureza">Natureza</button><button data-env="praia">Praia</button>
-            </div>
-          </div>
-          <div class="actions" style="margin-top: 10px">
-            <button class="btn" id="gridBtn" aria-pressed="true">Grelha no chão</button>
-          </div>
-        </div>
-        <div class="foot">
-          Arrasta o boneco para rodar e usa a roda do rato (ou dois dedos) para aproximar. Toca no
-          altifalante de qualquer técnica para ouvir o nome; a pronúncia usa áudio japonês incluído
-          no site. No kata, as setas ← → do teclado avançam e recuam, e a barra de espaço pausa.
-        </div>
+        <details class="foot">
+          <summary>Como usar</summary>
+          <p>
+            Arrasta para rodar. Mantém ⌘ (Command) premido e arrasta para deslocar a vista. Usa a
+            roda do rato (ou dois dedos) para aproximar. Toca no altifalante de qualquer técnica
+            para ouvir o nome; a pronúncia usa áudio japonês incluído no site. A barra de espaço
+            pausa ou retoma o movimento. No kata, as setas ← → do teclado avançam e recuam.
+          </p>
+        </details>
       </aside>
     </div>
 

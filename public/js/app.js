@@ -1,3 +1,6 @@
+import { handlePlaybackKey } from './playback-keys.js';
+import { renderVideoLinks } from './data/videos.js';
+import { initSceneControls, paintPlayButton } from './scene-controls.js';
 import { add } from './core/math.js';
 import { mirror } from './core/poses.js';
 import { solve, strikePoint } from './core/kinematics.js';
@@ -22,16 +25,12 @@ const state = {
   side: 'migi',
   speed: 0.8,
   playing: false,
-  quiz: false,
-  revealed: false,
   term: null,
   mode: 'kihon',
   kVoice: false,
   env: 'dojo',
-  character: 'mpfb',
-  grid: false,
-  gridVazio: true,
-  gridOther: false,
+  character: 'legacy',
+  orbitSpeed: 1,
 };
 let FR = [],
   STRIKE = null,
@@ -58,7 +57,7 @@ function build() {
   STRIKE = strike;
   HIKITE = hik;
   const k = fr.find((f) => f.kime);
-  TARGET = strike && k ? strikePoint(solve(k.p), strike) : null;
+  TARGET = strike && k ? strikePoint(solve(k.p), strike, t.footSurface) : null;
   clock = 0;
   paintHighlights();
 }
@@ -70,8 +69,6 @@ const {
   render,
   updateCamera,
   toggleAutoRotate,
-  setAzimuth,
-  setGridVisible,
   setKataMode,
   animateCamTo,
   syncRot,
@@ -135,13 +132,7 @@ function loop(now) {
   const ph = $('phase');
   ph.classList.toggle('kime', r.kime && !r.moving);
   $('phaseTxt').textContent =
-    state.mode === 'kata'
-      ? KATA_INFO[kStep].num + ' · ' + r.label
-      : state.quiz && !state.revealed
-        ? r.kime && !r.moving
-          ? 'Kime'
-          : ''
-        : r.label;
+    state.mode === 'kata' ? KATA_INFO[kStep].num + ' · ' + r.label : r.label;
   drawTarget(TARGET, pulse, reduce);
   render();
   requestAnimationFrame(loop);
@@ -178,6 +169,7 @@ function renderTabs() {
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(state.cat === id));
     b.innerHTML = `<b>${jp}</b><small>${pt}</small>`;
+    b.setAttribute('aria-controls', 'list');
     b.onclick = () => {
       state.cat = id;
       const first = TECHS.find((t) => t.cat === id);
@@ -187,29 +179,15 @@ function renderTabs() {
   });
 }
 function renderList() {
-  $('list').innerHTML = '';
+  const list = $('list');
+  list.replaceChildren();
   TECHS.filter((t) => t.cat === state.cat).forEach((t) => {
-    const cell = document.createElement('div');
-    cell.className = 'cell' + (t.id === state.id ? ' on' : '');
-    const b = document.createElement('button');
-    b.className = 'tech';
-    b.setAttribute('aria-pressed', String(t.id === state.id));
-    const hide = state.quiz && !state.revealed && t.id === state.id;
-    b.innerHTML = hide ? `<span>?</span><em>？</em>` : `<span>${t.rom}</span><em>${t.kj}</em>`;
-    b.title = t.rom;
-    b.onclick = () => select(t.id, true);
-    const m = document.createElement('button');
-    m.className = 'mini';
-    m.innerHTML = SPK;
-    m.setAttribute('aria-label', 'Ouvir ' + (hide ? 'esta técnica' : t.rom));
-    m.title = 'Ouvir';
-    m.onclick = () => {
-      if (state.id !== t.id) select(t.id, false);
-      const mm = $('list').querySelectorAll('.cell.on .mini')[0];
-      sayCurrent(0.85, mm);
-    };
-    cell.append(b, m);
-    $('list').appendChild(cell);
+    const button = document.createElement('button');
+    button.className = 'tech' + (t.id === state.id ? ' on' : '');
+    button.setAttribute('aria-pressed', String(t.id === state.id));
+    button.innerHTML = `<span>${t.rom}</span><em lang="ja">${t.kj}</em>`;
+    button.onclick = () => select(t.id, true);
+    list.append(button);
   });
 }
 function renderOpts() {
@@ -237,17 +215,14 @@ function renderOpts() {
 function renderInfo() {
   const t = tech(),
     n = techName(t);
-  const hide = state.quiz && !state.revealed;
-  $('nameBox').classList.toggle('hidden', hide);
-  $('details').classList.toggle('hidden', hide);
-  $('quizCover').classList.toggle('hidden', !hide);
-  $('tategaki').textContent = hide ? '' : n.kj;
+  $('tategaki').textContent = n.kj;
   $('nm').textContent = n.nm;
   $('kj').textContent = n.kj;
   $('kn').textContent = n.kana;
   $('ph').textContent = phon(n.kana);
-  $('stageName').textContent = hide ? 'Ouvir' : n.nm;
+  $('stageName').textContent = n.nm;
   $('ds').textContent = t.ds;
+  renderVideoLinks($('techVideos'), t.id);
   if (t.levels.length) {
     const l = LV[state.lv];
     $('alvo').innerHTML = `Alvo: <b>${l.rom} (${l.kj})</b>, ${l.pt}.`;
@@ -281,6 +256,10 @@ function renderInfo() {
                       : k === 'yoi'
                         ? 'yōi'
                         : k;
+    const kanji = document.createElement('span');
+    kanji.lang = 'ja';
+    kanji.textContent = g[0];
+    b.append(' ', kanji);
     b.setAttribute('aria-pressed', String(state.term === k));
     b.onclick = () => {
       state.term = state.term === k ? null : k;
@@ -301,14 +280,11 @@ function renderAll() {
   renderOpts();
   renderInfo();
 }
-const SPK =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 function select(id, fromClick) {
   const t = TECHS.find((x) => x.id === id);
   state.id = id;
   state.cat = t.cat;
   state.term = null;
-  state.revealed = false;
   if (t.levels.length && !t.levels.includes(state.lv)) state.lv = t.def;
   if (t.levels.length && t.def && state.lv !== t.def && !t.levels.includes(state.lv))
     state.lv = t.def;
@@ -357,12 +333,11 @@ document.querySelectorAll('#sideSeg button').forEach(
 $('spd').oninput = (e) => {
   state.speed = +e.target.value;
   $('spdOut').textContent = state.speed.toFixed(2).replace(/0$/, '').replace('.', ',') + '×';
-  $('kSpd').value = state.speed;
-  $('kSpdOut').textContent = $('spdOut').textContent;
 };
 $('playBtn').onclick = () => {
+  if (state.mode === 'kata') return kPlay();
   state.playing = !state.playing;
-  $('playBtn').textContent = state.playing ? 'Pausar' : 'Reproduzir';
+  paintPlayButton(state.playing);
   if (state.playing) sayCurrent();
   else pronunciation.cancel();
 };
@@ -377,27 +352,18 @@ $('rndBtn').onclick = () => {
   state.id = t.id;
   state.cat = t.cat;
   state.term = null;
-  state.revealed = false;
   build();
   renderAll();
-  if (state.autoSay && !state.quiz) sayCurrent();
-};
-$('quizBtn').onclick = () => {
-  state.quiz = !state.quiz;
-  state.revealed = false;
-  $('quizBtn').setAttribute('aria-pressed', String(state.quiz));
-  renderAll();
-};
-$('revealBtn').onclick = () => {
-  state.revealed = true;
-  renderAll();
-  sayCurrent();
+  if (state.autoSay) sayCurrent();
 };
 document
   .querySelectorAll('.vbtn[data-az]')
   .forEach((b) => (b.onclick = () => animateCamTo(+b.dataset.az, +b.dataset.el)));
 $('autoRot').onclick = toggleAutoRotate;
-$('rotIn').oninput = (e) => setAzimuth(+e.target.value);
+$('orbitSpeed').oninput = (e) => {
+  state.orbitSpeed = +e.target.value;
+  $('orbitSpeedOut').textContent = state.orbitSpeed.toLocaleString('pt-PT') + '×';
+};
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 new MutationObserver(applyTheme).observe(document.documentElement, {
@@ -438,13 +404,34 @@ function onStep(auto) {
   $('scDir').textContent = i.dir;
   $('scHow').textContent = i.how;
   $('scPts').innerHTML = i.pts.map((p) => `<li>${p}</li>`).join('');
+  const terms =
+    kStep === 0 || kStep === 22
+      ? ['rei', 'yoi', 'dachi']
+      : [
+          ...(i.rom.startsWith('Hidari') ? ['hidari'] : ['migi']),
+          'dachi',
+          'hikite',
+          'hanmi',
+          'kime',
+          ...(i.rom.includes('zuki') ? ['zuki'] : ['uke']),
+          ...(i.rom.includes('shutō') ? ['shuto'] : []),
+        ];
+  $('kataVocabulary').innerHTML = terms
+    .map((key) => {
+      const [kanji, kana, meaning] = GLOSS[key];
+      return `<dt>${key === 'yoi' ? 'Yōi' : key} <span lang="ja">${kanji} · ${kana}</span></dt><dd>${meaning}</dd>`;
+    })
+    .join('');
   $('stageName').textContent = (kStep > 0 && kStep < 22 ? kStep + '. ' : '') + i.rom;
   STRIKE = i.strike;
   HIKITE = i.hikite;
   paintHighlights();
   paintMarkers(kStep);
   const list = $('stepList');
-  list.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', j === kStep));
+  list.querySelectorAll('li').forEach((li, j) => {
+    li.classList.toggle('on', j === kStep);
+    li.querySelector('button').setAttribute('aria-current', j === kStep ? 'step' : 'false');
+  });
   const li = list.children[kStep];
   if (li) {
     const top = li.offsetTop - list.clientHeight / 2 + li.clientHeight / 2;
@@ -461,14 +448,8 @@ function showKiai() {
   clearTimeout(kiaiT);
   kiaiT = setTimeout(() => e.classList.remove('on'), 1000);
 }
-const ICON_PLAY =
-    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
-  ICON_PAUSE =
-    '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>';
 function updKPlay() {
-  const b = $('kPlay');
-  b.innerHTML = state.playing ? ICON_PAUSE : ICON_PLAY;
-  b.setAttribute('aria-label', state.playing ? 'Pausar' : 'Reproduzir');
+  paintPlayButton(state.playing);
 }
 function updateKataNavigation() {
   const time = kataPlayback.playback.target ?? clock;
@@ -524,16 +505,25 @@ function renderKataList() {
     .forEach(
       (b) =>
         (b.onclick = () => {
-          kGo(+b.dataset.k);
+          kataPlayback.seek(+b.dataset.k);
+          clock = kataPlayback.playback.time;
+          kStep = +b.dataset.k;
+          state.playing = false;
+          lastIdx = -1;
+          pronunciation.cancel();
+          onStep(false);
+          updKPlay();
         }),
     );
 }
 function setMode(m) {
   state.mode = m;
   document.body.dataset.mode = m;
+  frameMovementPanel();
+  $('kataSelect').setAttribute('aria-pressed', String(m === 'kata'));
   document
-    .querySelectorAll('#modeSeg button')
-    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    .querySelectorAll('[data-mode-trigger]')
+    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeTrigger === m)));
   pronunciation.cancel();
   kataPlayback.restart();
   if (m === 'kata') {
@@ -545,13 +535,11 @@ function setMode(m) {
     lastIdx = -1;
     setKataMode(true);
     $('tategaki').textContent = '平安初段';
-    $('kSpd').value = state.speed;
-    $('kSpdOut').textContent = $('spdOut').textContent;
     updKPlay();
   } else {
     setKataMode(false);
     state.playing = false;
-    $('playBtn').textContent = 'Reproduzir';
+    paintPlayButton(false);
     $('spd').value = state.speed;
     build();
     renderAll();
@@ -560,25 +548,19 @@ function setMode(m) {
     localStorage.setItem('kihon3d.mode', m);
   } catch (e) {}
 }
-document
-  .querySelectorAll('#modeSeg button')
-  .forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+document.querySelectorAll('[data-mode-trigger]').forEach((b) =>
+  b.addEventListener('click', () => {
+    if (state.mode !== b.dataset.modeTrigger) setMode(b.dataset.modeTrigger);
+  }),
+);
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => setEnv(b.dataset.env)));
 document.querySelectorAll('#characterSeg button').forEach((button) => {
   button.onclick = () => setCharacterModel(button.dataset.character);
 });
-$('gridBtn').onclick = () => {
-  state.grid = !state.grid;
-  if (state.env === 'vazio') state.gridVazio = state.grid;
-  else state.gridOther = state.grid;
-  setGridVisible(state.grid);
-  $('gridBtn').setAttribute('aria-pressed', String(state.grid));
-};
 $('kPrev').onclick = kPrev;
 $('kNext').onclick = kNext;
-$('kPlay').onclick = kPlay;
 $('kRepeat').onclick = () => {
   const c = kAt(clock);
   if (c === 0) {
@@ -606,41 +588,54 @@ $('kVoice').onclick = () => {
 };
 $('kataSay').onclick = () => speak('へいあん しょだん', 0.85, [$('kataSay')]);
 $('scSay').onclick = () => kSpeak(kStep);
-$('kSpd').oninput = (e) => {
-  state.speed = +e.target.value;
-  const t = state.speed.toFixed(2).replace(/0$/, '').replace('.', ',') + '×';
-  $('kSpdOut').textContent = t;
-  $('spdOut').textContent = t;
-  $('spd').value = state.speed;
-};
-document.addEventListener('keydown', (e) => {
-  if (state.mode !== 'kata' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.key === 'ArrowRight') {
-    e.preventDefault();
-    kNext();
-  } else if (e.key === 'ArrowLeft') {
-    e.preventDefault();
-    kPrev();
-  } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
-    e.preventDefault();
-    kPlay();
-  }
+document.addEventListener('keydown', (event) => {
+  handlePlaybackKey(event, {
+    mode: state.mode,
+    toggle: () => $('playBtn').click(),
+    previous: kPrev,
+    next: kNext,
+  });
 });
+$('kataSelect').onclick = () => {
+  if (state.mode !== 'kata') setMode('kata');
+  $('kataMovements').hidden = false;
+  frameMovementPanel();
+  $('kataSelect').setAttribute('aria-pressed', 'true');
+  document.querySelector('[data-tray="kataTray"]').setAttribute('aria-expanded', 'false');
+  $('kataTray').hidden = true;
+  kStep = kAt(clock);
+  onStep(false);
+};
+$('closeMovements').onclick = () => {
+  $('kataMovements').hidden = true;
+  frameMovementPanel();
+  document.querySelector('[data-tray="kataTray"]').focus();
+};
 
+function frameMovementPanel() {
+  const panel = $('kataMovements');
+  state.sceneInset =
+    state.mode === 'kata' && !panel.hidden ? panel.offsetLeft + panel.offsetWidth : 0;
+}
+new ResizeObserver(frameMovementPanel).observe($('stage'));
+
+initSceneControls();
 build();
 renderAll();
 renderKataList();
+renderVideoLinks($('kataVideos'), 'heian-shodan');
 let savedEnv = 'dojo',
-  savedMode = 'kihon',
-  savedCharacter = 'mpfb';
+  savedMode = 'kihon';
 try {
   savedEnv = localStorage.getItem('kihon3d.env') || 'dojo';
   savedMode = localStorage.getItem('kihon3d.mode') || 'kihon';
-  savedCharacter = localStorage.getItem('kihon3d.character') || 'mpfb';
 } catch (e) {}
-setCharacterModel(savedCharacter);
+setCharacterModel('legacy');
 setEnv(savedEnv);
 applyTheme();
 setMode(savedMode === 'kata' ? 'kata' : 'kihon');
+if (state.mode === 'kata') kataPlayback.play();
+state.playing = true;
+updKPlay();
 syncRot();
 requestAnimationFrame(loop);

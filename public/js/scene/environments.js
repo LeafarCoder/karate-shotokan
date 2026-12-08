@@ -574,16 +574,9 @@ export function createEnvironments({
     clearEnv();
     ENVS[name]();
     floor.visible = name === 'vazio';
-    state.grid = name === 'vazio' ? state.gridVazio : state.gridOther;
-    const grid = getGrid();
-    if (grid) {
-      grid.visible = state.grid;
-      grid.material.opacity = name === 'vazio' ? 0.7 : 0.35;
-    }
     document
       .querySelectorAll('#envSeg button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.env === name)));
-    $('gridBtn').setAttribute('aria-pressed', String(state.grid));
     try {
       localStorage.setItem('kihon3d.env', name);
     } catch (e) {}

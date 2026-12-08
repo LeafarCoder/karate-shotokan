@@ -43,7 +43,6 @@ export function createScene({ THREE, state, getRoles }) {
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  let grid = null;
   const arrowMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55 });
   const arrowShape = new THREE.Shape();
   arrowShape.moveTo(0, 0.16);
@@ -79,16 +78,6 @@ export function createScene({ THREE, state, getRoles }) {
 
   function applyTheme() {
     floorMat.color.set(css('--floor'));
-    if (grid) {
-      scene.remove(grid);
-      grid.geometry.dispose();
-    }
-    grid = new THREE.GridHelper(9, 36, css('--grid'), css('--grid'));
-    grid.position.set(0, 0.004, 1.6);
-    grid.material.transparent = true;
-    grid.material.opacity = state.env === 'vazio' ? 0.7 : 0.35;
-    grid.visible = state.grid;
-    scene.add(grid);
     markers.forEach((m) => m.mat.color.set(css('--grid')));
     pathMat.color.set(css('--grid'));
     arrowMat.color.set(css('--grid'));
@@ -172,8 +161,6 @@ export function createScene({ THREE, state, getRoles }) {
     rim,
     floor,
     state,
-    getGrid: () => grid,
-    $,
   });
   const {
     draw,
@@ -188,11 +175,11 @@ export function createScene({ THREE, state, getRoles }) {
     MAT,
     onStatus: (status) => {
       const messages = {
-        loading: 'A carregar personagem MPFB…',
-        ready: 'MPFB · roupa de treino provisória',
+        loading: 'A carregar modelo humano…',
+        ready: 'O modelo humano ainda está em desenvolvimento.',
         legacy: '',
         error:
-          'Não foi possível carregar o MPFB. A mostrar o modelo clássico; seleciona MPFB para tentar novamente.',
+          'Não foi possível carregar o modelo humano. A mostrar a Figura. Seleciona Humano para tentar novamente.',
       };
       $('characterStatus').textContent = messages[status];
     },
@@ -202,9 +189,6 @@ export function createScene({ THREE, state, getRoles }) {
     document.querySelectorAll('#characterSeg button').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.character === state.character));
     });
-    try {
-      localStorage.setItem('kihon3d.character', state.character);
-    } catch {}
   }
   const target = new THREE.Mesh(G.sph, targetMat);
   scene.add(target);
@@ -213,15 +197,20 @@ export function createScene({ THREE, state, getRoles }) {
 
   /* camera */
   const cam = { az: 25, el: 12, dist: 6, ty: 0.82, tx: 0, tz: 0 };
+  // Keep the user's framing relative to the moving kata target.
+  const pan = new THREE.Vector3();
+  const focus = new THREE.Vector3();
+  const dragOffset = new THREE.Vector3();
   function placeCam() {
     const a = cam.az * D2R,
       e = cam.el * D2R;
+    focus.set(cam.tx, cam.ty, cam.tz).add(pan);
     camera.position.set(
-      cam.tx + Math.sin(a) * Math.cos(e) * cam.dist,
-      cam.ty + Math.sin(e) * cam.dist,
-      cam.tz + Math.cos(a) * Math.cos(e) * cam.dist,
+      focus.x + Math.sin(a) * Math.cos(e) * cam.dist,
+      focus.y + Math.sin(e) * cam.dist,
+      focus.z + Math.cos(a) * Math.cos(e) * cam.dist,
     );
-    camera.lookAt(cam.tx, cam.ty, cam.tz);
+    camera.lookAt(focus);
     const indoor = state.env === 'dojo';
     sun.position.set(
       (indoor ? 0 : cam.tx) + envLight.sx,
@@ -232,8 +221,6 @@ export function createScene({ THREE, state, getRoles }) {
   }
   function syncRot() {
     const v = Math.round(((cam.az % 360) + 360) % 360);
-    $('rotIn').value = v;
-    $('rotOut').textContent = v + '°';
     document
       .querySelectorAll('.vbtn[data-az]')
       .forEach((b) =>
@@ -243,13 +230,28 @@ export function createScene({ THREE, state, getRoles }) {
         ),
       );
   }
+  let viewWidth = 1,
+    viewHeight = 1,
+    viewInset = -1;
+  function frameContent() {
+    const inset = Math.min(state.sceneInset || 0, viewWidth * 0.75);
+    if (inset === viewInset) return;
+    viewInset = inset;
+    // Fit narrow screens while centering the performer beside the movement list.
+    camera.zoom = viewWidth < 600 && inset ? Math.max(0.45, (viewWidth - inset) / viewWidth) : 1;
+    camera.setViewOffset(viewWidth, viewHeight, -inset / 2, 0, viewWidth, viewHeight);
+  }
   function resize() {
     const w = stage.clientWidth,
       h = stage.clientHeight;
+    viewWidth = w;
+    viewHeight = h;
+    viewInset = -1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 0.9 ? 40 : 30;
     cam.dist = w / h < 0.9 ? 5.2 : 6;
+    frameContent();
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
@@ -289,12 +291,21 @@ export function createScene({ THREE, state, getRoles }) {
       pinch0 = d;
       return;
     }
-    cam.az -= (cur.x - prev.x) * 0.45;
-    cam.el = Math.min(85, Math.max(-4, cam.el + (cur.y - prev.y) * 0.3));
     if (autoRot) {
       autoRot = false;
       $('autoRot').setAttribute('aria-pressed', 'false');
     }
+    const dx = cur.x - prev.x,
+      dy = cur.y - prev.y;
+    if (e.metaKey) {
+      const unitsPerPixel = (2 * cam.dist * Math.tan((camera.fov * D2R) / 2)) / cvs.clientHeight;
+      pan.add(
+        dragOffset.set(-dx, dy, 0).applyQuaternion(camera.quaternion).multiplyScalar(unitsPerPixel),
+      );
+      return;
+    }
+    cam.az -= dx * 0.45;
+    cam.el = Math.min(85, Math.max(-4, cam.el + dy * 0.3));
     syncRot();
   });
   const endPtr = (e) => {
@@ -322,7 +333,7 @@ export function createScene({ THREE, state, getRoles }) {
       if (anim.t >= 1) anim = null;
       syncRot();
     } else if (autoRot) {
-      cam.az = (cam.az + dt * 24) % 360;
+      cam.az = (cam.az + dt * 24 * state.orbitSpeed) % 360;
       syncRot();
     }
   }
@@ -337,9 +348,6 @@ export function createScene({ THREE, state, getRoles }) {
     autoRot = false;
     $('autoRot').setAttribute('aria-pressed', 'false');
     syncRot();
-  }
-  function setGridVisible(visible) {
-    grid.visible = visible;
   }
   function setKataMode(enabled) {
     markerGroup.visible = enabled;
@@ -356,6 +364,7 @@ export function createScene({ THREE, state, getRoles }) {
     } else target.visible = tline.visible = false;
   }
   function render() {
+    frameContent();
     placeCam();
     prepareEnvironment(camera);
     renderer.render(scene, camera);
@@ -368,7 +377,6 @@ export function createScene({ THREE, state, getRoles }) {
     updateCamera,
     toggleAutoRotate,
     setAzimuth,
-    setGridVisible,
     setKataMode,
     animateCamTo,
     syncRot,

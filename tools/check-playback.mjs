@@ -64,6 +64,22 @@ controls.step(-1);
 controls.update(1, 1);
 assert.equal(playback.time, 0);
 
+// Selecting a row jumps directly to its final position, then Play continues there.
+controls.play();
+controls.go(3);
+assert.equal(controls.seek(9), 9);
+assert.equal(playback.time, KATA.steps[9].tA);
+assert.equal(playback.target, null);
+assert.equal(playback.playing, false);
+controls.play();
+controls.update(0.1, 1);
+assert.ok(playback.time > KATA.steps[9].tA);
+controls.seek(0);
+assert.equal(playback.time, 0, 'selecting the greeting returns to musubi-dachi');
+controls.seek(999);
+assert.equal(playback.time, KATA.steps.at(-1).tA, 'selection stays inside the kata');
+controls.restart();
+
 assert.equal(KATA.opening.cues[0].text, 'おす');
 assert.equal(KATA.opening.cues[1].text, 'へいあん しょだん');
 assert.equal(KATA.opening.cues[2].text, 'ようい');

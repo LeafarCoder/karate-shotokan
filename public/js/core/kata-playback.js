@@ -21,6 +21,12 @@ export function createKataPlayback(steps) {
     playback.target = steps[step].tA;
     return step;
   }
+  function seek(index) {
+    pause();
+    const step = Math.max(0, Math.min(steps.length - 1, index));
+    playback.time = step === 0 ? 0 : steps[step].tA;
+    return step;
+  }
   function step(direction) {
     const from = playback.target ?? playback.time;
     let index;
@@ -56,5 +62,5 @@ export function createKataPlayback(steps) {
     pause();
     playback.time = 0;
   }
-  return { playback, play, pause, go, step, update, restart };
+  return { playback, play, pause, go, seek, step, update, restart };
 }
