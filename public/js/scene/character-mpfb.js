@@ -1,3 +1,4 @@
+import { createForearmTwist } from './mpfb-forearm-twist.js';
 import { createMpfbHands } from './mpfb-hands.js';
 import { fitMpfbArms } from './mpfb-arm-fit.js';
 
@@ -78,13 +79,28 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       .multiply(bind.worldQuaternion);
     place(name, start, q);
   }
-  const poseHand = createMpfbHands({ THREE, bones, rest, aim, place });
+  const poseHand = createMpfbHands({ THREE, rest, aim, place });
+  const updateForearms = createForearmTwist({ THREE, root, bones, rest });
   const armPlanes = {};
+  const kneePlanes = {};
+  const toeAxes = {};
   for (const side of ['l', 'r']) {
+    const toe = rest.get('ball_' + side);
+    const alongFoot = toe.position.clone().sub(rest.get('foot_' + side).position);
+    // Work in the toe bone's bind frame so both feet lift toward the instep.
+    toeAxes[side] = alongFoot
+      .cross(up)
+      .normalize()
+      .applyQuaternion(toe.worldQuaternion.clone().invert());
     armPlanes[side] = rest
       .get('upperarm_' + side)
       .direction.clone()
       .cross(rest.get('lowerarm_' + side).direction)
+      .normalize();
+    kneePlanes[side] = rest
+      .get('thigh_' + side)
+      .direction.clone()
+      .cross(rest.get('calf_' + side).direction)
       .normalize();
   }
   scene.add(root);
@@ -177,8 +193,11 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       aim('upperarm_' + side, sh, elbow, armPlane, armPlanes[side]);
       aim('lowerarm_' + side, elbow, wrist, armPlane, armPlanes[side]);
       poseHand(side, hand, dt);
-      aim('thigh_' + side, hip, knee, fwd);
-      aim('calf_' + side, knee, ankle, toeDirection);
+      // The IK solver keeps a small bend even at full extension. Its plane
+      // fixes leg roll independently of where the torso or the toes point.
+      const kneePlane = knee.clone().sub(hip).cross(ankle.clone().sub(knee)).normalize();
+      aim('thigh_' + side, hip, knee, kneePlane, kneePlanes[side]);
+      aim('calf_' + side, knee, ankle, kneePlane, kneePlanes[side]);
       const footBind = rest
         .get('ball_' + side)
         .position.clone()
@@ -198,7 +217,9 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       );
       const ball = bones.get('ball_' + side);
       ball.quaternion.copy(rest.get('ball_' + side).localQuaternion);
+      ball.rotateOnAxis(toeAxes[side], THREE.MathUtils.degToRad(foot.toeLift ?? 0));
     }
+    updateForearms(dt);
     root.updateMatrixWorld(true);
   }
   return { group: root, draw, bones };

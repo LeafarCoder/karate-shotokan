@@ -5,6 +5,30 @@ import { solve } from '../public/js/core/kinematics.js';
 import { sub, add, mul, len, nrm, dot, rotY } from '../public/js/core/math.js';
 import { kataArmIntrusion } from '../public/js/core/kata-arm-clearance.js';
 const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+// Nidan 23 turns 270° left. The toes must follow that winding, rather than
+// take the equivalent clockwise shortcut and twist against the knees.
+{
+  const { model } = KATA_CATALOG.find((kata) => kata.id === 'heian-nidan');
+  const step = model.steps[23];
+  for (const side of ['L', 'R']) {
+    let previous,
+      rotation = 0;
+    for (let n = 0; n <= 120; n++) {
+      const pose = evalSeq(model.frames, step.tB + ((step.tA - step.tB) * n) / 120).pose;
+      const heading = Math.atan2(pose[side].d[0], pose[side].d[2]);
+      if (previous !== undefined) {
+        const change = Math.atan2(Math.sin(heading - previous), Math.cos(heading - previous));
+        assert.ok(change >= -1e-8, `${side} foot reverses during Nidan 23`);
+        rotation += change;
+      }
+      previous = heading;
+    }
+    assert.ok(
+      Math.abs((rotation * 180) / Math.PI - 240) < 0.01,
+      `${side} foot follows the 270° turn with its 30° stance adjustment`,
+    );
+  }
+}
 let samples = 0,
   worstIntrusion = 0,
   worstPalm = 0,

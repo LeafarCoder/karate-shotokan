@@ -126,7 +126,7 @@ export function renderVideoLinks(container, key) {
     link.rel = 'noopener noreferrer';
     link.className = 'video-link';
     link.setAttribute('aria-label', `${video.title} — abrir no YouTube num novo separador`);
-    const symbol = createIcon('circle-play');
+    const symbol = createIcon('external-link');
     const text = document.createElement('span');
     const title = document.createElement('b');
     title.textContent = video.title;

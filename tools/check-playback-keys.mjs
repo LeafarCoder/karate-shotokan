@@ -30,6 +30,11 @@ for (const mode of ['kihon', 'kata']) {
     assert.deepEqual(dispatch({ [modifier]: true }, mode), []);
   }
 }
+assert.deepEqual(
+  dispatch({ target: { tagName: 'BUTTON', closest: () => ({}) } }),
+  [],
+  'walkthrough buttons keep native Space activation',
+);
 assert.deepEqual(dispatch({ key: 'ArrowRight', code: 'ArrowRight' }, 'kata'), ['prevent', 'next']);
 assert.deepEqual(dispatch({ key: 'ArrowLeft', code: 'ArrowLeft' }, 'kata'), [
   'prevent',

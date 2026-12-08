@@ -6,6 +6,7 @@ import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
 import { B } from '../public/js/core/poses.js';
 import { pronunciationClips } from '../public/js/pronunciation-clips.js';
+import { kataCountKana } from '../public/js/data/kata.js';
 import { pronunciationKey } from '../public/js/pronunciation-audio.js';
 const expected = [
   ['heian-shodan', 21, [9, 17]],
@@ -43,6 +44,14 @@ for (const [index, [id, count, kiai]] of expected.entries()) {
   const units = ['', 'いち', 'に', 'さん', 'し', 'ご', 'ろく', 'しち', 'はち', 'く'];
   for (let n = 1; n <= count; n++) {
     const number = n < 10 ? units[n] : (n < 20 ? 'じゅう' : 'にじゅう') + units[n % 10];
+    assert.equal(kataCountKana(n), number);
+    const countFile = pronunciationClips[number];
+    assert.ok(countFile, 'standalone count: ' + n);
+    for (const voiceDir of ['', 'male/']) {
+      assert.ok(
+        statSync(new URL('../public/audio/ja/' + voiceDir + countFile, import.meta.url)).size > 512,
+      );
+    }
     const key = pronunciationKey(number + '、' + info[n].kana);
     const file = pronunciationClips[key];
     assert.ok(file, 'counted pronunciation: ' + id + ' ' + n);

@@ -66,13 +66,24 @@ function solve(ps) {
   const wl = add(pel, rotY(clearShoulder(clearBody(ps.LH.p), 1), T)),
     wr = add(pel, rotY(clearShoulder(clearBody(ps.RH.p), -1), T));
   const elbowPole = (sh, w, A) => cross(nrm(sub(w, sh)), nrm(rotY(A, T)));
-  const aL = ik2(shL, wl, B.upper, B.fore, elbowPole(shL, wl, ps.LH.e)),
-    aR = ik2(shR, wr, B.upper, B.fore, elbowPole(shR, wr, ps.RH.e));
-  const hand = (el, w, h) => {
+  function arm(sh, wrist, h) {
+    if (!h.jointPath) return ik2(sh, wrist, B.upper, B.fore, elbowPole(sh, wrist, h.e));
+    const mid = add(sh, mul(rotY(h.jointPath.upper, T), B.upper));
+    return { mid, end: add(mid, mul(rotY(h.jointPath.fore, T), B.fore)), short: 0 };
+  }
+  const aL = arm(shL, wl, ps.LH),
+    aR = arm(shR, wr, ps.RH);
+  const hand = (sh, el, w, h) => {
     const f = nrm(sub(w, el));
-    let t = ortho(rotY(h.t, T), f);
-    t = len(t) < 1e-3 ? anyPerp(f) : nrm(t);
-    return { w, f, t, open: h.open };
+    let t;
+    if (h.roll !== undefined) {
+      const neutral = nrm(ortho(sub(sh, el), f));
+      t = add(mul(neutral, Math.cos(h.roll)), mul(cross(f, neutral), Math.sin(h.roll)));
+    } else {
+      t = ortho(rotY(h.jointPath?.thumb ?? h.t, T), f);
+      t = len(t) < 1e-3 ? anyPerp(f) : nrm(t);
+    }
+    return { w, f, t, open: h.open, chamberBlend: h.chamberBlend ?? 0 };
   };
   const joints = {
     pel,
@@ -82,22 +93,22 @@ function solve(ps) {
     hipR,
     kneeL: lL.mid,
     kneeR: lR.mid,
-    footL: { p: lL.end, d: ps.L.d, u: ps.L.u },
-    footR: { p: lR.end, d: ps.R.d, u: ps.R.u },
+    footL: { ...ps.L, p: lL.end },
+    footR: { ...ps.R, p: lR.end },
     S,
     shL,
     shR,
     elL: aL.mid,
     elR: aR.mid,
-    hL: hand(aL.mid, aL.end, ps.LH),
-    hR: hand(aR.mid, aR.end, ps.RH),
+    hL: hand(shL, aL.mid, aL.end, ps.LH),
+    hR: hand(shR, aR.mid, aR.end, ps.RH),
     head: ps.head,
     lean: ps.lean,
     short: Math.max(lL.short, lR.short, aL.short, aR.short),
   };
   return ps.kataClearance ? clearKataArms(joints, ps) : joints;
 }
-function strikePoint(j, key) {
+function strikePoint(j, key, footSurface) {
   if (key === 'RH' || key === 'LH') {
     const h = key === 'RH' ? j.hR : j.hL;
     return add(h.w, mul(h.f, h.open ? 0.15 : 0.06));
@@ -105,6 +116,8 @@ function strikePoint(j, key) {
   if (key === 'RE') return j.elR;
   if (key === 'LE') return j.elL;
   const f = key === 'RF' ? j.footR : j.footL;
+  // Centre of the plantar pad beneath the toe joint, in the local foot frame.
+  if (footSurface === 'koshi') return add(add(f.p, mul(f.d, 0.13)), mul(f.u, -0.075));
   return add(add(f.p, mul(f.d, 0.07)), mul(f.u, -0.045));
 }
 

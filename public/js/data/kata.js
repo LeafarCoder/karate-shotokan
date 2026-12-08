@@ -33,6 +33,8 @@ const COUNT = [
   'にじゅういち',
   'やめ',
 ];
+// The final entry in COUNT is the closing command for Heian Shodan.
+export const kataCountKana = (step) => (step <= 21 ? COUNT[step] : 'にじゅう' + COUNT[step - 20]);
 const COUNT_ROM = [
   '',
   'ichi',

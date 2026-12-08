@@ -12,12 +12,67 @@ import {
 } from '../public/js/core/kata-opening.js';
 import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
+import { kihonName, kataName } from '../public/js/technique-names.js';
+import { TECHS } from '../public/js/data/techniques.js';
+import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
+
+const ageUke = TECHS.find((technique) => technique.id === 'age_uke');
+const example = {
+  rom: 'Hidari Jōdan age-uke',
+  kj: '左上段上げ受け',
+  kana: 'ひだり じょうだん あげうけ',
+};
+for (const [side, height, rom, kana] of [
+  [true, true, 'Hidari Jōdan age-uke', 'ひだり じょうだん あげうけ'],
+  [false, true, 'Jōdan age-uke', 'じょうだん あげうけ'],
+  [true, false, 'Hidari age-uke', 'ひだり あげうけ'],
+  [false, false, 'Age-uke', 'あげうけ'],
+]) {
+  const options = { side, height };
+  assert.equal(kataName(example, options).nm, rom);
+  assert.equal(kataName(example, options).kana, kana);
+  assert.equal(kihonName(ageUke, { side: 'hidari', lv: 'jodan' }, options).kana, kana);
+  for (const technique of TECHS) {
+    for (const side of ['hidari', 'migi']) {
+      for (const lv of technique.levels.length ? technique.levels : ['chudan']) {
+        const name = kihonName(technique, { side, lv }, options);
+        assert.ok(
+          pronunciationClips[pronunciationKey(name.kana)],
+          `missing pronunciation: ${name.nm}`,
+        );
+      }
+    }
+  }
+  for (const kata of KATA_CATALOG) {
+    for (const info of kata.info) {
+      const name = kataName(info, options);
+      assert.ok(
+        pronunciationClips[pronunciationKey(name.kana)],
+        `missing kata pronunciation: ${name.nm}`,
+      );
+    }
+  }
+}
+const gedanBarai = TECHS.find((technique) => technique.id === 'gedan_barai');
+assert.equal(
+  kihonName(gedanBarai, { side: 'hidari' }, { side: false, height: false }).nm,
+  'Gedan-barai',
+);
+assert.equal(
+  kataName(
+    { rom: 'Hidari Gedan-barai', kj: '左下段払い', kana: 'ひだり げだんばらい' },
+    { side: false, height: false },
+  ).nm,
+  'Gedan-barai',
+);
 
 const phrases = JSON.parse(readFileSync(new URL('./pronunciation-phrases.json', import.meta.url)));
 for (const phrase of phrases) {
   assert.equal(pronunciationClips[pronunciationKey(phrase.text)], phrase.file);
-  const clip = new URL('../public/audio/ja/' + phrase.file, import.meta.url);
-  assert.ok(statSync(clip).size > 512, 'bundled Japanese clip: ' + phrase.text);
+  for (const folder of ['', 'male/']) {
+    const clip = new URL('../public/audio/ja/' + folder + phrase.file, import.meta.url);
+    assert.ok(statSync(clip).size > 512, 'bundled Japanese clip: ' + folder + phrase.text);
+  }
 }
 assert.ok(statSync(new URL('../public/audio/ja/kiai-short.mp3', import.meta.url)).size > 512);
 
@@ -85,7 +140,7 @@ assert.equal(KATA.opening.cues[1].text, 'へいあん しょだん');
 assert.equal(KATA.opening.cues[2].text, 'ようい');
 assert.ok(KATA.opening.cues[1].time > KATA.opening.upright, 'announce after standing upright');
 assert.equal(openingBowAngle(KATA.opening, 0), 0);
-assert.equal(openingBowAngle(KATA.opening, KATA.opening.bowed), 28);
+assert.equal(openingBowAngle(KATA.opening, KATA.opening.bowed), 30);
 assert.equal(openingBowAngle(KATA.opening, KATA.opening.upright), 0);
 const startPose = KATA.frames[0].p;
 const readyPose = KATA.frames[KATA.steps[0].last].p;
@@ -160,6 +215,10 @@ assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/);
 assert.equal(media[0].volume, 1);
 assert.equal(media[0].muted, false);
 assert.equal(speaking.at(-1), true);
+audio.setVoiceVolume(0.35);
+assert.equal(media[0].volume, 0.35, 'adjust the active pronunciation');
+audio.setKiaiVolume(0.2);
+assert.equal(media[0].volume, 0.35, 'kiai level is independent of speech');
 const stale = media[0].onplaying;
 audio.cancel();
 stale();
@@ -168,6 +227,38 @@ audio.speak('ひだり げだんばらい', 0.5);
 assert.ok(media[0].playbackRate < 1, 'slow pronunciation keeps pitch');
 audio.playKiai();
 assert.match(media[0].src, /kiai-short\.mp3$/);
+assert.equal(media[0].volume, 0.2);
+audio.setVoiceVolume(0);
+assert.equal(media[0].volume, 0.2);
+audio.speak('ようい');
+assert.equal(media[0].volume, 0, 'zero volume persists for the next pronunciation');
+audio.setVoiceVolume(0.7);
+audio.setVoice('male');
+assert.equal(media[0].paused, true, 'changing voice stops the previous pronunciation');
+audio.speak('ようい');
+assert.match(media[0].src, /audio\/ja\/male\/[a-f0-9]+\.mp3$/);
+assert.equal(media[0].volume, 0.7, 'voice selection preserves the pronunciation volume');
+audio.playKiai();
+assert.match(media[0].src, /audio\/ja\/kiai-short\.mp3$/, 'the kiai has its own recording');
+audio.setVoice('female');
+assert.equal(media[0].paused, false, 'voice selection does not interrupt a kiai');
+audio.speak('ようい');
+assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/);
+audio.setVoice('invalid');
+audio.speak('ようい');
+assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/, 'unknown voices fall back to feminine');
+audio.cancelKiai();
+assert.equal(media[0].paused, false, 'toggling kiai preserves speech');
+audio.playKiai();
+audio.cancelKiai();
+assert.equal(media[0].paused, true, 'switching off an active kiai silences it immediately');
+let timeLeft = 0.6;
+media[0].duration = 0.8;
+audio.speak('いち', 0.85, () => timeLeft);
+assert.ok(media[0].playbackRate > 1 && media[0].playbackRate < 2, 'fit count to movement');
+timeLeft = 0.1;
+audio.fitCue();
+assert.ok(media[0].paused, 'skip a late count instead of carrying it into the next move');
 rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));

@@ -16,7 +16,7 @@ export function createScene({ THREE, state, getRoles }) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   stage.insertBefore(renderer.domElement, stage.firstChild);
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 60);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 160);
   const hemi = new THREE.HemisphereLight(0xffffff, 0x8a90a2, 0.6);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 0.72);
@@ -240,9 +240,15 @@ export function createScene({ THREE, state, getRoles }) {
         ),
       );
   }
-  let viewWidth = 1,
-    viewHeight = 1,
+  let viewWidth = 0,
+    viewHeight = 0,
     viewInset = -1;
+  let stageWidth = stage.clientWidth,
+    stageHeight = stage.clientHeight;
+  new ResizeObserver(([entry]) => {
+    stageWidth = Math.round(entry.contentRect.width);
+    stageHeight = Math.round(entry.contentRect.height);
+  }).observe(stage);
   function frameContent() {
     const inset = Math.min(state.sceneInset || 0, viewWidth * 0.75);
     if (inset === viewInset) return;
@@ -251,29 +257,23 @@ export function createScene({ THREE, state, getRoles }) {
     camera.zoom = viewWidth < 600 && inset ? Math.max(0.45, (viewWidth - inset) / viewWidth) : 1;
     camera.setViewOffset(viewWidth, viewHeight, -inset / 2, 0, viewWidth, viewHeight);
   }
-  function resize() {
-    const w = stage.clientWidth,
-      h = stage.clientHeight;
-    viewWidth = w;
-    viewHeight = h;
+  function resizeForFrame() {
+    if (!stageWidth || !stageHeight || (viewWidth === stageWidth && viewHeight === stageHeight))
+      return;
+    const aspect = stageWidth / stageHeight;
+    if (!viewWidth) cam.dist = aspect < 0.9 ? 5.2 : 6;
+    viewWidth = stageWidth;
+    viewHeight = stageHeight;
     viewInset = -1;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.fov = w / h < 0.9 ? 40 : 30;
-    cam.dist = w / h < 0.9 ? 5.2 : 6;
-    frameContent();
-    camera.updateProjectionMatrix();
+    camera.fov = aspect < 0.9 ? 40 : 30;
+    renderer.setSize(viewWidth, viewHeight, false);
   }
-  new ResizeObserver(resize).observe(stage);
-  resize();
 
   let autoRot = false,
     anim = null;
   function animateCamTo(az, el) {
     let d = ((((az - cam.az) % 360) + 540) % 360) - 180;
     anim = { a0: cam.az, a1: cam.az + d, e0: cam.el, e1: el, t: 0 };
-    autoRot = false;
-    $('autoRot').setAttribute('aria-pressed', 'false');
   }
   const ptrs = new Map();
   let pinch0 = 0;
@@ -300,10 +300,6 @@ export function createScene({ THREE, state, getRoles }) {
       }
       pinch0 = d;
       return;
-    }
-    if (autoRot) {
-      autoRot = false;
-      $('autoRot').setAttribute('aria-pressed', 'false');
     }
     const dx = cur.x - prev.x,
       dy = cur.y - prev.y;
@@ -342,7 +338,7 @@ export function createScene({ THREE, state, getRoles }) {
       cam.el = lerp(anim.e0, anim.e1, k);
       if (anim.t >= 1) anim = null;
       syncRot();
-    } else if (autoRot) {
+    } else if (autoRot && ptrs.size === 0) {
       cam.az = (cam.az + dt * 24 * state.orbitSpeed) % 360;
       syncRot();
     }
@@ -355,8 +351,6 @@ export function createScene({ THREE, state, getRoles }) {
   function setAzimuth(az) {
     cam.az = az;
     anim = null;
-    autoRot = false;
-    $('autoRot').setAttribute('aria-pressed', 'false');
     syncRot();
   }
   function setKataMode(enabled) {
@@ -374,6 +368,9 @@ export function createScene({ THREE, state, getRoles }) {
     } else target.visible = tline.visible = false;
   }
   function render() {
+    // Resizing clears WebGL's drawing buffer. Redraw it in the same frame.
+    resizeForFrame();
+    if (!viewWidth || !viewHeight) return;
     frameContent();
     placeCam();
     prepareEnvironment(camera);

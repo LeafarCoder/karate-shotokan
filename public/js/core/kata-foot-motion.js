@@ -1,4 +1,4 @@
-import { cross, nrm } from './math.js';
+import { cross, nrm, rotY } from './math.js';
 export function kataBasisQuaternion(foot) {
   const z = nrm(foot.d),
     x = nrm(cross(foot.u, z)),
@@ -53,16 +53,22 @@ export function turnKataVector(q, v) {
 // Swing the foot as one rigid object, including airborne 180-degree turns.
 // Interpolating toe/up vectors independently can flip or collapse the sole.
 export function orientKataFeet(pose, from, to, t) {
+  // Blend the stance adjustment relative to the hips, then restore their
+  // authored heading. World-space slerp loses full turns (270° becomes -90°).
+  const localFoot = (foot, yaw) => ({
+    d: rotY(foot.d, -yaw),
+    u: rotY(foot.u, -yaw),
+  });
   for (const side of ['L', 'R']) {
     const q = blendKataOrientation(
-      kataBasisQuaternion(from[side]),
-      kataBasisQuaternion(to[side]),
+      kataBasisQuaternion(localFoot(from[side], from.pel[3])),
+      kataBasisQuaternion(localFoot(to[side], to.pel[3])),
       t,
     );
     pose[side] = {
       ...pose[side],
-      d: turnKataVector(q, [0, 0, 1]),
-      u: turnKataVector(q, [0, 1, 0]),
+      d: rotY(turnKataVector(q, [0, 0, 1]), pose.pel[3]),
+      u: rotY(turnKataVector(q, [0, 1, 0]), pose.pel[3]),
     };
   }
   return pose;

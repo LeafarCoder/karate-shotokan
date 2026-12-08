@@ -7,7 +7,7 @@ import { createCharacter } from '../public/js/scene/character.js';
 import { TECHS } from '../public/js/data/techniques.js';
 import { getSeq } from '../public/js/core/techniques.js';
 import { mirror } from '../public/js/core/poses.js';
-import { solve } from '../public/js/core/kinematics.js';
+import { solve, strikePoint } from '../public/js/core/kinematics.js';
 import { evalSeq, seqDuration } from '../public/js/core/animation.js';
 import { KATA } from '../public/js/core/kata.js';
 import { fitMpfbArms, armTorsoPenetration } from '../public/js/scene/mpfb-arm-fit.js';
@@ -63,6 +63,45 @@ asset[0].scene.traverse((object) => {
   }
 });
 const elbowSections = {};
+const wristDiameters = {};
+const kneeSections = {};
+// Track the foremost skin vertex of each foot from bind pose into playback.
+const skin = asset[0].scene.getObjectByName('MPFB_Human');
+skin.skeleton.update();
+const toeTips = {};
+for (let i = 0; i < skin.geometry.attributes.position.count; i++) {
+  const p = skin.boneTransform(i, new THREE.Vector3()).applyMatrix4(skin.matrixWorld);
+  if (p.y > 0.06) continue;
+  const side = p.x > 0 ? 'L' : 'R';
+  if (!toeTips[side] || p.z > toeTips[side].z) toeTips[side] = { i, z: p.z };
+}
+const trousers = asset[0].scene.getObjectByName('MPFB_Clothes');
+trousers.skeleton.update();
+for (const side of ['l', 'r']) {
+  const hip = bindBones.get('thigh_' + side).position;
+  const knee = bindBones.get('calf_' + side).position;
+  const ankle = bindBones.get('foot_' + side).position;
+  const thigh = knee.clone().sub(hip).normalize();
+  const axis = thigh.clone().cross(ankle.clone().sub(knee)).normalize();
+  const ring = [];
+  for (let i = 0; i < trousers.geometry.attributes.position.count; i++) {
+    const offset = trousers
+      .boneTransform(i, new THREE.Vector3())
+      .applyMatrix4(trousers.matrixWorld)
+      .sub(knee);
+    if (Math.abs(offset.dot(thigh)) < 0.025 && offset.length() < 0.13) {
+      ring.push({ i, across: offset.dot(axis) });
+    }
+  }
+  assert.ok(ring.length >= 4, side + ' trouser vertices around the knee');
+  ring.sort((a, b) => a.across - b.across);
+  kneeSections[side] = {
+    axis,
+    left: ring[0].i,
+    right: ring.at(-1).i,
+    width: ring.at(-1).across - ring[0].across,
+  };
+}
 asset[0].scene.traverse((mesh) => {
   if (!mesh.isSkinnedMesh || !mesh.material.name.endsWith('.body')) return;
   mesh.skeleton.update();
@@ -89,6 +128,24 @@ asset[0].scene.traverse((mesh) => {
         coordinates.push(point.dot(plane));
       }
     }
+    // Two roughly perpendicular diameters of the same narrow skin ring.
+    const wrist = bindBones.get('hand_' + side).position;
+    const axis = wrist.clone().sub(center).normalize();
+    const ring = [];
+    for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+      const p = mesh
+        .boneTransform(i, new THREE.Vector3())
+        .applyMatrix4(mesh.matrixWorld)
+        .sub(wrist);
+      if (Math.abs(p.dot(axis)) < 0.009 && p.length() < 0.05) ring.push({ i, p });
+    }
+    assert.ok(ring.length >= 6, 'wrist ring has vertices');
+    wristDiameters[side] = [plane, axis.clone().cross(plane)].map((normal) => {
+      const sorted = ring.slice().sort((a, b) => a.p.dot(normal) - b.p.dot(normal));
+      const a = sorted[0],
+        b = sorted.at(-1);
+      return { a: a.i, b: b.i, length: a.p.distanceTo(b.p) };
+    });
     assert.ok(indices.length > 8, 'actual elbow skin cross-section');
     elbowSections[side] = {
       mesh,
@@ -149,7 +206,8 @@ for (const pose of poses()) {
   assert.ok(legacy.visible && !mpfb.group.visible);
   character.draw(pose, 1);
   // JS engines/platforms can differ in the last bits of trigonometric results.
-  // Capture geometry at micrometre precision for a portable regression baseline.
+  // Compare the captured geometry at micrometre precision instead of hashing
+  // raw floating-point strings, so Linux and macOS share the same baseline.
   fingerprint.update(
     JSON.stringify(
       legacy.children.map((mesh) =>
@@ -161,6 +219,7 @@ for (const pose of poses()) {
   assert.ok(!legacy.visible && mpfb.group.visible);
   character.draw(pose, 1);
   deps.scene.updateMatrixWorld(true);
+  trousers.skeleton.update();
   mpfb.group.traverse((object) =>
     assert.ok(object.matrixWorld.elements.every(Number.isFinite), object.name),
   );
@@ -179,6 +238,28 @@ for (const pose of poses()) {
       const position = mpfb.bones.get(name + '_' + side).getWorldPosition(new THREE.Vector3());
       assert.ok(position.distanceTo(new THREE.Vector3(...point)) < 0.00001, name + '_' + side);
     }
+    const section = kneeSections[side];
+    const knee = new THREE.Vector3(...pose['knee' + key]);
+    const plane = knee
+      .clone()
+      .sub(new THREE.Vector3(...pose['hip' + key]))
+      .cross(new THREE.Vector3(...pose['foot' + key].p).sub(knee))
+      .normalize();
+    for (const part of ['thigh', 'calf']) {
+      const name = part + '_' + side;
+      const rotation = mpfb.bones
+        .get(name)
+        .getWorldQuaternion(new THREE.Quaternion())
+        .multiply(bindBones.get(name).quaternion.clone().invert());
+      assert.ok(
+        section.axis.clone().applyQuaternion(rotation).dot(plane) > 0.99999,
+        name + ' knee hinge',
+      );
+    }
+    const vertexAt = (i) =>
+      trousers.boneTransform(i, new THREE.Vector3()).applyMatrix4(trousers.matrixWorld);
+    const width = vertexAt(section.right).sub(vertexAt(section.left)).dot(plane);
+    assert.ok(width > 0.85 * section.width, side + ' trousers must retain knee width');
   }
   for (const [side, key] of [
     ['l', 'L'],
@@ -212,6 +293,15 @@ for (const pose of poses()) {
     }
     const section = elbowSections[side];
     section.mesh.skeleton.update();
+    for (const pair of wristDiameters[side]) {
+      const a = section.mesh
+        .boneTransform(pair.a, new THREE.Vector3())
+        .applyMatrix4(section.mesh.matrixWorld);
+      const b = section.mesh
+        .boneTransform(pair.b, new THREE.Vector3())
+        .applyMatrix4(section.mesh.matrixWorld);
+      assert.ok(a.distanceTo(b) > 0.88 * pair.length, side + ' wrist skin diameter');
+    }
     const coordinates = section.indices.map((index) => {
       const point = new THREE.Vector3().fromBufferAttribute(
         section.mesh.geometry.attributes.position,
@@ -249,7 +339,11 @@ for (const pose of poses()) {
         Math.abs(tip.dot(thumbAxis) - knuckle.dot(thumbAxis)) < 0.001,
         name + ' closed fingers must stay together',
       );
-      assert.ok(tip.dot(palmNormal) > 0.025, name + ' fingertip pad must not enter palm');
+      const padDepth = tip.dot(palmNormal);
+      assert.ok(
+        padDepth > 0.015 && padDepth < 0.025,
+        name + ' closed pad must reach the palm surface',
+      );
       assert.ok(
         tip.dot(direction) > 0.045 && tip.dot(direction) < 0.12,
         name + ' closed finger reach',
@@ -261,12 +355,12 @@ for (const pose of poses()) {
       .sub(origin);
     const thumbAcross = thumbTip.dot(new THREE.Vector3(...hand.t));
     assert.ok(
-      thumbAcross > -0.02 && thumbAcross < 0.03,
+      thumbAcross > -0.005 && thumbAcross < 0.012,
       'thumb wraps outside index/middle fingers',
     );
     assert.ok(thumbTip.dot(palmNormal) > 0.04, 'thumb stays outside the folded fingers');
     assert.ok(
-      thumbTip.dot(direction) > 0.075 && thumbTip.dot(direction) < 0.105,
+      thumbTip.dot(direction) > 0.1 && thumbTip.dot(direction) < 0.112,
       'thumb stays tucked against the fist',
     );
   }
@@ -291,9 +385,26 @@ for (const pose of poses()) {
 assert.equal(loads, 1, 'model switching must reuse the loaded GLB');
 assert.equal(deps.scene.children.length, 2);
 assert.equal(character.setModel('detailed'), 'mpfb', 'old saved preference migrates to MPFB');
+const mae = TECHS.find((tech) => tech.id === 'mae');
+for (const level of mae.levels) {
+  const frames = getSeq(mae.id, mae.cat, level);
+  for (const side of ['L', 'R']) {
+    const finish = frames.find((f) => f.kime).p;
+    const pose = solve(side === 'L' ? mirror(finish) : finish);
+    character.draw(pose, 1);
+    skin.skeleton.update();
+    const tip = skin
+      .boneTransform(toeTips[side].i, new THREE.Vector3())
+      .applyMatrix4(skin.matrixWorld);
+    const pad = new THREE.Vector3(...strikePoint(pose, side + 'F', mae.footSurface));
+    assert.ok(tip.y > pad.y + 0.03 && tip.z < pad.z, level + ' ' + side + ' toe silhouette');
+    const ball = mpfb.bones.get('ball_' + side.toLowerCase()).getWorldPosition(new THREE.Vector3());
+    assert.ok(ball.distanceTo(pad) < 0.02, 'marker at the base of the toes');
+  }
+}
 assert.equal(
   fingerprint.digest('hex'),
-  'ed01401f21188e861fde75ffbf848cc5471f355a402f4d86a869ee053c322631',
+  '1f74812cf25029484632f990ce4460b0d29e4511b456fc48ddd77827a5307263',
 );
 // A failed asset load must leave the original renderer usable and allow retry.
 let tries = 0;

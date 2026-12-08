@@ -1,6 +1,6 @@
 // A seiken-style closure: adducted fingers, folded distal joints, thumb outside.
 // Segment lengths and knuckle positions come from the authored MPFB skeleton.
-export function createMpfbHands({ THREE, bones, rest, aim, place }) {
+export function createMpfbHands({ THREE, rest, aim, place }) {
   const frames = {};
   const matrix = new THREE.Matrix4();
   const vector = (value) => new THREE.Vector3(...value);
@@ -80,10 +80,10 @@ export function createMpfbHands({ THREE, bones, rest, aim, place }) {
     for (const finger of ['index', 'middle', 'ring', 'pinky']) {
       const chain = frame.fingers[finger];
       const base = chain.knuckle.clone();
-      base.x *= 1 - 0.1 * closedness;
+      base.x *= 1 - 0.2 * closedness;
       let start = base.applyQuaternion(targetFrame).add(wrist),
         flex = 0;
-      const targets = finger === 'pinky' ? [1.05, 1.45, 0.65] : [1.1, 1.5, 0.7];
+      const targets = finger === 'pinky' ? [1.34, 1.57, 0.83] : [1.34, 1.64, 0.84];
       chain.links.forEach((link, index) => {
         flex += targets[index] * closedness + 0.04 * frame.openness;
         const direction = forward
@@ -102,9 +102,9 @@ export function createMpfbHands({ THREE, bones, rest, aim, place }) {
     // below the fist when only its base is rotated.
     let start = frame.thumbBase.clone().applyQuaternion(targetFrame).add(wrist);
     const thumbDirections = [
-      [0.35, 0.55, 0.76],
-      [-0.7, 0.65, 0.3],
-      [-0.95, 0.1, 0.3],
+      [0.48, 0.25, 0.84],
+      [-0.25, 0.6, 0.76],
+      [-0.95, 0.28, 0.14],
     ];
     frame.thumbLinks.forEach((link, index) => {
       const closed = vector(thumbDirections[index]);

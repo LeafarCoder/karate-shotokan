@@ -138,29 +138,39 @@ export function createNatureStream({ THREE, envGroup, std, addM, ctex, rng }) {
   };
 }
 
-export function createCoastalPines({ THREE, std, addM }) {
+export function createCoastalPines({ THREE, std, addM, heightAt = () => 0 }) {
   const bark = std({ color: 0x665342, roughness: 1 });
   const needles = std({ color: 0x3e5946, roughness: 1 });
   [
-    [-8, -4.5, 1],
-    [8, -5.5, -1],
-    [-11, 6, 1],
+    [-10, 13, 1],
+    [12, 16, -1],
+    [-16, 24, 1],
+    [18, 30, -1],
+    [-5, 34, 1],
   ].forEach(([x, z, lean]) => {
-    addM(new THREE.CylinderGeometry(0.11, 0.19, 2.5, 9), bark, x, 1.2, z, {
+    const groundY = heightAt(x, z);
+    addM(new THREE.CylinderGeometry(0.11, 0.19, 2.5, 9), bark, x, groundY + 1.2, z, {
       rz: -lean * 0.17,
       cast: false,
     });
     for (let i = 0; i < 4; i++) {
       const dx = lean * (0.15 + i * 0.24);
-      addM(new THREE.CylinderGeometry(0.045, 0.065, 0.8, 7), bark, x + dx, 1.7 + i * 0.28, z, {
-        rz: lean * 0.95,
-        cast: false,
-      });
+      addM(
+        new THREE.CylinderGeometry(0.045, 0.065, 0.8, 7),
+        bark,
+        x + dx,
+        groundY + 1.7 + i * 0.28,
+        z,
+        {
+          rz: lean * 0.95,
+          cast: false,
+        },
+      );
       addM(
         new THREE.IcosahedronGeometry(0.85 - i * 0.09, 2),
         needles,
         x + dx + lean * 0.2,
-        2 + i * 0.27,
+        groundY + 2 + i * 0.27,
         z + Math.sin(i) * 0.3,
         { s: [1.35, 0.32, 0.85], cast: false },
       );

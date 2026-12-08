@@ -2,12 +2,15 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 const names = [
   'book-open',
+  'circle-question-mark',
   'route',
   'x',
   'dice-5',
   'mountain',
   'camera',
-  'sliders-horizontal',
+  'person-standing',
+  'user-round',
+  'settings',
   'square',
   'house',
   'trees',
@@ -21,9 +24,10 @@ const names = [
   'play',
   'pause',
   'volume-2',
+  'info',
   'chevron-left',
   'chevron-right',
-  'circle-play',
+  'external-link',
 ];
 const root = new URL('../', import.meta.url);
 const source = new URL('node_modules/lucide-static/', root);

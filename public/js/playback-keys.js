@@ -3,6 +3,7 @@ export function handlePlaybackKey(event, { mode, toggle, previous, next }) {
   if (
     /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName) ||
     target?.isContentEditable ||
+    target?.closest?.('[data-walkthrough]') ||
     event.ctrlKey ||
     event.metaKey ||
     event.altKey ||

@@ -1,6 +1,6 @@
 import { add, rotY } from './math.js';
-import { ft, H, W, HK, YOI, OPEN_SIDE, P } from './poses.js';
-import { F, fixAxes, punchL } from './techniques.js';
+import { SHOMEN, LEFT_HANMI, ft, H, W, HK, YOI, OPEN_SIDE, P } from './poses.js';
+import { F, fixAxes, KAMAE, punchL } from './techniques.js';
 
 /* ================= kata: Heian Shodan ================= */
 function placeIn(o, yaw, c) {
@@ -62,11 +62,11 @@ const KH = {
       LH: W([-0.08, 0.62, 0.1], [0.3, -1, 0.5], [0, 0, -1]),
       RH: W([-0.04, 0.16, 0.36], [-0.3, -1, 0], [1, 0, 0]),
     },
-    kime: { yaw: -45, LH: W([0.15, 0, 0.36], [1, 0.2, 0.3], [-1, 0, 0]), RH: HK(-1) },
+    kime: { yaw: LEFT_HANMI, ...KAMAE },
   },
   oz: {
     prep: { yaw: -15, LH: HK(1), RH: H([-0.02, 0.45, 0.44], [-0.3, -1, 0], [1, 0, 0]) },
-    kime: { yaw: 0, LH: punchL('chudan'), RH: HK(-1) },
+    kime: { yaw: SHOMEN, LH: punchL('chudan'), RH: HK(-1) },
   },
   au: {
     prep: {
@@ -74,7 +74,7 @@ const KH = {
       RH: W([0.02, 0.6, 0.36], [-1, -0.6, 0], [1, 0, 0]),
       LH: W([-0.12, 0.28, 0.22], [1, -0.5, 0.3], [-1, 0, 0]),
     },
-    kime: { yaw: -30, LH: W([0.05, 0.8, 0.34], [1, -0.2, 0.6], [0, -1, 0.3]), RH: HK(-1) },
+    kime: { yaw: LEFT_HANMI, LH: W([0.05, 0.8, 0.34], [1, -0.2, 0.6], [0, -1, 0.3]), RH: HK(-1) },
   },
   tt: {
     prep: {
@@ -82,7 +82,7 @@ const KH = {
       LH: W([-0.08, 0.8, 0.1], [0.4, -1, 0.3], [0, 0, -1]),
       RH: W([-0.02, 0.4, 0.42], [-0.3, -1, 0], [1, 0, 0]),
     },
-    kime: { yaw: -25, LH: W([0.1, 0.48, 0.42], [1, -0.5, 0.1], [0, 1, 0]), RH: HK(-1) },
+    kime: { yaw: LEFT_HANMI, LH: W([0.1, 0.48, 0.42], [1, -0.5, 0.1], [0, 1, 0]), RH: HK(-1) },
   },
   su: {
     prep: {
@@ -91,7 +91,7 @@ const KH = {
       RH: W([0.02, 0.4, 0.44], [-0.3, -1, 0], [1, 0, 0], { open: 1 }),
     },
     kime: {
-      yaw: -55,
+      yaw: LEFT_HANMI,
       LH: W([0.12, 0.36, 0.45], [0.4, -1, 0], [-1, 0, 0], { open: 1 }),
       RH: W([-0.02, 0.36, 0.16], [-1, -0.3, -0.3], [0, 0, 1], { open: 1 }),
     },

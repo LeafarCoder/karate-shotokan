@@ -1,5 +1,6 @@
 import { interpolateKataJoints } from './kata-joint-motion.js';
 import { orientKataFeet } from './kata-foot-motion.js';
+import { interpolateArms } from './arm-motion.js';
 import { lerpPose } from './poses.js';
 
 /* ================= evaluation ================= */
@@ -30,13 +31,30 @@ function evalSeq(fr, time) {
     const f = fr[i];
     if (i > 0) {
       if (tt < f.t) {
-        const pose = {
-          ...lerpPose(fr[i - 1].p, f.p, tt / f.t, segEase(fr, i)),
-          ...(f.p.kataClearance && { kataClearance: true }),
-        };
+        const fraction = tt / f.t,
+          from = fr[i - 1].p;
+        const pose = lerpPose(from, f.p, fraction, segEase(fr, i));
         if (f.p.kataClearance) {
-          orientKataFeet(pose, fr[i - 1].p, f.p, segEase(fr, i)(tt / f.t));
-          interpolateKataJoints(pose, fr[i - 1].p, f.p, segEase(fr, i)(tt / f.t));
+          pose.kataClearance = true;
+          orientKataFeet(pose, from, f.p, segEase(fr, i)(fraction));
+          interpolateKataJoints(pose, from, f.p, segEase(fr, i)(fraction));
+        }
+        if (f.jointArms)
+          interpolateArms(
+            pose,
+            from,
+            f.p,
+            fraction * fraction * (3 - 2 * fraction),
+            f.closeChamber,
+          );
+        if (f.closeChamber) {
+          for (const key of ['LH', 'RH']) {
+            if (Boolean(from[key].hikite) !== Boolean(f.p[key].hikite)) {
+              // Fade into and out of the side-of-body path at each held pose.
+              const u = Math.min(1, fraction / 0.14, (1 - fraction) / 0.14);
+              pose[key].chamberBlend = u * u * (3 - 2 * u);
+            }
+          }
         }
         return {
           pose,

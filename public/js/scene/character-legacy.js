@@ -1,4 +1,4 @@
-import { add, sub, mul, cross, len, nrm, ortho, anyPerp, rotY } from '../core/math.js';
+import { D2R, add, sub, mul, cross, len, nrm, ortho, anyPerp, rotate, rotY } from '../core/math.js';
 
 export function createCharacter({ THREE, scene, M, MAT }) {
   const fig = new THREE.Group();
@@ -93,6 +93,8 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     ankR: mk(G.sph, M.skin),
     footL: mk(G.box, MAT.fL),
     footR: mk(G.box, MAT.fR),
+    toesL: mk(G.box, MAT.fL),
+    toesR: mk(G.box, MAT.fR),
   };
 
   function drawHand(box, nub, h) {
@@ -107,11 +109,16 @@ export function createCharacter({ THREE, scene, M, MAT }) {
       ball(nub, add(add(h.w, mul(z, 0.035)), mul(x, 0.05)), 0.022);
     }
   }
-  function drawFoot(box, f) {
+  function drawFoot(box, toes, f) {
     const z = f.d,
       y = f.u,
       x = cross(y, z);
-    setM(box, add(add(f.p, mul(z, 0.06)), mul(y, -0.045)), x, y, z, 0.095, 0.06, 0.25);
+    const sole = add(f.p, mul(y, -0.045));
+    const hinge = add(sole, mul(z, 0.13));
+    const bend = -(f.toeLift ?? 0) * D2R;
+    const toe = rotate(z, x, bend);
+    setM(box, add(sole, mul(z, 0.0325)), x, y, z, 0.095, 0.06, 0.195);
+    setM(toes, add(hinge, mul(toe, 0.0275)), x, rotate(y, x, bend), toe, 0.095, 0.06, 0.055);
   }
 
   function draw(j) {
@@ -167,16 +174,21 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     drawHand(P3.handR, P3.thR, j.hR);
     ball(P3.hipL, j.hipL, 0.085);
     ball(P3.hipR, j.hipR, 0.085);
-    seg(P3.thighL, j.hipL, j.kneeL, 0.085);
-    seg(P3.thighR, j.hipR, j.kneeR, 0.085);
-    ball(P3.kneeL, j.kneeL, 0.066);
-    ball(P3.kneeR, j.kneeR, 0.066);
-    seg(P3.shinL, j.kneeL, j.footL.p, 0.064);
-    seg(P3.shinR, j.kneeR, j.footR.p, 0.064);
+    for (const side of ['L', 'R']) {
+      const hip = j['hip' + side],
+        knee = j['knee' + side],
+        ankle = j['foot' + side].p;
+      const thigh = sub(knee, hip),
+        shin = sub(ankle, knee);
+      const hinge = nrm(cross(thigh, shin));
+      seg(P3['thigh' + side], hip, knee, 0.085, cross(thigh, hinge));
+      ball(P3['knee' + side], knee, 0.066);
+      seg(P3['shin' + side], knee, ankle, 0.064, cross(shin, hinge));
+    }
     ball(P3.ankL, j.footL.p, 0.042);
     ball(P3.ankR, j.footR.p, 0.042);
-    drawFoot(P3.footL, j.footL);
-    drawFoot(P3.footR, j.footR);
+    drawFoot(P3.footL, P3.toesL, j.footL);
+    drawFoot(P3.footR, P3.toesR, j.footR);
   }
 
   return { draw, ball, seg, geometry: G, group: fig };

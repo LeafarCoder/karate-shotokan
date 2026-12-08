@@ -32,7 +32,12 @@ The application continues to load the matching Three.js runtime from its existin
 
 ## Japanese pronunciation audio
 
-The hashed MP3 files in `public/audio/ja/` contain synthesized Japanese pronunciation generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `jf_alpha`. The model and voice weights are Apache-2.0 licensed. The model weights and inference dependencies are authoring tools and are not shipped with the website. `tools/generate-pronunciation.py` documents regeneration.
+The hashed MP3 files in `public/audio/ja/` contain synthesized Japanese pronunciation generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voices `jf_alpha` (feminine) and `jm_kumo` (masculine). The model and voice weights are Apache-2.0 licensed. The model weights and inference dependencies are authoring tools and are not shipped with the website. `tools/generate-pronunciation.py` documents regeneration.
+
+The masculine pronunciation clips in `public/audio/ja/male/` are generated with
+Kokoro's Japanese `jm_kumo` preset. The upstream [voice catalogue](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
+credits the [Koniwa Kumonoito source](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt).
+Regenerate them with `python tools/generate-pronunciation.py --voice jm_kumo`.
 
 ## Recorded kiai
 
@@ -44,3 +49,7 @@ All interface icons are from [Lucide](https://lucide.dev/), distributed by the
 `lucide-static` npm package under the ISC license. `tools/build-icons.mjs` vendors
 only the icons used by this application into `public/js/icons.js`; regenerate them
 with `npm run icons:build`. The full license is in `public/vendor/lucide/LICENSE`.
+
+## Beach ambience
+
+The beach plays a short excerpt of Sonothèque ADVL’s European herring gull flight calls, recorded in Normandy. The excerpt is filtered, normalized, and faded for mixing with the surf. [Original recording (XC707075), CC0 1.0](https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3)

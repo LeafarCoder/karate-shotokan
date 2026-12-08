@@ -5,12 +5,15 @@ const smooth = (t) => {
   return t * t * (3 - 2 * t);
 };
 
+// Respect bow (keirei), 30° from upright: https://jkawfmalta.com/rei/
+const BOW_DEGREES = 30;
+
 export function openingBowAngle(opening, time) {
   if (time < opening.down || time >= opening.upright) return 0;
   if (time < opening.bowed)
-    return 28 * smooth((time - opening.down) / (opening.bowed - opening.down));
-  if (time <= opening.rise) return 28;
-  return 28 * (1 - smooth((time - opening.rise) / (opening.upright - opening.rise)));
+    return BOW_DEGREES * smooth((time - opening.down) / (opening.bowed - opening.down));
+  if (time <= opening.rise) return BOW_DEGREES;
+  return BOW_DEGREES * (1 - smooth((time - opening.rise) / (opening.upright - opening.rise)));
 }
 
 export const openingCuesBetween = (opening, from, to) =>

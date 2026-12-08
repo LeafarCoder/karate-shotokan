@@ -1,3 +1,5 @@
+import { createOutdoorDetails } from './outdoor-details.js';
+import { createBeachLandscape } from './beach-landscape.js';
 import { createDojoGarden } from './dojo-garden.js';
 import {
   createNatureStream,
@@ -6,18 +8,7 @@ import {
   waterTexture,
 } from './outdoor-water.js';
 
-export function createEnvironments({
-  THREE,
-  scene,
-  renderer,
-  hemi,
-  sun,
-  rim,
-  floor,
-  state,
-  getGrid,
-  $,
-}) {
+export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, floor, state }) {
   /* ================= environments ================= */
   const envGroup = new THREE.Group();
   scene.add(envGroup);
@@ -86,10 +77,13 @@ export function createEnvironments({
   }
   let animateEnvironment = () => {};
   let dojoCeiling = null;
+  let beachSun = null;
+  const sunDirection = new THREE.Vector3(-30, 2.4, -125);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
     animateEnvironment = () => {};
     dojoCeiling = null;
+    beachSun = null;
     sun.castShadow = true;
     sun.shadow.radius = 1;
     rim.intensity = 0.28;
@@ -484,30 +478,31 @@ export function createEnvironments({
       scene.fog = new THREE.Fog(0xf2c49b, 25, 110);
       const seaTexture = waterTexture(ctex, true);
       const sea = new THREE.Mesh(
-        new THREE.PlaneGeometry(400, 400),
+        new THREE.PlaneGeometry(400, 200),
         std({ map: seaTexture, color: 0x97b1b8, roughness: 0.68, metalness: 0 }),
       );
       sea.rotation.x = -Math.PI / 2;
-      sea.position.y = -0.04;
+      sea.position.set(0, -0.04, -109);
+      sea.name = 'beach-sea';
       envGroup.add(sea);
-      const sand = new THREE.Mesh(
-        new THREE.PlaneGeometry(400, 34),
-        std({
+      const heightAt = createBeachLandscape({
+        THREE,
+        envGroup,
+        std,
+        addM,
+        rng,
+        sandMaterial: std({
           map: noiseTex(
             '#d8c098',
             ['#ccb287', '#e0cba5', '#c6aa7e', '#e6d4b2'],
             2400,
             2,
-            [60, 6],
+            [35, 25],
             9,
           ),
           roughness: 1,
         }),
-      );
-      sand.rotation.x = -Math.PI / 2;
-      sand.position.z = 8;
-      sand.receiveShadow = true;
-      envGroup.add(sand);
+      });
       const wet = new THREE.Mesh(
         new THREE.PlaneGeometry(400, 2.2),
         std({ color: 0xb8a079, roughness: 0.35 }),
@@ -526,12 +521,26 @@ export function createEnvironments({
         100,
       );
       envGroup.add(foam);
-      // A low sun close enough to remain inside the camera's far plane.
+      const breakers = Array.from({ length: 3 }, (_, i) => {
+        const wave = waterRibbon(
+          THREE,
+          (x) => shore(x) - 1.5 - i * 1.7 + Math.sin(x * 0.12 + i) * 0.17,
+          0.04 + i * 0.025,
+          -0.023,
+          new THREE.MeshBasicMaterial({ color: 0xeee7d7, transparent: true, opacity: 0.18 }),
+          120,
+        );
+        envGroup.add(wave);
+        return wave;
+      });
+      // Place the whole solar disc above the horizon, at sky distance rather than in the bay.
       const sunD = new THREE.Mesh(
-        new THREE.CircleGeometry(0.9, 48),
-        new THREE.MeshBasicMaterial({ color: 0xffe6b0, fog: false }),
+        new THREE.CircleGeometry(1.6, 64),
+        new THREE.MeshBasicMaterial({ color: 0xffe6b0, fog: false, depthWrite: false }),
       );
-      sunD.position.set(-12, 1.3, -45);
+      sunD.name = 'beach-sun';
+      sunD.position.copy(sunDirection);
+      beachSun = sunD;
       envGroup.add(sunD);
       let tide = 0;
       animateEnvironment = (dt) => {
@@ -540,6 +549,11 @@ export function createEnvironments({
         seaTexture.offset.y = (seaTexture.offset.y + dt * 0.012) % 1;
         foam.position.z = Math.sin(tide * 0.55) * 0.16;
         foam.material.opacity = 0.35 + Math.sin(tide * 0.55) * 0.12;
+        breakers.forEach((wave, i) => {
+          const phase = tide * 0.45 - i * 1.2;
+          wave.position.z = Math.sin(phase) * 0.4;
+          wave.material.opacity = 0.12 + (Math.sin(phase) + 1) * 0.07;
+        });
       };
       // torii in the water
       const red = std({ color: 0xc8322b, roughness: 0.6 }),
@@ -553,7 +567,7 @@ export function createEnvironments({
       addM(new THREE.BoxGeometry(2.4, 0.175, 0.225), red, tx, 2.9, tz, { cast: false });
       addM(new THREE.BoxGeometry(2.1, 0.125, 0.15), red, tx, 2.3, tz, { cast: false });
       // Wind-pruned pines connect the beach to the Japanese coastal setting.
-      createCoastalPines({ THREE, std, addM });
+      createCoastalPines({ THREE, std, addM, heightAt });
       const rock = std({ color: 0x7c746b, roughness: 0.9, flatShading: true });
       const r = rng(21);
       for (let i = 0; i < 8; i++)
@@ -573,6 +587,14 @@ export function createEnvironments({
     document.body.dataset.env = name;
     clearEnv();
     ENVS[name]();
+    if (name === 'praia' || name === 'natureza') {
+      const animateDetails = createOutdoorDetails({ THREE, envGroup, std, addM, rng, kind: name });
+      const animateScene = animateEnvironment;
+      animateEnvironment = (dt) => {
+        animateScene(dt);
+        animateDetails(dt);
+      };
+    }
     floor.visible = name === 'vazio';
     document
       .querySelectorAll('#envSeg button')
@@ -586,6 +608,11 @@ export function createEnvironments({
     if (!reducedMotion.matches) animateEnvironment(dt);
   }
   function prepareEnvironment(camera) {
+    // A sky body has a fixed direction, without shoreline parallax when panning.
+    if (beachSun) {
+      beachSun.position.copy(camera.position).add(sunDirection);
+      beachSun.quaternion.copy(camera.quaternion);
+    }
     // Cut away overhead architecture before the orbit camera reaches it.
     // Keep the indoor lights active even when their fixture meshes are hidden.
     if (dojoCeiling) dojoCeiling.visible = camera.position.y < 4;
