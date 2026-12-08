@@ -85,9 +85,11 @@ export function createEnvironments({
     return m;
   }
   let animateEnvironment = () => {};
+  let dojoCeiling = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
     animateEnvironment = () => {};
+    dojoCeiling = null;
     sun.castShadow = true;
     sun.shadow.radius = 1;
     rim.intensity = 0.28;
@@ -258,14 +260,21 @@ export function createEnvironments({
       );
       addM(new THREE.BoxGeometry(4.98, 0.18, 0.28), beam, -5.7, 3.3, -8.86);
       addM(new THREE.BoxGeometry(4.8, 0.08, 0.5), beam, -5.7, 0.04, -8.94);
-      addM(new THREE.BoxGeometry(18, 0.12, 18), std({ color: 0x71614f }), 0, 4.46, 0, {
-        cast: false,
-        recv: true,
-      });
-      [-6, 0, 6].forEach((x) =>
-        addM(new THREE.BoxGeometry(0.18, 0.22, 18), beam, x, 4.28, 0, { cast: false }),
+      dojoCeiling = new THREE.Group();
+      envGroup.add(dojoCeiling);
+      dojoCeiling.add(
+        addM(new THREE.PlaneGeometry(18, 18), std({ color: 0x71614f }), 0, 4.4, 0, {
+          rx: Math.PI / 2,
+          cast: false,
+          recv: true,
+        }),
       );
-      createDojoGarden({ THREE, envGroup, std, addM, ctex });
+      [-6, 0, 6].forEach((x) =>
+        dojoCeiling.add(
+          addM(new THREE.BoxGeometry(0.18, 0.22, 18), beam, x, 4.28, 0, { cast: false }),
+        ),
+      );
+      createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGroup: dojoCeiling });
       // kamiza: shelf, scroll and a small rack
       addM(new THREE.BoxGeometry(3.2, 0.12, 0.5), beam, 0, 1.0, -8.72, { cast: false });
       addM(new THREE.BoxGeometry(3.2, 0.9, 0.06), std({ color: 0x5a3a24 }), 0, 0.55, -8.92, {
@@ -583,6 +592,11 @@ export function createEnvironments({
   function updateEnvironment(dt) {
     if (!reducedMotion.matches) animateEnvironment(dt);
   }
+  function prepareEnvironment(camera) {
+    // Cut away overhead architecture before the orbit camera reaches it.
+    // Keep the indoor lights active even when their fixture meshes are hidden.
+    if (dojoCeiling) dojoCeiling.visible = camera.position.y < 4;
+  }
 
-  return { setEnv, envLight, updateEnvironment };
+  return { setEnv, envLight, updateEnvironment, prepareEnvironment };
 }

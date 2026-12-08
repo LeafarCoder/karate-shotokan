@@ -163,7 +163,7 @@ export function createScene({ THREE, state, getRoles }) {
     markers.forEach((m) => m.mat.color.set(m.ks.includes(k) ? on : off));
   }
 
-  const { setEnv, envLight, updateEnvironment } = createEnvironments({
+  const { setEnv, envLight, updateEnvironment, prepareEnvironment } = createEnvironments({
     THREE,
     scene,
     renderer,
@@ -357,6 +357,7 @@ export function createScene({ THREE, state, getRoles }) {
   }
   function render() {
     placeCam();
+    prepareEnvironment(camera);
     renderer.render(scene, camera);
   }
   return {

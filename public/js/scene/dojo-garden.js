@@ -1,5 +1,5 @@
 // An enclosed tsuboniwa, seen through the dojo's open sliding entrance.
-export function createDojoGarden({ THREE, envGroup, std, addM, ctex }) {
+export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGroup }) {
   const stone = std({ color: 0x92958b, roughness: 1, flatShading: true });
   const darkStone = std({ color: 0x555e56, roughness: 1 });
   const timber = std({ color: 0x493729, roughness: 0.95 });
@@ -159,8 +159,8 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex }) {
   envGroup.add(gardenLight);
   const ceiling = new THREE.MeshBasicMaterial({ color: 0xffeed3 });
   [-3.6, 3.6].forEach((x) => {
-    box(0.9, 0.08, 1.6, timber, x, 4.23, -1.5);
-    box(0.78, 0.025, 1.48, ceiling, x, 4.18, -1.5);
+    ceilingGroup.add(box(0.9, 0.08, 1.6, timber, x, 4.23, -1.5));
+    ceilingGroup.add(box(0.78, 0.025, 1.48, ceiling, x, 4.18, -1.5));
     const light = new THREE.PointLight(0xffedda, 0.25, 10, 2);
     light.position.set(x, 3.9, -1.5);
     envGroup.add(light);
