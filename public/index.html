@@ -159,6 +159,10 @@
                 ></button>
                 <div class="tool-tray settings-tray" id="settingsTray" hidden>
                   <h2>Definições</h2>
+                  <label class="sound-option keyboard-option" for="keyboardShortcuts">
+                    <span>Atalhos por letras e números</span>
+                    <input type="checkbox" id="keyboardShortcuts" role="switch" checked />
+                  </label>
                   <fieldset class="name-settings">
                     <legend>Nomes das técnicas</legend>
                     <p>Escolhe o que aparece no nome e é pronunciado.</p>
@@ -377,7 +381,7 @@
                     aria-label="Como se lê"
                     aria-expanded="false"
                   >
-                    <svg data-lucide="info" aria-hidden="true"></svg>
+                    <svg data-lucide="speech" aria-hidden="true"></svg>
                   </button>
                 </div>
                 <div class="kanji" id="kj"></div>
@@ -416,7 +420,7 @@
                     aria-label="Como se lê"
                     aria-expanded="false"
                   >
-                    <svg data-lucide="info" aria-hidden="true"></svg>
+                    <svg data-lucide="speech" aria-hidden="true"></svg>
                   </button>
                 </div>
                 <div class="kana" id="kataKana">へいあんしょだん</div>
@@ -448,7 +452,7 @@
                       aria-label="Como se lê"
                       aria-expanded="false"
                     >
-                      <svg data-lucide="info" aria-hidden="true"></svg>
+                      <svg data-lucide="speech" aria-hidden="true"></svg>
                     </button>
                   </div>
                   <div class="kanji" id="scKj"></div>

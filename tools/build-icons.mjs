@@ -24,7 +24,7 @@ const names = [
   'play',
   'pause',
   'volume-2',
-  'info',
+  'speech',
   'chevron-left',
   'chevron-right',
   'external-link',
