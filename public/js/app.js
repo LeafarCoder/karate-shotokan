@@ -1,6 +1,7 @@
 import { kihonName, kataName } from './technique-names.js';
 import { initWalkthrough } from './walkthrough.js';
 import { handlePlaybackKey } from './playback-keys.js';
+import { initKataMenuKeyboard } from './kata-menu-keys.js';
 import { renderVideoLinks } from './data/videos.js';
 import { initSceneControls, paintPlayButton } from './scene-controls.js';
 import { add } from './core/math.js';
@@ -722,6 +723,7 @@ function frameMovementPanel() {
 }
 new ResizeObserver(frameMovementPanel).observe($('stage'));
 
+initKataMenuKeyboard();
 initSceneControls();
 build();
 renderAll();

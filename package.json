@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node tools/serve.mjs",
     "check": "node tools/check-syntax.mjs",
-    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-kata-motion.mjs",
+    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-kata-motion.mjs && node tools/check-kata-menu-keys.mjs",
     "deploy:check": "cf pages deployments create karate-shotokan --branch main --dry-run",
     "deploy": "cf pages deployments create karate-shotokan --branch main",
     "format": "prettier --write .",
