@@ -6,16 +6,20 @@ import { mirror } from './core/poses.js';
 import { solve, strikePoint } from './core/kinematics.js';
 import { LV, getSeq } from './core/techniques.js';
 import { evalSeq } from './core/animation.js';
-import { KATA } from './core/kata.js';
+import { KATA_CATALOG, kataById } from './data/kata-catalog.js';
 import { GLOSS, CATS, TECHS, SIDE } from './data/techniques.js';
-import { COUNT, COUNT_ROM, KATA_INFO } from './data/kata.js';
+import { COUNT_ROM } from './data/kata.js';
 import { phon } from './pronunciation.js';
 
 import { createScene } from './scene/index.js';
 import { createKataPlayback, crossedKiai } from './core/kata-playback.js';
 import { openingBowAngle, applyOpeningBow, openingCuesBetween } from './core/kata-opening.js';
 import { createPronunciationAudio } from './pronunciation-audio.js';
-const kataPlayback = createKataPlayback(KATA.steps);
+let selectedKata = KATA_CATALOG[0];
+let KATA = selectedKata.model,
+  KATA_INFO = selectedKata.info;
+let kataPlayback = createKataPlayback(KATA.steps);
+const lastKataStep = () => KATA_INFO.length - 1;
 /* ================= state ================= */
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -70,6 +74,7 @@ const {
   updateCamera,
   toggleAutoRotate,
   setKataMode,
+  setKataPath,
   animateCamTo,
   syncRot,
   applyTheme,
@@ -381,20 +386,27 @@ const kAt = (t) => {
   });
   return k;
 };
+function countRom(n) {
+  return n <= 21 ? COUNT_ROM[n] : 'ni-jū-' + COUNT_ROM[n - 20];
+}
+function countKana(n) {
+  const units = ['', 'いち', 'に', 'さん', 'し', 'ご', 'ろく', 'しち', 'はち', 'く'];
+  return n < 10 ? units[n] : (n < 20 ? 'じゅう' : 'にじゅう') + units[n % 10];
+}
 function kSpeak(k, extra) {
   const i = KATA_INFO[k];
-  speak(!state.kVoice || k === 0 || k === 22 ? i.kana : COUNT[k] + '、' + i.kana, 0.85, [
-    $('scSay'),
-    $('stageSay'),
-    extra,
-  ]);
+  speak(
+    !state.kVoice || k === 0 || k === lastKataStep() ? i.kana : countKana(k) + '、' + i.kana,
+    0.85,
+    [$('scSay'), $('stageSay'), extra],
+  );
 }
 function onStep(auto) {
   const i = KATA_INFO[kStep];
-  $('kNum').textContent = kStep === 22 ? 21 : kStep;
+  $('kNum').textContent = Math.min(kStep, selectedKata.info.length - 2);
   $('scNum').innerHTML =
-    (kStep > 0 && kStep < 22
-      ? `Movimento ${kStep} · <span style="text-transform:none">${COUNT_ROM[kStep]}</span>`
+    (kStep > 0 && kStep < lastKataStep()
+      ? `Movimento ${kStep} · <span style="text-transform:none">${countRom(kStep)}</span>`
       : i.num) + (i.kiai ? '<span class="kiaib">Kiai</span>' : '');
   $('scName').textContent = i.rom;
   $('scKj').textContent = i.kj;
@@ -405,7 +417,7 @@ function onStep(auto) {
   $('scHow').textContent = i.how;
   $('scPts').innerHTML = i.pts.map((p) => `<li>${p}</li>`).join('');
   const terms =
-    kStep === 0 || kStep === 22
+    kStep === 0 || kStep === lastKataStep()
       ? ['rei', 'yoi', 'dachi']
       : [
           ...(i.rom.startsWith('Hidari') ? ['hidari'] : ['migi']),
@@ -422,7 +434,7 @@ function onStep(auto) {
       return `<dt>${key === 'yoi' ? 'Yōi' : key} <span lang="ja">${kanji} · ${kana}</span></dt><dd>${meaning}</dd>`;
     })
     .join('');
-  $('stageName').textContent = (kStep > 0 && kStep < 22 ? kStep + '. ' : '') + i.rom;
+  $('stageName').textContent = (kStep > 0 && kStep < lastKataStep() ? kStep + '. ' : '') + i.rom;
   STRIKE = i.strike;
   HIKITE = i.hikite;
   paintHighlights();
@@ -498,7 +510,7 @@ function kPlay() {
 function renderKataList() {
   $('stepList').innerHTML = KATA_INFO.map(
     (i, k) =>
-      `<li><button data-k="${k}"><span class="n">${k === 0 ? '·' : k === 22 ? '·' : k}</span><span>${i.rom}${i.kiai ? '<span class="kb">KIAI</span>' : ''}</span><em>${i.kj}</em></button></li>`,
+      `<li><button data-k="${k}"><span class="n">${k === 0 ? '·' : k === lastKataStep() ? '·' : k}</span><span>${i.rom}${i.kiai ? '<span class="kb">KIAI</span>' : ''}</span><em>${i.kj}</em></button></li>`,
   ).join('');
   $('stepList')
     .querySelectorAll('button')
@@ -520,7 +532,7 @@ function setMode(m) {
   state.mode = m;
   document.body.dataset.mode = m;
   frameMovementPanel();
-  $('kataSelect').setAttribute('aria-pressed', String(m === 'kata'));
+  paintKataSelection();
   document
     .querySelectorAll('[data-mode-trigger]')
     .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeTrigger === m)));
@@ -534,7 +546,7 @@ function setMode(m) {
     kStep = -1;
     lastIdx = -1;
     setKataMode(true);
-    $('tategaki').textContent = '平安初段';
+    $('tategaki').textContent = selectedKata.kanji;
     updKPlay();
   } else {
     setKataMode(false);
@@ -586,7 +598,7 @@ $('kVoice').onclick = () => {
   state.kVoice = !state.kVoice;
   $('kVoice').setAttribute('aria-pressed', String(state.kVoice));
 };
-$('kataSay').onclick = () => speak('へいあん しょだん', 0.85, [$('kataSay')]);
+$('kataSay').onclick = () => speak(selectedKata.kana, 0.85, [$('kataSay')]);
 $('scSay').onclick = () => kSpeak(kStep);
 document.addEventListener('keydown', (event) => {
   handlePlaybackKey(event, {
@@ -596,16 +608,72 @@ document.addEventListener('keydown', (event) => {
     next: kNext,
   });
 });
-$('kataSelect').onclick = () => {
-  if (state.mode !== 'kata') setMode('kata');
-  $('kataMovements').hidden = false;
-  frameMovementPanel();
-  $('kataSelect').setAttribute('aria-pressed', 'true');
-  document.querySelector('[data-tray="kataTray"]').setAttribute('aria-expanded', 'false');
-  $('kataTray').hidden = true;
-  kStep = kAt(clock);
-  onStep(false);
-};
+function paintKataSelection() {
+  document.querySelectorAll('[data-kata]').forEach((button) => {
+    button.setAttribute(
+      'aria-pressed',
+      String(state.mode === 'kata' && button.dataset.kata === selectedKata.id),
+    );
+  });
+}
+function renderKataCatalog() {
+  const list = $('kataCatalog');
+  list.replaceChildren();
+  for (const kata of KATA_CATALOG) {
+    const button = document.createElement('button');
+    button.className = 'tech';
+    button.dataset.kata = kata.id;
+    button.innerHTML = `<span>${kata.name}</span><em lang="ja">${kata.kanji}</em><small>${kata.info.length - 2} movimentos · ${kata.kiai.length} kiai</small>`;
+    button.onclick = () => selectKata(kata.id, true);
+    list.append(button);
+  }
+  paintKataSelection();
+}
+function selectKata(id, open = false) {
+  const next = kataById(id);
+  if (next !== selectedKata) {
+    kataPlayback.pause();
+    pronunciation.cancel();
+    clearTimeout(kiaiT);
+    $('kiaiFx').classList.remove('on');
+    selectedKata = next;
+    KATA = next.model;
+    KATA_INFO = next.info;
+    kataPlayback = createKataPlayback(KATA.steps);
+    clock = 0;
+    kStep = 0;
+    state.playing = false;
+    lastIdx = -1;
+    setKataPath(KATA);
+    renderKataList();
+  }
+  $('kataTitle').textContent = next.name;
+  $('kataKanji').textContent = next.kanji;
+  $('kataKana').textContent = next.kana + ' · Lê-se: ' + phon(next.kana);
+  $('kataMeta').textContent =
+    `${next.summary} ${next.info.length - 2} movimentos · ${next.kiai.length} kiai.`;
+  $('kataMovementsTitle').textContent = next.name;
+  $('stepList').setAttribute('aria-label', 'Movimentos de ' + next.name);
+  $('kTotal').textContent = '/ ' + (next.info.length - 2);
+  renderVideoLinks($('kataVideos'), next.id);
+  if (open) {
+    if (state.mode !== 'kata') setMode('kata');
+    $('kataMovements').hidden = false;
+    frameMovementPanel();
+    document.querySelector('[data-tray="kataTray"]').setAttribute('aria-expanded', 'false');
+    $('kataTray').hidden = true;
+    kStep = kAt(clock);
+    FR = KATA.frames;
+    $('tategaki').textContent = next.kanji;
+    onStep(false);
+    updKPlay();
+    $('closeMovements').focus();
+  }
+  paintKataSelection();
+  try {
+    localStorage.setItem('kihon3d.kata', next.id);
+  } catch {}
+}
 $('closeMovements').onclick = () => {
   $('kataMovements').hidden = true;
   frameMovementPanel();
@@ -623,13 +691,16 @@ initSceneControls();
 build();
 renderAll();
 renderKataList();
-renderVideoLinks($('kataVideos'), 'heian-shodan');
+renderKataCatalog();
 let savedEnv = 'dojo',
-  savedMode = 'kihon';
+  savedMode = 'kihon',
+  savedKata = 'heian-shodan';
 try {
   savedEnv = localStorage.getItem('kihon3d.env') || 'dojo';
   savedMode = localStorage.getItem('kihon3d.mode') || 'kihon';
+  savedKata = localStorage.getItem('kihon3d.kata') || 'heian-shodan';
 } catch (e) {}
+selectKata(savedKata);
 setCharacterModel('legacy');
 setEnv(savedEnv);
 applyTheme();

@@ -82,12 +82,12 @@
             ></button>
             <div class="tool-tray kata-tray" id="kataTray" hidden>
               <h2>Kata</h2>
-              <div class="list kata-list" role="group" aria-label="Kata disponíveis">
-                <button class="tech" id="kataSelect" aria-pressed="false">
-                  <span>Heian Shodan</span><em lang="ja">平安初段</em>
-                  <small>21 movimentos · 2 kiai</small>
-                </button>
-              </div>
+              <div
+                class="list kata-list"
+                id="kataCatalog"
+                role="group"
+                aria-label="Kata disponíveis"
+              ></div>
             </div>
           </div>
           <div class="tool-group">
@@ -215,7 +215,7 @@
             aria-label="Movimento seguinte"
             data-icon="chevron-right"
           ></button>
-          <div class="counter kata-only"><b id="kNum">0</b><span>/ 21</span></div>
+          <div class="counter kata-only"><b id="kNum">0</b><span id="kTotal">/ 21</span></div>
           <div class="playback-speed">
             <label for="spd">Velocidade</label>
             <input
@@ -272,10 +272,10 @@
         <div class="sec kata-only" id="kataSec">
           <div class="katahead">
             <div>
-              <div class="kk">平安初段</div>
-              <h2>Heian Shodan</h2>
-              <div class="kana">へいあんしょだん · Lê-se: <b>hei-an xo-dan</b></div>
-              <div class="meta">
+              <div class="kk" id="kataKanji">平安初段</div>
+              <h2 id="kataTitle">Heian Shodan</h2>
+              <div class="kana" id="kataKana">へいあんしょだん · Lê-se: <b>hei-an xo-dan</b></div>
+              <div class="meta" id="kataMeta">
                 O primeiro kata do Shotokan. 21 movimentos, 2 kiai, embusen em forma de I.
               </div>
             </div>

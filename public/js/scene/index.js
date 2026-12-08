@@ -111,13 +111,22 @@ export function createScene({ THREE, state, getRoles }) {
     transparent: true,
     opacity: 0.8,
   });
-  (function () {
-    const pts = KATA.steps.slice(1, -1).map((st) => new THREE.Vector3(st.c[0], 0.006, st.c[1]));
+  function setKataPath(kata) {
+    for (const child of [...markerGroup.children]) {
+      child.geometry.dispose();
+      if (child.material !== pathMat) {
+        child.material.alphaMap?.dispose();
+        child.material.dispose();
+      }
+      markerGroup.remove(child);
+    }
+    markers.length = 0;
+    const pts = kata.steps.slice(1, -1).map((st) => new THREE.Vector3(st.c[0], 0.006, st.c[1]));
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), pathMat);
     line.computeLineDistances();
     markerGroup.add(line);
     const groups = [];
-    KATA.steps.slice(1, -1).forEach((st) => {
+    kata.steps.slice(1, -1).forEach((st) => {
       const g = groups.find((g) => Math.hypot(g.c[0] - st.c[0], g.c[1] - st.c[1]) < 0.2);
       if (g) g.ks.push(st.k);
       else groups.push({ c: st.c, ks: [st.k] });
@@ -145,7 +154,8 @@ export function createScene({ THREE, state, getRoles }) {
       markerGroup.add(m);
       markers.push({ mesh: m, mat, ks: g.ks });
     });
-  })();
+  }
+  setKataPath(KATA);
   function paintMarkers(k) {
     const on = css('--beni'),
       off = css('--grid');
@@ -378,6 +388,7 @@ export function createScene({ THREE, state, getRoles }) {
     toggleAutoRotate,
     setAzimuth,
     setKataMode,
+    setKataPath,
     animateCamTo,
     syncRot,
     applyTheme,

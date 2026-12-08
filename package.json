@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Interactive 3D Shotokan karate practice: kihon and Heian Shodan.",
+  "description": "Interactive 3D Shotokan karate practice: kihon and the five Heian kata.",
   "scripts": {
     "dev": "node tools/serve.mjs",
     "check": "node tools/check-syntax.mjs",
-    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs",
+    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs",
     "deploy:check": "cf pages deployments create karate-shotokan --branch main --dry-run",
     "deploy": "cf pages deployments create karate-shotokan --branch main",
     "format": "prettier --write .",

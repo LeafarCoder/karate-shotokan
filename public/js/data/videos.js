@@ -17,6 +17,38 @@ const basic = (seconds, title) => ({
   author: 'Ultimate Karate · demonstração por capítulos',
 });
 export const VIDEOS = {
+  'heian-nidan': [
+    {
+      id: 'XYPY8k14uKU',
+      title: 'Heian Nidan · demonstração',
+      author: 'Daisuke Ueda · JKA',
+      seconds: 157,
+    },
+  ],
+  'heian-sandan': [
+    {
+      id: 'XYPY8k14uKU',
+      title: 'Heian Sandan · demonstração',
+      author: 'Daisuke Ueda · JKA',
+      seconds: 354,
+    },
+  ],
+  'heian-yondan': [
+    {
+      id: 'XYPY8k14uKU',
+      title: 'Heian Yondan · demonstração',
+      author: 'Daisuke Ueda · JKA',
+      seconds: 530,
+    },
+  ],
+  'heian-godan': [
+    {
+      id: 'XYPY8k14uKU',
+      title: 'Heian Godan · demonstração',
+      author: 'Daisuke Ueda · JKA',
+      seconds: 759,
+    },
+  ],
   heisoku: [academy('TimpjogCOHg', 'Heisoku-dachi')],
   musubi: [stances],
   heiko: [

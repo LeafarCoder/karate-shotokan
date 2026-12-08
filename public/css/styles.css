@@ -1559,3 +1559,22 @@ select:focus-visible {
     display: none;
   }
 }
+
+.kata-tray .kata-list {
+  display: grid;
+  gap: 6px;
+  max-height: min(420px, 60svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.kata-tray .tech {
+  min-height: 76px;
+  flex: none;
+}
+
+/* Keep transient choosers above the persistent movement list. */
+.scene-tools {
+  z-index: 5;
+}

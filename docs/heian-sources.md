@@ -1,0 +1,27 @@
+# Heian kata references
+
+This application uses separate counted sequences for the five Heian kata:
+Shodan 21, Nidan 26, Sandan 20, Yondan 27 and Godan 23. Preparatory phases
+and compound actions remain inside the associated count. Opening rei/yōi and
+closing yame are separate unnumbered entries.
+
+- [France JKA: counts and kiai locations](https://www.francejka.com/les-kata.html)
+- [Japan Karate-Do Kenseikan Canada: Heian teaching notes and diagrams](https://kenseikancanada.org/uploads/8/2/8/3/82833080/heian_katas.pdf)
+- [André Bertel: Heian Yondan](https://andrebertel.blogspot.com/2025/06/heian-yondan.html)
+- [André Bertel: Heian Godan](https://andrebertel.blogspot.com/2022/02/heian-godan.html)
+- [Nidan sequence reference](https://www.shotokan-kata.org/kata/heian-nidan/steps)
+- [Sandan sequence reference](https://www.shotokan-kata.org/kata/heian-sandan/steps)
+- [Yondan sequence reference](https://www.shotokan-kata.org/kata/heian-yondan/steps)
+- [Godan sequence reference](https://www.shotokan-kata.org/kata/heian-godan/steps)
+
+Nidan count 7 combines the preparatory chamber, lateral kick and backfist.
+Sandan counts 12/14/16 combine the raised knee, stamping action and elbow
+block; count 18 includes the open-hand preparation and advancing punch.
+Godan count 19 is the turning jump and crossed low-block landing.
+Kiai counts are 9/17, 11/26, 10/20, 13/25, and 12/19 respectively.
+
+The site authors its own Portuguese descriptions and procedural 3D keyframes;
+it does not reproduce the reference illustrations or videos. The 3D figures
+are simplified demonstrations, not captured instructor motion. Stance proportions,
+transitions and floor-path spacing are schematic; timing and execution vary
+between Shotokan associations. Consult an instructor for technical corrections.
