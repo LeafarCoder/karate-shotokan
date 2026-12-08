@@ -324,7 +324,11 @@ export function createScene({ THREE, state, getRoles }) {
     'wheel',
     (e) => {
       e.preventDefault();
-      cam.dist = Math.min(8, Math.max(2.2, cam.dist * (1 + Math.sign(e.deltaY) * 0.08)));
+      // Trackpads emit many tiny pixel deltas; a fixed step per event makes
+      // a gentle two-finger scroll zoom far too much.
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? cvs.clientHeight : 1;
+      const pixels = Math.max(-80, Math.min(80, e.deltaY * unit));
+      cam.dist = Math.min(8, Math.max(2.2, cam.dist * Math.exp(pixels * 0.0005)));
     },
     { passive: false },
   );

@@ -76,6 +76,11 @@ input:focus-visible {
   outline: 2px solid var(--beni);
   outline-offset: 2px;
 }
+.tool-tray :is(button, input, select):focus-visible,
+.steplist button:focus-visible {
+  /* Keep the complete focus ring inside scroll containers. */
+  outline-offset: -3px;
+}
 
 .app {
   --panel-width: 410px;
