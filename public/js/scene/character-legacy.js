@@ -129,20 +129,30 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     setM(P3.knot, kn, bx, by, bz, 0.075, 0.05, 0.03);
     setM(P3.tailA, add(add(kn, [0, -0.1, 0]), mul(bx, 0.025)), bx, by, bz, 0.035, 0.16, 0.012);
     setM(P3.tailB, add(add(kn, [0, -0.1, 0]), mul(bx, -0.03)), bx, by, bz, 0.035, 0.15, 0.012);
-    const hc = add(j.S, [0, 0.205, 0]),
-      hf = rotY([0, 0, 1], j.head);
-    seg(P3.neck, j.S, add(j.S, [0, 0.13, 0]), 0.048);
+    const pitch = ((j.bow || 0) * Math.PI) / 180;
+    const tiltHead = (vector) => {
+      if (!pitch) return vector;
+      const [x, y, z] = vector;
+      return [
+        x,
+        y * Math.cos(pitch) - z * Math.sin(pitch),
+        y * Math.sin(pitch) + z * Math.cos(pitch),
+      ];
+    };
+    const hc = add(j.S, tiltHead([0, 0.205, 0])),
+      hf = rotY(tiltHead([0, 0, 1]), j.head);
+    seg(P3.neck, j.S, add(j.S, tiltHead([0, 0.13, 0])), 0.048);
     ball(P3.head, hc, 0.105);
     setM(
       P3.hair,
-      add(hc, add([0, 0.022, 0], mul(hf, -0.025))),
-      ...basisY([0, 1, 0], hf),
+      add(hc, add(tiltHead([0, 0.022, 0]), mul(hf, -0.025))),
+      ...basisY(tiltHead([0, 1, 0]), hf),
       0.109,
       0.1,
       0.109,
     );
-    ball(P3.eyeL, add(hc, rotY([0.036, 0.015, 0.097], j.head)), 0.012);
-    ball(P3.eyeR, add(hc, rotY([-0.036, 0.015, 0.097], j.head)), 0.012);
+    ball(P3.eyeL, add(hc, rotY(tiltHead([0.036, 0.015, 0.097]), j.head)), 0.012);
+    ball(P3.eyeR, add(hc, rotY(tiltHead([-0.036, 0.015, 0.097]), j.head)), 0.012);
     ball(P3.shL, j.shL, 0.062);
     ball(P3.shR, j.shR, 0.062);
     seg(P3.uaL, j.shL, j.elL, 0.052, fwdT);

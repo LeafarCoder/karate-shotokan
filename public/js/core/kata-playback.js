@@ -29,7 +29,11 @@ export function createKataPlayback(steps) {
       if (index < 0) index = steps.length - 1;
     } else {
       index = steps.findLastIndex((step) => step.tA < from - epsilon);
-      if (index < 0) index = 0;
+      if (index < 0) {
+        pause();
+        playback.target = 0;
+        return 0;
+      }
     }
     return go(index);
   }

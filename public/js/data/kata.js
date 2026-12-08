@@ -190,15 +190,15 @@ const KTXT = {
 };
 const KATA_INFO = [
   {
-    num: 'Yōi',
-    rom: 'Yōi',
-    kj: '用意',
+    num: 'Rei · Yōi',
+    rom: 'Saudação e preparação',
+    kj: '礼・用意',
     kana: 'ようい',
-    st: 'Hachiji-dachi',
+    st: 'Musubi-dachi → Hachiji-dachi',
     dir: 'Frente',
-    how: 'Começa em musubi-dachi com rei (saudação) e diz o nome do kata. Depois abre os pés para hachiji-dachi, com os punhos fechados à frente das coxas.',
+    how: 'Começa em musubi-dachi, com os calcanhares juntos e as mãos abertas junto às coxas. Inclina o tronco em rei e diz «oss». Volta à posição vertical, anuncia «Heian Shodan» e abre os pés para hachiji-dachi, fechando os punhos em yōi.',
     pts: [
-      'O olhar vai em frente, sem baixar a cabeça.',
+      'Inclina-te pela anca, mantendo o pescoço alinhado com o tronco.',
       'Respiração calma antes do primeiro movimento.',
     ],
     strike: null,

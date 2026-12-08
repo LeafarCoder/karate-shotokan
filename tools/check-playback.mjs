@@ -5,6 +5,13 @@ import { KATA } from '../public/js/core/kata.js';
 import { createPronunciationAudio } from '../public/js/pronunciation-audio.js';
 import { pronunciationClips } from '../public/js/pronunciation-clips.js';
 import { pronunciationKey } from '../public/js/pronunciation-audio.js';
+import {
+  openingBowAngle,
+  applyOpeningBow,
+  openingCuesBetween,
+} from '../public/js/core/kata-opening.js';
+import { evalSeq } from '../public/js/core/animation.js';
+import { solve } from '../public/js/core/kinematics.js';
 
 const phrases = JSON.parse(readFileSync(new URL('./pronunciation-phrases.json', import.meta.url)));
 for (const phrase of phrases) {
@@ -26,7 +33,7 @@ controls.step(1);
 assert.equal(playback.time, midMove, 'next must not jump to the transition start');
 assert.equal(playback.playing, false, 'step navigation stays paused');
 while (playback.target !== null) controls.update(0.05, 1);
-assert.equal(playback.time, KATA.steps[1].tA);
+assert.equal(playback.time, KATA.steps[0].tA, 'the first step completes the opening ceremony');
 controls.go(5);
 while (playback.target !== null) controls.update(0.05, 1);
 const beforeReverse = playback.time;
@@ -56,6 +63,45 @@ controls.restart();
 controls.step(-1);
 controls.update(1, 1);
 assert.equal(playback.time, 0);
+
+assert.equal(KATA.opening.cues[0].text, 'おす');
+assert.equal(KATA.opening.cues[1].text, 'へいあん しょだん');
+assert.equal(KATA.opening.cues[2].text, 'ようい');
+assert.ok(KATA.opening.cues[1].time > KATA.opening.upright, 'announce after standing upright');
+assert.equal(openingBowAngle(KATA.opening, 0), 0);
+assert.equal(openingBowAngle(KATA.opening, KATA.opening.bowed), 28);
+assert.equal(openingBowAngle(KATA.opening, KATA.opening.upright), 0);
+const startPose = KATA.frames[0].p;
+const readyPose = KATA.frames[KATA.steps[0].last].p;
+assert.ok(Math.abs(startPose.L.p[0] - startPose.R.p[0]) < 0.09, 'musubi heels start together');
+assert.ok(Math.abs(readyPose.L.p[0] - readyPose.R.p[0]) > 0.25, 'hachiji opens the feet');
+for (const cue of KATA.opening.cues) {
+  assert.equal(openingCuesBetween(KATA.opening, cue.time - 0.01, cue.time).length, 1);
+  assert.equal(openingCuesBetween(KATA.opening, cue.time, cue.time).length, 0);
+  assert.equal(openingCuesBetween(KATA.opening, cue.time, cue.time - 0.01).length, 0);
+}
+const distance = (a, b) => Math.hypot(...a.map((value, index) => value - b[index]));
+for (let time = 0; time <= KATA.opening.end; time += 0.025) {
+  const joints = solve(evalSeq(KATA.frames, time).pose);
+  const before = JSON.stringify(joints);
+  const bowed = applyOpeningBow(joints, openingBowAngle(KATA.opening, time));
+  for (const side of ['L', 'R']) {
+    assert.deepEqual(bowed['foot' + side], joints['foot' + side], 'bow keeps feet planted');
+    assert.ok(
+      Math.abs(
+        distance(bowed['sh' + side], bowed['el' + side]) -
+          distance(joints['sh' + side], joints['el' + side]),
+      ) < 1e-10,
+    );
+    assert.ok(
+      Math.abs(
+        distance(bowed['el' + side], bowed['h' + side].w) -
+          distance(joints['el' + side], joints['h' + side].w),
+      ) < 1e-10,
+    );
+  }
+  assert.equal(JSON.stringify(joints), before, 'bow does not mutate solved choreography');
+}
 
 // A kiai fires at impact even though the frame index changed during preparation.
 for (const frame of KATA.frames.filter((frame) => frame.kiai)) {

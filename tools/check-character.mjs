@@ -35,7 +35,12 @@ export function* poses() {
       }
     }
   }
-  for (let t = 0; t < KATA.total; t += 0.25) yield solve(evalSeq(KATA.frames, t).pose);
+  // Keep the established choreography baseline anchored at its original Yōi.
+  // The added ceremony is exercised separately by the opening/playback checks.
+  const choreography = KATA.frames.slice(KATA.steps[0].last);
+  choreography[0] = { ...choreography[0], t: 0 };
+  for (let t = 0; t < seqDuration(choreography); t += 0.25)
+    yield solve(evalSeq(choreography, t).pose);
 }
 
 const deps = dependencies();

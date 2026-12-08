@@ -165,4 +165,5 @@ export const pronunciationClips = {
   じゅうく: 'eebf806f75b7f62d.mp3',
   にじゅう: 'bd8f8bbf48943e29.mp3',
   にじゅういち: '4245f5119f542212.mp3',
+  おす: '28b43ed7e884d6c9.mp3',
 };

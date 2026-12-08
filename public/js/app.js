@@ -10,6 +10,7 @@ import { phon } from './pronunciation.js';
 
 import { createScene } from './scene/index.js';
 import { createKataPlayback, crossedKiai } from './core/kata-playback.js';
+import { openingBowAngle, applyOpeningBow, openingCuesBetween } from './core/kata-opening.js';
 import { createPronunciationAudio } from './pronunciation-audio.js';
 const kataPlayback = createKataPlayback(KATA.steps);
 /* ================= state ================= */
@@ -103,7 +104,9 @@ function loop(now) {
   } else if (state.playing) clock += dt * state.speed;
   updateCamera(dt);
   const r = evalSeq(FR, clock);
-  const J = solve(r.pose);
+  const solved = solve(r.pose);
+  const J =
+    state.mode === 'kata' ? applyOpeningBow(solved, openingBowAngle(KATA.opening, clock)) : solved;
   draw(J, dt);
   const fx = state.mode === 'kata' ? J.pel[0] : 0,
     fz = state.mode === 'kata' ? J.pel[2] : 0,
@@ -119,6 +122,10 @@ function loop(now) {
     // The frame index changes at the START of a strike, before its kime.
     // Trigger once when forward playback crosses the actual impact timestamp.
     if (crossedKiai(KATA.frames, previousClock, clock)) showKiai();
+    for (const cue of openingCuesBetween(KATA.opening, previousClock, clock)) {
+      $('stageName').textContent = cue.label;
+      speak(cue.text, 0.85, [$('stageSay'), $('kataSay')]);
+    }
   }
   if (r.idx !== lastIdx) {
     lastIdx = r.idx;
@@ -474,21 +481,21 @@ function kGo(k) {
   pronunciation.cancel();
   updKPlay();
   updateKataNavigation();
-  kSpeak(destination);
+  if (destination !== 0 || clock >= KATA.opening.end) kSpeak(destination);
 }
 function kNext() {
   const destination = kataPlayback.step(1);
   state.playing = false;
   updKPlay();
   updateKataNavigation();
-  kSpeak(destination);
+  if (destination !== 0 || clock >= KATA.opening.end) kSpeak(destination);
 }
 function kPrev() {
   const destination = kataPlayback.step(-1);
   state.playing = false;
   updKPlay();
   updateKataNavigation();
-  kSpeak(destination);
+  if (destination !== 0 || clock >= KATA.opening.end) kSpeak(destination);
 }
 function kPlay() {
   if (kataPlayback.playback.playing) {
@@ -497,9 +504,11 @@ function kPlay() {
   } else {
     kataPlayback.play();
     clock = kataPlayback.playback.time;
-    // Starting audio directly in the click also satisfies browser gesture rules.
-    if (clock === 0) speak('へいあん しょだん、ようい', 0.85, [$('stageSay'), $('kataSay')]);
-    else kSpeak(kAt(clock));
+    if (clock >= KATA.opening.end) kSpeak(kAt(clock));
+    else {
+      const cue = KATA.opening.cues.findLast((cue) => cue.time <= clock);
+      if (cue) speak(cue.text, 0.85, [$('stageSay'), $('kataSay')]);
+    }
   }
   state.playing = kataPlayback.playback.playing;
   updKPlay();
@@ -572,7 +581,11 @@ $('kNext').onclick = kNext;
 $('kPlay').onclick = kPlay;
 $('kRepeat').onclick = () => {
   const c = kAt(clock);
-  if (c > 0) {
+  if (c === 0) {
+    kataPlayback.restart();
+    clock = 0;
+    kGo(0);
+  } else {
     kataPlayback.playback.time = KATA.steps[c].tB;
     clock = kataPlayback.playback.time;
     kGo(c);

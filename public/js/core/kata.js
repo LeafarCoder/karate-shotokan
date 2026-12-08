@@ -1,5 +1,5 @@
 import { add, rotY } from './math.js';
-import { ft, H, W, HK, YOI, P } from './poses.js';
+import { ft, H, W, HK, YOI, OPEN_SIDE, P } from './poses.js';
 import { F, fixAxes, punchL } from './techniques.js';
 
 /* ================= kata: Heian Shodan ================= */
@@ -142,9 +142,24 @@ function buildHeian() {
     steps = [];
   let yaw = 0,
     c = [0, 0];
-  let pose = P(placeIn(kLocal('hachi', 'L', 'yoi', 'kime', { label: 'Yōi' }), 0, c));
-  fr.push(F(pose, 0, 0.8));
-  steps.push({ k: 0, first: 0, last: 0, c: [0, 0] });
+  const musubi = (label) =>
+    P({
+      pel: [0, 0.91, 0, 0],
+      L: ft(0.04, 0, 30),
+      R: ft(-0.04, 0, -30),
+      LH: OPEN_SIDE(1),
+      RH: OPEN_SIDE(-1),
+      label,
+    });
+  fr.push(F(musubi('Musubi-dachi'), 0, 0.35));
+  fr.push(F(musubi('Rei · Oss'), 0.65, 0.65));
+  fr.push(F(musubi('Voltar à posição vertical'), 0.65, 0.35));
+  fr.push(F(musubi('Heian Shodan'), 0, 3));
+  let pose = P(
+    placeIn(kLocal('hachi', 'L', 'yoi', 'kime', { label: 'Hachiji-dachi · Yōi' }), 0, c),
+  );
+  fr.push(F(pose, 0.8, 0.8));
+  steps.push({ k: 0, first: 0, last: 4, c: [0, 0] });
   let feet = { L: pose.L.p, R: pose.R.p };
   for (const [n, st, side, hs, ny] of HEIAN_MOVES) {
     const first = fr.length,
@@ -225,7 +240,19 @@ function buildHeian() {
     st.tB = frames[st.first].t0;
     st.tA = frames[st.last].ta;
   });
-  return { frames, steps, total: cum };
+  const opening = {
+    down: frames[1].t0,
+    bowed: frames[1].ta,
+    rise: frames[2].t0,
+    upright: frames[2].ta,
+    end: frames[4].ta,
+    cues: [
+      { time: frames[1].ta, text: 'おす', label: 'Rei · Oss' },
+      { time: frames[3].ta, text: 'へいあん しょだん', label: 'Heian Shodan' },
+      { time: frames[4].ta, text: 'ようい', label: 'Hachiji-dachi · Yōi' },
+    ],
+  };
+  return { frames, steps, opening, total: cum };
 }
 const KATA = buildHeian();
 
