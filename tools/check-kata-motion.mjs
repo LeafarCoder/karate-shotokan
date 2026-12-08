@@ -2,9 +2,25 @@ import assert from 'node:assert/strict';
 import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
 import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
-import { sub, add, mul, len, nrm, dot, rotY } from '../public/js/core/math.js';
+import { sub, add, mul, len, nrm, dot, cross, rotY } from '../public/js/core/math.js';
 import { kataArmIntrusion } from '../public/js/core/kata-arm-clearance.js';
 const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+function kneeFlexion(joints, side) {
+  const hip = joints['hip' + side],
+    knee = joints['knee' + side],
+    foot = joints['foot' + side],
+    thigh = nrm(sub(knee, hip)),
+    shin = nrm(sub(foot.p, knee));
+  // Signed flexion against the toe/sole lateral axis, rather than the
+  // unsigned angle between bones (which also accepts a backward knee).
+  return Math.atan2(dot(cross(thigh, shin), nrm(cross(foot.u, foot.d))), dot(thigh, shin));
+}
+{
+  const { model } = KATA_CATALOG.find((kata) => kata.id === 'heian-yondan');
+  const j = solve(evalSeq(model.frames, model.steps[12].tA).pose);
+  assert.ok(kneeFlexion(j, 'R') > 0.9, 'Yondan 12 high kick must flex forward');
+  assert.ok(j.kneeR[1] > j.hipR[1], 'Yondan 12 lifts the knee above the hip');
+}
 // Nidan 23 turns 270° left. The toes must follow that winding, rather than
 // take the equivalent clockwise shortcut and twist against the knees.
 {
@@ -38,6 +54,20 @@ for (const kata of KATA_CATALOG) {
   for (let index = 0; index < frames.length; index++) {
     const frame = frames[index],
       divisions = frame.t ? 96 : 1;
+    if (index && frame.t) {
+      const start = solve(frames[index - 1].p),
+        after = solve(evalSeq(frames, frame.t0 + 1e-7).pose);
+      for (const side of ['L', 'R']) {
+        assert.ok(
+          len(sub(after['foot' + side].p, start['foot' + side].p)) < 0.001,
+          `${kata.id} frame ${index}: foot teleports at step start`,
+        );
+        assert.ok(
+          len(sub(after['knee' + side], start['knee' + side])) < 0.001,
+          `${kata.id} frame ${index}: knee teleports at step start`,
+        );
+      }
+    }
     let previous;
     for (let n = 0; n <= divisions; n++) {
       const time = frame.t0 + (frame.t * n) / divisions;
@@ -73,6 +103,11 @@ for (const kata of KATA_CATALOG) {
         assert.ok(Math.abs(len(sub(elbow, shoulder)) - 0.3) < 1e-8);
         assert.ok(Math.abs(len(sub(hand.w, elbow)) - 0.28) < 1e-8);
         const foot = j['foot' + side];
+        const flexion = kneeFlexion(j, side);
+        assert.ok(flexion >= -1e-8, `${kata.id} frame ${index} ${n} ${side}: backward knee`);
+        assert.ok(flexion < (155 * Math.PI) / 180, `${kata.id} frame ${index}: knee overflexion`);
+        assert.ok(Math.abs(len(sub(j['knee' + side], j['hip' + side])) - 0.46) < 1e-8);
+        assert.ok(Math.abs(len(sub(foot.p, j['knee' + side])) - 0.45) < 1e-8);
         assert.ok(Math.abs(len(foot.d) - 1) < 1e-8 && Math.abs(len(foot.u) - 1) < 1e-8);
         assert.ok(Math.abs(dot(foot.d, foot.u)) < 1e-8, 'foot basis must not collapse');
         if (previous && frame.t && index > 4) {
@@ -85,6 +120,12 @@ for (const kata of KATA_CATALOG) {
           const palm = angle(rotY(hand.t, -j.T), rotY(previous['h' + side].t, -previous.T)) / dt;
           worstElbow = Math.max(worstElbow, turn);
           worstPalm = Math.max(worstPalm, palm);
+          const kneeTurn =
+            angle(
+              rotY(nrm(sub(j['knee' + side], j['hip' + side])), -j.yaw),
+              rotY(nrm(sub(previous['knee' + side], previous['hip' + side])), -previous.yaw),
+            ) / dt;
+          assert.ok(kneeTurn < 16, `${kata.id} frame ${index}: knee snap ${kneeTurn}`);
           assert.ok(turn < 16, `${kata.id} frame ${index}: elbow snap ${turn}`);
           assert.ok(palm < 25, `${kata.id} frame ${index}: palm flip ${palm}`);
         }
@@ -95,5 +136,5 @@ for (const kata of KATA_CATALOG) {
   }
 }
 console.log(
-  `Kata motion passed: ${samples} poses; sleeve/head/torso clearance, fixed arms, rigid feet and bounded neck/joint motion. Max envelope overlap ${worstIntrusion.toFixed(4)}, elbow ${worstElbow.toFixed(1)} rad/s, palm ${worstPalm.toFixed(1)} rad/s.`,
+  `Kata motion passed: ${samples} poses; forward knee flexion, fixed limb lengths, sleeve/head/torso clearance, rigid feet and bounded neck/joint motion. Max envelope overlap ${worstIntrusion.toFixed(4)}, elbow ${worstElbow.toFixed(1)} rad/s, palm ${worstPalm.toFixed(1)} rad/s.`,
 );

@@ -136,7 +136,7 @@ function mirror(p) {
     label: p.label,
   };
 }
-function lerpFoot(a, b, t, oa, ob) {
+function lerpFoot(a, b, t, oa, ob, continuousDetour = false) {
   const p = lerp3(a.p, b.p, t);
   const dx = b.p[0] - a.p[0],
     dz = b.p[2] - a.p[2],
@@ -167,8 +167,11 @@ function lerpFoot(a, b, t, oa, ob) {
         if (sg * pe < need) {
           const np = sg * need,
             n = [-u[1], u[0]];
-          p[0] = o[0] + u[0] * al + n[0] * np;
-          p[2] = o[2] + u[1] * al + n[1] * np;
+          // Fade the detour at the endpoints. A planted foot already inside
+          // the clearance radius must not teleport when a kata step starts.
+          const correction = (np - pe) * (continuousDetour ? arc : 1);
+          p[0] += n[0] * correction;
+          p[2] += n[1] * correction;
         }
       }
     }
@@ -230,8 +233,8 @@ function lerpPose(a, b, raw, ez = (t) => t) {
     cy: lerp(a.cy, b.cy, k),
     lean: lerp3(a.lean, b.lean, k),
     head: lerp(a.head, b.head, kd),
-    L: lerpFoot(a.L, b.L, k, a.R, b.R),
-    R: lerpFoot(a.R, b.R, k, a.L, b.L),
+    L: lerpFoot(a.L, b.L, k, a.R, b.R, !!b.kataClearance),
+    R: lerpFoot(a.R, b.R, k, a.L, b.L, !!b.kataClearance),
     LK: lerp3(a.LK, b.LK, k),
     RK: lerp3(a.RK, b.RK, k),
     LH: lerpHand(a.LH, b.LH, ka, ktw),

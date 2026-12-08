@@ -6,7 +6,7 @@ import { rotY, sub, nrm, dot } from '../public/js/core/math.js';
 import { prepareKataMotion } from '../public/js/core/kata-motion.js';
 const C = KATA_DEFINITIONS.map((k) => ({
   ...k,
-  model: prepareKataMotion(k.model, k.id, { timing: false, paths: true }),
+  model: prepareKataMotion(k.model, k.id, { timing: false }),
 }));
 
 const result = {};
@@ -36,6 +36,12 @@ for (const kata of C) {
             angle(upper, oldUpper) / dt / 12,
             angle(rotY(j['h' + side].t, -j.T), rotY(previous['h' + side].t, -previous.T)) / dt / 18,
             angle(j['foot' + side].u, previous['foot' + side].u) / dt / 12,
+            angle(
+              rotY(nrm(sub(j['knee' + side], j['hip' + side])), -j.yaw),
+              rotY(nrm(sub(previous['knee' + side], previous['hip' + side])), -previous.yaw),
+            ) /
+              dt /
+              12,
           );
         }
         ratio = Math.max(ratio, (Math.abs(j.T - previous.T) * Math.PI) / 180 / dt / 6);

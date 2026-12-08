@@ -57,9 +57,16 @@ function solve(ps) {
     T = yaw + ps.cy;
   const hipL = add(pel, rotY([B.hipW, 0, 0], yaw)),
     hipR = add(pel, rotY([-B.hipW, 0, 0], yaw));
-  const kneePole = (h, f, A) => cross(nrm(sub(f, h)), nrm(rotY(A, yaw)));
-  const lL = ik2(hipL, ps.L.p, B.thigh, B.shin, kneePole(hipL, ps.L.p, ps.LK)),
-    lR = ik2(hipR, ps.R.p, B.thigh, B.shin, kneePole(hipR, ps.R.p, ps.RK));
+  // A kneecap target projected onto a high kick changes sign as the ankle
+  // rises above the hip. Use the foot's lateral hinge axis instead: toe/sole
+  // pitch must never reverse the knee's flexion direction.
+  const leg = (hip, foot, axis) => {
+    const hinge = ps.kataClearance ? nrm(cross(foot.u, foot.d)) : rotY(axis, yaw);
+    const pole = cross(nrm(sub(foot.p, hip)), hinge);
+    return ik2(hip, foot.p, B.thigh, B.shin, pole);
+  };
+  const lL = leg(hipL, ps.L, ps.LK),
+    lR = leg(hipR, ps.R, ps.RK);
   const S = add(add(pel, [0, B.shY, 0]), ps.lean);
   const shL = add(S, rotY([B.shW, 0, 0], T)),
     shR = add(S, rotY([-B.shW, 0, 0], T));
