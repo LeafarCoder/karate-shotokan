@@ -57,7 +57,22 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
   const group = options.envGroup;
   if (factory === createVolcanicSummit) {
     assert.ok(group.getObjectByName('lava-pool'));
-    assert.equal(group.children.filter((mesh) => mesh.name === 'lava-stream').length, 3);
+    assert.equal(group.children.filter((mesh) => mesh.name === 'lava-stream').length, 4);
+    assert.ok(
+      group.children
+        .filter((mesh) => mesh.name === 'lava-stream')
+        .some((stream) => {
+          const points = stream.geometry.attributes.position;
+          for (let i = 0; i < points.count; i++) {
+            const x = points.getX(i),
+              y = points.getY(i),
+              z = points.getZ(i);
+            if (x > -8 && x < -3 && z > 0 && z < 4 && y < -1) return true;
+          }
+          return false;
+        }),
+      'a lava stream descends beside the left side of the training area',
+    );
     for (const stream of group.children.filter((mesh) => mesh.name === 'lava-stream')) {
       stream.geometry.computeBoundingBox();
       assert.ok(stream.geometry.boundingBox.min.y < -6, 'lava follows the mountain downhill');

@@ -2,6 +2,7 @@ export const VOLCANIC_CRATER = { x: -2.8, z: -7.2, radius: 4.1, level: -0.75 };
 const CRATER = VOLCANIC_CRATER;
 const OUTLETS = [
   [2.8, 39, 0.22],
+  [1.85, 42, 0.24],
   [0.5, 46, 0.19],
   [-1.6, 40, 0.28],
 ];

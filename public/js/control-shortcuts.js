@@ -85,7 +85,7 @@ export function handleControlShortcut(event, { blocked, activate }) {
 
 export function initControlShortcuts() {
   const toggle = document.getElementById('keyboardShortcuts');
-  toggle.checked = !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  toggle.checked = false;
   try {
     const saved = localStorage.getItem('kihon3d.shortcuts');
     if (saved !== null) toggle.checked = saved === 'true';
