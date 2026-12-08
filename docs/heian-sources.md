@@ -25,3 +25,16 @@ it does not reproduce the reference illustrations or videos. The 3D figures
 are simplified demonstrations, not captured instructor motion. Stance proportions,
 transitions and floor-path spacing are schematic; timing and execution vary
 between Shotokan associations. Consult an instructor for technical corrections.
+
+## Motion constraints
+
+Kata arm transitions interpolate shoulder swing, elbow hinge/flexion and forearm
+roll, with fixed upper-arm/forearm lengths. Both held poses and transitions use
+a torso/head envelope that includes the sleeve, palm and fingertips. Foot
+orientation uses quaternion interpolation; neck rotation is bounded to 80°.
+Kicks retract before the subsequent step or turn.
+
+`tools/check-kata-motion.mjs` samples each transition at 96 intervals and checks
+body/head clearance, fixed arm lengths, rigid foot bases and angular speeds.
+`tools/time-kata-motion.mjs` regenerates the transition timing corrections from
+the unretimed kata definitions after a choreography change.

@@ -1,3 +1,5 @@
+import { interpolateKataJoints } from './kata-joint-motion.js';
+import { orientKataFeet } from './kata-foot-motion.js';
 import { lerpPose } from './poses.js';
 
 /* ================= evaluation ================= */
@@ -28,8 +30,16 @@ function evalSeq(fr, time) {
     const f = fr[i];
     if (i > 0) {
       if (tt < f.t) {
+        const pose = {
+          ...lerpPose(fr[i - 1].p, f.p, tt / f.t, segEase(fr, i)),
+          ...(f.p.kataClearance && { kataClearance: true }),
+        };
+        if (f.p.kataClearance) {
+          orientKataFeet(pose, fr[i - 1].p, f.p, segEase(fr, i)(tt / f.t));
+          interpolateKataJoints(pose, fr[i - 1].p, f.p, segEase(fr, i)(tt / f.t));
+        }
         return {
-          pose: lerpPose(fr[i - 1].p, f.p, tt / f.t, segEase(fr, i)),
+          pose,
           label: f.p.label,
           kime: false,
           idx: i,

@@ -86,16 +86,16 @@ export function heianHands(tech) {
       RH = hand([-0.13, 0.27, -0.12]);
       break;
     case 'juji-low':
-      LH = hand([-0.03, 0.12, 0.32]);
-      RH = hand([0.03, 0.16, 0.32]);
+      LH = hand([-0.03, 0.12, 0.36]);
+      RH = hand([0.03, 0.2, 0.26]);
       break;
     case 'juji-high':
-      LH = hand([-0.04, 0.8, 0.24], true);
-      RH = hand([0.04, 0.76, 0.24], true);
+      LH = hand([-0.04, 0.8, 0.31], true);
+      RH = hand([0.04, 0.74, 0.19], true);
       break;
     case 'chamber':
-      LH = hand([-0.12, 0.2, 0.08]);
-      RH = hand([-0.17, 0.13, 0.06]);
+      LH = hand([-0.12, 0.25, 0.24]);
+      RH = hand([-0.25, 0.13, 0.06]);
       break;
     case 'empi':
     case 'empi-palm':

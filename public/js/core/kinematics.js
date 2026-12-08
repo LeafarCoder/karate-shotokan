@@ -1,3 +1,4 @@
+import { clearKataArms } from './kata-arm-clearance.js';
 import { add, sub, mul, cross, len, nrm, lerp, ortho, anyPerp, rotY } from './math.js';
 import { B } from './poses.js';
 
@@ -73,7 +74,7 @@ function solve(ps) {
     t = len(t) < 1e-3 ? anyPerp(f) : nrm(t);
     return { w, f, t, open: h.open };
   };
-  return {
+  const joints = {
     pel,
     yaw,
     T,
@@ -94,6 +95,7 @@ function solve(ps) {
     lean: ps.lean,
     short: Math.max(lL.short, lR.short, aL.short, aR.short),
   };
+  return ps.kataClearance ? clearKataArms(joints, ps) : joints;
 }
 function strikePoint(j, key) {
   if (key === 'RH' || key === 'LH') {

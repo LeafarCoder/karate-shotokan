@@ -151,7 +151,15 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
       strike: move.travel === 'kick' ? move.active + 'F' : move.active + 'H',
       hikite: null,
     });
-    feet = { L: target.L.p, R: target.R.p };
+    // A kick finishes at extension, then folds before the next step/turn.
+    // Never sweep an extended leg straight across the torso into a new stance.
+    if (move.travel === 'kick' && !['chamber', 'hiza'].includes(move.tech)) {
+      const retracted = P(
+        placeIn({ ...rawPose(move, true), label: 'Recolher a perna' }, move.yaw, nextC),
+      );
+      frames.push(F(retracted, 0.32, 0.08));
+      feet = { L: retracted.L.p, R: retracted.R.p };
+    } else feet = { L: target.L.p, R: target.R.p };
     c = nextC;
     facing = move.yaw;
   });
