@@ -1,0 +1,23 @@
+{
+  "name": "karate-shotokan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D Shotokan karate practice: kihon and Heian Shodan.",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "check": "node tools/check-syntax.mjs",
+    "test": "node tools/check-kinematics.mjs",
+    "deploy:check": "cf deploy ./public --dry-run",
+    "deploy": "cf deploy ./public",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": "^22.23.0 || ^24.22.0 || ^26.12.0"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.9",
+    "prettier": "3.10.2"
+  }
+}

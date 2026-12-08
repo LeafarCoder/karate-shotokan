@@ -1,0 +1,48 @@
+import { lerpPose } from './poses.js';
+
+/* ================= evaluation ================= */
+const ease = {
+  io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  out: (t) => 1 - Math.pow(1 - t, 3),
+};
+function seqDuration(fr) {
+  return fr.reduce((s, f) => s + f.t + f.h, 0);
+}
+ease.in2 = (t) => 2 * t * t - t * t * t; // starts at rest, arrives with speed
+ease.out2 = (t) => 1 - ease.in2(1 - t); // leaves with speed, arrives at rest
+function segEase(fr, i) {
+  const f = fr[i],
+    fromRest = fr[i - 1].h > 0 || i === 1,
+    toRest = f.h > 0 || i === fr.length - 1;
+  if (f.kime)
+    return fromRest ? (t) => Math.pow(t, 1.75) : (t) => 0.45 * t + 0.55 * Math.pow(t, 2.3); // accelerate, stop sharply
+  if (fromRest && toRest) return ease.io;
+  if (fromRest) return ease.in2;
+  if (toRest) return ease.out2;
+  return (t) => t;
+}
+function evalSeq(fr, time) {
+  const tot = seqDuration(fr);
+  let tt = ((time % tot) + tot) % tot;
+  for (let i = 0; i < fr.length; i++) {
+    const f = fr[i];
+    if (i > 0) {
+      if (tt < f.t) {
+        return {
+          pose: lerpPose(fr[i - 1].p, f.p, tt / f.t, segEase(fr, i)),
+          label: f.p.label,
+          kime: false,
+          idx: i,
+          moving: true,
+        };
+      }
+      tt -= f.t;
+    }
+    if (tt < f.h) return { pose: f.p, label: f.p.label, kime: f.kime, idx: i, moving: false };
+    tt -= f.h;
+  }
+  const l = fr[fr.length - 1];
+  return { pose: l.p, label: l.p.label, kime: l.kime, idx: fr.length - 1, moving: false };
+}
+
+export { ease, seqDuration, segEase, evalSeq };

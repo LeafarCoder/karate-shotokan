@@ -1,0 +1,209 @@
+import { D2R, add, sub, cross, len, nrm, lerp, lerp3, ortho, rotY } from './math.js';
+
+/* Body. Figure faces +Z, its left side is +X. Units in metres. */
+const B = { thigh: 0.46, shin: 0.45, upper: 0.3, fore: 0.28, hipW: 0.1, shW: 0.19, shY: 0.52 };
+
+/* ================= pose helpers ================= */
+// ground foot: ankle position, toe direction (yaw: 0 = forward, + turns toward the figure's left)
+function ft(x, z, yaw = 0, o = {}) {
+  const y = o.y ?? 0.07,
+    p = (o.pitch ?? 0) * D2R,
+    a = yaw * D2R;
+  return {
+    p: [x, y, z],
+    d: [Math.sin(a) * Math.cos(p), -Math.sin(p), Math.cos(a) * Math.cos(p)],
+    u: [Math.sin(a) * Math.sin(p), Math.cos(p), Math.cos(a) * Math.sin(p)],
+  };
+}
+// airborne foot: ankle position, toe direction, instep normal
+function air(p, d, u) {
+  const dn = nrm(d);
+  return { p, d: dn, u: nrm(ortho(u, dn)) };
+}
+// hand: wrist position relative to pelvis (torso frame unless w), elbow pole, thumb direction
+function H(p, e, t, o = {}) {
+  return { p, e, t, open: !!o.open, w: !!o.w };
+}
+const W = (p, e, t, o = {}) => H(p, e, t, { ...o, w: true });
+const HK = (s) => H([s * 0.17, 0.12, -0.04], [s * 0.3, 0, -1], [s, 0, 0]); // hikite: fist at the hip, palm up
+const YOI = (s) => H([s * 0.12, -0.02, 0.17], [s * 0.3, 0, -1], [-s, 0, 0]); // fists in front of the thighs
+const OPEN_SIDE = (s) => H([s * 0.21, -0.04, 0.02], [0, 0, -1], [0, 0, 1], { open: 1 }); // open hands by the thighs
+const GUARD_L = H([0.12, 0.4, 0.26], [0.6, -1, 0], [0, 1, 0]);
+const GUARD_R = H([-0.1, 0.36, 0.18], [-0.6, -1, 0], [0, 1, 0]);
+
+function P(o) {
+  const yaw = o.pel[3],
+    T = yaw + (o.cy || 0);
+  // the elbow is a hinge too: derive its axis (torso frame) from the authored elbow direction
+  const cv0 = (h) =>
+    h.w
+      ? { p: rotY(h.p, -T), e: rotY(h.e, -T), t: rotY(h.t, -T), open: h.open }
+      : { p: h.p, e: h.e, t: h.t, open: h.open };
+  const cv = (h, s) => {
+    const c = cv0(h),
+      d = sub(c.p, [s * B.shW, B.shY, 0]),
+      u = nrm(d);
+    let a = cross(nrm(c.e), u);
+    if (len(a) < 0.3) a = cross(nrm(c.e), [0, -1, 0]);
+    c.e = nrm(a);
+    c.straight = len(d) > 0.5;
+    return c;
+  };
+  const kd = (f, s) => {
+    let d = [f.d[0], 0, f.d[2]];
+    d = len(d) > 0.1 ? nrm(d) : [0, 0, 1];
+    return nrm(add(d, [s * 0.25, 0, 0]));
+  };
+  // The knee is a hinge. From the authored kneecap direction (K) we derive the hinge axis, stored relative
+  // to the pelvis. The solver always bends the knee around that axis, so it can never bend backwards.
+  const hip = (s) => add([o.pel[0], o.pel[1], o.pel[2]], rotY([s * B.hipW, 0, 0], yaw));
+  const axis = (K, foot, s, A) => {
+    if (A) return nrm(A);
+    K = nrm(K);
+    let a = cross(K, nrm(sub(foot.p, hip(s))));
+    if (len(a) < 0.3) a = cross(K, [0, -1, 0]);
+    return nrm(a);
+  };
+  return {
+    pel: o.pel.slice(),
+    cy: o.cy || 0,
+    lean: o.lean || [0, 0, 0],
+    head: o.head || 0,
+    L: o.L,
+    R: o.R,
+    LK: rotY(axis(o.LK || kd(o.L, 1), o.L, 1, o.LA), -yaw),
+    RK: rotY(axis(o.RK || kd(o.R, -1), o.R, -1, o.RA), -yaw),
+    LH: cv(o.LH, 1),
+    RH: cv(o.RH, -1),
+    label: o.label || '',
+  };
+}
+function mirror(p) {
+  const m = (v) => [-v[0], v[1], v[2]];
+  const mf = (f) => ({ p: m(f.p), d: m(f.d), u: m(f.u) });
+  const mh = (h) => ({
+    p: m(h.p),
+    e: [h.e[0], -h.e[1], -h.e[2]],
+    t: m(h.t),
+    open: h.open,
+    straight: h.straight,
+  });
+  return {
+    pel: [-p.pel[0], p.pel[1], p.pel[2], -p.pel[3]],
+    cy: -p.cy,
+    lean: m(p.lean),
+    head: -p.head,
+    L: mf(p.R),
+    R: mf(p.L),
+    LK: [p.RK[0], -p.RK[1], -p.RK[2]],
+    RK: [p.LK[0], -p.LK[1], -p.LK[2]],
+    LH: mh(p.RH),
+    RH: mh(p.LH),
+    label: p.label,
+  };
+}
+function lerpFoot(a, b, t, oa, ob) {
+  const p = lerp3(a.p, b.p, t);
+  const dx = b.p[0] - a.p[0],
+    dz = b.p[2] - a.p[2],
+    hd = Math.hypot(dx, dz);
+  if (a.p[1] < 0.1 && b.p[1] < 0.1 && hd > 0.15) {
+    const arc = Math.sin(Math.PI * t);
+    p[1] += arc * Math.min(0.09, 0.03 + hd * 0.06);
+    // crescent step (forward/backward steps pass close to the supporting foot)
+    if (oa && Math.abs(dz) > Math.abs(dx) && hd > 0.3) {
+      const ox = lerp(oa.p[0], ob.p[0], t),
+        side = Math.sign(p[0] - ox) || 1;
+      p[0] = lerp(p[0], ox + side * 0.09, 0.55 * arc);
+    }
+    // the moving foot walks around the supporting foot instead of through it
+    if (oa && hd > Math.hypot(ob.p[0] - oa.p[0], ob.p[2] - oa.p[2])) {
+      const o = lerp3(oa.p, ob.p, t),
+        u = [dx / hd, dz / hd],
+        q = [p[0] - o[0], p[2] - o[2]],
+        R = 0.16;
+      const al = q[0] * u[0] + q[1] * u[1],
+        pe = u[0] * q[1] - u[1] * q[0];
+      if (Math.abs(al) < R) {
+        const st = [a.p[0] - oa.p[0], a.p[2] - oa.p[2]],
+          sg = Math.sign(u[0] * st[1] - u[1] * st[0]) || 1;
+        const need = R * Math.sqrt(1 - (al / R) ** 2);
+        if (sg * pe < need) {
+          const np = sg * need,
+            n = [-u[1], u[0]];
+          p[0] = o[0] + u[0] * al + n[0] * np;
+          p[2] = o[2] + u[1] * al + n[1] * np;
+        }
+      }
+    }
+  }
+  if (Math.abs(a.d[1]) < 0.6 && Math.abs(b.d[1]) < 0.6) {
+    // ground feet: interpolate heading by the shortest angle and pitch separately
+    const ha = Math.atan2(a.d[0], a.d[2]),
+      hb = Math.atan2(b.d[0], b.d[2]);
+    let dh = hb - ha;
+    dh = ((((dh + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+    const h = ha + dh * t,
+      pi = lerp(Math.asin(-a.d[1]), Math.asin(-b.d[1]), t);
+    return {
+      p,
+      d: [Math.sin(h) * Math.cos(pi), -Math.sin(pi), Math.cos(h) * Math.cos(pi)],
+      u: [Math.sin(h) * Math.sin(pi), Math.cos(pi), Math.cos(h) * Math.sin(pi)],
+    };
+  }
+  const d = nrm(lerp3(a.d, b.d, t));
+  return { p, d, u: nrm(ortho(lerp3(a.u, b.u, t), d)) };
+}
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const lerpHand = (a, b, ka, kt) => ({
+  p: lerp3(a.p, b.p, ka),
+  e: lerp3(a.e, b.e, ka),
+  t: lerp3(a.t, b.t, kt),
+  open: ka < 0.5 ? a.open : b.open,
+});
+// raw = linear time 0..1 inside the segment, ez = easing for this segment
+function lerpPose(a, b, raw, ez = (t) => t) {
+  const k = ez(raw),
+    kh = ez(clamp01(raw / 0.85)),
+    ka = ez(clamp01((raw - 0.07) / 0.93)),
+    kt = clamp01((ka - 0.5) / 0.5),
+    kd = ez(clamp01(raw / 0.8));
+  const ktw = kt * kt * (3 - 2 * kt);
+  return {
+    pel: [
+      lerp(a.pel[0], b.pel[0], k),
+      lerp(a.pel[1], b.pel[1], k),
+      lerp(a.pel[2], b.pel[2], k),
+      lerp(a.pel[3], b.pel[3], kh),
+    ],
+    cy: lerp(a.cy, b.cy, kh),
+    lean: lerp3(a.lean, b.lean, k),
+    head: lerp(a.head, b.head, kd),
+    L: lerpFoot(a.L, b.L, k, a.R, b.R),
+    R: lerpFoot(a.R, b.R, k, a.L, b.L),
+    LK: lerp3(a.LK, b.LK, k),
+    RK: lerp3(a.RK, b.RK, k),
+    LH: lerpHand(a.LH, b.LH, ka, ktw),
+    RH: lerpHand(a.RH, b.RH, ka, ktw),
+    label: b.label,
+  };
+}
+
+export {
+  B,
+  ft,
+  air,
+  H,
+  W,
+  HK,
+  YOI,
+  OPEN_SIDE,
+  GUARD_L,
+  GUARD_R,
+  P,
+  mirror,
+  lerpFoot,
+  clamp01,
+  lerpHand,
+  lerpPose,
+};
