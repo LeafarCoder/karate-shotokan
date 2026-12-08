@@ -1,81 +1,90 @@
 import assert from 'node:assert/strict';
-import { handleKataMenuKey } from '../public/js/kata-menu-keys.js';
-
+import { handleMenuKey } from '../public/js/menu-keys.js';
 let focused,
   prevented,
+  stopped,
   clicks = 0;
-const tray = { hidden: true };
-const buttons = Array.from({ length: 5 }, (_, i) => ({
+const items = Array.from({ length: 5 }, () => ({
+  tagName: 'BUTTON',
   focus() {
     focused = this;
   },
-  getAttribute() {
-    return String(i === 2);
-  },
-}));
-const trigger = {
   click() {
-    tray.hidden = !tray.hidden;
     clicks++;
   },
-  focus() {
-    focused = this;
-  },
-};
+}));
 function press(key, overrides = {}, state = {}) {
-  prevented = false;
-  handleKataMenuKey(
+  prevented = stopped = false;
+  handleMenuKey(
     {
       key,
-      target: { tagName: 'BUTTON' },
+      target: focused || { tagName: 'BODY' },
       preventDefault() {
         prevented = true;
       },
+      stopPropagation() {
+        stopped = true;
+      },
       ...overrides,
     },
-    { trigger, tray, buttons, active: focused, enabled: true, blocked: false, ...state },
+    { items, active: focused, ...state },
   );
 }
-press('k');
-assert.equal(focused, buttons[2], 'K opens on the selected kata');
-assert.equal(clicks, 1);
 press('ArrowDown');
-assert.equal(focused, buttons[3]);
-assert.equal(prevented, true, 'menu arrows prevent page scrolling');
-press('ArrowUp');
-assert.equal(focused, buttons[2]);
-press('End');
+assert.equal(focused, items[0], 'down enters the list without prior focus');
 press('ArrowDown');
-assert.equal(focused, buttons[0], 'down wraps to the first option');
+assert.equal(focused, items[1]);
+assert.ok(prevented && stopped, 'menu navigation does not scroll or reach playback');
 press('ArrowUp');
-assert.equal(focused, buttons[4], 'up wraps to the last option');
+assert.equal(focused, items[0]);
+press('ArrowUp');
+assert.equal(focused, items[4], 'up wraps');
+press('ArrowDown');
+assert.equal(focused, items[0], 'down wraps');
+assert.equal(clicks, 0, 'arrows never select automatically');
 press('Enter');
-assert.equal(prevented, false, 'Enter retains native button selection');
-assert.equal(clicks, 1, 'arrows only focus, without selecting a kata');
-press('k', { repeat: true });
-assert.equal(clicks, 1, 'holding K does not toggle the menu repeatedly');
-press('k');
-assert.equal(tray.hidden, true);
-assert.equal(focused, trigger);
+assert.equal(clicks, 1, 'Enter explicitly activates the focused option');
+assert.ok(prevented && stopped, 'native Enter cannot activate a second time');
+press('Enter', { repeat: true });
+assert.equal(clicks, 1, 'held Enter does not repeat selection');
+press('End');
+assert.equal(focused, items[4]);
+press('Home');
+assert.equal(focused, items[0]);
+press('ArrowDown', {}, { enabled: false });
+assert.equal(focused, items[1], 'hidden shortcut labels do not disable navigation');
+items[1].tagName = 'INPUT';
+items[1].type = 'checkbox';
+press('Enter');
+assert.equal(clicks, 2, 'Enter activates switches too');
 press('ArrowDown');
-assert.equal(prevented, false, 'closed menu does not consume arrows');
-for (const state of [{ enabled: false }, { blocked: true }]) {
-  press('k', {}, state);
-  assert.equal(tray.hidden, true);
-}
-for (const overrides of [
+assert.equal(focused, items[2], 'arrows can leave a switch');
+items[2].tagName = 'INPUT';
+items[2].type = 'range';
+press('ArrowRight');
+assert.ok(stopped && !prevented, 'ranges retain native adjustment without moving the kata');
+press('ArrowDown');
+assert.equal(focused, items[3], 'up/down move past ranges');
+press(' ');
+assert.ok(stopped && !prevented, 'Space remains local native activation');
+for (const override of [
   { ctrlKey: true },
   { metaKey: true },
   { altKey: true },
   { shiftKey: true },
   { isComposing: true },
   { defaultPrevented: true },
-  { target: { tagName: 'INPUT' } },
+  { target: { tagName: 'INPUT', type: 'text' } },
+  { target: { tagName: 'TEXTAREA' } },
   { target: { isContentEditable: true } },
 ]) {
-  press('k', overrides);
-  assert.equal(tray.hidden, true, 'editing and modified keys remain untouched');
+  press('ArrowDown', override);
+  assert.equal(focused, items[3], 'editing and modifier keys are not intercepted');
 }
+press('ArrowDown', {}, { blocked: true });
+assert.equal(focused, items[3], 'walkthrough retains its controls');
+press('ArrowDown', {}, { items: [] });
+assert.equal(prevented, false, 'empty menus keep native scrolling');
 console.log(
-  'Kata menu keys passed: K, focused selection, arrows, wrapping, native Enter and input guards.',
+  'Menu keyboard checks passed: arrows, wrapping, explicit Enter, switches, ranges, input guards and hidden labels.',
 );
