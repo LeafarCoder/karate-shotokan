@@ -9,6 +9,9 @@ import { COUNT, COUNT_ROM, KATA_INFO } from './data/kata.js';
 import { phon } from './pronunciation.js';
 
 import { createScene } from './scene/index.js';
+import { createKataPlayback } from './core/kata-playback.js';
+import { createPronunciationAudio } from './pronunciation-audio.js';
+const kataPlayback = createKataPlayback(KATA.steps);
 /* ================= state ================= */
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -17,13 +20,11 @@ const state = {
   lv: 'chudan',
   side: 'migi',
   speed: 0.8,
-  playing: true,
+  playing: false,
   quiz: false,
   revealed: false,
   term: null,
   mode: 'kihon',
-  km: 'step',
-  kTarget: 0,
   kVoice: false,
   env: 'dojo',
   character: 'mpfb',
@@ -92,15 +93,13 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
-  if (state.playing) {
-    if (state.mode === 'kata' && state.km === 'step') {
-      clock = Math.min(clock + dt * state.speed, state.kTarget);
-      if (clock >= state.kTarget - 1e-6) {
-        state.playing = false;
-        updKPlay();
-      }
-    } else clock += dt * state.speed;
-  }
+  if (state.mode === 'kata') {
+    const wasPlaying = state.playing;
+    clock = kataPlayback.update(dt, state.speed);
+    state.playing = kataPlayback.playback.playing;
+    if (wasPlaying !== state.playing) updKPlay();
+    updateKataNavigation();
+  } else if (state.playing) clock += dt * state.speed;
   updateCamera(dt);
   const r = evalSeq(FR, clock);
   const J = solve(r.pose);
@@ -309,61 +308,25 @@ function select(id, fromClick) {
   if (fromClick && state.autoSay) sayCurrent();
 }
 /* ---- pronunciation ---- */
-let jaVoice = null,
-  voicesChecked = false;
-function loadVoices() {
-  try {
-    const v = speechSynthesis.getVoices();
-    if (v.length) voicesChecked = true;
-    jaVoice = v.find((x) => /^ja/i.test(x.lang)) || null;
-  } catch (e) {}
-  updateVoiceHint();
-}
-function updateVoiceHint() {
-  const el = $('vhint');
-  if (!el) return;
-  if (!('speechSynthesis' in window)) {
-    el.textContent =
-      'Este navegador não tem voz sintetizada. Usa a linha Lê-se para treinar a pronúncia.';
-    el.classList.remove('hidden');
-    return;
-  }
-  if (voicesChecked && !jaVoice) {
-    el.textContent =
-      'Não encontrei uma voz japonesa neste dispositivo, por isso a pronúncia pode sair com sotaque. Podes instalar uma nas definições de texto para voz do sistema (no iPhone: Acessibilidade > Conteúdo falado > Vozes; no Android: Texto para voz).';
-    el.classList.remove('hidden');
-  } else el.classList.add('hidden');
-}
 let talkingEls = [];
-function speak(txt, rate = 0.85, els = []) {
-  try {
-    speechSynthesis.cancel();
-    talkingEls.forEach((e) => e.classList.remove('talking'));
-    const u = new SpeechSynthesisUtterance(txt.replace(/ /g, '、'));
-    u.lang = 'ja-JP';
-    if (jaVoice) u.voice = jaVoice;
-    u.rate = rate;
-    talkingEls = els.filter(Boolean);
-    talkingEls.forEach((e) => e.classList.add('talking'));
-    const mine = talkingEls,
-      done = () => mine.forEach((e) => e.classList.remove('talking'));
-    u.onend = done;
-    u.onerror = done;
-    speechSynthesis.speak(u);
-  } catch (e) {}
+const pronunciation = createPronunciationAudio({
+  onStatus: (message) => {
+    for (const id of ['vhint', 'kataVoiceHint']) {
+      const hint = $(id);
+      hint.textContent = message;
+      hint.classList.toggle('hidden', !message);
+    }
+  },
+  onSpeaking: (talking) =>
+    talkingEls.forEach((element) => element.classList.toggle('talking', talking)),
+});
+function speak(text, rate = 0.85, elements = []) {
+  pronunciation.cancel();
+  talkingEls = elements.filter(Boolean);
+  pronunciation.speak(text, rate);
 }
 const sayCurrent = (rate = 0.85, extra) =>
   speak(techName(tech()).kana, rate, [$('sayBtn'), $('stageSay'), extra]);
-try {
-  loadVoices();
-  speechSynthesis.onvoiceschanged = loadVoices;
-  setTimeout(() => {
-    voicesChecked = true;
-    loadVoices();
-  }, 1800);
-} catch (e) {
-  updateVoiceHint();
-}
 
 $('sayBtn').onclick = () => sayCurrent();
 $('slowBtn').onclick = () => sayCurrent(0.5, $('slowBtn'));
@@ -389,7 +352,9 @@ $('spd').oninput = (e) => {
 };
 $('playBtn').onclick = () => {
   state.playing = !state.playing;
-  $('playBtn').textContent = state.playing ? 'Pausar' : 'Continuar';
+  $('playBtn').textContent = state.playing ? 'Pausar' : 'Reproduzir';
+  if (state.playing) sayCurrent();
+  else pronunciation.cancel();
 };
 $('rndBtn').onclick = () => {
   const pool = TECHS.filter((t) => t.id !== state.id);
@@ -433,7 +398,7 @@ new MutationObserver(applyTheme).observe(document.documentElement, {
 /* ================= kata UI ================= */
 let kStep = 0;
 const kAt = (t) => {
-  t = ((t % KATA.total) + KATA.total) % KATA.total;
+  t = Math.max(0, Math.min(KATA.steps.at(-1).tA, t));
   let k = 0;
   KATA.steps.forEach((st, i) => {
     if (st.tB <= t + 1e-6) k = i;
@@ -442,7 +407,7 @@ const kAt = (t) => {
 };
 function kSpeak(k, extra) {
   const i = KATA_INFO[k];
-  speak(k === 0 || k === 22 ? i.kana : COUNT[k] + '、' + i.kana, 0.85, [
+  speak(!state.kVoice || k === 0 || k === 22 ? i.kana : COUNT[k] + '、' + i.kana, 0.85, [
     $('scSay'),
     $('stageSay'),
     extra,
@@ -475,8 +440,7 @@ function onStep(auto) {
     const top = li.offsetTop - list.clientHeight / 2 + li.clientHeight / 2;
     list.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   }
-  $('kPrev').disabled = kStep === 0;
-  $('kNext').disabled = kStep === 22 && state.km === 'step';
+  updateKataNavigation();
   if (auto && state.kVoice && state.playing) kSpeak(kStep);
 }
 let kiaiT = 0;
@@ -495,78 +459,47 @@ function updKPlay() {
   b.innerHTML = state.playing ? ICON_PAUSE : ICON_PLAY;
   b.setAttribute('aria-label', state.playing ? 'Pausar' : 'Reproduzir');
 }
-function kGo(k, animate) {
-  // show move k; animate from the previous move
-  k = Math.max(0, Math.min(22, k));
-  const st = KATA.steps[k];
-  if (animate && k > 0) {
-    clock = st.tB;
-    state.kTarget = st.tA;
-    state.playing = true;
-  } else {
-    clock = st.tA;
-    state.kTarget = st.tA;
-    if (state.km === 'step') state.playing = false;
-  }
-  kStep = -1;
+function updateKataNavigation() {
+  const time = kataPlayback.playback.target ?? clock;
+  $('kPrev').disabled = time <= 1e-5;
+  $('kNext').disabled = time >= KATA.steps.at(-1).tA - 1e-5;
+}
+function kGo(k) {
+  const destination = kataPlayback.go(k);
+  state.playing = false;
+  pronunciation.cancel();
   updKPlay();
+  updateKataNavigation();
+  kSpeak(destination);
 }
 function kNext() {
-  const c = kAt(clock),
-    st = KATA.steps[c];
-  if (state.km === 'flow') {
-    kGo(c < 22 ? c + 1 : 0, false);
-    state.playing = true;
-    updKPlay();
-    return;
-  }
-  if (clock < st.tA - 1e-4) {
-    state.kTarget = st.tA;
-    state.playing = true;
-    updKPlay();
-    return;
-  }
-  if (c >= 22) return;
-  clock = Math.max(clock, KATA.steps[c + 1].tB);
-  state.kTarget = KATA.steps[c + 1].tA;
-  state.playing = true;
+  const destination = kataPlayback.step(1);
+  state.playing = false;
   updKPlay();
-  if (state.kVoice) kSpeak(c + 1);
+  updateKataNavigation();
+  kSpeak(destination);
 }
 function kPrev() {
-  const c = kAt(clock),
-    st = KATA.steps[c];
-  kGo(clock > st.tA + 0.05 && state.km === 'flow' ? c : c - 1, false);
-  if (state.km === 'flow') {
-    state.playing = true;
-    updKPlay();
-  }
+  const destination = kataPlayback.step(-1);
+  state.playing = false;
+  updKPlay();
+  updateKataNavigation();
+  kSpeak(destination);
 }
 function kPlay() {
-  if (state.playing) {
-    state.playing = false;
-    updKPlay();
-    return;
+  if (kataPlayback.playback.playing) {
+    kataPlayback.pause();
+    pronunciation.cancel();
+  } else {
+    kataPlayback.play();
+    clock = kataPlayback.playback.time;
+    // Starting audio directly in the click also satisfies browser gesture rules.
+    if (clock === 0) speak('へいあん しょだん、ようい', 0.85, [$('stageSay'), $('kataSay')]);
+    else kSpeak(kAt(clock));
   }
-  if (state.km === 'step') kNext();
-  else {
-    state.playing = true;
-    updKPlay();
-  }
-}
-function setKm(m) {
-  state.km = m;
-  document
-    .querySelectorAll('#kModeSeg button')
-    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.km === m)));
-  clock = ((clock % KATA.total) + KATA.total) % KATA.total;
-  if (m === 'step') {
-    const c = kAt(clock);
-    state.kTarget = Math.max(clock, KATA.steps[c].tA);
-    if (clock > KATA.steps[c].tA) state.kTarget = clock;
-  }
-  onStep(false);
+  state.playing = kataPlayback.playback.playing;
   updKPlay();
+  updateKataNavigation();
 }
 function renderKataList() {
   $('stepList').innerHTML = KATA_INFO.map(
@@ -578,8 +511,7 @@ function renderKataList() {
     .forEach(
       (b) =>
         (b.onclick = () => {
-          kGo(+b.dataset.k, true);
-          if (state.kVoice) kSpeak(+b.dataset.k);
+          kGo(+b.dataset.k);
         }),
     );
 }
@@ -589,12 +521,12 @@ function setMode(m) {
   document
     .querySelectorAll('#modeSeg button')
     .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-  speechSynthesis && speechSynthesis.cancel && speechSynthesis.cancel();
+  pronunciation.cancel();
+  kataPlayback.restart();
   if (m === 'kata') {
     FR = KATA.frames;
     TARGET = null;
     clock = 0;
-    state.kTarget = 0;
     state.playing = false;
     kStep = -1;
     lastIdx = -1;
@@ -605,8 +537,8 @@ function setMode(m) {
     updKPlay();
   } else {
     setKataMode(false);
-    state.playing = true;
-    $('playBtn').textContent = 'Pausar';
+    state.playing = false;
+    $('playBtn').textContent = 'Reproduzir';
     $('spd').value = state.speed;
     build();
     renderAll();
@@ -618,9 +550,6 @@ function setMode(m) {
 document
   .querySelectorAll('#modeSeg button')
   .forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
-document
-  .querySelectorAll('#kModeSeg button')
-  .forEach((b) => (b.onclick = () => setKm(b.dataset.km)));
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => setEnv(b.dataset.env)));
@@ -640,14 +569,19 @@ $('kPlay').onclick = kPlay;
 $('kRepeat').onclick = () => {
   const c = kAt(clock);
   if (c > 0) {
-    kGo(c, true);
-    if (state.kVoice) kSpeak(c);
+    kataPlayback.playback.time = KATA.steps[c].tB;
+    clock = kataPlayback.playback.time;
+    kGo(c);
   }
 };
 $('kRestart').onclick = () => {
-  kGo(0, false);
+  kataPlayback.restart();
+  clock = 0;
   state.playing = false;
+  pronunciation.cancel();
+  kStep = -1;
   updKPlay();
+  updateKataNavigation();
 };
 $('kVoice').onclick = () => {
   state.kVoice = !state.kVoice;
@@ -679,7 +613,6 @@ document.addEventListener('keydown', (e) => {
 build();
 renderAll();
 renderKataList();
-setKm('step');
 let savedEnv = 'dojo',
   savedMode = 'kihon',
   savedCharacter = 'mpfb';

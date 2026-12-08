@@ -97,7 +97,7 @@
             /><output id="spdOut">0,8×</output>
           </div>
           <div class="actions">
-            <button class="btn" id="playBtn">Pausar</button>
+            <button class="btn" id="playBtn">Reproduzir</button>
             <button class="btn" id="rndBtn">Técnica ao acaso</button>
             <button class="btn" id="quizBtn" aria-pressed="false">Esconder nomes</button>
             <button class="btn" id="autoSay" aria-pressed="false">Dizer o nome ao escolher</button>
@@ -137,7 +137,7 @@
               <button class="slow" id="slowBtn">Devagar</button>
             </div>
           </div>
-          <div class="vhint hidden" id="vhint"></div>
+          <div class="vhint hidden" id="vhint" role="status" aria-live="polite"></div>
           <div id="quizCover" class="quizcover hidden">
             Que técnica é esta? Diz o nome em voz alta e depois<br /><button
               class="btn primary"
@@ -212,13 +212,6 @@
           </div>
           <div class="kopts">
             <div class="row">
-              <label>Modo</label>
-              <div class="seg" id="kModeSeg">
-                <button data-km="step">Passo a passo<small>para em cada movimento</small></button>
-                <button data-km="flow">Contínuo<small>kata inteiro</small></button>
-              </div>
-            </div>
-            <div class="row">
               <label>Velocidade</label
               ><input
                 type="range"
@@ -236,6 +229,10 @@
               <button class="btn" id="kRestart">Recomeçar</button>
             </div>
           </div>
+          <p class="vhint">
+            Reproduz o kata completo. Em pausa, usa as setas para avançar ou recuar com animação.
+          </p>
+          <div class="vhint hidden" id="kataVoiceHint" role="status" aria-live="polite"></div>
           <div class="stepcard" id="stepCard">
             <div class="top">
               <div>
