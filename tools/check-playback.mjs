@@ -19,7 +19,7 @@ for (const phrase of phrases) {
   const clip = new URL('../public/audio/ja/' + phrase.file, import.meta.url);
   assert.ok(statSync(clip).size > 512, 'bundled Japanese clip: ' + phrase.text);
 }
-assert.ok(statSync(new URL('../public/audio/ja/kiai-shout.mp3', import.meta.url)).size > 512);
+assert.ok(statSync(new URL('../public/audio/ja/kiai-short.mp3', import.meta.url)).size > 512);
 
 const controls = createKataPlayback(KATA.steps);
 const { playback } = controls;
@@ -167,7 +167,7 @@ assert.equal(speaking.at(-1), false);
 audio.speak('ひだり げだんばらい', 0.5);
 assert.ok(media[0].playbackRate < 1, 'slow pronunciation keeps pitch');
 audio.playKiai();
-assert.match(media[0].src, /kiai-shout\.mp3$/);
+assert.match(media[0].src, /kiai-short\.mp3$/);
 rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));

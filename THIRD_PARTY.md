@@ -36,7 +36,7 @@ The hashed MP3 files in `public/audio/ja/` contain synthesized Japanese pronunci
 
 ## Recorded kiai
 
-`public/audio/ja/kiai-shout.mp3` is the first single shout from [“Kung Fu Yell.aif” by oldedgar](https://freesound.org/people/oldedgar/sounds/97977/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The high-quality MP3 preview was trimmed, filtered below 70 Hz, volume-normalized, and given short fades. The natural voice pitch and speed are preserved. `tools/prepare-kiai.py` documents the source URL and exact processing.
+`public/audio/ja/kiai-short.mp3` is the first single shout from [“Kung Fu Yell.aif” by oldedgar](https://freesound.org/people/oldedgar/sounds/97977/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The high-quality MP3 preview was trimmed, filtered below 70 Hz, volume-normalized, and given short fades. The call is time-compressed to about 0.6 seconds for a sharper kata cue while preserving its natural pitch. `tools/prepare-kiai.py` documents the source URL and exact processing.
 
 ## Lucide icons
 

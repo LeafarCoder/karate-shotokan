@@ -11,12 +11,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 # Use the first single shout. Remove the lead-in and later repeated calls,
-# preserving the recorded voice and its natural pitch at normal speed.
+# Compress the sustained call to a crisp burst without changing its pitch.
 subprocess.run([
     'ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1],
     '-af', 'atrim=start=0.245:end=1.18,asetpts=PTS-STARTPTS,'
-           'highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7,'
-           'afade=t=in:d=0.005,afade=t=out:st=0.875:d=0.06',
+           'highpass=f=70,atempo=1.6,loudnorm=I=-14:TP=-1.5:LRA=7,'
+           'afade=t=in:d=0.005,afade=t=out:st=0.524:d=0.06',
     '-ar', '44100', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '96k',
-    str(ROOT / 'public/audio/ja/kiai-shout.mp3'),
+    str(ROOT / 'public/audio/ja/kiai-short.mp3'),
 ], check=True)
