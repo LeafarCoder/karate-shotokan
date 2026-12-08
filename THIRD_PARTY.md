@@ -32,6 +32,8 @@ The application continues to load the matching Three.js runtime from its existin
 
 ## Japanese pronunciation audio
 
-`public/audio/ja/*.mp3` contains synthesized Japanese pronunciation generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `jf_alpha`. The model and voice weights are Apache-2.0 licensed. The model weights and inference dependencies are authoring tools and are not shipped with the website. `tools/generate-pronunciation.py` documents regeneration.
+The hashed MP3 files in `public/audio/ja/` contain synthesized Japanese pronunciation generated with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voice `jf_alpha`. The model and voice weights are Apache-2.0 licensed. The model weights and inference dependencies are authoring tools and are not shipped with the website. `tools/generate-pronunciation.py` documents regeneration.
 
-`kiai.mp3` is a generated Japanese “えいっ!” vocal effect, normalized for the kata impact cue. It is not a recording of a martial arts instructor.
+## Recorded kiai
+
+`public/audio/ja/kiai-shout.mp3` is the first single shout from [“Kung Fu Yell.aif” by oldedgar](https://freesound.org/people/oldedgar/sounds/97977/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The high-quality MP3 preview was trimmed, filtered below 70 Hz, volume-normalized, and given short fades. The natural voice pitch and speed are preserved. `tools/prepare-kiai.py` documents the source URL and exact processing.

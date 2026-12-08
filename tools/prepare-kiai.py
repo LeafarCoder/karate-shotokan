@@ -1,0 +1,22 @@
+"""Prepare the recorded CC0 kiai; authoring only (Python + ffmpeg).
+
+Source: "Kung Fu Yell.aif" by oldedgar, https://freesound.org/s/97977/
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Usage: python tools/prepare-kiai.py /path/to/97977_1490788-hq.mp3
+Download: https://cdn.freesound.org/previews/97/97977_1490788-hq.mp3
+"""
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+# Use the first single shout. Remove the lead-in and later repeated calls,
+# preserving the recorded voice and its natural pitch at normal speed.
+subprocess.run([
+    'ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1],
+    '-af', 'atrim=start=0.245:end=1.18,asetpts=PTS-STARTPTS,'
+           'highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=7,'
+           'afade=t=in:d=0.005,afade=t=out:st=0.875:d=0.06',
+    '-ar', '44100', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '96k',
+    str(ROOT / 'public/audio/ja/kiai-shout.mp3'),
+], check=True)

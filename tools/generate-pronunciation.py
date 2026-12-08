@@ -21,14 +21,13 @@ torch.set_num_threads(4)
 unidic.DICDIR = unidic_lite.DICDIR
 pipeline = KPipeline(lang_code='j', repo_id='hexgrad/Kokoro-82M', device='cpu')
 phrases = json.loads((ROOT / 'tools/pronunciation-phrases.json').read_text())
-phrases.append({'text': 'えいっ！', 'file': 'kiai.mp3'})
+# The recorded kiai is prepared separately with tools/prepare-kiai.py.
 for index, phrase in enumerate(phrases):
     destination = OUT / phrase['file']
     if destination.exists():
         continue
-    shout = phrase['file'] == 'kiai.mp3'
     chunks = [result.audio.numpy() for result in pipeline(
-        phrase['text'].replace(' ', '、'), voice='jf_alpha', speed=1.15 if shout else 0.9)]
+        phrase['text'].replace(' ', '、'), voice='jf_alpha', speed=0.9)]
     if not chunks:
         raise RuntimeError(f"No Japanese audio generated for {phrase['text']}")
     samples = np.concatenate(chunks)
@@ -37,8 +36,6 @@ for index, phrase in enumerate(phrases):
     with tempfile.NamedTemporaryFile(suffix='.wav') as wav:
         sf.write(wav.name, samples, 24000)
         filters = 'loudnorm=I=-16:TP=-1.5:LRA=7'
-        if shout:
-            filters = 'silenceremove=start_periods=1:start_threshold=-40dB,' + filters
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav.name, '-af', filters,
                         '-codec:a', 'libmp3lame', '-b:a', '64k', str(destination)], check=True)
     print(f"{index + 1}/{len(phrases)} {phrase['text']} -> {destination.name}", flush=True)

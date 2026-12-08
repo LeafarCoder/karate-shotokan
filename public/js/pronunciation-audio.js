@@ -70,7 +70,7 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
   }
   return {
     speak: (text, rate = 0.85) => playClip(pronunciationClips[pronunciationKey(text)], rate),
-    playKiai: () => playClip('kiai.mp3'),
+    playKiai: () => playClip('kiai-shout.mp3'),
     cancel,
   };
 }
