@@ -384,11 +384,21 @@ document.querySelectorAll('#sideSeg button').forEach(
       renderAll();
     }),
 );
-$('spd').oninput = (e) => {
-  state.speed = +e.target.value;
+function setPlaybackSpeed(value) {
+  state.speed = value;
   pronunciation.fitCue();
-  $('spdOut').textContent = state.speed.toFixed(2).replace(/0$/, '').replace('.', ',') + '×';
-};
+  $('spd').value = value;
+  const label = value.toLocaleString('pt-PT', { maximumFractionDigits: 2 }) + '×';
+  $('spdOut').textContent = label;
+  $('speedValue').textContent = label;
+  document.querySelectorAll('[data-speed]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === value));
+  });
+}
+$('spd').oninput = (event) => setPlaybackSpeed(Number(event.target.value));
+document.querySelectorAll('[data-speed]').forEach((button) => {
+  button.onclick = () => setPlaybackSpeed(Number(button.dataset.speed));
+});
 $('playBtn').onclick = () => {
   if (state.mode === 'kata') return kPlay();
   state.playing = !state.playing;

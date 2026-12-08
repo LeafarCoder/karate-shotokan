@@ -15,6 +15,11 @@ export function initSceneControls() {
   });
   document.querySelectorAll('[data-icon]').forEach((b) => {
     b.innerHTML = icon(b.dataset.icon);
+    if (b.dataset.commandLabel) {
+      const label = document.createElement('span');
+      label.textContent = b.dataset.commandLabel;
+      b.append(label);
+    }
   });
   const environmentIcons = { vazio: 'square', dojo: 'house', natureza: 'trees', praia: 'umbrella' };
   document.querySelectorAll('#envSeg button').forEach((b) => {

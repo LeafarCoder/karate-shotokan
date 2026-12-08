@@ -276,38 +276,38 @@ export function createScene({ THREE, state, getRoles }) {
     anim = { a0: cam.az, a1: cam.az + d, e0: cam.el, e1: el, t: 0 };
   }
   const ptrs = new Map();
-  let pinch0 = 0;
   const cvs = renderer.domElement;
   cvs.addEventListener('pointerdown', (e) => {
     cvs.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     anim = null;
-    if (ptrs.size === 2) {
-      const [a, b] = [...ptrs.values()];
-      pinch0 = Math.hypot(a.x - b.x, a.y - b.y);
-    }
   });
+  function panCamera(dx, dy) {
+    const unitsPerPixel = (2 * cam.dist * Math.tan((camera.fov * D2R) / 2)) / cvs.clientHeight;
+    pan.add(
+      dragOffset.set(-dx, dy, 0).applyQuaternion(camera.quaternion).multiplyScalar(unitsPerPixel),
+    );
+  }
   cvs.addEventListener('pointermove', (e) => {
     if (!ptrs.has(e.pointerId)) return;
     const prev = ptrs.get(e.pointerId);
     const cur = { x: e.clientX, y: e.clientY };
     ptrs.set(e.pointerId, cur);
+    const dx = cur.x - prev.x;
+    const dy = cur.y - prev.y;
+    if (ptrs.size > 2) return;
     if (ptrs.size === 2) {
-      const [a, b] = [...ptrs.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch0) {
-        cam.dist = Math.min(8, Math.max(2.2, (cam.dist * pinch0) / d));
-      }
-      pinch0 = d;
+      const [a, b] = ptrs.values();
+      const other = a === cur ? b : a;
+      const before = Math.hypot(prev.x - other.x, prev.y - other.y);
+      const after = Math.hypot(cur.x - other.x, cur.y - other.y);
+      if (before && after) cam.dist = Math.min(8, Math.max(2.2, (cam.dist * before) / after));
+      // Only one contact moves per pointer event, so the midpoint travels half as far.
+      panCamera(dx / 2, dy / 2);
       return;
     }
-    const dx = cur.x - prev.x,
-      dy = cur.y - prev.y;
     if (e.metaKey) {
-      const unitsPerPixel = (2 * cam.dist * Math.tan((camera.fov * D2R) / 2)) / cvs.clientHeight;
-      pan.add(
-        dragOffset.set(-dx, dy, 0).applyQuaternion(camera.quaternion).multiplyScalar(unitsPerPixel),
-      );
+      panCamera(dx, dy);
       return;
     }
     cam.az -= dx * 0.45;
@@ -316,10 +316,10 @@ export function createScene({ THREE, state, getRoles }) {
   });
   const endPtr = (e) => {
     ptrs.delete(e.pointerId);
-    if (ptrs.size < 2) pinch0 = 0;
   };
   cvs.addEventListener('pointerup', endPtr);
   cvs.addEventListener('pointercancel', endPtr);
+  cvs.addEventListener('lostpointercapture', endPtr);
   cvs.addEventListener(
     'wheel',
     (e) => {

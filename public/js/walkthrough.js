@@ -20,11 +20,13 @@ const STEPS = [
   {
     target: '.animation-controls',
     title: 'Treina ao teu ritmo',
-    copy: 'Usa o botão de reprodução ou o Espaço para pausar e continuar. Na barra de velocidade, torna o movimento mais lento para observar os detalhes.',
+    copy: 'Usa o botão de reprodução ou o Espaço para pausar e continuar. Toca no botão com a velocidade atual para escolher um ritmo ou ajustar o movimento ao pormenor.',
   },
   {
     target: '[data-tray="cameraTray"]',
     title: 'Observa de todos os lados',
+    touchCopy:
+      'Arrasta com um dedo para rodar a vista. Com dois dedos, desloca a cena ou faz zoom. Também podes escolher uma vista ou ativar a órbita automática.',
     copy: 'Escolhe de onde queres ver o movimento. Também podes arrastar a cena e usar a roda do rato para aproximar. Orbitar faz a câmara rodar automaticamente.',
   },
   {
@@ -40,7 +42,7 @@ const STEPS = [
   {
     target: '#panelToggle',
     title: 'Aprende para além do movimento',
-    copy: 'Este painel explica a técnica, os pontos-chave e o vocabulário japonês. Também tem vídeos de demonstração. Para rever este guia, toca no botão de ajuda à esquerda.',
+    copy: 'Este painel explica a técnica, os pontos-chave e o vocabulário japonês. Também tem vídeos de demonstração. Para rever este guia, toca no botão com o ponto de interrogação.',
   },
 ];
 
@@ -236,7 +238,9 @@ export function initWalkthrough() {
     movements?.classList.add('tour-menu');
     lockControls(stepTarget, menu, movements);
     title.textContent = STEPS[index].title;
-    copy.textContent = STEPS[index].copy;
+    const step = STEPS[index];
+    copy.textContent =
+      step.touchCopy && window.matchMedia('(pointer: coarse)').matches ? step.touchCopy : step.copy;
     progress.textContent = `${index + 1} de ${STEPS.length}`;
     back.hidden = index === 0;
     next.textContent = index === STEPS.length - 1 ? 'Começar a praticar' : 'Seguinte';

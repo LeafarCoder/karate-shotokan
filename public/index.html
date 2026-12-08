@@ -26,6 +26,7 @@
             <button
               class="tool-button"
               data-tray="techniqueTray"
+              data-command-label="Técnicas"
               data-icon="book-open"
               data-mode-trigger="kihon"
               aria-label="Escolher técnica"
@@ -68,6 +69,7 @@
             <button
               class="tool-button"
               data-tray="kataTray"
+              data-command-label="Kata"
               data-icon="route"
               aria-label="Escolher kata"
               title="Kata"
@@ -144,7 +146,11 @@
                     <input type="range" id="orbitSpeed" min="0.25" max="3" step="0.25" value="1" />
                     <output id="orbitSpeedOut" for="orbitSpeed">1×</output>
                   </div>
-                  <p>Arrasta a cena para ajustar a vista.</p>
+                  <p>
+                    Arrasta a cena para rodar a vista.<span class="touch-gesture">
+                      Usa dois dedos para deslocar ou fazer zoom.</span
+                    >
+                  </p>
                 </div>
               </div>
               <div class="tool-group">
@@ -212,18 +218,39 @@
                 data-icon="chevron-right"
               ></button>
               <div class="counter kata-only"><b id="kNum">0</b><span id="kTotal">/ 21</span></div>
-              <div class="playback-speed">
-                <label for="spd">Velocidade</label>
-                <input
-                  type="range"
-                  id="spd"
-                  min="0.2"
-                  max="1.5"
-                  step="0.05"
-                  value="0.8"
-                  aria-label="Velocidade da animação"
-                />
-                <output id="spdOut" for="spd">0,8×</output>
+              <div class="tool-group playback-speed">
+                <button
+                  class="speed-button"
+                  data-tray="speedTray"
+                  aria-label="Ajustar velocidade"
+                  aria-expanded="false"
+                  aria-controls="speedTray"
+                >
+                  <span id="speedValue">0,8×</span>
+                </button>
+                <div class="tool-tray speed-tray" id="speedTray" hidden>
+                  <h2>Velocidade</h2>
+                  <div class="speed-presets" role="group" aria-label="Velocidades predefinidas">
+                    <button data-speed="0.25" aria-pressed="false">0,25×</button>
+                    <button data-speed="0.5" aria-pressed="false">0,5×</button>
+                    <button data-speed="0.75" aria-pressed="false">0,75×</button>
+                    <button data-speed="1" aria-pressed="false">1×</button>
+                    <button data-speed="1.5" aria-pressed="false">1,5×</button>
+                  </div>
+                  <label for="spd">Ajuste fino</label>
+                  <div class="speed-adjustment">
+                    <input
+                      type="range"
+                      id="spd"
+                      min="0.2"
+                      max="1.5"
+                      step="0.05"
+                      value="0.8"
+                      aria-label="Velocidade da animação"
+                    />
+                    <output id="spdOut" for="spd">0,8×</output>
+                  </div>
+                </div>
               </div>
             </div>
             <div class="dock-pair">
@@ -333,13 +360,15 @@
                 </div>
               </div>
             </div>
-            <button
-              class="tool-button tour-help"
-              id="tourHelp"
-              data-icon="circle-question-mark"
-              aria-label="Abrir visita guiada"
-              title="Visita guiada"
-            ></button>
+            <div class="help-tools">
+              <button
+                class="tool-button tour-help"
+                id="tourHelp"
+                data-icon="circle-question-mark"
+                aria-label="Abrir visita guiada"
+                title="Visita guiada"
+              ></button>
+            </div>
           </div>
         </div>
       </section>

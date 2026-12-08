@@ -98,7 +98,7 @@ input:focus-visible {
   min-width: 0;
   overflow: clip;
 }
-@media (min-width: 921px) {
+@media (min-width: 981px) {
   .panel-clip > .panel {
     width: 410px;
     height: 100%;
@@ -131,7 +131,7 @@ input:focus-visible {
 .panel-toggle[aria-expanded='false'] svg {
   transform: rotate(180deg);
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .app {
     grid-template-columns: 1fr;
     align-content: start;
@@ -176,11 +176,10 @@ input:focus-visible {
   background: var(--stage);
   min-height: 560px;
   overflow: hidden;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .stage {
     min-height: 0;
     height: 58vh;
@@ -188,6 +187,7 @@ input:focus-visible {
   }
 }
 .stage canvas {
+  touch-action: none;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -289,7 +289,7 @@ input:focus-visible {
   max-height: 100vh;
   overflow: auto;
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .panel {
     border-left: 0;
     border-top: 1px solid var(--line);
@@ -509,7 +509,7 @@ input:focus-visible {
 .stagesay.talking {
   border-color: var(--beni);
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .stagesay {
     top: auto;
     bottom: 108px;
@@ -855,12 +855,15 @@ body:not([data-env='vazio']) .tategaki {
 .scene-tools {
   position: absolute;
   z-index: 3;
-  top: 110px;
+  top: 70px;
   left: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   touch-action: manipulation;
+}
+.scene-tools:has(#techniqueTray:not([hidden])) {
+  z-index: 4;
 }
 .tool-button {
   display: grid;
@@ -890,6 +893,18 @@ body:not([data-env='vazio']) .tategaki {
 .tool-button[aria-expanded='true'] {
   background: var(--ink);
   color: var(--surface);
+}
+.scene-tools > .tool-group > .tool-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 120px;
+  font-size: 14px;
+}
+.scene-tools .tool-tray {
+  left: 132px;
+  max-width: calc(100vw - 164px);
 }
 .tool-play {
   background: var(--beni);
@@ -1100,11 +1115,20 @@ body:not([data-env='vazio']) .tategaki {
     transform: translateX(0);
   }
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .scene-tools {
     left: 12px;
-    top: 90px;
+    top: 62px;
     gap: 6px;
+    flex-direction: row;
+  }
+  .scene-tools > .tool-group > .tool-button {
+    width: 112px;
+  }
+  .scene-tools .tool-tray {
+    top: 54px;
+    left: 0;
+    max-width: calc(100vw - 24px);
   }
   .tool-button {
     width: 42px;
@@ -1273,7 +1297,7 @@ select:focus-visible {
   font-size: 14px;
   margin-top: 24px;
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .technique-tray {
     padding-top: 14px;
   }
@@ -1288,7 +1312,7 @@ select:focus-visible {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .technique-tray .sec {
     padding-top: 10px;
     padding-bottom: 10px;
@@ -1300,7 +1324,7 @@ select:focus-visible {
     min-height: 36px;
   }
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .technique-tray {
     padding-top: 0;
   }
@@ -1380,7 +1404,7 @@ select:focus-visible {
 .tool-play {
   position: relative;
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .technique-tray .list {
     max-height: 170px;
   }
@@ -1512,34 +1536,75 @@ select:focus-visible {
   text-align: right;
 }
 .playback-speed {
-  display: grid;
-  grid-template-columns: minmax(64px, 110px) 4ch;
-  align-items: center;
-  gap: 2px 8px;
   font-size: 13px;
 }
-.playback-speed label {
-  grid-column: 1 / -1;
+.speed-button {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--chip);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.speed-button:hover,
+.speed-button[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.speed-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.speed-presets button {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--chip);
+  font-size: 12px;
+}
+.speed-presets button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.speed-tray > label {
   color: var(--muted);
   font-size: 12px;
 }
-.playback-speed input {
+.speed-adjustment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.speed-adjustment input {
   width: 100%;
   min-width: 0;
-  margin: 0;
-  min-height: 24px;
+  min-height: 32px;
   accent-color: var(--beni);
 }
-.playback-speed output {
+.speed-adjustment output {
+  min-width: 5ch;
+  text-align: right;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+}
+.help-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .kata-movements {
   position: absolute;
   z-index: 3;
   top: 110px;
   bottom: 112px;
-  left: 78px;
+  left: 152px;
   width: 290px;
   max-width: calc(100% - 98px);
   max-height: 560px;
@@ -1623,7 +1688,7 @@ select:focus-visible {
     margin-inline: auto;
   }
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .stage {
     height: max(58svh, 520px);
   }
@@ -1655,10 +1720,6 @@ select:focus-visible {
     margin-right: 4px;
     font-size: 12px;
   }
-  .playback-speed {
-    grid-template-columns: minmax(48px, 80px) 4ch;
-    gap: 2px 4px;
-  }
   .kata-movements {
     top: 90px;
     bottom: 126px;
@@ -1681,7 +1742,8 @@ select:focus-visible {
   }
 }
 @container (max-width: 590px) {
-  .dock-pair {
+  .dock-pair,
+  .help-tools {
     flex-direction: column;
   }
 }
@@ -1697,20 +1759,18 @@ select:focus-visible {
   }
   body[data-mode='kata'] .animation-controls {
     display: grid;
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(3, auto);
     justify-content: center;
   }
   body[data-mode='kata'] .animation-controls .counter {
     display: flex;
+    grid-column: 1 / 3;
+    grid-row: 2;
+    justify-self: center;
   }
   body[data-mode='kata'] .playback-speed {
-    grid-column: 1 / -1;
+    grid-column: 3;
     grid-row: 2;
-    grid-template-columns: auto minmax(40px, 1fr) auto;
-    align-items: center;
-  }
-  body[data-mode='kata'] .playback-speed label {
-    grid-column: auto;
   }
   body[data-mode='kata'] .stagesay {
     bottom: 118px;
@@ -1728,16 +1788,9 @@ select:focus-visible {
     grid-template-columns: repeat(3, auto);
   }
   body[data-mode='kata'] .animation-controls .counter {
-    grid-column: 1;
+    grid-column: 1 / 3;
     grid-row: 2;
     margin: 0;
-  }
-  body[data-mode='kata'] .playback-speed {
-    grid-column: 2 / -1;
-    grid-template-columns: minmax(30px, 1fr) auto;
-  }
-  body[data-mode='kata'] .playback-speed label {
-    display: none;
   }
 }
 
@@ -1754,7 +1807,7 @@ select:focus-visible {
 .technique-tray .tabs {
   margin-bottom: 12px;
 }
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .technique-selector-header {
     padding: 12px 14px 0;
   }
@@ -1981,4 +2034,214 @@ body.tour-active {
   color: var(--ink);
   background: var(--chip);
   transform: none;
+}
+
+.touch-gesture {
+  display: none;
+}
+@media (any-pointer: coarse) {
+  .touch-gesture {
+    display: inline;
+  }
+}
+/* Place the controls against the stage edges so the middle stays available for gestures. */
+@media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    --edge-left: max(12px, env(safe-area-inset-left));
+    --edge-right: max(12px, env(safe-area-inset-right));
+    --edge-top: max(10px, env(safe-area-inset-top));
+    --edge-bottom: max(10px, env(safe-area-inset-bottom));
+    --transport-height: 106px;
+    --viewer-height: min(76svh, 680px);
+    height: var(--viewer-height);
+    display: grid;
+    grid-template-columns: var(--edge-left) auto minmax(0, 1fr) auto var(--edge-right);
+    grid-template-rows: var(--edge-top) minmax(0, 1fr) auto 6px auto var(--edge-bottom);
+  }
+  .app:has(.panel-toggle[aria-expanded='false']) .stage {
+    --viewer-height: calc(100svh - 44px);
+    height: var(--viewer-height);
+  }
+  .panel-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    width: auto;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .panel-toggle::before {
+    content: attr(aria-label);
+  }
+  .panel .say {
+    width: 44px;
+    height: 44px;
+  }
+  .tool-tray input[type='range'] {
+    min-height: 36px;
+  }
+  .brand,
+  .scene-tools {
+    left: var(--edge-left);
+  }
+  .brand {
+    top: var(--edge-top);
+  }
+  .scene-tools {
+    top: calc(var(--edge-top) + 52px);
+  }
+  .stage-footer,
+  .playback-dock {
+    display: contents;
+  }
+  .help-tools,
+  .dock-pair,
+  .animation-controls,
+  .stage-readout,
+  .stage .stagesay {
+    z-index: 4;
+  }
+  .help-tools {
+    grid-area: 2 / 3 / 3 / 5;
+    place-self: start end;
+    flex-direction: row;
+  }
+  .dock-pair,
+  .animation-controls {
+    grid-row: 5;
+    align-self: end;
+    pointer-events: auto;
+  }
+  .dock-pair:first-child {
+    grid-column: 2;
+  }
+  .animation-controls {
+    grid-column: 3;
+    justify-self: center;
+  }
+  .animation-controls + .dock-pair {
+    grid-column: 4;
+  }
+  .stage-readout,
+  .stage .stagesay {
+    grid-area: 3 / 2 / 4 / 5;
+    max-width: 49%;
+    align-self: center;
+  }
+  .stage-readout {
+    justify-self: start;
+  }
+  .stage-readout .phase {
+    max-width: 100%;
+  }
+  .stage .stagesay {
+    position: static;
+    justify-self: end;
+    min-height: 44px;
+  }
+  .tool-button,
+  .help-tools .tool-button,
+  .animation-controls .icon-action {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tool-tray,
+  .kata-movements {
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+  :is(.dock-pair, .animation-controls, .help-tools):has(.tool-tray:not([hidden])) {
+    z-index: 6;
+  }
+  .stage .playback-dock :is(.tool-tray, #environmentTray, #soundTray) {
+    z-index: 6;
+    position: absolute;
+    inset: auto var(--edge-right) calc(var(--edge-bottom) + var(--transport-height) + 6px)
+      var(--edge-left);
+    width: min(380px, calc(100% - var(--edge-left) - var(--edge-right)));
+    margin-inline: auto;
+    max-width: none;
+    max-height: calc(
+      var(--viewer-height) - var(--transport-height) - var(--edge-bottom) - var(--edge-top) - 12px
+    );
+    translate: none;
+  }
+  .scene-tools .tool-tray {
+    max-width: calc(100vw - var(--edge-left) - var(--edge-right));
+    max-height: calc(var(--viewer-height) - var(--edge-top) - 114px);
+  }
+  .walkthrough:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .walkthrough-content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .walkthrough-top,
+  .walkthrough-actions {
+    flex: none;
+  }
+  .walkthrough-actions {
+    margin-top: 10px;
+  }
+  .walkthrough-actions button {
+    min-height: 44px;
+  }
+  .kata-movements {
+    top: calc(var(--edge-top) + 104px);
+    bottom: calc(var(--edge-bottom) + var(--transport-height) + 8px);
+    left: var(--edge-left);
+    width: clamp(194px, 46vw, 240px);
+  }
+  .kata-movements .movement-header {
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .kata-movements .movement-header p {
+    display: none;
+  }
+  .kata-movements .kata-back {
+    min-height: 44px;
+    margin-bottom: 4px;
+  }
+  .stage:has(.tool-tray:not([hidden])) .stage-readout,
+  .stage:has(.tool-tray:not([hidden])) .stagesay {
+    visibility: hidden;
+  }
+  .speed-presets button,
+  .technique-tray .tab,
+  .technique-tray .seg button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    --viewer-height: calc(100svh - 44px);
+    --transport-height: 60px;
+  }
+  .dock-pair {
+    flex-direction: row;
+  }
+  .scene-tools {
+    top: var(--edge-top);
+    left: calc(var(--edge-left) + 206px);
+  }
+  .scene-tools .tool-tray {
+    left: -206px;
+    max-height: calc(var(--viewer-height) - var(--edge-top) - 64px);
+  }
+  .kata-movements {
+    top: calc(var(--edge-top) + 52px);
+    width: 230px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .scene-tools .tool-tray.tour-menu {
+    max-height: min(calc(var(--viewer-height) - var(--edge-top) - 114px), 34svh);
+  }
 }
