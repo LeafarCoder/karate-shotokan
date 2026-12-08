@@ -65,7 +65,8 @@ for (const { name, frames, flipped } of sequences) {
   }
   const lowGuard = name.startsWith('mae:') || name.startsWith('gedan_barai:');
   let previous, previousClassic;
-  const tracked = name.startsWith('age_uke:') || name.startsWith('choku:');
+  const tracked =
+    name.startsWith('age_uke:') || name.startsWith('choku:') || name.startsWith('shuto_uchi:');
   const playback = flipped && tracked ? frames.map((f) => ({ ...f, p: mirror(f.p) })) : frames;
   // Include the first rendered sample of the next cycle for tracked loops.
   const duration = seqDuration(frames);
@@ -92,11 +93,12 @@ for (const { name, frames, flipped } of sequences) {
     if (tracked && previous) {
       // A wrist can stay in place while the whole palm flips. Compare rendered
       // directions as well as positions, including entry into and out of holds.
-      const limit = name.startsWith('choku:')
-        ? 5
-        : sample.idx === frames.length - 1 || time >= duration
-          ? 2
-          : 8;
+      const limit =
+        name.startsWith('choku:') || name.startsWith('shuto_uchi:')
+          ? 5
+          : sample.idx === frames.length - 1 || time >= duration
+            ? 2
+            : 8;
       for (const [current, last] of [
         [classic, previousClassic],
         [pose, previous],

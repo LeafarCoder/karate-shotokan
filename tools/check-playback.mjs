@@ -196,6 +196,9 @@ const host = {
     pause() {
       this.paused = true;
     }
+    load() {
+      this.loads = (this.loads || 0) + 1;
+    }
     play() {
       this.paused = false;
       if (rejectPlayback)
@@ -263,6 +266,31 @@ rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));
 assert.match(messages.at(-1), /Brave.*Som/);
+rejectPlayback = false;
+const firstPrepared = media.length;
+const wasPaused = media[0].paused;
+audio.preload(['いち', 'に', 'いち']);
+assert.equal(media.length, firstPrepared + 2, 'prepare each count once');
+assert.equal(media[0].paused, wasPaused, 'preloading does not interrupt playback');
+assert.equal(media[firstPrepared].loads, 1);
+audio.speak('いち');
+assert.equal(media[firstPrepared].paused, false, 'play the already buffered count');
+assert.equal(media[firstPrepared].currentTime, 0);
+audio.playKiai();
+assert.equal(media[firstPrepared].paused, true, 'a kiai stops the active count');
+assert.match(media[0].src, /kiai-short\.mp3$/);
+audio.setVoice('male');
+audio.preload(['いち']);
+assert.equal(media.length, firstPrepared + 3, 'prepare the selected voice separately');
+audio.speak('いち');
+assert.match(media.at(-1).src, /audio\/ja\/male\//);
+assert.equal(media.at(-1).paused, false);
+audio.setVoice('female');
+audio.preload(['いち']);
+assert.equal(media.length, firstPrepared + 3, 'reuse the previously prepared voice');
+media[firstPrepared].currentTime = 0.3;
+audio.speak('いち');
+assert.equal(media[firstPrepared].currentTime, 0, 'restart a repeated count from the beginning');
 console.log(
   'Playback checks passed: animated navigation, continuous playback, MP3 pronunciation, Brave permission errors, and kiai impact timing.',
 );

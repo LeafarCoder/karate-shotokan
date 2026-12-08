@@ -24,6 +24,20 @@ const environments = {
     detail: 'gull',
     interval: [14, 30],
   },
+  vulcao: {
+    layers: [
+      [90, 0.52, 5.2],
+      [460, 0.16, 8.7],
+    ],
+    detail: 'lava',
+    interval: [3, 7],
+  },
+  neve: {
+    layers: [
+      [1100, 0.12, 14],
+      [240, 0.09, 19],
+    ],
+  },
 };
 const between = (min, max) => min + Math.random() * (max - min);
 
@@ -175,6 +189,9 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
             pan,
           );
         }
+      } else if (detail === 'lava') {
+        note(start, 0.55, [80 * pitch, 145 * pitch, 55 * pitch], 0.12, 'sine', pan);
+        note(start + 0.08, 0.18, [340 * pitch, 90 * pitch], 0.035, 'triangle', pan);
       } else {
         note(start, 0.14, [215 * pitch, 142 * pitch], 0.07, 'triangle', pan);
         note(start + 0.025, 0.11, [450 * pitch, 310 * pitch], 0.023, 'sine', pan);

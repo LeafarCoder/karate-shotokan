@@ -39,7 +39,8 @@ for index, phrase in enumerate(phrases):
     if destination.exists() and not args.refresh_counts:
         continue
     chunks = [result.audio.numpy() for result in pipeline(
-        phrase['text'].replace(' ', '、'), voice=args.voice, speed=1.18 if count else 0.9)]
+        phrase['text'].replace(' ', '、') + ('。' if count else ''),
+        voice=args.voice, speed=0.95 if count else 0.9)]
     if not chunks:
         raise RuntimeError(f"No Japanese audio generated for {phrase['text']}")
     samples = np.concatenate(chunks)
@@ -49,8 +50,11 @@ for index, phrase in enumerate(phrases):
         sf.write(wav.name, samples, 24000)
         filters = 'loudnorm=I=-16:TP=-1.5:LRA=7'
         if count:
-            trim = 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.015'
-            filters += f',{trim},areverse,{trim},areverse,atempo=1.12'
+            # Keep quiet consonants and the complete final syllable. Aggressive
+            # silence trimming and extra tempo compression made counts sound cut.
+            lead = 'silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.03'
+            tail = 'silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.12'
+            filters += f',{lead},areverse,{tail},areverse,apad=pad_dur=0.04'
         # Refreshes can run while the development server is serving the old clip.
         with tempfile.TemporaryDirectory(dir=OUT) as staging:
             encoded = Path(staging) / destination.name

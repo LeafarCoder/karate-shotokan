@@ -79,10 +79,10 @@ export function initPanelTooltips(panel, pronounce) {
     close();
     anchor = button;
     if (button.dataset.term) {
-      const [kanji, kana, meaning] = GLOSS[button.dataset.term];
+      const [kanji, , meaning] = GLOSS[button.dataset.term];
       const japanese = document.createElement('b');
       japanese.lang = 'ja';
-      japanese.textContent = kanji + '（' + kana + '）';
+      japanese.textContent = kanji;
       tip.replaceChildren(japanese, ' ' + meaning);
     } else {
       tip.textContent = 'Lê-se: ' + button.dataset.reading;

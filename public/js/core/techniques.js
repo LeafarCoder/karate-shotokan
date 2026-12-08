@@ -110,7 +110,7 @@ function getSeq(id, cat, lv) {
   if (id === 'gyaku') {
     for (const { p } of frames) setHandRollKeys(p);
   }
-  if (id === 'choku' || id === 'age_uke') {
+  if (id === 'choku' || id === 'age_uke' || id === 'shuto_uchi') {
     for (const frame of frames) frame.jointArms = true;
   }
   if (['choku', 'gyaku', 'oi', 'age', 'ura'].includes(id)) {

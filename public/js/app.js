@@ -141,7 +141,7 @@ function loop(now) {
     if (crossedKiai(KATA.frames, previousClock, clock)) showKiai();
     for (const cue of openingCuesBetween(KATA.opening, previousClock, clock)) {
       $('stageName').textContent = cue.label;
-      speak(cue.text, 0.85, [$('stageSay'), $('kataSay')], true);
+      speak(cue.text, 0.85, [$('stageSay'), $('kataReading')], true);
     }
   }
   if (r.idx !== lastIdx) {
@@ -171,14 +171,19 @@ function renderTabs() {
   CATS.forEach(([id, jp, pt]) => {
     const b = document.createElement('button');
     b.className = 'tab';
+    b.dataset.category = id;
+    if (id === 'dachi') {
+      b.setAttribute('aria-keyshortcuts', 'p');
+      if ($('keyboardShortcuts').checked) b.dataset.shortcut = 'P';
+    }
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(state.cat === id));
     b.innerHTML = `<b>${jp}</b><small>${pt}</small>`;
     b.setAttribute('aria-controls', 'list');
     b.onclick = () => {
       state.cat = id;
-      const first = TECHS.find((t) => t.cat === id);
-      select(first.id);
+      renderTabs();
+      renderList();
     };
     $('tabs').appendChild(b);
   });
@@ -188,8 +193,9 @@ function renderList() {
   list.replaceChildren();
   TECHS.filter((t) => t.cat === state.cat).forEach((t) => {
     const button = document.createElement('button');
-    button.className = 'tech' + (t.id === state.id ? ' on' : '');
-    button.setAttribute('aria-pressed', String(t.id === state.id));
+    const selected = state.mode === 'kihon' && t.id === state.id;
+    button.className = 'tech' + (selected ? ' on' : '');
+    button.setAttribute('aria-pressed', String(selected));
     button.innerHTML = `<span>${t.rom}</span><em lang="ja">${t.kj}</em>`;
     button.onclick = () => select(t.id);
     list.append(button);
@@ -203,7 +209,7 @@ function renderOpts() {
     const l = LV[k];
     b.innerHTML = `${l.rom}<small>${k === 'jodan' ? 'cara' : k === 'chudan' ? 'tronco' : 'baixo'}</small>`;
     const ok = t.levels.includes(k);
-    b.disabled = !ok;
+    b.disabled = !ok || state.mode === 'kata';
     b.setAttribute('aria-pressed', String(ok && state.lv === k));
     b.onclick = () => {
       state.lv = k;
@@ -213,7 +219,7 @@ function renderOpts() {
     $('lvSeg').appendChild(b);
   });
   document.querySelectorAll('#sideSeg button').forEach((b) => {
-    b.disabled = !t.base;
+    b.disabled = !t.base || state.mode === 'kata';
     b.setAttribute('aria-pressed', String(!!t.base && state.side === b.dataset.side));
   });
 }
@@ -224,7 +230,6 @@ function renderInfo() {
   $('tategaki').textContent = n.kj;
   $('nm').textContent = n.nm;
   $('kj').textContent = n.kj;
-  $('kn').textContent = n.kana;
   $('techReading').dataset.reading = phon(n.kana);
   $('stageName').textContent = n.nm;
   setGlossaryText($('ds'), t.ds);
@@ -232,7 +237,7 @@ function renderInfo() {
   if (t.levels.length) {
     const l = LV[state.lv];
     const level = document.createElement('b');
-    setGlossaryText(level, l.rom + ' (' + l.kj + ')');
+    setGlossaryText(level, l.rom);
     $('alvo').replaceChildren('Alvo: ', level, ', ' + l.pt + '.');
     $('alvo').classList.remove('hidden');
   } else $('alvo').classList.add('hidden');
@@ -252,8 +257,13 @@ function select(id) {
   if (t.levels.length && t.def && state.lv !== t.def && !t.levels.includes(state.lv))
     state.lv = t.def;
   if (t.base && !state.sideTouched) state.side = t.base;
-  build();
-  renderAll();
+  if (state.mode !== 'kihon') setMode('kihon');
+  else {
+    build();
+    renderAll();
+  }
+  state.playing = true;
+  paintPlayButton(true);
   sayCurrent(true);
 }
 /* ---- pronunciation ---- */
@@ -321,6 +331,7 @@ try {
 } catch {}
 function applyPronunciationVoice() {
   pronunciation.setVoice(pronunciationVoice);
+  pronunciation.preload(Array.from({ length: 27 }, (_, index) => kataCountKana(index + 1)));
   document.querySelectorAll('#pronunciationVoice button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.voice === pronunciationVoice));
   });
@@ -371,9 +382,9 @@ function speak(text, rate = 0.85, elements = [], automatic = false, remainingTim
   pronunciation.speak(text, rate, remainingTime);
 }
 const sayCurrent = (automatic = false) =>
-  speak(techName(tech()).kana, 0.85, [$('sayBtn'), $('stageSay')], automatic);
+  speak(techName(tech()).kana, 0.85, [$('techReading'), $('stageSay')], automatic);
 
-$('sayBtn').onclick = () => sayCurrent();
+$('techReading').onclick = () => sayCurrent();
 $('stageSay').onclick = () => (state.mode === 'kata' ? kSpeak(kStep) : sayCurrent());
 document.querySelectorAll('#sideSeg button').forEach(
   (b) =>
@@ -445,7 +456,7 @@ function countRom(n) {
   return 'ni-jū-' + COUNT_ROM[n - 20];
 }
 function kSpeak(k) {
-  speak(kataStepName(k).kana, 0.85, [$('scSay'), $('stageSay')]);
+  speak(kataStepName(k).kana, 0.85, [$('stepReading'), $('stageSay')]);
 }
 function cueKataStep(k, timed = false) {
   const numbered = k > 0 && k < lastKataStep();
@@ -454,7 +465,7 @@ function cueKataStep(k, timed = false) {
   const nextCue =
     KATA_INFO[k].kiai && kiaiSwitch.checked ? step.tA : (KATA.steps[k + 1]?.tB ?? step.tA);
   const remainingTime = timed ? () => (nextCue - clock) / state.speed : undefined;
-  speak(text, 0.85, [$('scSay'), $('stageSay')], true, remainingTime);
+  speak(text, 0.85, [$('stepReading'), $('stageSay')], true, remainingTime);
 }
 function onStep() {
   closePanelTooltip();
@@ -467,7 +478,6 @@ function onStep() {
       : i.num) + (i.kiai ? '<span class="kiaib">Kiai</span>' : '');
   $('scName').textContent = name.nm;
   $('scKj').textContent = name.kj;
-  $('scKana').textContent = name.kana;
   $('stepReading').dataset.reading = phon(name.kana);
   setGlossaryText($('scSt'), i.st);
   setGlossaryText($('scDir'), i.dir);
@@ -532,7 +542,7 @@ function kPlay() {
     clock = kataPlayback.playback.time;
     if (clock < KATA.opening.end) {
       const cue = KATA.opening.cues.findLast((cue) => cue.time <= clock);
-      if (cue) speak(cue.text, 0.85, [$('stageSay'), $('kataSay')], true);
+      if (cue) speak(cue.text, 0.85, [$('stageSay'), $('kataReading')], true);
     }
   }
   state.playing = kataPlayback.playback.playing;
@@ -579,6 +589,8 @@ function setMode(m) {
     lastIdx = -1;
     setKataMode(true);
     $('tategaki').textContent = selectedKata.kanji;
+    renderList();
+    renderOpts();
     updKPlay();
   } else {
     setKataMode(false);
@@ -592,11 +604,6 @@ function setMode(m) {
     localStorage.setItem('kihon3d.mode', m);
   } catch (e) {}
 }
-document.querySelectorAll('[data-mode-trigger]').forEach((b) =>
-  b.addEventListener('click', () => {
-    if (state.mode !== b.dataset.modeTrigger) setMode(b.dataset.modeTrigger);
-  }),
-);
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => selectEnvironment(b.dataset.env)));
@@ -631,8 +638,8 @@ for (const [option, id] of [
 updateNamePreview();
 $('kPrev').onclick = kPrev;
 $('kNext').onclick = kNext;
-$('kataSay').onclick = () => speak(selectedKata.kana, 0.85, [$('kataSay')]);
-$('scSay').onclick = () => kSpeak(kStep);
+$('kataReading').onclick = () => speak(selectedKata.kana, 0.85, [$('kataReading')]);
+$('stepReading').onclick = () => kSpeak(kStep);
 document.addEventListener('keydown', (event) => {
   if (
     document.body.classList.contains('tour-active') &&
@@ -687,7 +694,6 @@ function selectKata(id, open = false) {
   }
   $('kataTitle').textContent = next.name;
   $('kataKanji').textContent = next.kanji;
-  $('kataKana').textContent = next.kana;
   $('kataReading').dataset.reading = phon(next.kana);
   $('kataMeta').textContent =
     `${next.summary} ${next.info.length - 2} movimentos · ${next.kiai.length} kiai.`;

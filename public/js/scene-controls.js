@@ -1,15 +1,17 @@
 import { icon } from './icons.js';
+import { initControlShortcuts } from './control-shortcuts.js';
 
 export function paintPlayButton(playing) {
   const button = document.getElementById('playBtn');
   const label = playing ? 'Pausar' : 'Reproduzir';
   button.innerHTML = icon(playing ? 'pause' : 'play');
   button.setAttribute('aria-label', label);
-  button.title = `${label} (Espaço)`;
+  button.removeAttribute('title');
 }
 
 export function initSceneControls() {
   initPlaybackHint();
+  initControlShortcuts();
   document.querySelectorAll('[data-lucide]').forEach((element) => {
     element.outerHTML = icon(element.dataset.lucide);
   });
@@ -21,7 +23,14 @@ export function initSceneControls() {
       b.append(label);
     }
   });
-  const environmentIcons = { vazio: 'square', dojo: 'house', natureza: 'trees', praia: 'umbrella' };
+  const environmentIcons = {
+    vazio: 'square',
+    dojo: 'house',
+    natureza: 'trees',
+    praia: 'umbrella',
+    vulcao: 'flame',
+    neve: 'mountain-snow',
+  };
   document.querySelectorAll('#envSeg button').forEach((b) => {
     b.innerHTML = `${icon(environmentIcons[b.dataset.env])}<span>${b.textContent}</span>`;
   });

@@ -15,12 +15,12 @@ const STEPS = [
   {
     target: '[data-tray="kataTray"]',
     title: 'Pratica um kata',
-    copy: 'Escolhe um kata e toca num movimento para começar nesse ponto. Para mudar de forma, usa Escolher outro kata, no topo da lista.',
+    copy: 'Escolhe um kata e toca num movimento para começar nesse ponto.',
   },
   {
     target: '.animation-controls',
     title: 'Treina ao teu ritmo',
-    copy: 'Usa o botão de reprodução ou o Espaço para pausar e continuar. Toca no botão com a velocidade atual para escolher um ritmo ou ajustar o movimento ao pormenor.',
+    copy: 'Usa o botão de reprodução ou o botão Espaço para pausar e continuar. Toca no botão com a velocidade atual para escolher um ritmo ou ajustar o movimento ao pormenor.',
   },
   {
     target: '[data-tray="cameraTray"]',
@@ -32,12 +32,12 @@ const STEPS = [
   {
     target: '[data-tray="environmentTray"]',
     title: 'Escolhe onde praticar',
-    copy: 'Escolhe onde queres treinar: dojo, natureza, praia ou um cenário vazio.',
+    copy: 'Escolhe onde queres treinar: dojo, natureza, praia, vulcão, santuário nevado ou um cenário vazio.',
   },
   {
     target: '[data-tray="settingsTray"]',
     title: 'Ajusta as definições',
-    copy: 'Escolhe se queres ler e ouvir o lado e a altura das técnicas. Aqui também podes escolher a figura simples ou o modelo humano, que ainda está em desenvolvimento.',
+    copy: 'Escolhe se queres ler e ouvir o lado e a altura das técnicas.',
   },
   {
     target: '#panelToggle',

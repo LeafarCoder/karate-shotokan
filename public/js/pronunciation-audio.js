@@ -4,7 +4,9 @@ export const pronunciationKey = (text) => text.replace(/[\s、,。！!]/gu, '');
 
 // Ordinary same-origin MP3 playback works without Brave's system TTS voices.
 export function createPronunciationAudio({ host = window, onStatus, onSpeaking }) {
-  const audio = host.Audio ? new host.Audio() : null;
+  const defaultAudio = host.Audio ? new host.Audio() : null;
+  let audio = defaultAudio;
+  const prepared = new Map();
   if (audio) {
     audio.preload = 'auto';
     if (host.document) {
@@ -15,6 +17,25 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
   }
   let active = null;
   let voice = 'female';
+  const clipUrl = (file, channel = 'voice') =>
+    new URL(
+      '../audio/ja/' + (channel === 'voice' && voice === 'male' ? 'male/' : '') + file,
+      import.meta.url,
+    ).href;
+  function preload(texts) {
+    if (!host.Audio) return;
+    for (const text of texts) {
+      const file = pronunciationClips[pronunciationKey(text)];
+      if (!file) continue;
+      const url = clipUrl(file);
+      if (prepared.has(url)) continue;
+      const clip = new host.Audio();
+      clip.preload = 'auto';
+      clip.src = url;
+      clip.load?.();
+      prepared.set(url, clip);
+    }
+  }
   const levels = { voice: 1, kiai: 1 };
   function setVolume(channel, value) {
     levels[channel] = value;
@@ -49,6 +70,20 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
       );
       return;
     }
+    const url = clipUrl(file, channel);
+    const nextAudio = prepared.get(url) || defaultAudio;
+    if (nextAudio !== audio) {
+      audio.remove?.();
+      audio = nextAudio;
+      if (host.document) {
+        audio.id = 'pronunciationAudio';
+        audio.hidden = true;
+        host.document.body.append(audio);
+      }
+    }
+    try {
+      audio.currentTime = 0;
+    } catch {}
     const request = { channel, remainingTime };
     active = request;
     const fail = (error) => {
@@ -76,8 +111,7 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
       onSpeaking(false);
     };
     audio.onerror = fail;
-    const folder = channel === 'voice' && voice === 'male' ? 'male/' : '';
-    audio.src = new URL('../audio/ja/' + folder + file, import.meta.url).href;
+    if (audio.src !== url) audio.src = url;
     audio.playbackRate = Math.max(0.5, Math.min(1.5, rate / 0.85));
     audio.preservesPitch = true;
     audio.volume = levels[channel];
@@ -90,6 +124,7 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
     }
   }
   return {
+    preload,
     speak: (text, rate = 0.85, remainingTime) =>
       playClip(pronunciationClips[pronunciationKey(text)], rate, 'voice', remainingTime),
     fitCue,

@@ -404,7 +404,7 @@ for (const level of mae.levels) {
 }
 assert.equal(
   fingerprint.digest('hex'),
-  '1f74812cf25029484632f990ce4460b0d29e4511b456fc48ddd77827a5307263',
+  '9404af31f260d4d369a56b4e97d1c69a886872cc104021a5f4d6d5c9e7cd8326',
 );
 // A failed asset load must leave the original renderer usable and allow retry.
 let tries = 0;

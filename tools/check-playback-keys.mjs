@@ -1,5 +1,41 @@
 import assert from 'node:assert/strict';
 import { handlePlaybackKey } from '../public/js/playback-keys.js';
+import { CONTROL_SHORTCUTS, handleControlShortcut } from '../public/js/control-shortcuts.js';
+
+const keys = CONTROL_SHORTCUTS.filter((binding) => !binding.native).map((binding) => binding.key);
+assert.equal(new Set(keys).size, keys.length, 'shortcut keys must be distinct');
+function controlKey(key, overrides = {}, options = {}) {
+  const calls = [];
+  handleControlShortcut(
+    { key, target: { tagName: 'BODY' }, preventDefault: () => calls.push('prevent'), ...overrides },
+    {
+      blocked: false,
+      activate: (binding) => calls.push(binding.selector),
+      ...options,
+    },
+  );
+  return calls;
+}
+for (const binding of CONTROL_SHORTCUTS.filter((binding) => !binding.native)) {
+  assert.deepEqual(controlKey(binding.key), ['prevent', binding.selector]);
+  assert.deepEqual(controlKey(binding.key, {}, { blocked: true }), []);
+  for (const tagName of ['INPUT', 'SELECT', 'TEXTAREA'])
+    assert.deepEqual(controlKey(binding.key, { target: { tagName } }), []);
+  for (const flag of [
+    'ctrlKey',
+    'metaKey',
+    'altKey',
+    'shiftKey',
+    'repeat',
+    'isComposing',
+    'defaultPrevented',
+  ])
+    assert.deepEqual(controlKey(binding.key, { [flag]: true }), []);
+}
+assert.deepEqual(controlKey(' ', { code: 'Space' }), [], 'Space belongs to playback handler');
+assert.deepEqual(controlKey('ArrowRight'), [], 'arrows keep kata navigation');
+assert.deepEqual(controlKey('a', { target: { isContentEditable: true } }), []);
+assert.deepEqual(controlKey('a', { target: { closest: () => ({}) } }), []);
 
 function dispatch(overrides = {}, mode = 'kihon') {
   const calls = [];

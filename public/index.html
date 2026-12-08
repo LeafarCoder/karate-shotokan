@@ -30,7 +30,6 @@
               data-icon="book-open"
               data-mode-trigger="kihon"
               aria-label="Escolher técnica"
-              title="Técnicas"
               aria-expanded="false"
               aria-controls="techniqueTray"
             ></button>
@@ -46,11 +45,11 @@
                   <svg data-lucide="dice-5" aria-hidden="true"></svg><span>Ao acaso</span>
                 </button>
               </header>
-              <div class="sec kihon-only">
+              <div class="sec">
                 <div class="tabs" role="tablist" id="tabs"></div>
                 <div class="list" id="list" role="group" aria-label="Técnicas"></div>
               </div>
-              <div class="sec opts kihon-only">
+              <div class="sec opts">
                 <div class="row">
                   <label>Altura</label>
                   <div class="seg" id="lvSeg"></div>
@@ -72,7 +71,6 @@
               data-command-label="Kata"
               data-icon="route"
               aria-label="Escolher kata"
-              title="Kata"
               aria-expanded="false"
               aria-controls="kataTray"
             ></button>
@@ -165,6 +163,10 @@
                 ></button>
                 <div class="tool-tray settings-tray" id="settingsTray" hidden>
                   <h2>Definições</h2>
+                  <label class="sound-option keyboard-option" for="keyboardShortcuts">
+                    <span>Mostrar atalhos de teclado</span>
+                    <input type="checkbox" id="keyboardShortcuts" role="switch" checked />
+                  </label>
                   <fieldset class="name-settings">
                     <legend>Nomes das técnicas</legend>
                     <p>Escolhe o que aparece no nome e é pronunciado.</p>
@@ -354,7 +356,9 @@
                     <div class="seg envseg" id="envSeg">
                       <button data-env="vazio">Vazio</button><button data-env="dojo">Dojo</button
                       ><button data-env="natureza">Natureza</button
-                      ><button data-env="praia">Praia</button>
+                      ><button data-env="praia">Praia</button
+                      ><button data-env="vulcao">Vulcão</button
+                      ><button data-env="neve">Santuário nevado</button>
                     </div>
                   </div>
                 </div>
@@ -368,6 +372,24 @@
                 aria-label="Abrir visita guiada"
                 title="Visita guiada"
               ></button>
+              <div class="tool-group">
+                <button
+                  class="tool-button tour-help"
+                  data-tray="shortcutsTray"
+                  data-icon="keyboard"
+                  aria-label="Ver atalhos de teclado"
+                  title="Atalhos de teclado"
+                  aria-expanded="false"
+                  aria-controls="shortcutsTray"
+                ></button>
+                <div class="tool-tray shortcuts-tray" id="shortcutsTray" hidden>
+                  <h2>Atalhos de teclado</h2>
+                  <p id="shortcutsStatus">
+                    Passa o rato pelos controlos para descobrir cada atalho.
+                  </p>
+                  <div id="shortcutsList"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -391,26 +413,17 @@
                 <div class="pronunciation-heading">
                   <h2 id="nm"></h2>
                   <button
-                    class="say"
-                    id="sayBtn"
-                    aria-label="Ouvir a pronúncia em japonês"
-                    title="Ouvir em japonês"
-                  >
-                    <svg data-lucide="volume-2" aria-hidden="true"></svg>
-                  </button>
-                  <button
                     type="button"
                     class="say reading-info"
                     id="techReading"
                     data-reading=""
-                    aria-label="Como se lê"
+                    aria-label="Ouvir a pronúncia da técnica"
                     aria-expanded="false"
                   >
                     <svg data-lucide="speech" aria-hidden="true"></svg>
                   </button>
                 </div>
                 <div class="kanji" id="kj"></div>
-                <div class="kana" id="kn"></div>
               </div>
             </div>
             <div class="vhint hidden" id="vhint" role="status" aria-live="polite"></div>
@@ -430,25 +443,16 @@
                 <div class="pronunciation-heading">
                   <h2 id="kataTitle">Heian Shodan</h2>
                   <button
-                    class="say"
-                    id="kataSay"
-                    aria-label="Ouvir o nome do kata"
-                    title="Ouvir o nome do kata"
-                  >
-                    <svg data-lucide="volume-2" aria-hidden="true"></svg>
-                  </button>
-                  <button
                     type="button"
                     class="say reading-info"
                     id="kataReading"
                     data-reading=""
-                    aria-label="Como se lê"
+                    aria-label="Ouvir a pronúncia do kata"
                     aria-expanded="false"
                   >
                     <svg data-lucide="speech" aria-hidden="true"></svg>
                   </button>
                 </div>
-                <div class="kana" id="kataKana">へいあんしょだん</div>
                 <div class="meta" id="kataMeta">
                   O primeiro kata do Shotokan. 21 movimentos, 2 kiai, embusen em forma de I.
                 </div>
@@ -462,26 +466,17 @@
                   <div class="pronunciation-heading">
                     <h3 id="scName"></h3>
                     <button
-                      class="say"
-                      id="scSay"
-                      aria-label="Ouvir este movimento"
-                      title="Ouvir este movimento"
-                    >
-                      <svg data-lucide="volume-2" aria-hidden="true"></svg>
-                    </button>
-                    <button
                       type="button"
                       class="say reading-info"
                       id="stepReading"
                       data-reading=""
-                      aria-label="Como se lê"
+                      aria-label="Ouvir a pronúncia do movimento"
                       aria-expanded="false"
                     >
                       <svg data-lucide="speech" aria-hidden="true"></svg>
                     </button>
                   </div>
                   <div class="kanji" id="scKj"></div>
-                  <div class="kana" id="scKana"></div>
                 </div>
               </div>
               <dl class="facts">

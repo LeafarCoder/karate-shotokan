@@ -1,6 +1,8 @@
 import { createOutdoorDetails } from './outdoor-details.js';
 import { createBeachLandscape } from './beach-landscape.js';
 import { createDojoGarden } from './dojo-garden.js';
+import { createVolcanicSummit } from './volcanic-summit.js';
+import { createWinterSanctuary } from './winter-sanctuary.js';
 import {
   createNatureStream,
   createCoastalPines,
@@ -87,6 +89,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     sun.castShadow = true;
     sun.shadow.radius = 1;
     rim.intensity = 0.28;
+    rim.color.set(0xffffff);
     envGroup.children.slice().forEach((o) => {
       envGroup.remove(o);
       o.traverse((n) => {
@@ -461,6 +464,48 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
           { s: [1.4, 0.45, 1], cast: false },
         );
       }
+    },
+    vulcao() {
+      hemi.color.set(0xa6afd5);
+      hemi.groundColor.set(0x45323b);
+      hemi.intensity = 0.7;
+      sun.color.set(0xc0c9ed);
+      sun.intensity = 0.65;
+      rim.color.set(0xff7844);
+      rim.intensity = 0.45;
+      Object.assign(envLight, { sx: -6, sy: 9, sz: 5 });
+      scene.background = gradTex([
+        [0, '#080d20'],
+        [0.55, '#25263b'],
+        [1, '#79505a'],
+      ]);
+      scene.fog = new THREE.FogExp2(0x36303f, 0.012);
+      animateEnvironment = createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex });
+    },
+    neve() {
+      hemi.color.set(0xdceafb);
+      hemi.groundColor.set(0x97adbc);
+      hemi.intensity = 0.65;
+      sun.color.set(0xffe6c6);
+      sun.intensity = 0.38;
+      rim.color.set(0xc1dbff);
+      rim.intensity = 0.35;
+      Object.assign(envLight, { sx: -8, sy: 12, sz: 5 });
+      scene.background = gradTex([
+        [0, '#6d8da9'],
+        [0.6, '#bacbd9'],
+        [1, '#f2d5c5'],
+      ]);
+      scene.fog = new THREE.FogExp2(0xb9c9d5, 0.01);
+      animateEnvironment = createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTex });
+      addM(
+        new THREE.SphereGeometry(2.4, 24, 16),
+        new THREE.MeshBasicMaterial({ color: 0xffe3ba }),
+        -45,
+        17,
+        -90,
+        { cast: false },
+      );
     },
     praia() {
       hemi.color.set(0xffe2c6);
