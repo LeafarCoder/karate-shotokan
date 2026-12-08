@@ -1,0 +1,309 @@
+// Exercise actual Three.js geometry without WebGL. The legacy fingerprint was
+// captured from the original renderer before introducing the detailed model.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import * as THREE from 'three';
+import { createCharacter } from '../public/js/scene/character.js';
+import { TECHS } from '../public/js/data/techniques.js';
+import { getSeq } from '../public/js/core/techniques.js';
+import { mirror } from '../public/js/core/poses.js';
+import { solve } from '../public/js/core/kinematics.js';
+import { evalSeq, seqDuration } from '../public/js/core/animation.js';
+import { KATA } from '../public/js/core/kata.js';
+import { fitMpfbArms, armTorsoPenetration } from '../public/js/scene/mpfb-arm-fit.js';
+import { loadTestModel } from './load-test-model.mjs';
+
+export function dependencies() {
+  const M = Object.fromEntries(
+    ['gi', 'skin', 'belt', 'hair', 'eye'].map((key) => [key, new THREE.MeshStandardMaterial()]),
+  );
+  const MAT = Object.fromEntries(
+    ['hL', 'hR', 'fL', 'fR', 'eL', 'eR'].map((key) => [key, M.skin.clone()]),
+  );
+  return { THREE, scene: new THREE.Scene(), M, MAT };
+}
+export function* poses() {
+  for (const tech of TECHS) {
+    for (const level of tech.levels.length ? tech.levels : ['chudan']) {
+      const frames = getSeq(tech.id, tech.cat, level);
+      for (const flipped of [false, true]) {
+        // Sample endpoints and intermediate poses, covering bent/straight joints.
+        for (let t = 0; t < seqDuration(frames); t += 0.25) {
+          const pose = evalSeq(frames, t).pose;
+          yield solve(flipped ? mirror(pose) : pose);
+        }
+      }
+    }
+  }
+  for (let t = 0; t < KATA.total; t += 0.25) yield solve(evalSeq(KATA.frames, t).pose);
+}
+
+const deps = dependencies();
+const asset = await loadTestModel();
+// Capture the authored spine and fingertip locations before retargeting.
+asset[0].scene.updateMatrixWorld(true);
+const bindBones = new Map();
+const fingerTips = new Map();
+asset[0].scene.traverse((object) => {
+  if (!object.isBone) return;
+  bindBones.set(object.name, {
+    position: object.getWorldPosition(new THREE.Vector3()),
+    quaternion: object.getWorldQuaternion(new THREE.Quaternion()),
+  });
+  if (/^(index|middle|ring|pinky|thumb)_03_[lr]$/.test(object.name)) {
+    fingerTips.set(
+      object.name,
+      object.worldToLocal(new THREE.Vector3(...asset[1].bones[object.name].tail)),
+    );
+  }
+});
+const elbowSections = {};
+asset[0].scene.traverse((mesh) => {
+  if (!mesh.isSkinnedMesh || !mesh.material.name.endsWith('.body')) return;
+  mesh.skeleton.update();
+  for (const side of ['l', 'r']) {
+    const center = bindBones.get('lowerarm_' + side).position;
+    const plane = center
+      .clone()
+      .sub(bindBones.get('upperarm_' + side).position)
+      .cross(
+        bindBones
+          .get('hand_' + side)
+          .position.clone()
+          .sub(center),
+      )
+      .normalize();
+    const indices = [],
+      coordinates = [];
+    const point = new THREE.Vector3();
+    for (let index = 0; index < mesh.geometry.attributes.position.count; index++) {
+      point.fromBufferAttribute(mesh.geometry.attributes.position, index);
+      mesh.boneTransform(index, point).applyMatrix4(mesh.matrixWorld);
+      if (point.distanceTo(center) < 0.05) {
+        indices.push(index);
+        coordinates.push(point.dot(plane));
+      }
+    }
+    assert.ok(indices.length > 8, 'actual elbow skin cross-section');
+    elbowSections[side] = {
+      mesh,
+      indices,
+      width: Math.max(...coordinates) - Math.min(...coordinates),
+    };
+  }
+});
+let loads = 0;
+const character = createCharacter({
+  ...deps,
+  loadAsset: () => {
+    loads++;
+    return asset;
+  },
+});
+character.setModel('mpfb');
+const mpfb = await character.load();
+assert.ok(mpfb, 'MPFB must load');
+// A neutral anatomical pose must round-trip MPFB's curved spine exactly.
+// Straightening the imported joint positions used to collapse the back here.
+const neutral = solve(getSeq('hachiji', 'dachi', 'chudan')[0].p);
+neutral.pel = bindBones.get('pelvis').position.toArray();
+neutral.S = bindBones
+  .get('upperarm_l')
+  .position.clone()
+  .add(bindBones.get('upperarm_r').position)
+  .multiplyScalar(0.5)
+  .toArray();
+neutral.yaw = neutral.T = neutral.head = 0;
+character.draw(neutral, 1);
+for (const name of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head']) {
+  const bone = mpfb.bones.get(name),
+    bind = bindBones.get(name);
+  assert.ok(
+    bone.getWorldPosition(new THREE.Vector3()).distanceTo(bind.position) < 0.00001,
+    name + ' bind curvature',
+  );
+  assert.ok(
+    bone.getWorldQuaternion(new THREE.Quaternion()).angleTo(bind.quaternion) < 0.00001,
+    name + ' bind orientation',
+  );
+}
+const legacy = deps.scene.children[0];
+const fingerprint = createHash('sha256');
+const vertex = new THREE.Vector3();
+const meshes = [];
+mpfb.group.traverse((object) => {
+  if (object.isSkinnedMesh) meshes.push(object);
+});
+assert.ok(meshes.length >= 5, 'the authored body, face, hair and clothes must be skinned');
+assert.equal(mpfb.bones.size, 53);
+let samples = 0;
+for (const pose of poses()) {
+  const before = JSON.stringify(pose);
+  const fitted = fitMpfbArms(pose);
+  character.setModel('legacy');
+  assert.ok(legacy.visible && !mpfb.group.visible);
+  character.draw(pose, 1);
+  fingerprint.update(
+    JSON.stringify(legacy.children.map((mesh) => Array.from(mesh.matrix.elements))),
+  );
+  character.setModel('mpfb');
+  assert.ok(!legacy.visible && mpfb.group.visible);
+  character.draw(pose, 1);
+  deps.scene.updateMatrixWorld(true);
+  mpfb.group.traverse((object) =>
+    assert.ok(object.matrixWorld.elements.every(Number.isFinite), object.name),
+  );
+  for (const [side, key] of [
+    ['l', 'L'],
+    ['r', 'R'],
+  ]) {
+    for (const [name, point] of [
+      ['upperarm', fitted['sh' + key]],
+      ['lowerarm', fitted['el' + key]],
+      ['hand', fitted['h' + key].w],
+      ['thigh', pose['hip' + key]],
+      ['calf', pose['knee' + key]],
+      ['foot', pose['foot' + key].p],
+    ]) {
+      const position = mpfb.bones.get(name + '_' + side).getWorldPosition(new THREE.Vector3());
+      assert.ok(position.distanceTo(new THREE.Vector3(...point)) < 0.00001, name + '_' + side);
+    }
+  }
+  for (const [side, key] of [
+    ['l', 'L'],
+    ['r', 'R'],
+  ]) {
+    assert.ok(armTorsoPenetration(fitted, key) < 0.003, key + ' forearm clears clothed torso');
+    const sh = new THREE.Vector3(...fitted['sh' + key]);
+    const elbow = new THREE.Vector3(...fitted['el' + key]);
+    const wrist = new THREE.Vector3(...fitted['h' + key].w);
+    const plane = elbow.clone().sub(sh).cross(wrist.clone().sub(elbow)).normalize();
+    const bindPlane = bindBones
+      .get('lowerarm_' + side)
+      .position.clone()
+      .sub(bindBones.get('upperarm_' + side).position)
+      .cross(
+        bindBones
+          .get('hand_' + side)
+          .position.clone()
+          .sub(bindBones.get('lowerarm_' + side).position),
+      )
+      .normalize();
+    for (const name of ['upperarm_' + side, 'lowerarm_' + side]) {
+      const rotation = mpfb.bones
+        .get(name)
+        .getWorldQuaternion(new THREE.Quaternion())
+        .multiply(bindBones.get(name).quaternion.clone().invert());
+      assert.ok(
+        bindPlane.clone().applyQuaternion(rotation).dot(plane) > 0.99999,
+        name + ' must share elbow hinge plane',
+      );
+    }
+    const section = elbowSections[side];
+    section.mesh.skeleton.update();
+    const coordinates = section.indices.map((index) => {
+      const point = new THREE.Vector3().fromBufferAttribute(
+        section.mesh.geometry.attributes.position,
+        index,
+      );
+      section.mesh.boneTransform(index, point).applyMatrix4(section.mesh.matrixWorld);
+      return point.dot(plane);
+    });
+    const width = Math.max(...coordinates) - Math.min(...coordinates);
+    assert.ok(width > section.width * 0.75, side + ' elbow skin must retain its width');
+  }
+  // Closed fingertips must remain on the palm side, with room for their
+  // fleshy pads. This catches adding a complete curl on top of bind-pose flex.
+  for (const [side, key, sign] of [
+    ['l', 'L', 1],
+    ['r', 'R', -1],
+  ]) {
+    const hand = fitted['h' + key];
+    if (hand.open) continue;
+    const origin = new THREE.Vector3(...hand.w);
+    const direction = new THREE.Vector3(...hand.f);
+    const palmNormal = direction
+      .clone()
+      .cross(new THREE.Vector3(...hand.t))
+      .multiplyScalar(sign);
+    for (const finger of ['index', 'middle', 'ring', 'pinky']) {
+      const name = finger + '_03_' + side;
+      const tip = mpfb.bones.get(name).localToWorld(fingerTips.get(name).clone()).sub(origin);
+      const knuckle = mpfb.bones
+        .get(finger + '_01_' + side)
+        .getWorldPosition(new THREE.Vector3())
+        .sub(origin);
+      const thumbAxis = new THREE.Vector3(...hand.t);
+      assert.ok(
+        Math.abs(tip.dot(thumbAxis) - knuckle.dot(thumbAxis)) < 0.001,
+        name + ' closed fingers must stay together',
+      );
+      assert.ok(tip.dot(palmNormal) > 0.025, name + ' fingertip pad must not enter palm');
+      assert.ok(
+        tip.dot(direction) > 0.045 && tip.dot(direction) < 0.12,
+        name + ' closed finger reach',
+      );
+    }
+    const thumbTip = mpfb.bones
+      .get('thumb_03_' + side)
+      .localToWorld(fingerTips.get('thumb_03_' + side).clone())
+      .sub(origin);
+    const thumbAcross = thumbTip.dot(new THREE.Vector3(...hand.t));
+    assert.ok(
+      thumbAcross > -0.02 && thumbAcross < 0.03,
+      'thumb wraps outside index/middle fingers',
+    );
+    assert.ok(thumbTip.dot(palmNormal) > 0.04, 'thumb stays outside the folded fingers');
+    assert.ok(
+      thumbTip.dot(direction) > 0.075 && thumbTip.dot(direction) < 0.105,
+      'thumb stays tucked against the fist',
+    );
+  }
+  // Check real skinned vertices as well as bones: bad weights/inverse binds can
+  // produce exploding meshes even when every bone transform is finite.
+  for (const mesh of meshes) {
+    mesh.skeleton.update();
+    const positions = mesh.geometry.attributes.position;
+    for (let i = 0; i < positions.count; i += 113) {
+      vertex.fromBufferAttribute(positions, i);
+      mesh.boneTransform(i, vertex).applyMatrix4(mesh.matrixWorld);
+      assert.ok(vertex.toArray().every(Number.isFinite));
+      assert.ok(
+        vertex.distanceTo(new THREE.Vector3(...pose.pel)) < 3,
+        'skin must stay near its character',
+      );
+    }
+  }
+  assert.equal(JSON.stringify(pose), before, 'rendering must not mutate solved poses');
+  samples++;
+}
+assert.equal(loads, 1, 'model switching must reuse the loaded GLB');
+assert.equal(deps.scene.children.length, 2);
+assert.equal(character.setModel('detailed'), 'mpfb', 'old saved preference migrates to MPFB');
+assert.equal(
+  fingerprint.digest('hex'),
+  '6445e50c81bda50eb78d44eb0b5ae763619867b2925c5239c17f4d0a64655904',
+);
+// A failed asset load must leave the original renderer usable and allow retry.
+let tries = 0;
+const statuses = [];
+const failedDeps = dependencies();
+const failing = createCharacter({
+  ...failedDeps,
+  loadAsset: () => {
+    tries++;
+    throw Error('offline');
+  },
+  onStatus: (s) => statuses.push(s),
+  onError: () => {},
+});
+failing.setModel('mpfb');
+await failing.load();
+assert.equal(statuses.at(-1), 'error');
+assert.ok(failedDeps.scene.children[0].visible);
+failing.setModel('mpfb');
+await failing.load();
+assert.equal(tries, 2);
+console.log(
+  `Character checks passed: ${samples} poses, 53 MPFB bones, skinned vertices, exact joint anchors, bind spine curvature, fingertip clearance, arm/body clearance, coherent elbow hinges, legacy fingerprint, model reuse, and load failure/retry.`,
+);

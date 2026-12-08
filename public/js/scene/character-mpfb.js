@@ -1,0 +1,205 @@
+import { createMpfbHands } from './mpfb-hands.js';
+import { fitMpfbArms } from './mpfb-arm-fit.js';
+
+// Retarget solved karate landmarks onto an authored MPFB game_engine skeleton.
+// Skinning, topology, face, hair, hands, and clothes all come from the GLB asset.
+export function createMpfbCharacter({ THREE, scene, root, metadata }) {
+  root.name = 'character-mpfb';
+  root.updateMatrixWorld(true);
+  const bones = new Map(),
+    rest = new Map();
+  const v = (a) => new THREE.Vector3(...a);
+  const up = new THREE.Vector3(0, 1, 0),
+    forward = new THREE.Vector3(0, 0, 1);
+  const matrix = new THREE.Matrix4();
+  root.traverse((object) => {
+    if (object.isBone) bones.set(object.name, object);
+    if (object.isMesh) {
+      object.castShadow = true;
+      // Keep the thin, overlapping hair/clothing surfaces free of shadow acne.
+      object.receiveShadow = false;
+      // A posed skinned mesh can extend beyond its bind-pose bounding sphere.
+      object.frustumCulled = false;
+    }
+  });
+  function frame(direction, reference) {
+    const y = direction.clone().normalize();
+    let z = reference.clone().addScaledVector(y, -reference.dot(y));
+    if (z.lengthSq() < 1e-8) {
+      z = Math.abs(y.y) < 0.9 ? up.clone() : forward.clone();
+      z.addScaledVector(y, -z.dot(y));
+    }
+    z.normalize();
+    return new THREE.Quaternion().setFromRotationMatrix(matrix.makeBasis(y.clone().cross(z), y, z));
+  }
+  for (const [name, bone] of bones) {
+    const data = metadata.bones[name];
+    if (!data) throw new Error(`Missing MPFB bind data: ${name}`);
+    const position = bone.getWorldPosition(new THREE.Vector3());
+    const direction = v(data.tail).sub(position);
+    rest.set(name, {
+      position,
+      direction,
+      worldQuaternion: bone.getWorldQuaternion(new THREE.Quaternion()),
+      localQuaternion: bone.quaternion.clone(),
+      localPosition: bone.position.clone(),
+    });
+  }
+  const required = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head'];
+  for (const side of ['l', 'r'])
+    for (const part of [
+      'clavicle',
+      'upperarm',
+      'lowerarm',
+      'hand',
+      'thigh',
+      'calf',
+      'foot',
+      'ball',
+    ])
+      required.push(`${part}_${side}`);
+  for (const name of required) if (!bones.has(name)) throw new Error(`Missing MPFB bone: ${name}`);
+
+  function place(name, position, quaternion) {
+    const bone = bones.get(name),
+      parent = bone.parent;
+    parent.updateWorldMatrix(true, false);
+    bone.position.copy(parent.worldToLocal(position.clone()));
+    bone.quaternion.copy(
+      parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(quaternion),
+    );
+    bone.updateMatrix();
+    bone.updateWorldMatrix(false, false);
+  }
+  function aim(name, start, end, reference = forward, restReference = forward) {
+    const bind = rest.get(name);
+    const q = frame(end.clone().sub(start), reference)
+      .multiply(frame(bind.direction, restReference).invert())
+      .multiply(bind.worldQuaternion);
+    place(name, start, q);
+  }
+  const poseHand = createMpfbHands({ THREE, bones, rest, aim, place });
+  const armPlanes = {};
+  for (const side of ['l', 'r']) {
+    armPlanes[side] = rest
+      .get('upperarm_' + side)
+      .direction.clone()
+      .cross(rest.get('lowerarm_' + side).direction)
+      .normalize();
+  }
+  scene.add(root);
+  const shoulderCenter = rest
+    .get('upperarm_l')
+    .position.clone()
+    .add(rest.get('upperarm_r').position)
+    .multiplyScalar(0.5);
+  const pelvisBind = rest.get('pelvis').position;
+  const torsoHeight = shoulderCenter.y - pelvisBind.y;
+  const spineNames = ['pelvis', 'spine_01', 'spine_02', 'spine_03'];
+  const spineTwist = [0, 0.35, 0.7, 1];
+  const yawRotation = (degrees) =>
+    new THREE.Quaternion().setFromAxisAngle(up, (degrees * Math.PI) / 180);
+  function torsoPoint(bindPosition, pel, shoulder, rotation, authoredLean) {
+    const offset = bindPosition.clone().sub(pelvisBind);
+    const heightFraction = offset.y / torsoHeight;
+    offset.y = heightFraction * (shoulder.y - pel.y);
+    offset.applyQuaternion(rotation);
+    // Preserve the sagittal curve and add the authored torso lean gradually.
+    offset.x += authoredLean.x * heightFraction;
+    offset.z += authoredLean.z * heightFraction;
+    return offset.add(pel);
+  }
+  function draw(j, dt = 1 / 60) {
+    j = fitMpfbArms(j);
+    const pel = v(j.pel),
+      shoulder = v(j.S),
+      fwd = v([Math.sin((j.T * Math.PI) / 180), 0, Math.cos((j.T * Math.PI) / 180)]);
+    const hipRotation = yawRotation(j.yaw);
+    const upperRotation = yawRotation(j.T);
+    const authoredLean = v(j.lean);
+    const lean = new THREE.Quaternion().setFromUnitVectors(
+      up,
+      new THREE.Vector3(authoredLean.x, shoulder.y - pel.y, authoredLean.z).normalize(),
+    );
+    // Spine bones are not a straight chain in the authored rig. Keep each bind
+    // rotation and curved offset; only distribute the hip-to-chest twist.
+    spineNames.forEach((name, index) => {
+      const rotation = hipRotation.clone().slerp(upperRotation, spineTwist[index]);
+      const position = torsoPoint(rest.get(name).position, pel, shoulder, rotation, authoredLean);
+      place(
+        name,
+        position,
+        lean.clone().multiply(rotation).multiply(rest.get(name).worldQuaternion),
+      );
+    });
+    const headRotation = yawRotation(j.head);
+    for (const name of ['neck_01', 'head']) {
+      const position = torsoPoint(
+        rest.get(name).position,
+        pel,
+        shoulder,
+        upperRotation,
+        authoredLean,
+      );
+      place(
+        name,
+        position,
+        lean.clone().multiply(headRotation).multiply(rest.get(name).worldQuaternion),
+      );
+    }
+    for (const [side, key, sign] of [
+      ['l', 'L', 1],
+      ['r', 'R', -1],
+    ]) {
+      const sh = v(j['sh' + key]),
+        elbow = v(j['el' + key]),
+        hand = j['h' + key];
+      const wrist = v(hand.w),
+        thumb = v(hand.t),
+        handForward = v(hand.f);
+      const hip = v(j['hip' + key]),
+        knee = v(j['knee' + key]),
+        foot = j['foot' + key];
+      const ankle = v(foot.p),
+        toeDirection = v(foot.d),
+        instep = v(foot.u);
+      const clavicle = torsoPoint(
+        rest.get('clavicle_' + side).position,
+        pel,
+        shoulder,
+        upperRotation,
+        authoredLean,
+      );
+      aim('clavicle_' + side, clavicle, sh, fwd);
+      // A shared bend plane gives the elbow one hinge. Independent upper/forearm
+      // roll frames previously twisted the skin into a thin candy-wrapper joint.
+      const armPlane = elbow.clone().sub(sh).cross(wrist.clone().sub(elbow)).normalize();
+      aim('upperarm_' + side, sh, elbow, armPlane, armPlanes[side]);
+      aim('lowerarm_' + side, elbow, wrist, armPlane, armPlanes[side]);
+      poseHand(side, hand, dt);
+      aim('thigh_' + side, hip, knee, fwd);
+      aim('calf_' + side, knee, ankle, toeDirection);
+      const footBind = rest
+        .get('ball_' + side)
+        .position.clone()
+        .sub(rest.get('foot_' + side).position);
+      footBind.y = 0;
+      footBind.normalize();
+      const footFrame = new THREE.Quaternion().setFromRotationMatrix(
+        matrix.makeBasis(instep.clone().cross(toeDirection), instep, toeDirection),
+      );
+      const restFrame = new THREE.Quaternion().setFromRotationMatrix(
+        matrix.makeBasis(up.clone().cross(footBind), up, footBind),
+      );
+      place(
+        'foot_' + side,
+        ankle,
+        footFrame.multiply(restFrame.invert()).multiply(rest.get('foot_' + side).worldQuaternion),
+      );
+      const ball = bones.get('ball_' + side);
+      ball.quaternion.copy(rest.get('ball_' + side).localQuaternion);
+    }
+    root.updateMatrixWorld(true);
+  }
+  return { group: root, draw, bones };
+}

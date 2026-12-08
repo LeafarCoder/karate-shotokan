@@ -914,3 +914,25 @@ body:not([data-env='vazio']) .tategaki {
     transition: none !important;
   }
 }
+
+.character-row {
+  margin-bottom: 12px;
+}
+.character-row > span {
+  width: 78px;
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+#characterSeg button {
+  min-height: 36px;
+}
+
+.character-status {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.character-status:empty {
+  display: none;
+}

@@ -36,16 +36,19 @@ public/
       kata.js               Kata explanations and Japanese counting
     scene/
       index.js              Scene, lighting, camera, markers, and themes
-      character.js          Character geometry and pose rendering
+      character.js          Load MPFB, switch models, handle fallback/retry
+      character-legacy.js   Original geometry, preserved for compatibility
+      character-mpfb.js     Retarget poses to the imported MPFB skeleton
+      mpfb-arm-fit.js       Fit arms around the imported clothed torso
+      mpfb-hands.js         Open hands and calibrated karate fist
       environments.js       Empty stage, dojo, nature, and beach
-cloudflare.config.ts        Cloudflare assets-only Worker settings
 tools/
   serve.mjs                 Local development server
   check-syntax.mjs          JavaScript syntax validation
   check-kinematics.mjs      Numerical animation checks
 ```
 
-The animation core is independent of the DOM and Three.js. Scene factories receive their dependencies explicitly; the scene reads active strike/hikite roles through a callback. Character appearance can be developed in `scene/character.js` without changing the pose solver.
+The animation core is independent of the DOM and Three.js. Scene factories receive their dependencies explicitly; the scene reads active strike/hikite roles through a callback. The MPFB appearance is authored in Blender and exported to `public/models/mpfb-human.glb`. The retargeting adapter lives in `scene/character-mpfb.js`.
 
 ### Animation conventions
 
@@ -56,6 +59,33 @@ The animation core is independent of the DOM and Three.js. Scene factories recei
 - The current knee/elbow hinge logic and body-clearance behavior are preserved from the original artifact. This refactor does not add a full anatomical or muscle simulation.
 
 To add a technique, define its keyframe sequence in `core/techniques.js` and its display information in `data/techniques.js`. To add a kata, follow `HEIAN_MOVES` / `buildHeian()` in `core/kata.js`, then add its descriptions and UI selection.
+
+## Character models
+
+The **Modelo** selector above the environment controls switches between **MPFB** and **Clássico** (the exact original geometry). The browser remembers the choice under `kihon3d.character`. The former `detailed` preference migrates to MPFB. Switching preserves the current technique, kata step, camera, and playback position.
+
+MPFB uses an authored, textured human mesh and a 53-bone `game_engine` skeleton, including finger bones. It is generated from **MPFB 2.0.18** and the free MakeHuman system assets, and exported as GLB. The runtime adapter maps our existing solved joint positions to the imported bones and poses the finger chains as open hands or a tucked karate fist, with the thumb outside the folded fingers. It preserves the native spine curvature, fits arms around a clothed torso envelope, and uses a shared elbow bend plane to avoid twisting the skin thin. It adds no muscle simulation and does not change the underlying pose solver. The classic renderer retains its original transform fingerprint.
+
+**Trial clothing:** the imported T-shirt and trousers are neutral training wear, **not a karate gi**. A suitable fitted gi is still needed for the finished character. The original model keeps the colored limb highlights; the imported model currently uses its natural materials, with the existing target marker indicating the strike position.
+
+The model loads on demand and is reused. While it loads, the classic character stays visible; an error keeps that fallback and allows retry by selecting MPFB again. There is no external avatar service or runtime Blender dependency. All MPFB runtime files are served from `public/models/`. The matching Three.js r128 GLTFLoader is vendored under `public/vendor/three/` with its MIT license.
+
+### Regenerate or edit the MPFB character
+
+Install Blender and download the official [MPFB extension](https://extensions.blender.org/add-ons/mpfb/) and [MakeHuman system assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html). Extract the extension so its parent directory contains `mpfb/__init__.py`, and extract the assets into a directory containing `skins`, `hair`, `clothes`, etc. Run:
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
+  --python-exit-code 1 --python tools/build-mpfb.py -- \
+  --addon /path/to/unpacked-addon-parent \
+  --assets /path/to/system-assets \
+  --output "$PWD/public/models" \
+  --source "$PWD/artifacts/mpfb-human.blend"
+```
+
+This produces the self-contained runtime GLB, bind-pose metadata JSON, and optionally an editable Blender source with packed textures. The script runs the unpacked MPFB extension in an isolated temporary environment without installing it or saving Blender preferences. It was run successfully with Blender 5.3.1. Install MPFB through Blender's Extensions preferences to use its modeling panels interactively.
+
+The local `artifacts/` folder is ignored by Git and excluded from deployment. The runtime assets are CC0; see [THIRD_PARTY.md](THIRD_PARTY.md) for sources. After regeneration, run the formatting and animation checks below.
 
 ## Checks
 
@@ -68,13 +98,34 @@ npm run deploy:check
 
 The kinematics check samples 93 sequences, covering both sides, supported levels, and Heian Shodan, and fails on excessive elbow/knee jumps or unreachable limb targets. It also reports minimum foot spacing for failing sequences; foot spacing is not currently a pass/fail criterion.
 
-`npm run deploy:check` validates an assets-only Cloudflare deployment without publishing. `npm run format` formats source files. GitHub Actions runs syntax, kinematics, formatting, and deployment dry-run checks on pushes and pull requests.
+The character check uses the matching Three.js r128 development dependency to validate both renderers across the techniques and kata. It checks 1,139 sampled poses, finite bone and skinned-vertex transforms, matching joint anchors, native spine curvature, fingertip clearance, actual elbow skin width, model reuse, unchanged input poses, load failure/retry, and a transform fingerprint captured from the original legacy renderer. A dense MPFB motion check covers 68,781 samples across 93 sequences for forearm/torso clearance, limb lengths, and elbow continuity. These checks use a conservative torso envelope rather than full mesh collision or cloth physics. The production site continues to use its existing CDN dependency.
 
-## Deploy on Cloudflare
+`npm run deploy:check` validates the Pages API request without publishing; it does not upload or validate local assets. `npm run format` formats source files. GitHub Actions runs syntax, kinematics, formatting, and deployment dry-run checks on pushes and pull requests.
 
-The configured target is **Workers Static Assets**, serving only `public/`. There is no backend, database, build step, or secret in the client. Cloudflare currently serves static asset requests free of charge; dynamic Worker execution has separate limits and pricing. See [static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
+## Deploy on Cloudflare Pages
 
-### Deploy from your terminal
+The deployment target is **Cloudflare Pages**, serving `public/`. There is no backend, database, frontend build step, or secret in the client. The production address is <https://karate-shotokan.pages.dev>.
+
+### Connect GitHub to Pages
+
+In Cloudflare **Workers & Pages**, select **Create application**, then **Continue to Pages**. Connect [LeafarCoder/karate-shotokan](https://github.com/LeafarCoder/karate-shotokan) with these settings:
+
+| Setting                | Value                       |
+| ---------------------- | --------------------------- |
+| Project name           | `karate-shotokan`           |
+| Production branch      | `main`                      |
+| Framework preset       | None                        |
+| Root directory         | Repository root             |
+| Build command          | `npm run check && npm test` |
+| Build output directory | `public`                    |
+
+Pages installs dependencies from the lockfile and publishes automatically on pushes to `main`. Other branches receive preview deployments. There is no separate deploy command in the Pages build settings. Use a Node version matching `.nvmrc`.
+
+The Git-connected **Pages** project is configured for this repository. The former `karate-shotokan` Worker has been removed.
+
+### Trigger a deployment from your terminal
+
+After creating the Git-connected Pages project:
 
 ```sh
 npm ci
@@ -83,20 +134,6 @@ npm run deploy:check
 npm run deploy
 ```
 
-Select the intended Cloudflare account during sign-in. Deployment publishes the `karate-shotokan` Worker and prints its `workers.dev` URL. No site is deployed merely by cloning this repository or running the dry run. The Cloudflare CLI is pinned in `package-lock.json`; it is a release candidate.
+`npm run deploy` asks Pages to build the latest **pushed commit on `main`**. It does not upload local files or uncommitted changes. The Cloudflare CLI is pinned in `package-lock.json`; it is a release candidate. A Cloudflare sign-in or API token with Pages permissions is required.
 
-### Deploy automatically from GitHub
-
-In Cloudflare **Workers & Pages**, create a Worker and connect [LeafarCoder/karate-shotokan](https://github.com/LeafarCoder/karate-shotokan). Use these build settings:
-
-| Setting           | Value                                                |
-| ----------------- | ---------------------------------------------------- |
-| Production branch | `main`                                               |
-| Root directory    | Repository root                                      |
-| Build command     | `npm run check && npm test`                          |
-| Deploy command    | `npm run deploy`                                     |
-| Node version      | A supported release, e.g. `24.22.0` or newer Node 24 |
-
-Dependencies are installed from the lockfile. Change the default deploy command to `npm run deploy` so it uses this project's `cf` configuration. Clear any separate non-production branch deploy command unless you configure a preview workflow. See [Cloudflare Git integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) and [cf static directory deployment](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory).
-
-If you prefer **Cloudflare Pages**, the same `public/` folder can be deployed there: framework preset **None**, no build command, output directory **public**. The Worker configuration is only used by `npm run deploy`.
+The former Workers configuration has been removed. See [Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/).

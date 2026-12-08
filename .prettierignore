@@ -2,3 +2,4 @@ node_modules/
 .cloudflare/
 .wrangler/
 package-lock.json
+public/vendor/

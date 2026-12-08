@@ -1,4 +1,10 @@
-import { add } from '../core/math.js';
+import { createDojoGarden } from './dojo-garden.js';
+import {
+  createNatureStream,
+  createCoastalPines,
+  waterRibbon,
+  waterTexture,
+} from './outdoor-water.js';
 
 export function createEnvironments({
   THREE,
@@ -6,6 +12,7 @@ export function createEnvironments({
   renderer,
   hemi,
   sun,
+  rim,
   floor,
   state,
   getGrid,
@@ -77,7 +84,13 @@ export function createEnvironments({
     envGroup.add(m);
     return m;
   }
+  let animateEnvironment = () => {};
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
+    animateEnvironment = () => {};
+    sun.castShadow = true;
+    sun.shadow.radius = 1;
+    rim.intensity = 0.28;
     envGroup.children.slice().forEach((o) => {
       envGroup.remove(o);
       o.traverse((n) => {
@@ -124,18 +137,21 @@ export function createEnvironments({
     vazio() {
       hemi.color.set(0xffffff);
       hemi.groundColor.set(0x8a90a2);
-      hemi.intensity = 0.6;
+      hemi.intensity = 0.75;
       sun.color.set(0xffffff);
-      sun.intensity = 0.72;
+      sun.intensity = 0.5;
       Object.assign(envLight, { sx: 2.2, sy: 5.2, sz: 3.2 });
     },
     dojo() {
-      hemi.color.set(0xfff4e6);
-      hemi.groundColor.set(0x6b4a30);
-      hemi.intensity = 0.5;
-      sun.color.set(0xffefd8);
-      sun.intensity = 0.55;
-      Object.assign(envLight, { sx: 1.5, sy: 6, sz: 2.5 });
+      // Diffuse ceiling bounce and a restrained overhead key, rather than outdoor sun.
+      hemi.color.set(0xfff5e8);
+      hemi.groundColor.set(0xa39482);
+      hemi.intensity = 0.78;
+      sun.color.set(0xfff1de);
+      sun.intensity = 0.32;
+      sun.shadow.radius = 4;
+      rim.intensity = 0.08;
+      Object.assign(envLight, { sx: 0, sy: 4.1, sz: 0.8 });
       scene.background = new THREE.Color(0x2a1e15);
       const planks = ctex(
         512,
@@ -179,7 +195,7 @@ export function createEnvironments({
       );
       const fl = new THREE.Mesh(
         new THREE.PlaneGeometry(18, 18),
-        std({ map: planks, roughness: 0.55 }),
+        std({ map: planks, roughness: 0.96, metalness: 0 }),
       );
       fl.rotation.x = -Math.PI / 2;
       fl.receiveShadow = true;
@@ -203,7 +219,6 @@ export function createEnvironments({
       );
       const wallMat = std({ map: shoji, roughness: 0.9 });
       [
-        [0, -9, 0],
         [0, 9, Math.PI],
         [-9, 0, Math.PI / 2],
         [9, 0, -Math.PI / 2],
@@ -214,15 +229,43 @@ export function createEnvironments({
         m.receiveShadow = true;
         envGroup.add(m);
       });
+      // A real opening in the rear wall, with a continuous lintel above it.
+      const rearWall = (width, height, x, y) => {
+        const material = wallMat.clone();
+        material.map = shoji.clone();
+        material.map.repeat.set(width / 3, height / 4.4);
+        material.map.needsUpdate = true;
+        addM(new THREE.PlaneGeometry(width, height), material, x, y, -9, {
+          cast: false,
+          recv: true,
+        });
+      };
+      rearWall(0.9, 4.4, -8.55, 2.2);
+      rearWall(12.3, 4.4, 2.85, 2.2);
+      rearWall(4.8, 1.1, -5.7, 3.85);
       const beam = std({ color: 0x3a2416, roughness: 0.7 });
       for (let i = -3; i <= 3; i++) {
-        [-8.9, 8.9].forEach((z) =>
+        // Leave the doorway and the kamiza clear of structural posts.
+        (i === -2 || i === 0 ? [8.9] : [-8.9, 8.9]).forEach((z) =>
           addM(new THREE.BoxGeometry(0.22, 4.4, 0.22), beam, i * 3, 2.2, z, { cast: false }),
         );
         [-8.9, 8.9].forEach((x) =>
           addM(new THREE.BoxGeometry(0.22, 4.4, 0.22), beam, x, 2.2, i * 3, { cast: false }),
         );
       }
+      [-8.1, -3.3].forEach((x) =>
+        addM(new THREE.BoxGeometry(0.18, 3.3, 0.24), beam, x, 1.65, -8.86),
+      );
+      addM(new THREE.BoxGeometry(4.98, 0.18, 0.28), beam, -5.7, 3.3, -8.86);
+      addM(new THREE.BoxGeometry(4.8, 0.08, 0.5), beam, -5.7, 0.04, -8.94);
+      addM(new THREE.BoxGeometry(18, 0.12, 18), std({ color: 0x71614f }), 0, 4.46, 0, {
+        cast: false,
+        recv: true,
+      });
+      [-6, 0, 6].forEach((x) =>
+        addM(new THREE.BoxGeometry(0.18, 0.22, 18), beam, x, 4.28, 0, { cast: false }),
+      );
+      createDojoGarden({ THREE, envGroup, std, addM, ctex });
       // kamiza: shelf, scroll and a small rack
       addM(new THREE.BoxGeometry(3.2, 0.12, 0.5), beam, 0, 1.0, -8.72, { cast: false });
       addM(new THREE.BoxGeometry(3.2, 0.9, 0.06), std({ color: 0x5a3a24 }), 0, 0.55, -8.92, {
@@ -231,25 +274,42 @@ export function createEnvironments({
       addM(
         new THREE.PlaneGeometry(0.95, 1.9),
         std({ map: scrollTex('空手道', 1), roughness: 0.95 }),
-        0,
-        2.45,
-        -8.86,
+        1.15,
+        2.1,
+        -8.68,
         { cast: false },
       );
       addM(
         new THREE.PlaneGeometry(0.6, 1.2),
         std({ map: scrollTex('忍', 0), roughness: 0.95 }),
-        -2.4,
-        2.4,
-        -8.86,
+        -2.35,
+        2.15,
+        -8.68,
         { cast: false },
       );
       addM(
         new THREE.PlaneGeometry(0.6, 1.2),
         std({ map: scrollTex('礼', 0), roughness: 0.95 }),
-        2.4,
-        2.4,
-        -8.86,
+        2.35,
+        2.15,
+        -8.68,
+        { cast: false },
+      );
+      // The supplied photograph keeps its original aspect ratio inside a wooden frame.
+      const portrait = new THREE.TextureLoader().load(
+        new URL('../../images/dojo/founder.png', import.meta.url).href,
+      );
+      portrait.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      addM(new THREE.BoxGeometry(1.12, 1.64, 0.1), beam, -0.5, 1.9, -8.7, { cast: false });
+      addM(new THREE.PlaneGeometry(1.02, 1.54), std({ color: 0xe9dfcc }), -0.5, 1.9, -8.64, {
+        cast: false,
+      });
+      addM(
+        new THREE.PlaneGeometry(0.9, (0.9 * 356) / 247),
+        std({ map: portrait, roughness: 1 }),
+        -0.5,
+        1.93,
+        -8.62,
         { cast: false },
       );
       const pot = std({ color: 0x2d4a3a, roughness: 0.6 });
@@ -269,10 +329,10 @@ export function createEnvironments({
     },
     natureza() {
       hemi.color.set(0xd8ecff);
-      hemi.groundColor.set(0x4d6b33);
+      hemi.groundColor.set(0x6b7853);
       hemi.intensity = 0.72;
       sun.color.set(0xfff6e2);
-      sun.intensity = 0.85;
+      sun.intensity = 0.65;
       Object.assign(envLight, { sx: 3, sy: 7, sz: 2 });
       scene.background = gradTex([
         [0, '#6fa9de'],
@@ -284,8 +344,8 @@ export function createEnvironments({
         80,
         std({
           map: noiseTex(
-            '#6c9548',
-            ['#5d8a3c', '#7aa553', '#86ad5e', '#557f37', '#93b56a'],
+            '#5e724b',
+            ['#5c7048', '#62764e', '#687b53', '#596d45', '#657950'],
             2600,
             3,
             [28, 28],
@@ -298,8 +358,8 @@ export function createEnvironments({
         4.6,
         std({
           map: noiseTex(
-            '#b9a57d',
-            ['#a8946b', '#c7b48c', '#9c8862', '#d2c19b'],
+            '#a6987c',
+            ['#a29378', '#ab9d81', '#a09277', '#b0a286'],
             1600,
             3,
             [3, 3],
@@ -310,6 +370,7 @@ export function createEnvironments({
         }),
         0.003,
       ).position.z = 1.6;
+      animateEnvironment = createNatureStream({ THREE, envGroup, std, addM, ctex, rng });
       const r = rng(11),
         trunk = std({ color: 0x5b3f2a }),
         pine = [std({ color: 0x2f5a34 }), std({ color: 0x3a6b3c }), std({ color: 0x274d2e })],
@@ -403,8 +464,8 @@ export function createEnvironments({
       hemi.groundColor.set(0x8a6a50);
       hemi.intensity = 0.62;
       sun.color.set(0xffc996);
-      sun.intensity = 0.8;
-      Object.assign(envLight, { sx: -3, sy: 4, sz: 2.5 });
+      sun.intensity = 0.62;
+      Object.assign(envLight, { sx: -5, sy: 4, sz: -6 });
       scene.background = gradTex([
         [0, '#34477a'],
         [0.45, '#c98ea0'],
@@ -412,9 +473,10 @@ export function createEnvironments({
         [1, '#ffe0a8'],
       ]);
       scene.fog = new THREE.Fog(0xf2c49b, 25, 110);
+      const seaTexture = waterTexture(ctex, true);
       const sea = new THREE.Mesh(
         new THREE.PlaneGeometry(400, 400),
-        std({ color: 0x2c6a87, roughness: 0.25, metalness: 0.15 }),
+        std({ map: seaTexture, color: 0x97b1b8, roughness: 0.68, metalness: 0 }),
       );
       sea.rotation.x = -Math.PI / 2;
       sea.position.y = -0.04;
@@ -445,76 +507,44 @@ export function createEnvironments({
       wet.position.set(0, 0.002, -8.4);
       wet.receiveShadow = true;
       envGroup.add(wet);
-      const foam = new THREE.Mesh(
-        new THREE.PlaneGeometry(400, 0.25),
-        new THREE.MeshBasicMaterial({ color: 0xfff6e8, transparent: true, opacity: 0.8 }),
+      const shore = (x) => -9.05 + Math.sin(x * 0.22) * 0.14;
+      const foam = waterRibbon(
+        THREE,
+        shore,
+        0.1,
+        0.009,
+        new THREE.MeshBasicMaterial({ color: 0xf1eee2, transparent: true, opacity: 0.48 }),
+        100,
       );
-      foam.rotation.x = -Math.PI / 2;
-      foam.position.set(0, 0.004, -9.5);
       envGroup.add(foam);
+      // A low sun close enough to remain inside the camera's far plane.
       const sunD = new THREE.Mesh(
-        new THREE.CircleGeometry(9, 48),
+        new THREE.CircleGeometry(0.9, 48),
         new THREE.MeshBasicMaterial({ color: 0xffe6b0, fog: false }),
       );
-      sunD.position.set(-12, 7, -160);
+      sunD.position.set(-12, 1.3, -45);
       envGroup.add(sunD);
-      const glint = new THREE.Mesh(
-        new THREE.PlaneGeometry(5, 150),
-        new THREE.MeshBasicMaterial({ color: 0xffd59a, transparent: true, opacity: 0.35 }),
-      );
-      glint.rotation.x = -Math.PI / 2;
-      glint.position.set(-8, -0.03, -85);
-      envGroup.add(glint);
+      let tide = 0;
+      animateEnvironment = (dt) => {
+        tide += dt;
+        seaTexture.offset.x = (seaTexture.offset.x + dt * 0.008) % 1;
+        seaTexture.offset.y = (seaTexture.offset.y + dt * 0.012) % 1;
+        foam.position.z = Math.sin(tide * 0.55) * 0.16;
+        foam.material.opacity = 0.35 + Math.sin(tide * 0.55) * 0.12;
+      };
       // torii in the water
       const red = std({ color: 0xc8322b, roughness: 0.6 }),
         blk = std({ color: 0x1c1a18 });
-      const tx = 7,
-        tz = -26;
-      [-1.7, 1.7].forEach((dx) =>
-        addM(new THREE.CylinderGeometry(0.22, 0.26, 6, 14), red, tx + dx, 3, tz, { cast: false }),
+      const tx = -5,
+        tz = -17.5;
+      [-0.85, 0.85].forEach((dx) =>
+        addM(new THREE.CylinderGeometry(0.11, 0.13, 3, 14), red, tx + dx, 1.5, tz, { cast: false }),
       );
-      addM(new THREE.BoxGeometry(5.4, 0.35, 0.5), blk, tx, 6.15, tz, { cast: false });
-      addM(new THREE.BoxGeometry(4.8, 0.35, 0.45), red, tx, 5.8, tz, { cast: false });
-      addM(new THREE.BoxGeometry(4.2, 0.25, 0.3), red, tx, 4.6, tz, { cast: false });
-      // palms
-      const tr = std({ color: 0x8a6a48 }),
-        fr = std({ color: 0x3f7a3a, side: THREE.DoubleSide });
-      [
-        [-6.5, 3, 0.2],
-        [8, 7, -0.25],
-        [-9, 11, 0.15],
-      ].forEach(([x, z, lean]) => {
-        let px = x,
-          py = 0;
-        for (let k = 0; k < 7; k++) {
-          const ny = py + 0.62,
-            nx = px + lean * 0.55 * (k / 6);
-          addM(
-            new THREE.CylinderGeometry(0.13 - k * 0.008, 0.16 - k * 0.008, 0.66, 8),
-            tr,
-            (px + nx) / 2,
-            (py + ny) / 2,
-            z,
-            { rz: -lean * 0.6 },
-          );
-          px = nx;
-          py = ny;
-        }
-        for (let k = 0; k < 7; k++) {
-          const a = (k / 7) * 6.28,
-            m = addM(
-              new THREE.PlaneGeometry(0.35, 2.1),
-              fr,
-              px + Math.cos(a) * 0.8,
-              py - 0.15,
-              z + Math.sin(a) * 0.8,
-              {},
-            );
-          m.rotation.set(-Math.PI / 2 + 0.5, 0, 0);
-          m.rotation.order = 'YXZ';
-          m.rotation.y = -a + Math.PI / 2;
-        }
-      });
+      addM(new THREE.BoxGeometry(2.7, 0.175, 0.25), blk, tx, 3.075, tz, { cast: false });
+      addM(new THREE.BoxGeometry(2.4, 0.175, 0.225), red, tx, 2.9, tz, { cast: false });
+      addM(new THREE.BoxGeometry(2.1, 0.125, 0.15), red, tx, 2.3, tz, { cast: false });
+      // Wind-pruned pines connect the beach to the Japanese coastal setting.
+      createCoastalPines({ THREE, std, addM });
       const rock = std({ color: 0x7c746b, roughness: 0.9, flatShading: true });
       const r = rng(21);
       for (let i = 0; i < 8; i++)
@@ -529,7 +559,7 @@ export function createEnvironments({
     },
   };
   function setEnv(name) {
-    if (!ENVS[name]) name = 'vazio';
+    if (!Object.hasOwn(ENVS, name)) name = 'dojo';
     state.env = name;
     document.body.dataset.env = name;
     clearEnv();
@@ -550,5 +580,9 @@ export function createEnvironments({
     } catch (e) {}
   }
 
-  return { setEnv, envLight };
+  function updateEnvironment(dt) {
+    if (!reducedMotion.matches) animateEnvironment(dt);
+  }
+
+  return { setEnv, envLight, updateEnvironment };
 }

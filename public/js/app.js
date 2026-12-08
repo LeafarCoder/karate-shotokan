@@ -25,8 +25,9 @@ const state = {
   km: 'step',
   kTarget: 0,
   kVoice: false,
-  env: 'vazio',
-  grid: true,
+  env: 'dojo',
+  character: 'mpfb',
+  grid: false,
   gridVazio: true,
   gridOther: false,
 };
@@ -76,6 +77,7 @@ const {
   paintHighlights,
   paintMarkers,
   setEnv,
+  setCharacterModel,
 } = createScene({
   THREE: window.THREE,
   state,
@@ -102,7 +104,7 @@ function loop(now) {
   updateCamera(dt);
   const r = evalSeq(FR, clock);
   const J = solve(r.pose);
-  draw(J);
+  draw(J, dt);
   const fx = state.mode === 'kata' ? J.pel[0] : 0,
     fz = state.mode === 'kata' ? J.pel[2] : 0,
     fk = Math.min(1, dt * 3);
@@ -622,6 +624,9 @@ document
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => setEnv(b.dataset.env)));
+document.querySelectorAll('#characterSeg button').forEach((button) => {
+  button.onclick = () => setCharacterModel(button.dataset.character);
+});
 $('gridBtn').onclick = () => {
   state.grid = !state.grid;
   if (state.env === 'vazio') state.gridVazio = state.grid;
@@ -675,12 +680,15 @@ build();
 renderAll();
 renderKataList();
 setKm('step');
-let savedEnv = 'vazio',
-  savedMode = 'kihon';
+let savedEnv = 'dojo',
+  savedMode = 'kihon',
+  savedCharacter = 'mpfb';
 try {
-  savedEnv = localStorage.getItem('kihon3d.env') || 'vazio';
+  savedEnv = localStorage.getItem('kihon3d.env') || 'dojo';
   savedMode = localStorage.getItem('kihon3d.mode') || 'kihon';
+  savedCharacter = localStorage.getItem('kihon3d.character') || 'mpfb';
 } catch (e) {}
+setCharacterModel(savedCharacter);
 setEnv(savedEnv);
 applyTheme();
 setMode(savedMode === 'kata' ? 'kata' : 'kihon');

@@ -273,6 +273,14 @@
           <ol class="steplist" id="stepList"></ol>
         </div>
         <div class="sec">
+          <div class="row character-row">
+            <span id="characterLabel">Modelo</span>
+            <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
+              <button data-character="mpfb" aria-pressed="true">MPFB</button>
+              <button data-character="legacy" aria-pressed="false">Clássico</button>
+            </div>
+          </div>
+          <p id="characterStatus" class="character-status" role="status" aria-live="polite"></p>
           <div class="row">
             <label>Cenário</label>
             <div class="seg envseg" id="envSeg">
@@ -293,6 +301,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./vendor/three/GLTFLoader.js"></script>
     <script type="module" src="./js/app.js"></script>
   </body>
 </html>

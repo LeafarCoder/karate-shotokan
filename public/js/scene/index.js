@@ -163,18 +163,49 @@ export function createScene({ THREE, state, getRoles }) {
     markers.forEach((m) => m.mat.color.set(m.ks.includes(k) ? on : off));
   }
 
-  const { setEnv, envLight } = createEnvironments({
+  const { setEnv, envLight, updateEnvironment } = createEnvironments({
     THREE,
     scene,
     renderer,
     hemi,
     sun,
+    rim,
     floor,
     state,
     getGrid: () => grid,
     $,
   });
-  const { draw, ball, seg, geometry: G } = createCharacter({ THREE, scene, M, MAT });
+  const {
+    draw,
+    ball,
+    seg,
+    geometry: G,
+    setModel,
+  } = createCharacter({
+    THREE,
+    scene,
+    M,
+    MAT,
+    onStatus: (status) => {
+      const messages = {
+        loading: 'A carregar personagem MPFB…',
+        ready: 'MPFB · roupa de treino provisória',
+        legacy: '',
+        error:
+          'Não foi possível carregar o MPFB. A mostrar o modelo clássico; seleciona MPFB para tentar novamente.',
+      };
+      $('characterStatus').textContent = messages[status];
+    },
+  });
+  function setCharacterModel(value) {
+    state.character = setModel(value);
+    document.querySelectorAll('#characterSeg button').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.character === state.character));
+    });
+    try {
+      localStorage.setItem('kihon3d.character', state.character);
+    } catch {}
+  }
   const target = new THREE.Mesh(G.sph, targetMat);
   scene.add(target);
   const tline = new THREE.Mesh(G.cylS, lineMat);
@@ -191,8 +222,13 @@ export function createScene({ THREE, state, getRoles }) {
       cam.tz + Math.cos(a) * Math.cos(e) * cam.dist,
     );
     camera.lookAt(cam.tx, cam.ty, cam.tz);
-    sun.position.set(cam.tx + envLight.sx, envLight.sy, cam.tz + envLight.sz);
-    sun.target.position.set(cam.tx, 0, cam.tz);
+    const indoor = state.env === 'dojo';
+    sun.position.set(
+      (indoor ? 0 : cam.tx) + envLight.sx,
+      envLight.sy,
+      (indoor ? 0 : cam.tz) + envLight.sz,
+    );
+    sun.target.position.set(indoor ? 0 : cam.tx, 0, indoor ? 0 : cam.tz);
   }
   function syncRot() {
     const v = Math.round(((cam.az % 360) + 360) % 360);
@@ -277,6 +313,7 @@ export function createScene({ THREE, state, getRoles }) {
   );
 
   function updateCamera(dt) {
+    updateEnvironment(dt);
     if (anim) {
       anim.t = Math.min(1, anim.t + dt * 2.2);
       const k = ease.io(anim.t);
@@ -338,5 +375,6 @@ export function createScene({ THREE, state, getRoles }) {
     paintHighlights,
     paintMarkers,
     setEnv,
+    setCharacterModel,
   };
 }
