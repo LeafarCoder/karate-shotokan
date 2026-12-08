@@ -143,8 +143,14 @@ for (const pose of poses()) {
   character.setModel('legacy');
   assert.ok(legacy.visible && !mpfb.group.visible);
   character.draw(pose, 1);
+  // JS engines/platforms can differ in the last bits of trigonometric results.
+  // Capture geometry at micrometre precision for a portable regression baseline.
   fingerprint.update(
-    JSON.stringify(legacy.children.map((mesh) => Array.from(mesh.matrix.elements))),
+    JSON.stringify(
+      legacy.children.map((mesh) =>
+        Array.from(mesh.matrix.elements, (value) => Math.round(value * 1e6) / 1e6),
+      ),
+    ),
   );
   character.setModel('mpfb');
   assert.ok(!legacy.visible && mpfb.group.visible);
@@ -282,7 +288,7 @@ assert.equal(deps.scene.children.length, 2);
 assert.equal(character.setModel('detailed'), 'mpfb', 'old saved preference migrates to MPFB');
 assert.equal(
   fingerprint.digest('hex'),
-  '6445e50c81bda50eb78d44eb0b5ae763619867b2925c5239c17f4d0a64655904',
+  'ed01401f21188e861fde75ffbf848cc5471f355a402f4d86a869ee053c322631',
 );
 // A failed asset load must leave the original renderer usable and allow retry.
 let tries = 0;
