@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Kihon 3D</title>
+    <title>Embusen — Shotokan em movimento</title>
+    <meta
+      name="description"
+      content="Estuda técnicas e kata de karaté Shotokan em 3D, de todos os ângulos, com referências e reprodução passo a passo."
+    />
     <meta name="theme-color" content="#191e35" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Kihon 3D" />
+    <meta name="apple-mobile-web-app-title" content="Embusen" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/app-180.png" />
-    <link rel="icon" type="image/png" href="./icons/app-192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/app-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,7 +26,10 @@
     <div class="app">
       <section class="stage" id="stage" aria-label="Animação 3D da técnica">
         <div class="tategaki" id="tategaki" aria-hidden="true"></div>
-        <div class="brand"><b>Kihon 3D</b><span>Shotokan</span></div>
+        <div class="brand" aria-label="Embusen · Shotokan">
+          <img src="./icons/app-192.png" width="36" height="36" alt="" />
+          <b>Embusen</b><span>Shotokan</span>
+        </div>
         <div class="kiaifx" id="kiaiFx" aria-hidden="true">気合</div>
         <button class="stagesay" id="stageSay" aria-label="Ouvir o nome da técnica">
           <svg data-lucide="volume-2" aria-hidden="true"></svg><span id="stageName"></span>

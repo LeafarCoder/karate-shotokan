@@ -1,10 +1,12 @@
 self.__PRECACHE = {
-  revision: 'b0da3d804cda181c',
+  revision: 'ff714837712721fc',
   files: [
     './css/styles.css',
     './icons/app-180.png',
     './icons/app-192.png',
+    './icons/app-32.png',
     './icons/app-512.png',
+    './icons/app-maskable-512.png',
     './index.html',
     './js/ambience.js',
     './js/app.js',

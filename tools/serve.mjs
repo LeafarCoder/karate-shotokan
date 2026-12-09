@@ -43,4 +43,4 @@ const server = createServer(async (req, res) => {
     res.writeHead(status).end(status === 404 ? 'Not found' : 'Request failed');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log(`Kihon 3D: http://127.0.0.1:${port}`));
+server.listen(port, '127.0.0.1', () => console.log(`Embusen: http://127.0.0.1:${port}`));

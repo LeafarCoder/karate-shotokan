@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Kihon 3D — Shotokan",
-  "short_name": "Kihon 3D",
+  "name": "Embusen — Shotokan em movimento",
+  "short_name": "Embusen",
   "description": "Pratica técnicas e katas de karaté Shotokan em 3D.",
   "lang": "pt-PT",
   "start_url": "./",
@@ -14,13 +14,19 @@
       "src": "./icons/app-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

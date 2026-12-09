@@ -1,4 +1,4 @@
-# Karate Shotokan · Kihon 3D
+# Embusen · Shotokan em movimento
 
 Interactive 3D Shotokan karate practice, with kihon techniques (stances, punches, blocks, and kicks) and a step-by-step Heian Shodan kata. The interface and explanations are in European Portuguese, with Japanese names, pronunciation guides, and optional speech synthesis.
 
@@ -168,3 +168,7 @@ then run Prettier on the JSON, `npm run pwa:build`, and `node tools/check-kento.
 The preparation restores the upright bind pose, maps 52 Mixamo deform bones plus
 the root, removes editing controls and the source push-up clip, and calibrates
 distal finger lengths. Clothing weights and textures remain from the artist.
+
+## App identity
+
+Embusen uses the approved punching-karateka mark. Its production source and concept sheet live in `assets/branding/`; `npm run pwa:build` regenerates the favicon, Apple touch icon, standard app icons and the padded maskable icon. Existing `kihon3d.*` preference keys and the web-manifest ID remain stable so returning users keep their settings and installed app.
