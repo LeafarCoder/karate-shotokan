@@ -4,6 +4,8 @@
 
 `public/images/dojo/founder.png` is the photograph supplied by the user for the dojo founder display, preserved without alteration. No additional license information was supplied with the image.
 
+The nameplate beneath the photograph is rendered separately as “Gichin Funakoshi”; see the [Japan Karate Association biography](https://www.jka.or.jp/en/about-jka/supreme-master-funakoshi-gichin/).
+
 ## MPFB human and MakeHuman system assets
 
 The runtime character in `public/models/mpfb-human.glb` is generated with MPFB 2.0.18 from the MakeHuman human mesh, targets, game_engine rig and weights, and these MakeHuman system assets:

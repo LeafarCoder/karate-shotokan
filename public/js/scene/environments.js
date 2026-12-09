@@ -318,6 +318,26 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         -8.62,
         { cast: false },
       );
+      // Caption sits in the lower mount, beneath the unaltered photograph.
+      const founderName = ctex(1024, 128, (context, width, height) => {
+        context.fillStyle = '#e9dfcc';
+        context.fillRect(0, 0, width, height);
+        context.fillStyle = '#241c17';
+        context.font = '600 88px Georgia, serif';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText('Gichin Funakoshi', width / 2, height / 2, width - 64);
+      });
+      const caption = addM(
+        new THREE.PlaneGeometry(0.94, 0.1175),
+        std({ map: founderName, roughness: 1 }),
+        -0.5,
+        1.2,
+        -8.615,
+        { cast: false },
+      );
+      caption.name = 'dojo-founder-name';
+      caption.userData.label = 'Gichin Funakoshi';
       const pot = std({ color: 0x2d4a3a, roughness: 0.6 });
       addM(new THREE.CylinderGeometry(0.12, 0.1, 0.22, 16), pot, -1.1, 1.17, -8.7, { cast: false });
       addM(new THREE.SphereGeometry(0.18, 10, 8), std({ color: 0x5f7d3a }), -1.1, 1.38, -8.7, {
