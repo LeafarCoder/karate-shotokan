@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createForestVegetation, forestPlantable } from '../public/js/scene/forest-vegetation.js';
+import { createNatureStream, NATURE_STREAM_LENGTH } from '../public/js/scene/outdoor-water.js';
 import { createSceneAccents } from '../public/js/scene/scene-accents.js';
 import { winterHeight } from '../public/js/scene/winter-sanctuary.js';
 import { beachHeight } from '../public/js/scene/beach-landscape.js';
@@ -18,7 +19,7 @@ let triangles = 0,
   instances = 0,
   highestLeaf = 0,
   lowestLeaf = Infinity;
-assert(envGroup.children.length <= 7, 'vegetation stays within seven instanced drawing batches');
+assert(envGroup.children.length <= 10, 'vegetation stays within ten instanced drawing batches');
 for (const mesh of envGroup.children) {
   assert(mesh.isInstancedMesh, 'repeated plants share geometry and material');
   triangles +=
@@ -32,7 +33,15 @@ for (const mesh of envGroup.children) {
       Math.hypot(position.x, position.z - 1.6) > 4.8,
       'full kata area remains free of vegetation',
     );
-    if (['woodland-ferns', 'woodland-grasses', 'woodland-leaf-litter'].includes(mesh.name)) {
+    if (
+      [
+        'woodland-ferns',
+        'woodland-grasses',
+        'woodland-rosettes',
+        'woodland-moss',
+        'woodland-leaf-litter',
+      ].includes(mesh.name)
+    ) {
       assert(
         forestPlantable(position.x, position.z),
         'ground cover leaves the stream and path open',
@@ -54,8 +63,75 @@ assert(
   highestLeaf > 7 && lowestLeaf < 3.6,
   'canopy has several heights rather than one shrub layer',
 );
-assert(triangles < 400000, 'forest geometry stays within the mobile scene budget');
-assert(instances < 80000, 'foliage instance buffers remain bounded');
+assert(triangles < 650000, 'forest geometry stays within the mobile scene budget');
+assert(instances < 210000, 'foliage instance buffers remain bounded');
+const sectors = Array(16).fill(0);
+for (const name of [
+  'woodland-ferns',
+  'woodland-grasses',
+  'woodland-rosettes',
+  'woodland-moss',
+  'woodland-shrubs',
+])
+  assert(
+    envGroup.getObjectByName(name)?.count > 20,
+    'varied low plants form more than isolated tufts',
+  );
+const canopy = envGroup.getObjectByName('forest-leaves');
+for (let i = 0; i < canopy.count; i++) {
+  canopy.getMatrixAt(i, matrix);
+  position.setFromMatrixPosition(matrix);
+  if (Math.hypot(position.x, position.z - 1.6) < 24) {
+    const angle = Math.atan2(position.z - 1.6, position.x) + Math.PI;
+    sectors[Math.min(15, Math.floor((angle / (2 * Math.PI)) * 16))]++;
+  }
+}
+assert(
+  sectors.every((count) => count > 1600),
+  'near woodland has full canopy coverage in every direction',
+);
+const streamGroup = new THREE.Group();
+const addM = (geometry, material, x, y, z, options = {}) => {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(x, y, z);
+  mesh.rotation.set(options.rx || 0, options.ry || 0, options.rz || 0);
+  if (options.s) mesh.scale.set(...options.s);
+  streamGroup.add(mesh);
+  return mesh;
+};
+createNatureStream({
+  THREE,
+  envGroup: streamGroup,
+  std,
+  addM,
+  rng,
+  ctex: () => new THREE.Texture(),
+});
+const river = streamGroup.getObjectByName('woodland-stream'),
+  bank = streamGroup.getObjectByName('woodland-stream-bank');
+for (const mesh of [river, bank]) {
+  mesh.geometry.computeBoundingBox();
+  const box = mesh.geometry.boundingBox;
+  assert(
+    box.min.x <= -96 && box.max.x >= 96,
+    'both river ends lie beyond fog plus the orbit-camera range',
+  );
+  const positions = mesh.geometry.attributes.position;
+  for (let i = 0; i < positions.count; i++)
+    assert(
+      Math.hypot(positions.getX(i), positions.getZ(i) - 1.6) > 4.8,
+      'river stays outside the kata footprint',
+    );
+}
+assert.equal(
+  river.material.map.repeat.x,
+  NATURE_STREAM_LENGTH / 4,
+  'long river preserves ripple scale',
+);
+assert(
+  streamGroup.getObjectByName('woodland-bank-stones').count > 200,
+  'bank detail continues along the long river',
+);
 const foliage = envGroup.getObjectByName('forest-leaves'),
   shader = { uniforms: {}, vertexShader: '#include <begin_vertex>' };
 foliage.material.onBeforeCompile(shader);

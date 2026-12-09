@@ -1,0 +1,14 @@
+{
+  "before": {
+    "calls": 109,
+    "triangles": 301670,
+    "geometries": 103,
+    "textures": 19
+  },
+  "after": {
+    "calls": 90,
+    "triangles": 660968,
+    "geometries": 83,
+    "textures": 19
+  }
+}

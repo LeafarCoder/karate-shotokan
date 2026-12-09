@@ -144,7 +144,9 @@ try {
   if (sceneReview) {
     for (const kind of ['dojo', 'natureza', 'praia', 'vulcao', 'neve']) {
       if (only && only !== kind) continue;
-      for (const view of ['practice', 'landscape']) {
+      for (const view of kind === 'natureza'
+        ? ['practice', 'landscape', 'river', 'river-reverse']
+        : ['practice', 'landscape']) {
         const r = await evaluate(`window.captureEnvironment('${kind}','${view}')`);
         await writeFile(resolve(output, `${kind}-${view}.jpg`), Buffer.from(r.image, 'base64'));
         await writeFile(

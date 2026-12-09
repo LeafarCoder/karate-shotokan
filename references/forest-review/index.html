@@ -1,0 +1,156 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Fuller forest and river · Embusen</title
+><style>
+  body {
+    background: #142133;
+    color: #edf0fa;
+    font: 17px/1.5 system-ui;
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px;
+  }
+  a {
+    color: #8ce0d4;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    display: block;
+  }
+  figcaption {
+    padding: 8px;
+  }
+  section {
+    margin: 36px 0;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 8px 16px;
+    border-bottom: 1px solid #35445a;
+    text-align: left;
+  }
+  @media (max-width: 700px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }</style
+><a href="../scene-review/index.html">Earlier five-scene review</a>
+<h1>Fuller woodland and longer river</h1>
+<p>
+  Overlapping near and distant crowns replace the sparse tree spacing. Ferns, grasses, broad-leaf
+  rosettes, low shrubs and moss grow around tree roots and stream banks, with a clear training
+  glade. Water and irregular banks continue for 200 metres, with both ends beyond the fog horizon.
+  Ripple spacing is preserved.
+</p>
+<p>
+  Same fixed cameras and model before and after. The river views also show how the water continues
+  between trees rather than stopping at a visible cap.
+</p>
+<section>
+  <h2>Clear training area</h2>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/natureza-practice.jpg" alt="before, Clear training area" />
+      <figcaption>before</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/natureza-practice.jpg" alt="after, Clear training area" />
+      <figcaption>after</figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <h2>Fuller, layered woodland</h2>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/natureza-landscape.jpg"
+        alt="before, Fuller, layered woodland"
+      />
+      <figcaption>before</figcaption>
+    </figure>
+    <figure>
+      <img
+        loading="lazy"
+        src="after/natureza-landscape.jpg"
+        alt="after, Fuller, layered woodland"
+      />
+      <figcaption>after</figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <h2>River continuation</h2>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/natureza-river.jpg" alt="before, River continuation" />
+      <figcaption>before</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/natureza-river.jpg" alt="after, River continuation" />
+      <figcaption>after</figcaption>
+    </figure>
+  </div>
+</section>
+<section>
+  <h2>River in the opposite direction</h2>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/natureza-river-reverse.jpg"
+        alt="before, River in the opposite direction"
+      />
+      <figcaption>before</figcaption>
+    </figure>
+    <figure>
+      <img
+        loading="lazy"
+        src="after/natureza-river-reverse.jpg"
+        alt="after, River in the opposite direction"
+      />
+      <figcaption>after</figcaption>
+    </figure>
+  </div>
+</section>
+<h2>Fixed-view renderer counters</h2>
+<table>
+  <tr>
+    <th>Counter</th>
+    <th>Before</th>
+    <th>After</th>
+  </tr>
+  <tr>
+    <td>calls</td>
+    <td>109</td>
+    <td>90</td>
+  </tr>
+  <tr>
+    <td>triangles</td>
+    <td>301670</td>
+    <td>660968</td>
+  </tr>
+  <tr>
+    <td>geometries</td>
+    <td>103</td>
+    <td>83</td>
+  </tr>
+</table>
+<p>
+  The fuller canopy adds triangle detail. Vegetation and bank stones use instancing to keep draw
+  calls bounded. These counters include the model and shadows and are not measurements of phone
+  frame rate. Reduced motion keeps the foliage static.
+</p>
