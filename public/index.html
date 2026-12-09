@@ -179,6 +179,10 @@
                     <span>Mostrar atalhos de teclado</span>
                     <input type="checkbox" id="keyboardShortcuts" role="switch" />
                   </label>
+                  <label class="sound-option" for="showTarget">
+                    <span>Mostrar alvo <small>Bola vermelha</small></span>
+                    <input type="checkbox" id="showTarget" role="switch" checked />
+                  </label>
                   <fieldset class="name-settings">
                     <legend>Nomes das técnicas</legend>
                     <p>Escolhe o que aparece no nome e é pronunciado.</p>
@@ -194,8 +198,16 @@
                   </fieldset>
                   <h2 id="characterLabel">Modelo</h2>
                   <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
+                    <button data-character="karate" aria-pressed="false">
+                      <svg data-lucide="user-round" aria-hidden="true"></svg
+                      ><span>Karate <small>Protótipo</small></span>
+                    </button>
                     <button data-character="mpfb" aria-pressed="false">
                       <svg data-lucide="user-round" aria-hidden="true"></svg><span>Humano</span>
+                    </button>
+                    <button data-character="kento" aria-pressed="false">
+                      <svg data-lucide="user-round" aria-hidden="true"></svg
+                      ><span>Kento <small>Teste</small></span>
                     </button>
                     <button data-character="legacy" aria-pressed="true">
                       <svg data-lucide="person-standing" aria-hidden="true"></svg
@@ -208,6 +220,21 @@
                     role="status"
                     aria-live="polite"
                   ></p>
+                  <p id="kentoCredits" class="character-status" hidden>
+                    <a
+                      href="https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Kento Push up</a
+                    >
+                    por Bazsi1986 ·
+                    <a
+                      href="https://creativecommons.org/licenses/by/4.0/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >CC BY 4.0</a
+                    >. Rig e pose base adaptados para esta app.
+                  </p>
                 </div>
               </div>
             </div>

@@ -15,14 +15,20 @@ export function createForearmTwist({ THREE, root, bones, rest }) {
       handBind = rest.get(hand.name);
     const span = handBind.position.clone().sub(bind.position);
     const axis = span.clone().normalize().applyQuaternion(bind.worldQuaternion.clone().invert());
-    const helpers = Array.from({ length: count }, (_, i) => {
-      const bone = new THREE.Bone();
-      bone.name = name + '_twist_' + (i + 1);
-      forearm.add(bone);
-      return bone;
-    });
+    const authored = Array.from({ length: count }, (_, i) => bones.get(name + '_twist_' + (i + 1)));
+    const hasAuthored = authored.every(Boolean);
+    if (!hasAuthored && authored.some(Boolean))
+      throw new Error('Incomplete authored forearm twist chain: ' + name);
+    const helpers = hasAuthored
+      ? authored
+      : Array.from({ length: count }, (_, i) => {
+          const bone = new THREE.Bone();
+          bone.name = name + '_twist_' + (i + 1);
+          forearm.add(bone);
+          return bone;
+        });
     const firstIndices = new Map();
-    for (const mesh of skins) {
+    for (const mesh of hasAuthored ? [] : skins) {
       const skeleton = mesh.skeleton,
         original = skeleton.bones.indexOf(forearm);
       if (original < 0) continue;

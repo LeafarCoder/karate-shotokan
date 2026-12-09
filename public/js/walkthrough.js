@@ -1,4 +1,5 @@
 import { icon } from './icons.js';
+import { MOBILE_VIEW } from './mobile-view.js';
 
 const STORAGE_KEY = 'kihon3d.walkthrough.v1';
 const STEPS = [
@@ -37,7 +38,7 @@ const STEPS = [
   {
     target: '[data-tray="settingsTray"]',
     title: 'Ajusta as definições',
-    copy: 'Escolhe se queres ler e ouvir o lado e a altura das técnicas.',
+    copy: 'Escolhe se queres ler e ouvir o lado e a altura das técnicas. Também podes ocultar a bola vermelha que indica o alvo.',
   },
   {
     target: '#panelToggle',
@@ -48,6 +49,7 @@ const STEPS = [
 
 export function initWalkthrough() {
   const help = document.getElementById('tourHelp');
+  const compact = window.matchMedia(MOBILE_VIEW);
   const card = document.createElement('section');
   card.className = 'walkthrough';
   card.id = 'walkthrough';
@@ -194,6 +196,13 @@ export function initWalkthrough() {
     lockSiblings(document.body);
   }
   function blockOutsideControls(event) {
+    // On phones this is a button tour: opening a panel hides the scene and
+    // crowds the guide. The real controls are available again on exit.
+    if (active && compact.matches && event.target.closest('[data-tray], #panelToggle')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     if (
       !active ||
       !allowedElements.length ||
@@ -222,19 +231,38 @@ export function initWalkthrough() {
     clearHighlights();
     closeTrays();
     const stepTarget = document.querySelector(STEPS[index].target);
-    if (stepTarget?.dataset.tray) stepTarget.click();
-    if (stepTarget?.id === 'panelToggle' && stepTarget.getAttribute('aria-expanded') === 'false') {
-      stepTarget.click();
+    if (compact.matches) {
+      document.getElementById('kataMovements').hidden = true;
+      const panelToggle = document.getElementById('panelToggle');
+      if (panelToggle.getAttribute('aria-expanded') === 'true') {
+        // Keep the collapsed panel and its accessibility state in sync.
+        document.getElementById('detailPanel').inert = true;
+        panelToggle.setAttribute('aria-expanded', 'false');
+        panelToggle.setAttribute('aria-label', 'Mostrar explicação');
+        panelToggle.title = 'Mostrar explicação';
+      }
+    } else {
+      if (stepTarget?.dataset.tray) stepTarget.click();
+      if (
+        stepTarget?.id === 'panelToggle' &&
+        stepTarget.getAttribute('aria-expanded') === 'false'
+      ) {
+        stepTarget.click();
+      }
     }
     stepTarget?.classList.add('tour-target');
-    const menu = stepTarget?.dataset.tray
-      ? document.getElementById(stepTarget.dataset.tray)
-      : stepTarget?.id === 'panelToggle'
-        ? document.getElementById('detailPanel')
-        : null;
+    const menu = compact.matches
+      ? null
+      : stepTarget?.dataset.tray
+        ? document.getElementById(stepTarget.dataset.tray)
+        : stepTarget?.id === 'panelToggle'
+          ? document.getElementById('detailPanel')
+          : null;
     menu?.classList.add('tour-menu');
     const movements =
-      stepTarget?.dataset.tray === 'kataTray' ? document.getElementById('kataMovements') : null;
+      !compact.matches && stepTarget?.dataset.tray === 'kataTray'
+        ? document.getElementById('kataMovements')
+        : null;
     movements?.classList.add('tour-menu');
     lockControls(stepTarget, menu, movements);
     title.textContent = STEPS[index].title;
@@ -306,6 +334,9 @@ export function initWalkthrough() {
       showStep();
     }
   }
+  compact.addEventListener('change', () => {
+    if (active) showStep();
+  });
   help.addEventListener('click', () => (active ? close() : open()));
   next.addEventListener('click', advance);
   back.addEventListener('click', () => {

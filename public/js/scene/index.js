@@ -183,15 +183,21 @@ export function createScene({ THREE, state, getRoles }) {
     scene,
     M,
     MAT,
-    onStatus: (status) => {
+    onStatus: (status, model = 'mpfb') => {
+      const label = model === 'karate' ? 'Karate' : model === 'kento' ? 'Kento' : 'Humano';
       const messages = {
-        loading: 'A carregar modelo humano…',
-        ready: 'O modelo humano ainda está em desenvolvimento.',
+        loading: `A carregar ${label}…`,
+        ready:
+          model === 'karate'
+            ? 'Modelo próprio · primeiro protótipo. Roupa e deformações em desenvolvimento.'
+            : model === 'kento'
+              ? 'Kento · versão de teste. Experimenta as técnicas e os katas.'
+              : 'O modelo humano ainda está em desenvolvimento.',
         legacy: '',
-        error:
-          'Não foi possível carregar o modelo humano. A mostrar a Figura. Seleciona Humano para tentar novamente.',
+        error: `Não foi possível carregar ${label}. A mostrar a Figura. Seleciona ${label} para tentar novamente.`,
       };
       $('characterStatus').textContent = messages[status];
+      $('kentoCredits').hidden = model !== 'kento';
     },
   });
   function setCharacterModel(value) {

@@ -1,4 +1,4 @@
-const MOBILE_VIEW =
+export const MOBILE_VIEW =
   '(max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape)';
 
 export function initMobileView() {

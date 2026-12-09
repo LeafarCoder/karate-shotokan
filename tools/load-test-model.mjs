@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-export async function loadTestModel() {
-  const original = readFileSync(new URL('../public/models/mpfb-human.glb', import.meta.url));
+export async function loadTestModel(name = 'mpfb-human') {
+  const original = readFileSync(new URL(`../public/models/${name}.glb`, import.meta.url));
   const length = original.readUInt32LE(12);
   const json = JSON.parse(original.subarray(20, 20 + length).toString());
   for (const material of json.materials) {
@@ -41,7 +41,7 @@ export async function loadTestModel() {
     ),
   );
   const metadata = JSON.parse(
-    readFileSync(new URL('../public/models/mpfb-human.json', import.meta.url)),
+    readFileSync(new URL(`../public/models/${name}.json`, import.meta.url)),
   );
   return [gltf, metadata];
 }

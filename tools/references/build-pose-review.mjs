@@ -17,7 +17,7 @@ const notes = {
     [[2, 5], 'Across-body action with retained high guard.'],
     [
       [7],
-      'Moderate counterlean, higher kick/backfist, shared waist/face turn, planted support and rigid head.',
+      'Support foot turned 105°, nearly vertical support leg, slight forward torso lean, 15° sideways face offset and extended kick/backfist.',
     ],
     [[11], 'Spear-hand and supporting palm.'],
     [[16, 19], 'Reverse hanmi inside block.'],

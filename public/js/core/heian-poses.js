@@ -102,27 +102,36 @@ export function rawHeianPose(move, chamber = false) {
     if (tech === 'yoko-uraken') {
       const nidan = move.referencePose === 'nidan-7';
       // References A 10.400/10.600/10.800s and D 5.200/5.500/5.700s.
-      // Turn the supporting toes away, lift the kicking hip and counterbalance
-      // sideways. This is still yoko-geri keage, with the heel-led rearward
-      // appearance visible in the oblique reference, rather than a front kick.
+      // Keep Nidan's support hip over its ankle, with a modest forward trunk
+      // component in the body's facing direction. Its toes turn just beyond
+      // perpendicular to the kick; Yondan retains its separately authored pivot.
       pose.pel = [
-        0,
-        chamber ? 0.99 : nidan ? 1.015 : 1.01,
-        chamber ? -0.02 : -0.12,
+        nidan && !chamber ? -sign * 0.1 : 0,
+        chamber ? 0.99 : nidan ? 1.04 : 1.01,
+        chamber ? -0.02 : nidan ? 0.07 : -0.12,
         -sign * (chamber ? 85 : nidan ? 105 : 100),
       ];
       pose.pelvicTilt = [0, 0, chamber ? -0.25 : nidan ? -1.15 : -1.05];
-      pose.lean = [0, 0, chamber ? -0.12 : nidan ? -0.28 : -0.42];
-      // Share the look toward the target between waist and neck, rather than
-      // hitting the neck limit while the face remains turned away.
+      pose.lean = [
+        nidan && !chamber ? -sign * 0.07 : 0,
+        0,
+        chamber ? -0.12 : nidan ? -0.25 : -0.42,
+      ];
+      // Share the gaze turn between waist and neck, retaining Nidan's small
+      // sideways head angle instead of forcing the face onto the attack line.
       pose.cy = nidan ? sign * (chamber ? 5 : 25) : 0;
-      pose.head = 0;
+      pose.head = nidan ? -sign * 15 : 0;
       delete pose.swingFoot;
-      support.d = [-sign * Math.sin((155 * Math.PI) / 180), 0, Math.cos((155 * Math.PI) / 180)];
+      const supportYaw = nidan ? 105 : 155;
+      support.d = [
+        -sign * Math.sin((supportYaw * Math.PI) / 180),
+        0,
+        Math.cos((supportYaw * Math.PI) / 180),
+      ];
       raised.p = chamber
         ? [sign * 0.02, 0.76, 0.28]
         : nidan
-          ? [sign * 0.08, 1.2, 0.83]
+          ? [-sign * 0.02, 1.225, 1.02]
           : [sign * 0.08, 1.08, 0.84];
       raised.d = [-sign, 0, 0];
       raised.u = [0, 0, -1];
@@ -131,7 +140,7 @@ export function rawHeianPose(move, chamber = false) {
       const strikingHand = W(
         [sign * 0.04, nidan ? 0.7 : 0.4, 0.48],
         [sign, nidan ? -0.15 : -0.4, 0],
-        nidan ? [-sign * 0.32, -0.95, 0] : [0, -1, 0],
+        nidan ? [-sign * 0.5, -0.866, 0] : [0, -1, 0],
       );
       pose.LH = active === 'L' ? strikingHand : HK(1);
       pose.RH = active === 'R' ? strikingHand : HK(-1);

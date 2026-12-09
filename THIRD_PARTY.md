@@ -53,3 +53,26 @@ with `npm run icons:build`. The full license is in `public/vendor/lucide/LICENSE
 ## Beach ambience
 
 The beach plays a short excerpt of Sonothèque ADVL’s European herring gull flight calls, recorded in Normandy. The excerpt is filtered, normalized, and faded for mixing with the surf. [Original recording (XC707075), CC0 1.0](https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3)
+
+## Kento test character
+
+[Kento Push up](https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33)
+by [Bazsi1986](https://sketchfab.com/Bazsi1986), licensed under
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+The original FBX archive and GLB are preserved in `references/kento/`.
+`tools/build-kento.py` prepares `public/models/kento.glb` and its bind metadata:
+restores the upright bind pose, maps Mixamo deform bones, removes unused editor
+controls and the push-up clip, normalizes stature, and exports a browser asset.
+The runtime reuses the app's karate choreography. Visible attribution appears
+when Kento is selected in Settings.
+
+## Own karate prototype
+
+The anatomy, face, hair and base rig in `karate-prototype.glb` reuse the CC0
+MPFB assets documented above. The connected jacket and trousers adapt the CC0
+MakeHuman `male_casualsuit06` source topology, with welded seams, extended sleeves,
+reshaped neckline and hems. The belt is authored locally. The source rig adds
+12 authored forearm twist deformers to the 53 MPFB base bones. These are built by
+`tools/build-karate-model.py` and `tools/karate_garment.py`. The editable source and development
+limitations are in `assets/characters/karate/`. No CGTrader or Sketchfab female
+character geometry is used in this prototype.

@@ -119,12 +119,14 @@ renderers show it. Missing tilt preserves the existing level-pelvis behavior.
 The pose interpolates pelvis tilt through chamber, extension, retraction and
 landing. The human's head stays upright as the trunk leans sideways.
 
-At the Nidan strike, the support toes face 155° away from the travel direction;
-the torso now leans about 28° away, the pelvis tilts about 49°, and the kicking
-toes remain horizontal. The waist turns 25° toward the attack so the face can
-look along it within the existing neck cap. The kicking hip is approximately
+At the Nidan strike, the support toes now turn 105° from the travel direction,
+rather than the earlier 155°. The support hip sits nearly above its ankle.
+The torso keeps about 27° counterlean and adds about 3° forward inclination
+in its own facing direction. The pelvis tilts about 49° and kicking toes remain
+horizontal. The waist turns 25° toward the attack, while the face retains a
+15° sideways offset within the existing neck cap. The kicking hip is approximately
 -13.2° flexion (extension), 44.3° abduction and -3.2° axial rotation. Knee
-flexion is about 17.1° on the kicking side and 17.0° on the support side. The foot targets and orientations
+flexion is about 17.1° on the kicking side and 19.0° on the support side. The foot targets and orientations
 survive ROM enforcement, including on the fitted human rig. These are authored
 model values informed by the images, not measured instructor joint angles.
 

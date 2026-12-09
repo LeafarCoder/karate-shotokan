@@ -348,7 +348,7 @@
     "heian-nidan": {
       "name": "Heian Nidan",
       "source": "https://www.youtube.com/watch?v=wLpKAf5GC_s",
-      "total": 36.21659999999999,
+      "total": 36.22759999999999,
       "counts": [
         {
           "count": 1,
@@ -451,31 +451,31 @@
           "reference": 13.313,
           "hold": 0,
           "kind": "kick",
-          "delivery": 0.413,
-          "active": 1.034,
+          "delivery": 0.424,
+          "active": 1.045,
           "libraryReference": 13.313,
           "reviewed": false,
           "technique": "Migi Yoko-geri keage · uraken-uchi",
           "targetActive": 0.901,
           "targetHold": 0,
-          "extension": 0.133,
-          "appArrival": 4.91,
+          "extension": 0.144,
+          "appArrival": 4.921,
           "sourceArrival": 3.503
         },
         {
           "count": 8,
           "reference": 14.214,
-          "hold": 0.345,
+          "hold": 0.348,
           "kind": "block",
           "delivery": 0.34,
-          "active": 1.006,
+          "active": 1.003,
           "libraryReference": 14.214,
           "reviewed": false,
           "technique": "Hidari Chūdan shutō-uke",
           "targetActive": 0.901,
           "targetHold": 0.45,
-          "extension": 0.105,
-          "appArrival": 5.916,
+          "extension": 0.102,
+          "appArrival": 5.924,
           "sourceArrival": 4.404
         },
         {
@@ -491,7 +491,7 @@
           "targetActive": 0.551,
           "targetHold": 0,
           "extension": 0.295,
-          "appArrival": 7.107,
+          "appArrival": 7.118,
           "sourceArrival": 5.405
         },
         {
@@ -507,7 +507,7 @@
           "targetActive": 1.201,
           "targetHold": 0,
           "extension": 0,
-          "appArrival": 8.308,
+          "appArrival": 8.319,
           "sourceArrival": 6.606
         },
         {
@@ -523,7 +523,7 @@
           "targetActive": 0.568,
           "targetHold": 0.033,
           "extension": 0,
-          "appArrival": 8.876,
+          "appArrival": 8.887,
           "sourceArrival": 7.174
         },
         {
@@ -539,7 +539,7 @@
           "targetActive": 1.168,
           "targetHold": 0.495,
           "extension": 0.506,
-          "appArrival": 10.583,
+          "appArrival": 10.594,
           "sourceArrival": 8.375
         },
         {
@@ -555,7 +555,7 @@
           "targetActive": 0.606,
           "targetHold": 0.334,
           "extension": 0.082,
-          "appArrival": 11.271,
+          "appArrival": 11.282,
           "sourceArrival": 9.476
         },
         {
@@ -571,7 +571,7 @@
           "targetActive": 0.967,
           "targetHold": 0,
           "extension": 0,
-          "appArrival": 12.49,
+          "appArrival": 12.501,
           "sourceArrival": 10.777
         },
         {
@@ -587,7 +587,7 @@
           "targetActive": 0.701,
           "targetHold": 0.405,
           "extension": 0,
-          "appArrival": 13.191,
+          "appArrival": 13.202,
           "sourceArrival": 11.478
         },
         {
@@ -603,7 +603,7 @@
           "targetActive": 0.496,
           "targetHold": 0.27,
           "extension": 0.652,
-          "appArrival": 14.744,
+          "appArrival": 14.755,
           "sourceArrival": 12.379
         },
         {
@@ -619,7 +619,7 @@
           "targetActive": 0.33,
           "targetHold": 0,
           "extension": 0.696,
-          "appArrival": 15.77,
+          "appArrival": 15.781,
           "sourceArrival": 12.979
         },
         {
@@ -635,7 +635,7 @@
           "targetActive": 0.601,
           "targetHold": 0,
           "extension": 0.141,
-          "appArrival": 16.512,
+          "appArrival": 16.523,
           "sourceArrival": 13.58
         },
         {
@@ -651,7 +651,7 @@
           "targetActive": 0.801,
           "targetHold": 0.225,
           "extension": 0.185,
-          "appArrival": 17.498,
+          "appArrival": 17.509,
           "sourceArrival": 14.381
         },
         {
@@ -667,7 +667,7 @@
           "targetActive": 0.275,
           "targetHold": 0,
           "extension": 0.751,
-          "appArrival": 18.564,
+          "appArrival": 18.575,
           "sourceArrival": 14.881
         },
         {
@@ -683,7 +683,7 @@
           "targetActive": 0.601,
           "targetHold": 0,
           "extension": 0.141,
-          "appArrival": 19.306,
+          "appArrival": 19.317,
           "sourceArrival": 15.482
         },
         {
@@ -699,7 +699,7 @@
           "targetActive": 0.901,
           "targetHold": 0.45,
           "extension": 0,
-          "appArrival": 20.207,
+          "appArrival": 20.218,
           "sourceArrival": 16.383
         },
         {
@@ -715,7 +715,7 @@
           "targetActive": 0.551,
           "targetHold": 0.467,
           "extension": 0.617,
-          "appArrival": 21.825,
+          "appArrival": 21.836,
           "sourceArrival": 17.384
         },
         {
@@ -731,7 +731,7 @@
           "targetActive": 0.734,
           "targetHold": 0,
           "extension": 0.272,
-          "appArrival": 22.831,
+          "appArrival": 22.842,
           "sourceArrival": 18.585
         },
         {
@@ -747,7 +747,7 @@
           "targetActive": 1.101,
           "targetHold": 0.234,
           "extension": 0.059,
-          "appArrival": 23.991,
+          "appArrival": 24.002,
           "sourceArrival": 19.686
         },
         {
@@ -763,7 +763,7 @@
           "targetActive": 0.867,
           "targetHold": 1.2,
           "extension": 0.272,
-          "appArrival": 25.305,
+          "appArrival": 25.316,
           "sourceArrival": 20.787
         }
       ]

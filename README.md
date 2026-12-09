@@ -152,3 +152,19 @@ seguinte, depois de fechar as janelas da versão anterior.
 
 Depois de alterar os ficheiros públicos, executa `npm run pwa:build` para atualizar
 os ícones e a lista versionada de ficheiros. `npm test` verifica essa lista.
+
+### Kento experimental character
+
+Select **Definições → Modelo → Kento · Teste** to try Bazsi1986's rigged karate
+character. It loads independently and uses the existing techniques and kata.
+Figura remains the default; Humano remains available. The character is CC BY 4.0,
+with visible attribution in Settings and full provenance in `THIRD_PARTY.md`.
+
+Original downloads: `references/kento/kento-original.glb` and
+`references/kento/kento-push-up.zip` (contains the original FBX and textures).
+Prepared runtime files: `public/models/kento.glb` and `public/models/kento.json`.
+To regenerate, run Blender in background mode with `--python tools/build-kento.py`,
+then run Prettier on the JSON, `npm run pwa:build`, and `node tools/check-kento.mjs`.
+The preparation restores the upright bind pose, maps 52 Mixamo deform bones plus
+the root, removes editing controls and the source push-up clip, and calibrates
+distal finger lengths. Clothing weights and textures remain from the artist.

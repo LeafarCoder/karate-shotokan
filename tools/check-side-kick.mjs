@@ -51,15 +51,16 @@ for (const flipped of [false, true]) {
     const kick = nrm(sub(rig['foot' + side].p, rig.pel));
     const horizontalKick = nrm([kick[0], 0, kick[2]]);
     assert.ok(
-      dot(horizontalKick, rig['foot' + support].d) < Math.cos((140 * Math.PI) / 180),
-      'support toes pivot away from the kick',
+      dot(horizontalKick, rig['foot' + support].d) < Math.cos((95 * Math.PI) / 180) &&
+        dot(horizontalKick, rig['foot' + support].d) > Math.cos((120 * Math.PI) / 180),
+      'support toes turn just beyond perpendicular to the kick',
     );
     assert.ok(
       Math.abs(rig['foot' + side].d[1]) < 0.02,
       'kicking toes stay horizontal on both renderers',
     );
     assert.ok(
-      dot(nrm(rig.lean), horizontalKick) < -0.95,
+      dot(nrm(rig.lean), horizontalKick) < -0.9,
       'torso counterbalances away from the kick',
     );
     const leanAngle =
@@ -70,8 +71,9 @@ for (const flipped of [false, true]) {
     );
     const gaze = [Math.sin((rig.head * Math.PI) / 180), 0, Math.cos((rig.head * Math.PI) / 180)];
     assert.ok(
-      dot(gaze, horizontalKick) > Math.cos((5 * Math.PI) / 180),
-      'face looks toward the kick after neck limits',
+      dot(gaze, horizontalKick) > Math.cos((25 * Math.PI) / 180) &&
+        dot(gaze, horizontalKick) < Math.cos((8 * Math.PI) / 180),
+      'face keeps a small sideways angle toward the kick',
     );
     assert.ok(
       rig['h' + side].w[1] > rig.S[1] + 0.13,
@@ -95,6 +97,21 @@ for (const flipped of [false, true]) {
       'strike extends the kicking knee instead of folding it to 90 degrees',
     );
     assert.ok(standing.value < 30, 'supporting leg stands tall');
+    const supportHip = sub(rig['hip' + support], rig['foot' + support].p),
+      supportKnee = sub(rig['knee' + support], rig['foot' + support].p),
+      facing = [Math.sin((rig.T * Math.PI) / 180), 0, Math.cos((rig.T * Math.PI) / 180)];
+    assert.ok(
+      dot(supportHip, horizontalKick) > -0.01 && dot(supportHip, horizontalKick) < 0.08,
+      'support hip stays above the ankle or slightly toward the kick',
+    );
+    assert.ok(
+      dot(supportKnee, horizontalKick) > -0.04,
+      'support knee does not slope far behind the ankle',
+    );
+    assert.ok(
+      dot(rig.lean, facing) > 0.015 && dot(rig.lean, facing) < 0.1,
+      'torso has a small forward component in its own facing direction',
+    );
     assert.ok(rig['foot' + side].p[1] > rig.pel[1], 'kick retains its authored height');
     assert.ok(
       len(sub(rig['foot' + side].p, raw['foot' + side].p)) < 1e-6,

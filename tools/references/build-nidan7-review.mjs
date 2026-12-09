@@ -8,7 +8,7 @@ import {
   measureJoints,
   jointViolations,
 } from '../../public/js/core/joint-limits.js';
-import { sub, dot, nrm } from '../../public/js/core/math.js';
+import { sub, dot, nrm, rotY } from '../../public/js/core/math.js';
 const root = new URL('../../', import.meta.url),
   out = new URL('references/nidan7-review/', root);
 mkdirSync(out, { recursive: true });
@@ -41,6 +41,15 @@ function metrics(source, heading) {
     strikingWristAboveShoulderCentreMetres: round(j.hR.w[1] - j.S[1]),
     strikingElbowFlexionDegrees: angle('elbow', 'flexion', 'R'),
     supportSoleUpDot: round(j.footL.u[1]),
+    supportFootTurnDegrees: round(
+      (Math.acos(Math.max(-1, Math.min(1, dot(j.footL.d, rotY([0, 0, 1], heading))))) * 180) /
+        Math.PI,
+    ),
+    supportHipTowardAttackMetres: round(rotY(sub(j.hipL, j.footL.p), -heading)[2]),
+    supportHipLateralMetres: round(rotY(sub(j.hipL, j.footL.p), -heading)[0]),
+    forwardTrunkSlopeDegrees: round(
+      (Math.atan2(dot(j.lean, rotY([0, 0, 1], j.T)), j.S[1] - j.pel[1]) * 180) / Math.PI,
+    ),
     kickingToeVerticalComponent: round(j.footR.d[1]),
     violationsAfterConstraints: jointViolations(j).length,
   };
@@ -70,7 +79,7 @@ const parts = [
   [
     'Torso',
     `Counterlean ${before.torsoLeanDegrees}° → ${after.torsoLeanDegrees}°.`,
-    'The former pose leaned markedly away despite a relatively low kick. The lower-kick D view supports a more upright trunk. A is a substantially higher kick and is a variation, not a second angle of the same performer.',
+    'The torso keeps the sideways counterbalance and now adds a small forward component in its own facing direction. A is a substantially higher kick and is a variation, not a second angle of the same performer.',
   ],
   [
     'Hips',
@@ -80,12 +89,12 @@ const parts = [
   [
     'Legs',
     `Kicking knee ${after.kickingKneeFlexionDegrees}°; supporting knee ${after.supportKneeFlexionDegrees}°. Kick ${after.kickHeightAbovePelvisMetres}m above the pelvis.`,
-    'Both knees retain a soft bend. The kick is higher than before and the support leg stays under the body. This targets the moderate-height D variant; it does not reproduce A’s high kick.',
+    'The support hip is now almost directly over the planted ankle instead of behind it. The kicking target moves with the hip to preserve extension. Both knees retain a soft bend; this targets the moderate-height D variant.',
   ],
   [
     'Feet',
-    'Support sole stays level; kicking toe axis remains horizontal.',
-    'The support toes pivot away from the attack. The kicking foot presents its blade/heel. A projected foot silhouette can look vertical while its actual heel-to-toe direction is horizontal; the 3D toe axis is tested rather than inferred from one screenshot.',
+    `Support pivot ${before.supportFootTurnDegrees}° → ${after.supportFootTurnDegrees}° from the attack; sole stays level and kicking toe axis stays horizontal.`,
+    'The support toes turn just beyond perpendicular, following the user’s correction, instead of pointing nearly backward. The kicking foot presents its blade/heel. These are authored 3D angles, not measurements inferred from a single projected foot silhouette.',
   ],
   [
     'Striking elbow and fist',
@@ -99,8 +108,8 @@ const parts = [
   ],
   [
     'Face and neck',
-    `Face error ${before.faceYawErrorDegrees}° → ${after.faceYawErrorDegrees}° from the kata direction.`,
-    'The waist shares the turn so the neck cap no longer leaves the face turned away. The human renderer anchors the neck above the shoulders and preserves the cervical link and head shape, removing the visible neck stretch and head shear.',
+    `Face offset ${before.faceYawErrorDegrees}° → ${after.faceYawErrorDegrees}° from the kata direction.`,
+    'The face intentionally keeps a 15° sideways offset while looking toward the action. The waist shares the turn within the neck cap. The human renderer retains the corrected shoulder/neck attachments and rigid head shape.',
   ],
 ];
 writeFileSync(

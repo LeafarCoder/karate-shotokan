@@ -6,7 +6,12 @@ import { refineMpfbEyes } from './mpfb-eyes.js';
 // Retarget solved karate landmarks onto an authored MPFB game_engine skeleton.
 // Skinning, topology, face, hair, hands, and clothes all come from the GLB asset.
 export function createMpfbCharacter({ THREE, scene, root, metadata }) {
-  root.name = 'character-mpfb';
+  const isKento = metadata.rig === 'kento-mixamo';
+  root.name = isKento
+    ? 'character-kento'
+    : metadata.rig === 'karate-mpfb'
+      ? 'character-karate'
+      : 'character-mpfb';
   refineMpfbEyes({ THREE, root });
   root.updateMatrixWorld(true);
   const bones = new Map(),
@@ -99,11 +104,18 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       .direction.clone()
       .cross(rest.get('lowerarm_' + side).direction)
       .normalize();
-    kneePlanes[side] = rest
-      .get('thigh_' + side)
-      .direction.clone()
-      .cross(rest.get('calf_' + side).direction)
-      .normalize();
+    // Kento's straight bind legs bow sideways. Their tiny geometric bend is
+    // not the knee's flexion plane and was twisting the femur into the groin.
+    kneePlanes[side] = isKento
+      ? forward
+          .clone()
+          .cross(rest.get('thigh_' + side).direction)
+          .normalize()
+      : rest
+          .get('thigh_' + side)
+          .direction.clone()
+          .cross(rest.get('calf_' + side).direction)
+          .normalize();
   }
   scene.add(root);
   const shoulderCenter = rest
@@ -112,6 +124,13 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
     .add(rest.get('upperarm_r').position)
     .multiplyScalar(0.5);
   const pelvisBind = rest.get('pelvis').position;
+  const hipCenterBind = rest
+    .get('thigh_l')
+    .position.clone()
+    .add(rest.get('thigh_r').position)
+    .multiplyScalar(0.5);
+  const waistAboveHips = isKento ? pelvisBind.clone().sub(hipCenterBind) : new THREE.Vector3();
+  const shoulderOffset = shoulderCenter.clone().sub(pelvisBind);
   const torsoHeight = shoulderCenter.y - pelvisBind.y;
   const spineNames = ['pelvis', 'spine_01', 'spine_02', 'spine_03'];
   const spineTwist = [0, 0.35, 0.7, 1];
@@ -121,6 +140,13 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
     const offset = bindPosition.clone().sub(pelvisBind);
     const heightFraction = offset.y / torsoHeight;
     offset.y = heightFraction * (shoulder.y - pel.y);
+    if (isKento) {
+      // Align the torso's shoulder line to the solved chest. Keeping the old
+      // backward bind offset while moving the neck to the new shoulder line
+      // made the neck project forward out of the jacket.
+      offset.x -= shoulderOffset.x * heightFraction;
+      offset.z -= shoulderOffset.z * heightFraction;
+    }
     offset.applyQuaternion(rotation);
     // Preserve the sagittal curve and add the authored torso lean gradually.
     offset.x += authoredLean.x * heightFraction;
@@ -134,6 +160,15 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       fwd = v([Math.sin((j.T * Math.PI) / 180), 0, Math.cos((j.T * Math.PI) / 180)]);
     const hipRotation = yawRotation(j.yaw);
     const upperRotation = yawRotation(j.T);
+    if (isKento) {
+      // Mixamo's Hips joint is the waist, 4 cm above the actual hip sockets.
+      // Preserve that attachment rather than pulling the upper thigh mesh up.
+      const hipTilt = new THREE.Quaternion().setFromUnitVectors(
+        up,
+        new THREE.Vector3(j.pelvicTilt?.[0] || 0, 1, j.pelvicTilt?.[2] || 0).normalize(),
+      );
+      pel.add(waistAboveHips.clone().applyQuaternion(hipTilt.multiply(hipRotation)));
+    }
     const authoredLean = v(j.lean);
     const lean = new THREE.Quaternion().setFromUnitVectors(
       up,

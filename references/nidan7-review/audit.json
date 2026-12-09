@@ -2,24 +2,6 @@
   "kata": "heian-nidan",
   "count": 7,
   "before": {
-    "torsoLeanDegrees": 38.928,
-    "hipHeadingFromAttackDegrees": 100,
-    "waistRotationDegrees": 0,
-    "faceYawErrorDegrees": 20,
-    "pelvicInclinationDegrees": 46.397,
-    "kickingHipFlexionDegrees": -5.059,
-    "kickingHipAbductionDegrees": 43.378,
-    "kickingHipRotationDegrees": -10.728,
-    "kickingKneeFlexionDegrees": 19.107,
-    "supportKneeFlexionDegrees": 19.768,
-    "kickHeightAbovePelvisMetres": 0.07,
-    "strikingWristAboveShoulderCentreMetres": -0.044,
-    "strikingElbowFlexionDegrees": 19.066,
-    "supportSoleUpDot": 1,
-    "kickingToeVerticalComponent": 0,
-    "violationsAfterConstraints": 0
-  },
-  "after": {
     "torsoLeanDegrees": 28.301,
     "hipHeadingFromAttackDegrees": 105,
     "waistRotationDegrees": -25,
@@ -34,14 +16,40 @@
     "strikingWristAboveShoulderCentreMetres": 0.179,
     "strikingElbowFlexionDegrees": 19.066,
     "supportSoleUpDot": 1,
+    "supportFootTurnDegrees": 155,
+    "supportHipTowardAttackMetres": -0.183,
+    "supportHipLateralMetres": -0.126,
+    "forwardTrunkSlopeDegrees": -5.342,
+    "kickingToeVerticalComponent": 0,
+    "violationsAfterConstraints": 0
+  },
+  "after": {
+    "torsoLeanDegrees": 26.531,
+    "hipHeadingFromAttackDegrees": 105,
+    "waistRotationDegrees": -25,
+    "faceYawErrorDegrees": 15,
+    "pelvicInclinationDegrees": 48.991,
+    "kickingHipFlexionDegrees": -13.169,
+    "kickingHipAbductionDegrees": 44.281,
+    "kickingHipRotationDegrees": -3.178,
+    "kickingKneeFlexionDegrees": 17.066,
+    "supportKneeFlexionDegrees": 19.01,
+    "kickHeightAbovePelvisMetres": 0.185,
+    "strikingWristAboveShoulderCentreMetres": 0.179,
+    "strikingElbowFlexionDegrees": 19.066,
+    "supportSoleUpDot": 1,
+    "supportFootTurnDegrees": 105,
+    "supportHipTowardAttackMetres": 0.007,
+    "supportHipLateralMetres": -0.026,
+    "forwardTrunkSlopeDegrees": 2.81,
     "kickingToeVerticalComponent": 0,
     "violationsAfterConstraints": 0
   },
   "parts": [
     [
       "Torso",
-      "Counterlean 38.928° → 28.301°.",
-      "The former pose leaned markedly away despite a relatively low kick. The lower-kick D view supports a more upright trunk. A is a substantially higher kick and is a variation, not a second angle of the same performer."
+      "Counterlean 28.301° → 26.531°.",
+      "The torso keeps the sideways counterbalance and now adds a small forward component in its own facing direction. A is a substantially higher kick and is a variation, not a second angle of the same performer."
     ],
     [
       "Hips",
@@ -50,13 +58,13 @@
     ],
     [
       "Legs",
-      "Kicking knee 17.066°; supporting knee 16.98°. Kick 0.185m above the pelvis.",
-      "Both knees retain a soft bend. The kick is higher than before and the support leg stays under the body. This targets the moderate-height D variant; it does not reproduce A’s high kick."
+      "Kicking knee 17.066°; supporting knee 19.01°. Kick 0.185m above the pelvis.",
+      "The support hip is now almost directly over the planted ankle instead of behind it. The kicking target moves with the hip to preserve extension. Both knees retain a soft bend; this targets the moderate-height D variant."
     ],
     [
       "Feet",
-      "Support sole stays level; kicking toe axis remains horizontal.",
-      "The support toes pivot away from the attack. The kicking foot presents its blade/heel. A projected foot silhouette can look vertical while its actual heel-to-toe direction is horizontal; the 3D toe axis is tested rather than inferred from one screenshot."
+      "Support pivot 155° → 105° from the attack; sole stays level and kicking toe axis stays horizontal.",
+      "The support toes turn just beyond perpendicular, following the user’s correction, instead of pointing nearly backward. The kicking foot presents its blade/heel. These are authored 3D angles, not measurements inferred from a single projected foot silhouette."
     ],
     [
       "Striking elbow and fist",
@@ -70,8 +78,8 @@
     ],
     [
       "Face and neck",
-      "Face error 20° → 0° from the kata direction.",
-      "The waist shares the turn so the neck cap no longer leaves the face turned away. The human renderer anchors the neck above the shoulders and preserves the cervical link and head shape, removing the visible neck stretch and head shear."
+      "Face offset 0° → 15° from the kata direction.",
+      "The face intentionally keeps a 15° sideways offset while looking toward the action. The waist shares the turn within the neck cap. The human renderer retains the corrected shoulder/neck attachments and rigid head shape."
     ]
   ],
   "sources": [

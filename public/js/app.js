@@ -40,7 +40,18 @@ const state = {
   env: 'dojo',
   character: 'legacy',
   orbitSpeed: 1,
+  showTarget: true,
 };
+try {
+  state.showTarget = localStorage.getItem('kihon3d.showTarget') !== 'false';
+} catch {}
+$('showTarget').checked = state.showTarget;
+$('showTarget').addEventListener('change', (event) => {
+  state.showTarget = event.target.checked;
+  try {
+    localStorage.setItem('kihon3d.showTarget', String(state.showTarget));
+  } catch {}
+});
 const nameOptions = { side: false, height: false };
 for (const [option, id] of [
   ['side', 'includeSide'],
@@ -154,7 +165,7 @@ function loop(now) {
   ph.classList.toggle('kime', r.kime && !r.moving);
   $('phaseTxt').textContent =
     state.mode === 'kata' ? KATA_INFO[kStep].num + ' · ' + r.label : r.label;
-  drawTarget(TARGET, pulse, reduce);
+  drawTarget(state.showTarget ? TARGET : null, pulse, reduce);
   render();
   requestAnimationFrame(loop);
 }
