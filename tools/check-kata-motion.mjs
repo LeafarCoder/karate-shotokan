@@ -4,6 +4,7 @@ import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
 import { sub, add, mul, len, nrm, dot, cross, rotY } from '../public/js/core/math.js';
 import { kataArmIntrusion } from '../public/js/core/kata-arm-clearance.js';
+import { fitMpfbArms } from '../public/js/scene/mpfb-arm-fit.js';
 const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
 function kneeFlexion(joints, side) {
   const hip = joints['hip' + side],
@@ -20,6 +21,37 @@ function kneeFlexion(joints, side) {
   const j = solve(evalSeq(model.frames, model.steps[12].tA).pose);
   assert.ok(kneeFlexion(j, 'R') > 0.9, 'Yondan 12 high kick must flex forward');
   assert.ok(j.kneeR[1] > j.hipR[1], 'Yondan 12 lifts the knee above the hip');
+}
+// Follow the returning wrist in the torso frame, including mirrored and turning steps.
+{
+  const { model } = KATA_CATALOG.find((kata) => kata.id === 'heian-shodan');
+  for (const [step, side] of [
+    [2, 'L'],
+    [5, 'R'],
+    [11, 'L'],
+    [13, 'R'],
+    [15, 'L'],
+    [16, 'R'],
+    [17, 'L'],
+  ]) {
+    const frame = model.frames[model.steps[step].last];
+    for (let n = 0; n <= 48; n++) {
+      const pose = solve(evalSeq(model.frames, frame.t0 + (frame.t * n) / 48).pose);
+      for (const rig of [pose, fitMpfbArms(pose)]) {
+        const wrist = rotY(sub(rig['h' + side].w, rig.pel), -rig.T);
+        const elbow = rotY(sub(rig['el' + side], rig.pel), -rig.T);
+        assert.ok(Math.abs(wrist[0]) < 0.25, 'Shodan ' + step + ': wrist swings wide');
+        assert.ok(Math.abs(elbow[0]) < 0.38, 'Shodan ' + step + ': elbow swings wide');
+        if (n === 48) {
+          assert.ok(
+            Math.abs(elbow[0]) < 0.33 && elbow[2] < -0.12,
+            'Shodan ' + step + ': elbow flares at the hip',
+          );
+          assert.ok(Math.abs(wrist[2]) < 0.05, 'Shodan ' + step + ': wrist finishes ahead of hip');
+        }
+      }
+    }
+  }
 }
 // Nidan 23 turns 270° left. The toes must follow that winding, rather than
 // take the equivalent clockwise shortcut and twist against the knees.

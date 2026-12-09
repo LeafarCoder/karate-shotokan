@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { loadTestModel } from './load-test-model.mjs';
+import { refineMpfbEyes } from '../public/js/scene/mpfb-eyes.js';
+const [gltf] = await loadTestModel();
+let mesh;
+gltf.scene.traverse((o) => {
+  if (o.isMesh && o.material.name.endsWith('.high-poly')) mesh = o;
+});
+assert.ok(mesh, 'actual model contains eyes');
+const originalCount = mesh.geometry.index.count;
+const weights = mesh.geometry.attributes.skinWeight.array.slice();
+refineMpfbEyes({ THREE, root: gltf.scene });
+assert.equal(mesh.geometry.index.count, originalCount);
+assert.equal(mesh.geometry.groups.length, 2);
+assert.deepEqual(mesh.geometry.attributes.skinWeight.array, weights);
+assert.equal(mesh.material[0].transparent, false);
+assert.equal(mesh.material[1].transparent, true);
+assert.equal(mesh.material[1].map, null, 'cornea cannot sample the blue swatch');
+assert.ok(mesh.material[1].opacity < 0.1);
+const geometry = mesh.geometry;
+refineMpfbEyes({ THREE, root: gltf.scene });
+assert.equal(mesh.geometry, geometry, 'refinement is idempotent');
+console.log('MPFB eye material and skinning checks passed');

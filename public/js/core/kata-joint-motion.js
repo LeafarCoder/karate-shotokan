@@ -1,4 +1,6 @@
-import { add, sub, mul, nrm, len, cross, dot, rotY } from './math.js';
+import { ik2 } from './kinematics.js';
+import { B } from './poses.js';
+import { add, sub, mul, nrm, len, cross, dot, rotY, lerp3 } from './math.js';
 const rotate = (v, axis, a) =>
   add(
     add(mul(v, Math.cos(a)), mul(cross(axis, v), Math.sin(a))),
@@ -17,11 +19,32 @@ export function captureKataJoint(j, side) {
     roll: Math.max(-1.7, Math.min(1.7, signed(cross(hinge, fore), thumb, fore))),
   };
 }
+function wristOffset({ upper, fore }) {
+  return add(mul(upper, B.upper), mul(fore, B.fore));
+}
 export function interpolateKataJoints(pose, from, to, t) {
   for (const side of ['L', 'R']) {
-    const a = from[side + 'H'].kataJoint,
-      b = to[side + 'H'].kataJoint;
+    const start = from[side + 'H'],
+      end = to[side + 'H'];
+    const a = start.kataJoint,
+      b = end.kataJoint;
     if (!a || !b) continue;
+    if (to.closeChamber && (start.hikite || end.hikite)) {
+      // Interpolating shoulder rotations alone swings the wrist out in a wide arc.
+      const wrist = lerp3(wristOffset(start.kataJointTarget), wristOffset(end.kataJointTarget), t);
+      const pole = lerp3(a.upper, b.upper, t);
+      pole[0] *= 1 - 0.4 * Math.sin(Math.PI * t);
+      const arm = ik2([0, 0, 0], wrist, B.upper, B.fore, pole);
+      const upper = nrm(arm.mid),
+        fore = nrm(sub(arm.end, arm.mid));
+      const bend = nrm(cross(upper, fore));
+      pose[side + 'H'].kataJointTarget = {
+        upper,
+        fore,
+        thumb: rotate(cross(bend, fore), fore, a.roll + (b.roll - a.roll) * t),
+      };
+      continue;
+    }
     const tangent = cross(a.upper, b.upper),
       swing = Math.atan2(len(tangent), dot(a.upper, b.upper)),
       axis = len(tangent) > 1e-8 ? nrm(tangent) : a.hinge;

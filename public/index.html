@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Kihon 3D</title>
+    <meta name="theme-color" content="#191e35" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Kihon 3D" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/app-180.png" />
+    <link rel="icon" type="image/png" href="./icons/app-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -163,6 +169,12 @@
                 ></button>
                 <div class="tool-tray settings-tray" id="settingsTray" hidden>
                   <h2>Definições</h2>
+                  <div id="installSection">
+                    <button id="installApp" class="install-app">
+                      <svg data-lucide="download" aria-hidden="true"></svg>Instalar aplicação
+                    </button>
+                    <p id="installStatus" class="install-status" role="status"></p>
+                  </div>
                   <label class="sound-option keyboard-option" for="keyboardShortcuts">
                     <span>Mostrar atalhos de teclado</span>
                     <input type="checkbox" id="keyboardShortcuts" role="switch" />
@@ -496,8 +508,9 @@
       </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./vendor/three/three.min.js"></script>
     <script src="./vendor/three/GLTFLoader.js"></script>
     <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/pwa.js"></script>
   </body>
 </html>

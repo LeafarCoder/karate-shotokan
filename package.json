@@ -7,12 +7,13 @@
   "scripts": {
     "dev": "node tools/serve.mjs",
     "check": "node tools/check-syntax.mjs",
-    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-kata-motion.mjs && node tools/check-kata-menu-keys.mjs && node tools/check-extra-scenes.mjs",
-    "deploy:check": "cf pages deployments create karate-shotokan --branch main --dry-run",
-    "deploy": "cf pages deployments create karate-shotokan --branch main",
+    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-kata-motion.mjs && node tools/check-kata-menu-keys.mjs && node tools/check-extra-scenes.mjs && node tools/check-pwa.mjs && node tools/check-mpfb-eyes.mjs",
+    "deploy:check": "node tools/build-pwa.mjs && cf pages deployments create karate-shotokan --branch main --dry-run",
+    "deploy": "node tools/build-pwa.mjs && cf pages deployments create karate-shotokan --branch main",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "icons:build": "node tools/build-icons.mjs"
+    "icons:build": "node tools/build-icons.mjs",
+    "pwa:build": "node tools/build-app-icons.mjs && node tools/build-pwa.mjs"
   },
   "engines": {
     "node": "^22.23.0 || ^24.22.0 || ^26.12.0"

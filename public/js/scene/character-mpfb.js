@@ -1,11 +1,13 @@
 import { createForearmTwist } from './mpfb-forearm-twist.js';
 import { createMpfbHands } from './mpfb-hands.js';
 import { fitMpfbArms } from './mpfb-arm-fit.js';
+import { refineMpfbEyes } from './mpfb-eyes.js';
 
 // Retarget solved karate landmarks onto an authored MPFB game_engine skeleton.
 // Skinning, topology, face, hair, hands, and clothes all come from the GLB asset.
 export function createMpfbCharacter({ THREE, scene, root, metadata }) {
   root.name = 'character-mpfb';
+  refineMpfbEyes({ THREE, root });
   root.updateMatrixWorld(true);
   const bones = new Map(),
     rest = new Map();

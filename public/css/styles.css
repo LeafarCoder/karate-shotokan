@@ -2341,3 +2341,121 @@ body.tour-active {
     max-height: min(calc(var(--viewer-height) - var(--edge-top) - 114px), 34svh);
   }
 }
+
+/* A single thumb-friendly rail on phones; menus live outside its scroll area. */
+@media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    display: block;
+    --transport-height: 48px;
+  }
+  .stage .brand {
+    display: none;
+  }
+  .stage .scene-tools {
+    top: var(--edge-top);
+    left: var(--edge-left);
+  }
+  .stage .stage-footer {
+    position: absolute;
+    display: block;
+    inset: auto var(--edge-right) var(--edge-bottom) var(--edge-left);
+    pointer-events: none;
+  }
+  .stage .playback-dock {
+    position: static;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  .playback-dock::-webkit-scrollbar {
+    display: none;
+  }
+  .stage .playback-dock :is(.dock-pair, .help-tools, .animation-controls) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .stage .playback-dock .tool-button,
+  .stage .playback-dock .icon-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex: none;
+  }
+  .stage .playback-dock .speed-button {
+    width: 44px;
+    min-width: 44px;
+    padding-inline: 0;
+    flex: none;
+  }
+  .stage .stage-readout {
+    position: absolute;
+    left: 0;
+    bottom: 54px;
+    max-width: 45%;
+  }
+  .stage .stagesay {
+    position: absolute;
+    inset: auto var(--edge-right) calc(var(--edge-bottom) + 54px) auto;
+    max-width: 49%;
+    min-height: 36px;
+  }
+  .mobile-tray.tool-tray {
+    position: fixed;
+    z-index: 70;
+    inset: auto max(12px, env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    width: min(380px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100svh - 174px);
+    margin-inline: auto;
+    translate: none;
+    overflow-y: auto;
+  }
+  .mobile-tray#shortcutsTray {
+    width: min(480px, calc(100vw - 24px));
+  }
+  .stage .kata-movements {
+    top: calc(var(--edge-top) + 54px);
+    bottom: calc(var(--edge-bottom) + 108px);
+  }
+}
+
+.install-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.install-app svg {
+  width: 18px;
+  height: 18px;
+}
+.install-status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.install-status:empty {
+  display: none;
+}

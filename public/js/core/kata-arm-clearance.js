@@ -61,21 +61,30 @@ function outside(wrist, side, hip) {
 function clearArm(joints, side, source) {
   const sign = side === 'L' ? 1 : -1;
   const shoulder = rotY(sub(joints['sh' + side], joints.pel), -joints.T);
-  const joint = source[side + 'H'].kataJointTarget;
+  const hand = source[side + 'H'];
+  const joint = hand.kataJointTarget;
+  const chamber = !joint && source.closeChamber && hand.hikite;
   const target = joint
-    ? add(shoulder, add(mul(joint.upper, 0.3), mul(joint.fore, 0.28)))
-    : source[side + 'H'].p;
+    ? add(shoulder, add(mul(joint.upper, B.upper), mul(joint.fore, B.fore)))
+    : hand.p;
   const hip =
     smooth((sign * target[0] + 0.02) / 0.16) *
     smooth((0.25 - target[1]) / 0.12) *
     smooth((0.18 - target[2]) / 0.1);
-  let wrist = joint ? target.slice() : outside(target, side, hip),
-    result;
+  let wrist = target;
+  let pole = joint?.upper ?? [sign, 0, 0];
+  if (chamber) {
+    // Place the wrist beside the gi and let the elbow fold behind the shoulder.
+    wrist = [sign * 0.235, target[1], -0.025];
+    pole = [sign * 0.55, 0, -1];
+  } else if (!joint) {
+    wrist = outside(target, side, hip);
+  }
+  let result;
   for (let pass = 0; pass < 32; pass++) {
     const reach = sub(wrist, shoulder),
       distance = len(reach);
     if (distance > 0.572) wrist = add(shoulder, mul(reach, 0.572 / distance));
-    const pole = joint ? joint.upper : [sign, 0, 0];
     result = ik2(shoulder, wrist, B.upper, B.fore, pole);
     const tip = add(result.end, mul(nrm(sub(result.end, result.mid)), 0.19));
     const hit = Math.max(
@@ -83,9 +92,10 @@ function clearArm(joints, side, source) {
       segmentIntrusion(result.mid, tip),
     );
     if (hit < 0.0005) break;
-    wrist = joint
-      ? add(wrist, [sign * 0.3 * hit, 0, 0.1 * hit])
-      : outside(add(wrist, [sign * 0.3 * hit, 0, 0.03 * hit]), side, hip);
+    wrist =
+      joint || chamber
+        ? add(wrist, [sign * 0.3 * hit, 0, 0.1 * hit])
+        : outside(add(wrist, [sign * 0.3 * hit, 0, 0.03 * hit]), side, hip);
   }
 
   const elbow = add(joints.pel, rotY(result.mid, joints.T));
@@ -105,7 +115,7 @@ function clearArm(joints, side, source) {
       joints.T,
     );
   } else {
-    thumb = ortho(rotY(source[side + 'H'].t, joints.T), forward);
+    thumb = ortho(rotY(hand.t, joints.T), forward);
     if (len(thumb) < 0.01) thumb = ortho(rotY([sign, 0, 0], joints.T), forward);
   }
 

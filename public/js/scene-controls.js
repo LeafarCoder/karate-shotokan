@@ -1,5 +1,6 @@
 import { icon } from './icons.js';
 import { initControlShortcuts } from './control-shortcuts.js';
+import { initMobileView } from './mobile-view.js';
 
 export function paintPlayButton(playing) {
   const button = document.getElementById('playBtn');
@@ -10,6 +11,7 @@ export function paintPlayButton(playing) {
 }
 
 export function initSceneControls() {
+  initMobileView();
   initPlaybackHint();
   initControlShortcuts();
   document.querySelectorAll('[data-lucide]').forEach((element) => {
@@ -76,6 +78,7 @@ export function initSceneControls() {
   );
   document.addEventListener('pointerdown', (event) => {
     if (event.target.closest('[data-walkthrough]')) return;
+    if (event.target.closest('.tool-tray')) return;
     if (!event.target.closest('.tool-group')) closeTrays();
   });
   document.addEventListener('keydown', (event) => {

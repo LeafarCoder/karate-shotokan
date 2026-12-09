@@ -137,3 +137,18 @@ npm run deploy
 `npm run deploy` asks Pages to build the latest **pushed commit on `main`**. It does not upload local files or uncommitted changes. The Cloudflare CLI is pinned in `package-lock.json`; it is a release candidate. A Cloudflare sign-in or API token with Pages permissions is required.
 
 The former Workers configuration has been removed. See [Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/).
+
+### Instalar no telemóvel
+
+A app é uma PWA: publica `public/` num endereço HTTPS. Em Android, usa
+**Definições → Instalar aplicação** ou a opção de instalação do navegador.
+No iPhone, abre no Safari e escolhe **Partilhar → Adicionar ao ecrã principal**,
+com **Abrir como aplicação** ativo. O ícone abre a app sem a barra do navegador.
+
+A interface e a figura simples ficam disponíveis sem ligação após a primeira
+visita e a conclusão da cache. O modelo humano, gravações de voz, fontes externas
+e vídeos continuam a precisar de internet. A nova versão da cache entra na visita
+seguinte, depois de fechar as janelas da versão anterior.
+
+Depois de alterar os ficheiros públicos, executa `npm run pwa:build` para atualizar
+os ícones e a lista versionada de ficheiros. `npm test` verifica essa lista.

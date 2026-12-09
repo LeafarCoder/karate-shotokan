@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Kihon 3D — Shotokan",
+  "short_name": "Kihon 3D",
+  "description": "Pratica técnicas e katas de karaté Shotokan em 3D.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#191e35",
+  "theme_color": "#191e35",
+  "icons": [
+    {
+      "src": "./icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

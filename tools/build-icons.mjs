@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 const names = [
   'book-open',
+  'download',
   'circle-question-mark',
   'route',
   'x',

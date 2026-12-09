@@ -220,6 +220,9 @@ function buildHeian() {
     const f = F(pose, fast ? 0.26 : 0.35, kiai ? 1.1 : n === 16 ? 0.2 : 0.5, { kime: 1 });
     f.kiai = kiai;
     fr.push(f);
+    if (hs === 'oz') {
+      for (let i = first; i < fr.length; i++) fr[i].p.closeChamber = true;
+    }
     steps.push({ k: n, first, last: fr.length - 1, c: nc });
     feet = { L: pose.L.p, R: pose.R.p };
     yaw = ny;
