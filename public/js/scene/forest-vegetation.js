@@ -34,6 +34,36 @@ function leafGeometry(THREE) {
   return g;
 }
 
+// Five cupped petals around a warm centre: Ōshima cherry (Prunus speciosa).
+function cherryBlossomGeometry(THREE) {
+  const positions = [],
+    colors = [];
+  for (let petal = 0; petal < 5; petal++) {
+    const angle = (petal * Math.PI * 2) / 5;
+    const points = [
+      [0, 0, 0],
+      [-0.28, 0.6, 0.1],
+      [-0.18, 0.96, 0.18],
+      [0.18, 0.96, 0.18],
+      [0.28, 0.6, 0.1],
+    ];
+    for (const index of [0, 1, 2, 0, 2, 3, 0, 3, 4]) {
+      const [x, y, z] = points[index];
+      positions.push(
+        x * Math.cos(angle) - y * Math.sin(angle),
+        x * Math.sin(angle) + y * Math.cos(angle),
+        z,
+      );
+      colors.push(...(index === 0 ? [0.8, 0.65, 0.36] : [1, 0.99, 0.96]));
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function needleGeometry(THREE) {
   const vertices = [];
   for (let i = 0; i < 9; i++) {
@@ -181,6 +211,7 @@ function mossGeometry(THREE) {
 
 export function createForestVegetation({ THREE, envGroup, std, rng }) {
   const random = rng(411),
+    blossomRandom = rng(905),
     dummy = new THREE.Object3D(),
     batches = new Map();
   const clock = { value: 0 };
@@ -205,6 +236,7 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
     return material;
   }
   const leafGeometryCache = cached(leafGeometry),
+    blossomGeometryCache = cached(cherryBlossomGeometry),
     needleGeometryCache = cached(needleGeometry),
     fernGeometryCache = cached(fernGeometry),
     grassGeometryCache = cached(grassGeometry),
@@ -252,9 +284,9 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
   }
   // A handful of nearer trees establish scale without enclosing the clearing.
   trees.push(
-    { x: -10, z: -10, height: 6.7, kind: 'flower' },
-    { x: 11, z: -10, height: 7.3, kind: 'broadleaf' },
-    { x: -11, z: 8, height: 7.5, kind: 'broadleaf' },
+    { x: -10, z: -10, height: 6.7, kind: 'oshima-cherry' },
+    { x: 11, z: -10, height: 7.3, kind: 'oshima-cherry' },
+    { x: -11, z: 8, height: 7.5, kind: 'oshima-cherry' },
   );
   for (const tree of trees) {
     const { x, z, height: h, kind } = tree,
@@ -349,12 +381,38 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
             p,
             [size, size, size],
             [-Math.PI / 2 + (random() - 0.5) * 1.8, random() * Math.PI * 2, random() * Math.PI * 2],
-            kind === 'flower'
-              ? n % 4
-                ? 0xc99fa7
-                : 0x66805a
-              : baseLeafColor.clone().multiplyScalar(0.86 + random() * 0.22),
+            baseLeafColor.clone().multiplyScalar(0.86 + random() * 0.22),
           );
+        }
+        if (kind === 'oshima-cherry') {
+          // Separate randomness keeps the surrounding woodland unchanged.
+          for (let flower = 0; flower < 90; flower++) {
+            const azimuth = blossomRandom() * Math.PI * 2;
+            const radius = Math.sqrt(blossomRandom()) * 1.12;
+            const position = center
+              .clone()
+              .add(
+                new THREE.Vector3(
+                  Math.cos(azimuth) * radius,
+                  (blossomRandom() - 0.5) * 1.48,
+                  Math.sin(azimuth) * radius * 0.9,
+                ),
+              );
+            const size = 0.09 + blossomRandom() * 0.045;
+            add(
+              'forest-white-cherry-blossoms',
+              blossomGeometryCache(),
+              leaf,
+              position,
+              [size, size, size],
+              [
+                -Math.PI / 2 + blossomRandom() * 2.2,
+                blossomRandom() * Math.PI * 2,
+                blossomRandom() * Math.PI * 2,
+              ],
+              0xffffff,
+            );
+          }
         }
       }
     }
