@@ -1,0 +1,1773 @@
+{
+  "title": "Heian Nidan — video reference repertoire",
+  "countConvention": 26,
+  "method": "All native video frames analyzed at 24–30 fps. Motion bursts retain native-rate candidates with a 150 ms margin; quiet regions retain 2 fps candidates. Movement/phase assignments are manually reviewed; screenshots are original source frames, never interpolated or generated.",
+  "sources": {
+    "A": {
+      "id": "Hm0r5imC7gI",
+      "label": "Nakamachi Miki demonstration",
+      "title": "Nakamachi Miki Sensei with Heian Nidan!",
+      "channel": "Wael Abdelrazek",
+      "url": "https://www.youtube.com/watch?v=Hm0r5imC7gI",
+      "duration": 41,
+      "width": 400,
+      "height": 400,
+      "fps": 30.0,
+      "framesAnalyzed": 1241,
+      "adaptiveCandidates": 734,
+      "view": "Rear / three-quarter view; source resolution is 400 × 400",
+      "coverage": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26
+      ]
+    },
+    "B": {
+      "id": "wLpKAf5GC_s",
+      "label": "Nicolas Le Berre channel demonstration",
+      "title": "Shotokan Karate Basic Kata - Heian Nidan | #shotokan #karate #kata #fitness #workout #training",
+      "channel": "Nicolas Le Berre | The Elastic Warrior",
+      "url": "https://www.youtube.com/watch?v=wLpKAf5GC_s",
+      "duration": 47,
+      "width": 720,
+      "height": 1280,
+      "fps": 29.97002997002997,
+      "framesAnalyzed": 1410,
+      "adaptiveCandidates": 794,
+      "view": "Front, side and rear as performer changes direction",
+      "coverage": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26
+      ]
+    },
+    "C": {
+      "id": "DOqnxsHSvVY",
+      "label": "Karate JSA demonstration",
+      "title": "Heian Nidan Kata",
+      "channel": "KARATE JSA | Jalil Sheikh Ahmadi",
+      "url": "https://www.youtube.com/watch?v=DOqnxsHSvVY",
+      "duration": 43,
+      "width": 720,
+      "height": 1280,
+      "fps": 29.97002997002997,
+      "framesAnalyzed": 1273,
+      "adaptiveCandidates": 945,
+      "view": "Oblique view; some rear-facing actions overlap in projection",
+      "coverage": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26
+      ]
+    },
+    "D": {
+      "id": "31dROHuZP8Q",
+      "label": "Sport Karate Coalition excerpt",
+      "title": "Heian Nidan Shotokan Karate Kata",
+      "channel": "Sport Karate Coalition",
+      "url": "https://www.youtube.com/watch?v=31dROHuZP8Q",
+      "duration": 15,
+      "width": 720,
+      "height": 1280,
+      "fps": 30.0,
+      "framesAnalyzed": 450,
+      "adaptiveCandidates": 277,
+      "view": "Closer oblique view; edited clip covers opening through count 15",
+      "coverage": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    "E": {
+      "id": "rgs1ysn0R-0",
+      "label": "Ultimate Karate tutorial",
+      "title": "Kata Heian Nidan Full Tutorial",
+      "channel": "ULTIMATE KARATE",
+      "url": "https://www.youtube.com/watch?v=rgs1ysn0R-0",
+      "duration": 329,
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "framesAnalyzed": 7898,
+      "adaptiveCandidates": 5171,
+      "view": "Full demonstration at start; camera changes to rear/side views",
+      "coverage": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+        26
+      ]
+    }
+  },
+  "movements": [
+    {
+      "number": 1,
+      "name": "Left opening double block",
+      "note": "Kokutsu-dachi; high forearm and opposite overhead guard."
+    },
+    {
+      "number": 2,
+      "name": "Left-facing follow-up / tettsui",
+      "note": "Compound arm action; inspect the crossing forearms before the next punch."
+    },
+    {
+      "number": 3,
+      "name": "Left-facing middle punch",
+      "note": "Keep the stance; distinguish the punching fist from the supporting hand."
+    },
+    {
+      "number": 4,
+      "name": "Right opening double block",
+      "note": "Turn to the opposite side and repeat the opening guard."
+    },
+    {
+      "number": 5,
+      "name": "Right-facing follow-up / tettsui",
+      "note": "Mirror the compound follow-up; this action is very brief in source A."
+    },
+    {
+      "number": 6,
+      "name": "Right-facing middle punch",
+      "note": "The end of the opening three-action sequence on the second side."
+    },
+    {
+      "number": 7,
+      "name": "Right yoko-geri keage + uraken",
+      "note": "One count contains chamber, side snap kick/backfist and retraction."
+    },
+    {
+      "number": 8,
+      "name": "Left shuto-uke after the kick",
+      "note": "Retract, turn and land in back stance; do not lower an extended kick directly."
+    },
+    {
+      "number": 9,
+      "name": "Right shuto-uke",
+      "note": "Advance and alternate the knife-hand block."
+    },
+    {
+      "number": 10,
+      "name": "Left shuto-uke",
+      "note": "Third knife-hand block along the central line."
+    },
+    {
+      "number": 11,
+      "name": "Right nukite + left osae-uke",
+      "note": "Forward spear-hand and supporting downward palm; first kiai count."
+    },
+    {
+      "number": 12,
+      "name": "Left shuto-uke after the large turn",
+      "note": "Capture the turn separately from the completed back stance."
+    },
+    {
+      "number": 13,
+      "name": "Right diagonal shuto-uke",
+      "note": "Advance diagonally from the preceding knife-hand block."
+    },
+    {
+      "number": 14,
+      "name": "Right shuto-uke after changing direction",
+      "note": "Turn to the other side of the embusen."
+    },
+    {
+      "number": 15,
+      "name": "Left diagonal shuto-uke",
+      "note": "Second diagonal knife-hand block."
+    },
+    {
+      "number": 16,
+      "name": "Right uchi-uke in left front stance",
+      "note": "Turning inward block; avoid mistaking its step for a front kick."
+    },
+    {
+      "number": 17,
+      "name": "Right mae-geri keage",
+      "note": "First front kick: chamber, extension and retraction are separate phases."
+    },
+    {
+      "number": 18,
+      "name": "Left gyaku-zuki after the right kick",
+      "note": "Land right leg forward and reverse-punch with the left arm."
+    },
+    {
+      "number": 19,
+      "name": "Left uchi-uke",
+      "note": "Inward block before the second front kick."
+    },
+    {
+      "number": 20,
+      "name": "Left mae-geri keage",
+      "note": "Second front kick; inspect the opposite supporting leg."
+    },
+    {
+      "number": 21,
+      "name": "Right gyaku-zuki after the left kick",
+      "note": "Land left leg forward and reverse-punch with the right arm."
+    },
+    {
+      "number": 22,
+      "name": "Right morote-uke",
+      "note": "Advance with the supporting fist near the blocking elbow."
+    },
+    {
+      "number": 23,
+      "name": "Left gedan-barai",
+      "note": "Turn into the final low-block / rising-block sequence."
+    },
+    {
+      "number": 24,
+      "name": "Right age-uke",
+      "note": "Advance diagonally with a rising block."
+    },
+    {
+      "number": 25,
+      "name": "Right gedan-barai",
+      "note": "Turn to the opposite final low block."
+    },
+    {
+      "number": 26,
+      "name": "Left age-uke",
+      "note": "Last rising block; final kiai count, then retain zanshin."
+    }
+  ],
+  "shots": [
+    {
+      "movement": 1,
+      "source": "A",
+      "phase": "reference",
+      "time": 6.1,
+      "frame": 183,
+      "file": "frames/01-A-reference-00183.jpg",
+      "flags": [],
+      "preview": "previews/01-A-reference-00183.jpg"
+    },
+    {
+      "movement": 1,
+      "source": "B",
+      "phase": "reference",
+      "time": 9.8098,
+      "frame": 294,
+      "file": "frames/01-B-reference-00294.jpg",
+      "flags": [],
+      "preview": "previews/01-B-reference-00294.jpg"
+    },
+    {
+      "movement": 1,
+      "source": "C",
+      "phase": "reference",
+      "time": 8.5085,
+      "frame": 255,
+      "file": "frames/01-C-reference-00255.jpg",
+      "flags": [],
+      "preview": "previews/01-C-reference-00255.jpg"
+    },
+    {
+      "movement": 1,
+      "source": "D",
+      "phase": "reference",
+      "time": 1.333333,
+      "frame": 40,
+      "file": "frames/01-D-reference-00040.jpg",
+      "flags": [],
+      "preview": "previews/01-D-reference-00040.jpg"
+    },
+    {
+      "movement": 1,
+      "source": "E",
+      "phase": "reference",
+      "time": 13.291667,
+      "frame": 319,
+      "file": "frames/01-E-reference-00319.jpg",
+      "flags": [],
+      "preview": "previews/01-E-reference-00319.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "A",
+      "phase": "preparation",
+      "time": 6.733333,
+      "frame": 202,
+      "file": "frames/02-A-preparation-00202.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/02-A-preparation-00202.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "A",
+      "phase": "transition",
+      "time": 6.8,
+      "frame": 204,
+      "file": "frames/02-A-transition-00204.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/02-A-transition-00204.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "A",
+      "phase": "reference",
+      "time": 6.833333,
+      "frame": 205,
+      "file": "frames/02-A-reference-00205.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/02-A-reference-00205.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "A",
+      "phase": "transition",
+      "time": 6.9,
+      "frame": 207,
+      "file": "frames/02-A-transition-00207.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/02-A-transition-00207.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "B",
+      "phase": "reference",
+      "time": 10.276933,
+      "frame": 308,
+      "file": "frames/02-B-reference-00308.jpg",
+      "flags": [],
+      "preview": "previews/02-B-reference-00308.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "C",
+      "phase": "reference",
+      "time": 9.042367,
+      "frame": 271,
+      "file": "frames/02-C-reference-00271.jpg",
+      "flags": [],
+      "preview": "previews/02-C-reference-00271.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "D",
+      "phase": "reference",
+      "time": 1.933333,
+      "frame": 58,
+      "file": "frames/02-D-reference-00058.jpg",
+      "flags": [],
+      "preview": "previews/02-D-reference-00058.jpg"
+    },
+    {
+      "movement": 2,
+      "source": "E",
+      "phase": "reference",
+      "time": 13.958333,
+      "frame": 335,
+      "file": "frames/02-E-reference-00335.jpg",
+      "flags": [],
+      "preview": "previews/02-E-reference-00335.jpg"
+    },
+    {
+      "movement": 3,
+      "source": "A",
+      "phase": "reference",
+      "time": 7.3,
+      "frame": 219,
+      "file": "frames/03-A-reference-00219.jpg",
+      "flags": [],
+      "preview": "previews/03-A-reference-00219.jpg"
+    },
+    {
+      "movement": 3,
+      "source": "B",
+      "phase": "reference",
+      "time": 10.7107,
+      "frame": 321,
+      "file": "frames/03-B-reference-00321.jpg",
+      "flags": [],
+      "preview": "previews/03-B-reference-00321.jpg"
+    },
+    {
+      "movement": 3,
+      "source": "C",
+      "phase": "reference",
+      "time": 9.6096,
+      "frame": 288,
+      "file": "frames/03-C-reference-00288.jpg",
+      "flags": [],
+      "preview": "previews/03-C-reference-00288.jpg"
+    },
+    {
+      "movement": 3,
+      "source": "D",
+      "phase": "reference",
+      "time": 2.533333,
+      "frame": 76,
+      "file": "frames/03-D-reference-00076.jpg",
+      "flags": [],
+      "preview": "previews/03-D-reference-00076.jpg"
+    },
+    {
+      "movement": 3,
+      "source": "E",
+      "phase": "reference",
+      "time": 14.291667,
+      "frame": 343,
+      "file": "frames/03-E-reference-00343.jpg",
+      "flags": [],
+      "preview": "previews/03-E-reference-00343.jpg"
+    },
+    {
+      "movement": 4,
+      "source": "A",
+      "phase": "reference",
+      "time": 8.5,
+      "frame": 255,
+      "file": "frames/04-A-reference-00255.jpg",
+      "flags": [],
+      "preview": "previews/04-A-reference-00255.jpg"
+    },
+    {
+      "movement": 4,
+      "source": "B",
+      "phase": "reference",
+      "time": 11.6116,
+      "frame": 348,
+      "file": "frames/04-B-reference-00348.jpg",
+      "flags": [],
+      "preview": "previews/04-B-reference-00348.jpg"
+    },
+    {
+      "movement": 4,
+      "source": "C",
+      "phase": "reference",
+      "time": 10.5105,
+      "frame": 315,
+      "file": "frames/04-C-reference-00315.jpg",
+      "flags": [],
+      "preview": "previews/04-C-reference-00315.jpg"
+    },
+    {
+      "movement": 4,
+      "source": "D",
+      "phase": "reference",
+      "time": 3.8,
+      "frame": 114,
+      "file": "frames/04-D-reference-00114.jpg",
+      "flags": [],
+      "preview": "previews/04-D-reference-00114.jpg"
+    },
+    {
+      "movement": 4,
+      "source": "E",
+      "phase": "reference",
+      "time": 15.416667,
+      "frame": 370,
+      "file": "frames/04-E-reference-00370.jpg",
+      "flags": [],
+      "preview": "previews/04-E-reference-00370.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "A",
+      "phase": "preparation",
+      "time": 9.033333,
+      "frame": 271,
+      "file": "frames/05-A-preparation-00271.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/05-A-preparation-00271.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "A",
+      "phase": "transition",
+      "time": 9.1,
+      "frame": 273,
+      "file": "frames/05-A-transition-00273.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/05-A-transition-00273.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "A",
+      "phase": "reference",
+      "time": 9.133333,
+      "frame": 274,
+      "file": "frames/05-A-reference-00274.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/05-A-reference-00274.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "A",
+      "phase": "transition",
+      "time": 9.2,
+      "frame": 276,
+      "file": "frames/05-A-transition-00276.jpg",
+      "flags": ["Very fast action: residual source motion blur."],
+      "preview": "previews/05-A-transition-00276.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "B",
+      "phase": "reference",
+      "time": 11.9119,
+      "frame": 357,
+      "file": "frames/05-B-reference-00357.jpg",
+      "flags": [],
+      "preview": "previews/05-B-reference-00357.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "C",
+      "phase": "reference",
+      "time": 10.944267,
+      "frame": 328,
+      "file": "frames/05-C-reference-00328.jpg",
+      "flags": [],
+      "preview": "previews/05-C-reference-00328.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "D",
+      "phase": "reference",
+      "time": 4.133333,
+      "frame": 124,
+      "file": "frames/05-D-reference-00124.jpg",
+      "flags": [],
+      "preview": "previews/05-D-reference-00124.jpg"
+    },
+    {
+      "movement": 5,
+      "source": "E",
+      "phase": "reference",
+      "time": 16.041667,
+      "frame": 385,
+      "file": "frames/05-E-reference-00385.jpg",
+      "flags": [],
+      "preview": "previews/05-E-reference-00385.jpg"
+    },
+    {
+      "movement": 6,
+      "source": "A",
+      "phase": "reference",
+      "time": 9.6,
+      "frame": 288,
+      "file": "frames/06-A-reference-00288.jpg",
+      "flags": [],
+      "preview": "previews/06-A-reference-00288.jpg"
+    },
+    {
+      "movement": 6,
+      "source": "B",
+      "phase": "reference",
+      "time": 12.4124,
+      "frame": 372,
+      "file": "frames/06-B-reference-00372.jpg",
+      "flags": [],
+      "preview": "previews/06-B-reference-00372.jpg"
+    },
+    {
+      "movement": 6,
+      "source": "C",
+      "phase": "reference",
+      "time": 11.5115,
+      "frame": 345,
+      "file": "frames/06-C-reference-00345.jpg",
+      "flags": [],
+      "preview": "previews/06-C-reference-00345.jpg"
+    },
+    {
+      "movement": 6,
+      "source": "D",
+      "phase": "reference",
+      "time": 4.666667,
+      "frame": 140,
+      "file": "frames/06-D-reference-00140.jpg",
+      "flags": [],
+      "preview": "previews/06-D-reference-00140.jpg"
+    },
+    {
+      "movement": 6,
+      "source": "E",
+      "phase": "reference",
+      "time": 16.5,
+      "frame": 396,
+      "file": "frames/06-E-reference-00396.jpg",
+      "flags": [],
+      "preview": "previews/06-E-reference-00396.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "A",
+      "phase": "preparation",
+      "time": 10.2,
+      "frame": 306,
+      "file": "frames/07-A-preparation-00306.jpg",
+      "flags": [],
+      "preview": "previews/07-A-preparation-00306.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "A",
+      "phase": "chamber",
+      "time": 10.4,
+      "frame": 312,
+      "file": "frames/07-A-chamber-00312.jpg",
+      "flags": [],
+      "preview": "previews/07-A-chamber-00312.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "A",
+      "phase": "extension",
+      "time": 10.6,
+      "frame": 318,
+      "file": "frames/07-A-extension-00318.jpg",
+      "flags": [],
+      "preview": "previews/07-A-extension-00318.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "A",
+      "phase": "retraction",
+      "time": 10.8,
+      "frame": 324,
+      "file": "frames/07-A-retraction-00324.jpg",
+      "flags": [],
+      "preview": "previews/07-A-retraction-00324.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "B",
+      "phase": "chamber",
+      "time": 13.1131,
+      "frame": 393,
+      "file": "frames/07-B-chamber-00393.jpg",
+      "flags": [],
+      "preview": "previews/07-B-chamber-00393.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "B",
+      "phase": "extension",
+      "time": 13.3133,
+      "frame": 399,
+      "file": "frames/07-B-extension-00399.jpg",
+      "flags": [],
+      "preview": "previews/07-B-extension-00399.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "B",
+      "phase": "retraction",
+      "time": 13.5135,
+      "frame": 405,
+      "file": "frames/07-B-retraction-00405.jpg",
+      "flags": [],
+      "preview": "previews/07-B-retraction-00405.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "preparation",
+      "time": 12.012,
+      "frame": 360,
+      "file": "frames/07-C-chamber-00360.jpg",
+      "flags": ["Before the kick chamber; not a chamber endpoint."],
+      "preview": "previews/07-C-chamber-00360.jpg",
+      "review": "Corrected by native-frame review",
+      "previousPhase": "chamber",
+      "legacyId": "heian-nidan-07-C-360-chamber"
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "chamber",
+      "time": 12.278933,
+      "frame": 368,
+      "file": "frames/07-C-extension-00368.jpg",
+      "flags": ["Earlier extension label was wrong: the knee is still chambered."],
+      "preview": "previews/07-C-extension-00368.jpg",
+      "review": "Corrected by native-frame review",
+      "previousPhase": "extension",
+      "legacyId": "heian-nidan-07-C-368-extension"
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "extension approach",
+      "time": 12.4124,
+      "frame": 372,
+      "file": "frames/07-C-retraction-00372.jpg",
+      "flags": ["The leg is opening; this is before peak extension, not retraction."],
+      "preview": "previews/07-C-retraction-00372.jpg",
+      "review": "Corrected by native-frame review",
+      "previousPhase": "retraction",
+      "legacyId": "heian-nidan-07-C-372-retraction"
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "extension",
+      "time": 12.479133333333333,
+      "frame": 374,
+      "file": "frames/07-C-extension-00374.jpg",
+      "preview": "previews/07-C-extension-00374.jpg",
+      "width": 360,
+      "height": 640,
+      "review": "Visually checked at native frame rate",
+      "flags": [
+        "Captured from the native-rate 360 × 640 stream; older frames used a higher-resolution stream.",
+        "Kicking foot is near the left source edge; toe shape is not measured from this view."
+      ]
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "retraction",
+      "time": 12.645966666666666,
+      "frame": 379,
+      "file": "frames/07-C-retraction-00379.jpg",
+      "preview": "previews/07-C-retraction-00379.jpg",
+      "width": 360,
+      "height": 640,
+      "review": "Visually checked at native frame rate",
+      "flags": [
+        "Captured from the native-rate 360 × 640 stream; older frames used a higher-resolution stream."
+      ]
+    },
+    {
+      "movement": 7,
+      "source": "D",
+      "phase": "chamber",
+      "time": 5.2,
+      "frame": 156,
+      "file": "frames/07-D-chamber-00156.jpg",
+      "flags": ["Kicking foot reaches the source frame edge."],
+      "preview": "previews/07-D-chamber-00156.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "D",
+      "phase": "extension",
+      "time": 5.5,
+      "frame": 165,
+      "file": "frames/07-D-extension-00165.jpg",
+      "flags": ["Kicking foot reaches the source frame edge."],
+      "preview": "previews/07-D-extension-00165.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "D",
+      "phase": "retraction",
+      "time": 5.7,
+      "frame": 171,
+      "file": "frames/07-D-retraction-00171.jpg",
+      "flags": ["Kicking foot reaches the source frame edge."],
+      "preview": "previews/07-D-retraction-00171.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "E",
+      "phase": "chamber",
+      "time": 17.625,
+      "frame": 423,
+      "file": "frames/07-E-chamber-00423.jpg",
+      "flags": [
+        "Frontal/rear projection can hide the degree of leg extension; compare other sources.",
+        "Kick sequence reference; this view is not used to measure extension."
+      ],
+      "preview": "previews/07-E-chamber-00423.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "E",
+      "phase": "kick sequence",
+      "time": 18.333333,
+      "frame": 440,
+      "file": "frames/07-E-kick sequence-00440.jpg",
+      "flags": [
+        "Frontal/rear projection can hide the degree of leg extension; compare other sources.",
+        "Kick sequence reference; this view is not used to measure extension."
+      ],
+      "preview": "previews/07-E-kick sequence-00440.jpg"
+    },
+    {
+      "movement": 7,
+      "source": "E",
+      "phase": "retraction",
+      "time": 18.583333,
+      "frame": 446,
+      "file": "frames/07-E-retraction-00446.jpg",
+      "flags": [
+        "Frontal/rear projection can hide the degree of leg extension; compare other sources.",
+        "Kick sequence reference; this view is not used to measure extension."
+      ],
+      "preview": "previews/07-E-retraction-00446.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "A",
+      "phase": "landing",
+      "time": 11.1,
+      "frame": 333,
+      "file": "frames/08-A-landing-00333.jpg",
+      "flags": [],
+      "preview": "previews/08-A-landing-00333.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "A",
+      "phase": "reference",
+      "time": 11.7,
+      "frame": 351,
+      "file": "frames/08-A-reference-00351.jpg",
+      "flags": [],
+      "preview": "previews/08-A-reference-00351.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "B",
+      "phase": "reference",
+      "time": 14.2142,
+      "frame": 426,
+      "file": "frames/08-B-reference-00426.jpg",
+      "flags": [],
+      "preview": "previews/08-B-reference-00426.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "C",
+      "phase": "reference",
+      "time": 13.246567,
+      "frame": 397,
+      "file": "frames/08-C-reference-00397.jpg",
+      "flags": [],
+      "preview": "previews/08-C-reference-00397.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "D",
+      "phase": "reference",
+      "time": 6.3,
+      "frame": 189,
+      "file": "frames/08-D-reference-00189.jpg",
+      "flags": [],
+      "preview": "previews/08-D-reference-00189.jpg"
+    },
+    {
+      "movement": 8,
+      "source": "E",
+      "phase": "reference",
+      "time": 19.0,
+      "frame": 456,
+      "file": "frames/08-E-reference-00456.jpg",
+      "flags": [],
+      "preview": "previews/08-E-reference-00456.jpg"
+    },
+    {
+      "movement": 9,
+      "source": "A",
+      "phase": "reference",
+      "time": 12.933333,
+      "frame": 388,
+      "file": "frames/09-A-reference-00388.jpg",
+      "flags": [],
+      "preview": "previews/09-A-reference-00388.jpg"
+    },
+    {
+      "movement": 9,
+      "source": "B",
+      "phase": "reference",
+      "time": 15.2152,
+      "frame": 456,
+      "file": "frames/09-B-reference-00456.jpg",
+      "flags": [],
+      "preview": "previews/09-B-reference-00456.jpg"
+    },
+    {
+      "movement": 9,
+      "source": "C",
+      "phase": "reference",
+      "time": 14.047367,
+      "frame": 421,
+      "file": "frames/09-C-reference-00421.jpg",
+      "flags": [],
+      "preview": "previews/09-C-reference-00421.jpg"
+    },
+    {
+      "movement": 9,
+      "source": "D",
+      "phase": "reference",
+      "time": 7.2,
+      "frame": 216,
+      "file": "frames/09-D-reference-00216.jpg",
+      "flags": [],
+      "preview": "previews/09-D-reference-00216.jpg"
+    },
+    {
+      "movement": 9,
+      "source": "E",
+      "phase": "reference",
+      "time": 20.0,
+      "frame": 480,
+      "file": "frames/09-E-reference-00480.jpg",
+      "flags": [],
+      "preview": "previews/09-E-reference-00480.jpg"
+    },
+    {
+      "movement": 10,
+      "source": "A",
+      "phase": "reference",
+      "time": 13.866667,
+      "frame": 416,
+      "file": "frames/10-A-reference-00416.jpg",
+      "flags": [],
+      "preview": "previews/10-A-reference-00416.jpg"
+    },
+    {
+      "movement": 10,
+      "source": "B",
+      "phase": "reference",
+      "time": 16.4164,
+      "frame": 492,
+      "file": "frames/10-B-reference-00492.jpg",
+      "flags": [],
+      "preview": "previews/10-B-reference-00492.jpg"
+    },
+    {
+      "movement": 10,
+      "source": "C",
+      "phase": "reference",
+      "time": 14.948267,
+      "frame": 448,
+      "file": "frames/10-C-reference-00448.jpg",
+      "flags": [],
+      "preview": "previews/10-C-reference-00448.jpg"
+    },
+    {
+      "movement": 10,
+      "source": "D",
+      "phase": "reference",
+      "time": 8.2,
+      "frame": 246,
+      "file": "frames/10-D-reference-00246.jpg",
+      "flags": [],
+      "preview": "previews/10-D-reference-00246.jpg"
+    },
+    {
+      "movement": 10,
+      "source": "E",
+      "phase": "reference",
+      "time": 21.083333,
+      "frame": 506,
+      "file": "frames/10-E-reference-00506.jpg",
+      "flags": [],
+      "preview": "previews/10-E-reference-00506.jpg"
+    },
+    {
+      "movement": 11,
+      "source": "A",
+      "phase": "reference",
+      "time": 14.7,
+      "frame": 441,
+      "file": "frames/11-A-reference-00441.jpg",
+      "flags": [],
+      "preview": "previews/11-A-reference-00441.jpg"
+    },
+    {
+      "movement": 11,
+      "source": "B",
+      "phase": "reference",
+      "time": 16.983633,
+      "frame": 509,
+      "file": "frames/11-B-reference-00509.jpg",
+      "flags": [],
+      "preview": "previews/11-B-reference-00509.jpg"
+    },
+    {
+      "movement": 11,
+      "source": "C",
+      "phase": "reference",
+      "time": 16.5165,
+      "frame": 495,
+      "file": "frames/11-C-reference-00495.jpg",
+      "flags": [],
+      "preview": "previews/11-C-reference-00495.jpg"
+    },
+    {
+      "movement": 11,
+      "source": "D",
+      "phase": "reference",
+      "time": 9.5,
+      "frame": 285,
+      "file": "frames/11-D-reference-00285.jpg",
+      "flags": [],
+      "preview": "previews/11-D-reference-00285.jpg"
+    },
+    {
+      "movement": 11,
+      "source": "E",
+      "phase": "reference",
+      "time": 22.083333,
+      "frame": 530,
+      "file": "frames/11-E-reference-00530.jpg",
+      "flags": [],
+      "preview": "previews/11-E-reference-00530.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "A",
+      "phase": "turn",
+      "time": 15.8,
+      "frame": 474,
+      "file": "frames/12-A-turn-00474.jpg",
+      "flags": [],
+      "preview": "previews/12-A-turn-00474.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "A",
+      "phase": "reference",
+      "time": 16.3,
+      "frame": 489,
+      "file": "frames/12-A-reference-00489.jpg",
+      "flags": [],
+      "preview": "previews/12-A-reference-00489.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "B",
+      "phase": "reference",
+      "time": 18.184833,
+      "frame": 545,
+      "file": "frames/12-B-reference-00545.jpg",
+      "flags": [],
+      "preview": "previews/12-B-reference-00545.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "C",
+      "phase": "reference",
+      "time": 18.952267,
+      "frame": 568,
+      "file": "frames/12-C-reference-00568.jpg",
+      "flags": [],
+      "preview": "previews/12-C-reference-00568.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "D",
+      "phase": "reference",
+      "time": 11.666667,
+      "frame": 350,
+      "file": "frames/12-D-reference-00350.jpg",
+      "flags": [],
+      "preview": "previews/12-D-reference-00350.jpg"
+    },
+    {
+      "movement": 12,
+      "source": "E",
+      "phase": "reference",
+      "time": 23.291667,
+      "frame": 559,
+      "file": "frames/12-E-reference-00559.jpg",
+      "flags": [],
+      "preview": "previews/12-E-reference-00559.jpg"
+    },
+    {
+      "movement": 13,
+      "source": "A",
+      "phase": "reference",
+      "time": 16.866667,
+      "frame": 506,
+      "file": "frames/13-A-reference-00506.jpg",
+      "flags": [],
+      "preview": "previews/13-A-reference-00506.jpg"
+    },
+    {
+      "movement": 13,
+      "source": "B",
+      "phase": "reference",
+      "time": 19.285933,
+      "frame": 578,
+      "file": "frames/13-B-reference-00578.jpg",
+      "flags": [],
+      "preview": "previews/13-B-reference-00578.jpg"
+    },
+    {
+      "movement": 13,
+      "source": "C",
+      "phase": "reference",
+      "time": 19.786433,
+      "frame": 593,
+      "file": "frames/13-C-reference-00593.jpg",
+      "flags": [],
+      "preview": "previews/13-C-reference-00593.jpg"
+    },
+    {
+      "movement": 13,
+      "source": "D",
+      "phase": "reference",
+      "time": 12.4,
+      "frame": 372,
+      "file": "frames/13-D-reference-00372.jpg",
+      "flags": ["Edited/partial-frame view; compare a full-sequence source for the landing."],
+      "preview": "previews/13-D-reference-00372.jpg"
+    },
+    {
+      "movement": 13,
+      "source": "E",
+      "phase": "reference",
+      "time": 24.416667,
+      "frame": 586,
+      "file": "frames/13-E-reference-00586.jpg",
+      "flags": [],
+      "preview": "previews/13-E-reference-00586.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "A",
+      "phase": "turn",
+      "time": 17.0,
+      "frame": 510,
+      "file": "frames/14-A-turn-00510.jpg",
+      "flags": [],
+      "preview": "previews/14-A-turn-00510.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "A",
+      "phase": "reference",
+      "time": 17.5,
+      "frame": 525,
+      "file": "frames/14-A-reference-00525.jpg",
+      "flags": [],
+      "preview": "previews/14-A-reference-00525.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "B",
+      "phase": "reference",
+      "time": 20.587233,
+      "frame": 617,
+      "file": "frames/14-B-reference-00617.jpg",
+      "flags": [],
+      "preview": "previews/14-B-reference-00617.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "C",
+      "phase": "reference",
+      "time": 20.987633,
+      "frame": 629,
+      "file": "frames/14-C-reference-00629.jpg",
+      "flags": [],
+      "preview": "previews/14-C-reference-00629.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "D",
+      "phase": "reference",
+      "time": 13.9,
+      "frame": 417,
+      "file": "frames/14-D-reference-00417.jpg",
+      "flags": ["Edited/partial-frame view; compare a full-sequence source for the landing."],
+      "preview": "previews/14-D-reference-00417.jpg"
+    },
+    {
+      "movement": 14,
+      "source": "E",
+      "phase": "reference",
+      "time": 25.583333,
+      "frame": 614,
+      "file": "frames/14-E-reference-00614.jpg",
+      "flags": [],
+      "preview": "previews/14-E-reference-00614.jpg"
+    },
+    {
+      "movement": 15,
+      "source": "A",
+      "phase": "reference",
+      "time": 18.8,
+      "frame": 564,
+      "file": "frames/15-A-reference-00564.jpg",
+      "flags": [],
+      "preview": "previews/15-A-reference-00564.jpg"
+    },
+    {
+      "movement": 15,
+      "source": "B",
+      "phase": "reference",
+      "time": 21.287933,
+      "frame": 638,
+      "file": "frames/15-B-reference-00638.jpg",
+      "flags": [],
+      "preview": "previews/15-B-reference-00638.jpg"
+    },
+    {
+      "movement": 15,
+      "source": "C",
+      "phase": "reference",
+      "time": 21.788433,
+      "frame": 653,
+      "file": "frames/15-C-reference-00653.jpg",
+      "flags": [],
+      "preview": "previews/15-C-reference-00653.jpg"
+    },
+    {
+      "movement": 15,
+      "source": "D",
+      "phase": "reference",
+      "time": 14.6,
+      "frame": 438,
+      "file": "frames/15-D-reference-00438.jpg",
+      "flags": ["Edited/partial-frame view; compare a full-sequence source for the landing."],
+      "preview": "previews/15-D-reference-00438.jpg"
+    },
+    {
+      "movement": 15,
+      "source": "E",
+      "phase": "reference",
+      "time": 26.5,
+      "frame": 636,
+      "file": "frames/15-E-reference-00636.jpg",
+      "flags": [],
+      "preview": "previews/15-E-reference-00636.jpg"
+    },
+    {
+      "movement": 16,
+      "source": "A",
+      "phase": "reference",
+      "time": 20.2,
+      "frame": 606,
+      "file": "frames/16-A-reference-00606.jpg",
+      "flags": [],
+      "preview": "previews/16-A-reference-00606.jpg"
+    },
+    {
+      "movement": 16,
+      "source": "B",
+      "phase": "reference",
+      "time": 22.188833,
+      "frame": 665,
+      "file": "frames/16-B-reference-00665.jpg",
+      "flags": [],
+      "preview": "previews/16-B-reference-00665.jpg"
+    },
+    {
+      "movement": 16,
+      "source": "C",
+      "phase": "reference",
+      "time": 22.889533,
+      "frame": 686,
+      "file": "frames/16-C-reference-00686.jpg",
+      "flags": [],
+      "preview": "previews/16-C-reference-00686.jpg"
+    },
+    {
+      "movement": 16,
+      "source": "E",
+      "phase": "reference",
+      "time": 27.708333,
+      "frame": 665,
+      "file": "frames/16-E-reference-00665.jpg",
+      "flags": [],
+      "preview": "previews/16-E-reference-00665.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "A",
+      "phase": "chamber",
+      "time": 22.2,
+      "frame": 666,
+      "file": "frames/17-A-chamber-00666.jpg",
+      "flags": [],
+      "preview": "previews/17-A-chamber-00666.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "A",
+      "phase": "extension",
+      "time": 22.433333,
+      "frame": 673,
+      "file": "frames/17-A-extension-00673.jpg",
+      "flags": [],
+      "preview": "previews/17-A-extension-00673.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "A",
+      "phase": "retraction",
+      "time": 22.633333,
+      "frame": 679,
+      "file": "frames/17-A-retraction-00679.jpg",
+      "flags": [],
+      "preview": "previews/17-A-retraction-00679.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "B",
+      "phase": "chamber",
+      "time": 22.589233,
+      "frame": 677,
+      "file": "frames/17-B-chamber-00677.jpg",
+      "flags": [],
+      "preview": "previews/17-B-chamber-00677.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "B",
+      "phase": "extension",
+      "time": 22.789433,
+      "frame": 683,
+      "file": "frames/17-B-extension-00683.jpg",
+      "flags": [],
+      "preview": "previews/17-B-extension-00683.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "B",
+      "phase": "retraction",
+      "time": 22.989633,
+      "frame": 689,
+      "file": "frames/17-B-retraction-00689.jpg",
+      "flags": [],
+      "preview": "previews/17-B-retraction-00689.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "C",
+      "phase": "extension",
+      "time": 24.1241,
+      "frame": 723,
+      "file": "frames/17-C-extension-00723.jpg",
+      "flags": ["Rear view: kicking leg is foreshortened / partially occluded."],
+      "preview": "previews/17-C-extension-00723.jpg"
+    },
+    {
+      "movement": 17,
+      "source": "E",
+      "phase": "kick sequence",
+      "time": 29.25,
+      "frame": 702,
+      "file": "frames/17-E-kick sequence-00702.jpg",
+      "flags": [
+        "Frontal/rear projection can hide the degree of leg extension; compare other sources.",
+        "Kick sequence reference; this view is not used to measure extension."
+      ],
+      "preview": "previews/17-E-kick sequence-00702.jpg"
+    },
+    {
+      "movement": 18,
+      "source": "A",
+      "phase": "reference",
+      "time": 23.1,
+      "frame": 693,
+      "file": "frames/18-A-reference-00693.jpg",
+      "flags": [],
+      "preview": "previews/18-A-reference-00693.jpg"
+    },
+    {
+      "movement": 18,
+      "source": "B",
+      "phase": "reference",
+      "time": 23.390033,
+      "frame": 701,
+      "file": "frames/18-B-reference-00701.jpg",
+      "flags": [],
+      "preview": "previews/18-B-reference-00701.jpg"
+    },
+    {
+      "movement": 18,
+      "source": "C",
+      "phase": "reference",
+      "time": 24.691333,
+      "frame": 740,
+      "file": "frames/18-C-reference-00740.jpg",
+      "flags": [],
+      "preview": "previews/18-C-reference-00740.jpg"
+    },
+    {
+      "movement": 18,
+      "source": "E",
+      "phase": "reference",
+      "time": 30.0,
+      "frame": 720,
+      "file": "frames/18-E-reference-00720.jpg",
+      "flags": [],
+      "preview": "previews/18-E-reference-00720.jpg"
+    },
+    {
+      "movement": 19,
+      "source": "A",
+      "phase": "reference",
+      "time": 24.0,
+      "frame": 720,
+      "file": "frames/19-A-reference-00720.jpg",
+      "flags": [],
+      "preview": "previews/19-A-reference-00720.jpg"
+    },
+    {
+      "movement": 19,
+      "source": "B",
+      "phase": "reference",
+      "time": 24.190833,
+      "frame": 725,
+      "file": "frames/19-B-reference-00725.jpg",
+      "flags": [],
+      "preview": "previews/19-B-reference-00725.jpg"
+    },
+    {
+      "movement": 19,
+      "source": "C",
+      "phase": "reference",
+      "time": 25.492133,
+      "frame": 764,
+      "file": "frames/19-C-reference-00764.jpg",
+      "flags": [],
+      "preview": "previews/19-C-reference-00764.jpg"
+    },
+    {
+      "movement": 19,
+      "source": "E",
+      "phase": "reference",
+      "time": 30.791667,
+      "frame": 739,
+      "file": "frames/19-E-reference-00739.jpg",
+      "flags": [],
+      "preview": "previews/19-E-reference-00739.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "A",
+      "phase": "chamber",
+      "time": 24.8,
+      "frame": 744,
+      "file": "frames/20-A-chamber-00744.jpg",
+      "flags": [],
+      "preview": "previews/20-A-chamber-00744.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "A",
+      "phase": "extension",
+      "time": 25.0,
+      "frame": 750,
+      "file": "frames/20-A-extension-00750.jpg",
+      "flags": [],
+      "preview": "previews/20-A-extension-00750.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "A",
+      "phase": "retraction",
+      "time": 25.2,
+      "frame": 756,
+      "file": "frames/20-A-retraction-00756.jpg",
+      "flags": [],
+      "preview": "previews/20-A-retraction-00756.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "B",
+      "phase": "chamber",
+      "time": 24.491133,
+      "frame": 734,
+      "file": "frames/20-B-chamber-00734.jpg",
+      "flags": [],
+      "preview": "previews/20-B-chamber-00734.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "B",
+      "phase": "extension",
+      "time": 24.691333,
+      "frame": 740,
+      "file": "frames/20-B-extension-00740.jpg",
+      "flags": [],
+      "preview": "previews/20-B-extension-00740.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "B",
+      "phase": "retraction",
+      "time": 24.891533,
+      "frame": 746,
+      "file": "frames/20-B-retraction-00746.jpg",
+      "flags": [],
+      "preview": "previews/20-B-retraction-00746.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "C",
+      "phase": "extension",
+      "time": 26.3263,
+      "frame": 789,
+      "file": "frames/20-C-extension-00789.jpg",
+      "flags": ["Rear view: kicking leg is foreshortened / partially occluded."],
+      "preview": "previews/20-C-extension-00789.jpg"
+    },
+    {
+      "movement": 20,
+      "source": "E",
+      "phase": "kick sequence",
+      "time": 31.416667,
+      "frame": 754,
+      "file": "frames/20-E-kick sequence-00754.jpg",
+      "flags": [
+        "Frontal/rear projection can hide the degree of leg extension; compare other sources.",
+        "Kick sequence reference; this view is not used to measure extension."
+      ],
+      "preview": "previews/20-E-kick sequence-00754.jpg"
+    },
+    {
+      "movement": 21,
+      "source": "A",
+      "phase": "reference",
+      "time": 25.7,
+      "frame": 771,
+      "file": "frames/21-A-reference-00771.jpg",
+      "flags": [],
+      "preview": "previews/21-A-reference-00771.jpg"
+    },
+    {
+      "movement": 21,
+      "source": "B",
+      "phase": "reference",
+      "time": 25.291933,
+      "frame": 758,
+      "file": "frames/21-B-reference-00758.jpg",
+      "flags": [],
+      "preview": "previews/21-B-reference-00758.jpg"
+    },
+    {
+      "movement": 21,
+      "source": "C",
+      "phase": "reference",
+      "time": 26.960267,
+      "frame": 808,
+      "file": "frames/21-C-reference-00808.jpg",
+      "flags": [],
+      "preview": "previews/21-C-reference-00808.jpg"
+    },
+    {
+      "movement": 21,
+      "source": "E",
+      "phase": "reference",
+      "time": 32.0,
+      "frame": 768,
+      "file": "frames/21-E-reference-00768.jpg",
+      "flags": [],
+      "preview": "previews/21-E-reference-00768.jpg"
+    },
+    {
+      "movement": 22,
+      "source": "A",
+      "phase": "reference",
+      "time": 26.8,
+      "frame": 804,
+      "file": "frames/22-A-reference-00804.jpg",
+      "flags": [],
+      "preview": "previews/22-A-reference-00804.jpg"
+    },
+    {
+      "movement": 22,
+      "source": "B",
+      "phase": "reference",
+      "time": 26.192833,
+      "frame": 785,
+      "file": "frames/22-B-reference-00785.jpg",
+      "flags": [],
+      "preview": "previews/22-B-reference-00785.jpg"
+    },
+    {
+      "movement": 22,
+      "source": "C",
+      "phase": "reference",
+      "time": 27.761067,
+      "frame": 832,
+      "file": "frames/22-C-reference-00832.jpg",
+      "flags": [],
+      "preview": "previews/22-C-reference-00832.jpg"
+    },
+    {
+      "movement": 22,
+      "source": "E",
+      "phase": "reference",
+      "time": 32.708333,
+      "frame": 785,
+      "file": "frames/22-E-reference-00785.jpg",
+      "flags": [],
+      "preview": "previews/22-E-reference-00785.jpg"
+    },
+    {
+      "movement": 23,
+      "source": "A",
+      "phase": "turn",
+      "time": 27.6,
+      "frame": 828,
+      "file": "frames/23-A-turn-00828.jpg",
+      "flags": [],
+      "preview": "previews/23-A-turn-00828.jpg"
+    },
+    {
+      "movement": 23,
+      "source": "A",
+      "phase": "reference",
+      "time": 28.1,
+      "frame": 843,
+      "file": "frames/23-A-reference-00843.jpg",
+      "flags": [],
+      "preview": "previews/23-A-reference-00843.jpg"
+    },
+    {
+      "movement": 23,
+      "source": "B",
+      "phase": "reference",
+      "time": 27.193833,
+      "frame": 815,
+      "file": "frames/23-B-reference-00815.jpg",
+      "flags": [],
+      "preview": "previews/23-B-reference-00815.jpg"
+    },
+    {
+      "movement": 23,
+      "source": "C",
+      "phase": "reference",
+      "time": 29.396033,
+      "frame": 881,
+      "file": "frames/23-C-reference-00881.jpg",
+      "flags": [],
+      "preview": "previews/23-C-reference-00881.jpg"
+    },
+    {
+      "movement": 23,
+      "source": "E",
+      "phase": "reference",
+      "time": 34.583333,
+      "frame": 830,
+      "file": "frames/23-E-reference-00830.jpg",
+      "flags": [],
+      "preview": "previews/23-E-reference-00830.jpg"
+    },
+    {
+      "movement": 24,
+      "source": "A",
+      "phase": "reference",
+      "time": 29.3,
+      "frame": 879,
+      "file": "frames/24-A-reference-00879.jpg",
+      "flags": [],
+      "preview": "previews/24-A-reference-00879.jpg"
+    },
+    {
+      "movement": 24,
+      "source": "B",
+      "phase": "reference",
+      "time": 28.395033,
+      "frame": 851,
+      "file": "frames/24-B-reference-00851.jpg",
+      "flags": [],
+      "preview": "previews/24-B-reference-00851.jpg"
+    },
+    {
+      "movement": 24,
+      "source": "C",
+      "phase": "reference",
+      "time": 30.397033,
+      "frame": 911,
+      "file": "frames/24-C-reference-00911.jpg",
+      "flags": [],
+      "preview": "previews/24-C-reference-00911.jpg"
+    },
+    {
+      "movement": 24,
+      "source": "E",
+      "phase": "reference",
+      "time": 35.583333,
+      "frame": 854,
+      "file": "frames/24-E-reference-00854.jpg",
+      "flags": [],
+      "preview": "previews/24-E-reference-00854.jpg"
+    },
+    {
+      "movement": 25,
+      "source": "A",
+      "phase": "turn",
+      "time": 30.0,
+      "frame": 900,
+      "file": "frames/25-A-turn-00900.jpg",
+      "flags": [],
+      "preview": "previews/25-A-turn-00900.jpg"
+    },
+    {
+      "movement": 25,
+      "source": "A",
+      "phase": "reference",
+      "time": 30.7,
+      "frame": 921,
+      "file": "frames/25-A-reference-00921.jpg",
+      "flags": [],
+      "preview": "previews/25-A-reference-00921.jpg"
+    },
+    {
+      "movement": 25,
+      "source": "B",
+      "phase": "reference",
+      "time": 29.496133,
+      "frame": 884,
+      "file": "frames/25-B-reference-00884.jpg",
+      "flags": [],
+      "preview": "previews/25-B-reference-00884.jpg"
+    },
+    {
+      "movement": 25,
+      "source": "C",
+      "phase": "reference",
+      "time": 31.398033,
+      "frame": 941,
+      "file": "frames/25-C-reference-00941.jpg",
+      "flags": ["Performer approaches the source frame edge."],
+      "preview": "previews/25-C-reference-00941.jpg"
+    },
+    {
+      "movement": 25,
+      "source": "E",
+      "phase": "reference",
+      "time": 37.708333,
+      "frame": 905,
+      "file": "frames/25-E-reference-00905.jpg",
+      "flags": [],
+      "preview": "previews/25-E-reference-00905.jpg"
+    },
+    {
+      "movement": 26,
+      "source": "A",
+      "phase": "reference",
+      "time": 32.0,
+      "frame": 960,
+      "file": "frames/26-A-reference-00960.jpg",
+      "flags": [],
+      "preview": "previews/26-A-reference-00960.jpg"
+    },
+    {
+      "movement": 26,
+      "source": "B",
+      "phase": "reference",
+      "time": 30.597233,
+      "frame": 917,
+      "file": "frames/26-B-reference-00917.jpg",
+      "flags": [],
+      "preview": "previews/26-B-reference-00917.jpg"
+    },
+    {
+      "movement": 26,
+      "source": "C",
+      "phase": "reference",
+      "time": 32.098733,
+      "frame": 962,
+      "file": "frames/26-C-reference-00962.jpg",
+      "flags": ["Performer approaches the source frame edge."],
+      "preview": "previews/26-C-reference-00962.jpg"
+    },
+    {
+      "movement": 26,
+      "source": "E",
+      "phase": "reference",
+      "time": 38.5,
+      "frame": 924,
+      "file": "frames/26-E-reference-00924.jpg",
+      "flags": [],
+      "preview": "previews/26-E-reference-00924.jpg"
+    }
+  ]
+}

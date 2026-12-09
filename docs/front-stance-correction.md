@@ -1,0 +1,13 @@
+# Lower front stance and rib-level hikite
+
+This correction follows the four Heian Shodan count-1 reference images in the library and the user's stance/hand observations. The [JKA instructor manual](https://www.jka.or.jp/wp/wp-content/uploads/2017/04/tech_manual_instructor.pdf) describes an extended rear leg, bent front knee, grounded feet and upright upper body; its gedan-barai instructions place the fist just ahead of the front knee, roughly one fist away. The images establish the proportions; their camera projections cannot provide exact 3D measurements.
+
+The shared front stance in all five Heian now places the pelvis at 0.745 m, down from 0.800 m. Its longitudinal ankle spacing increases from 0.86 m to 1.02 m, principally by extending the rear placement. A small anterior pelvic inclination allows the rear leg to extend within the existing hip limits while the torso stays upright. Pelvis fore/aft position compensates for the hip turn, keeping the rear ankle reachable in both hanmi and forward-facing finishes. The rear knee in Shodan 1 changes from about 30° flexion to about 6°, without locking.
+
+The shared gedan-barai target moves down and forward. Its fist now reaches the front-knee line rather than remaining above the thigh. Hikite moves 10 cm higher relative to the pelvis, beside the lower ribs. Its wrist stays close to the flank; the elbow moves inward and farther behind the torso. The shared hand targets also apply in kihon. The explicit body-clearance chamber target was corrected as well, so it no longer reinstates the old low, flared arm during kata preparation.
+
+The anatomical limits are unchanged. Landmark checks verify both characters and left/right stances: low pelvis, extended rear knee, preserved rear ankle target, fist above and near the knee line, rib-level hikite and a rearward elbow. Existing collision, articulation, transition and ROM checks remain active. The longer step also requires a 25 cm extension of the volcanic scene's level-ground margin so its frontmost foot and toes stay on the training surface. The geometry fingerprint was refreshed after the intended stance and hand changes.
+
+[Current comparison](../references/stance-review/index.html) shows the previous app pose and this correction from two angles. The main pose gallery and real-time timing clips are refreshed separately so their saved previews agree with the app.
+
+The later [shared-posture correction](shared-postures.md) removes the remaining standalone/kata stance duplication and checks matching elbow and fist frames as well. See its [technique comparison](../references/posture-review/index.html) for Gyaku-zuki.

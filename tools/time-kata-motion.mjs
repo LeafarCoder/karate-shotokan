@@ -17,11 +17,13 @@ for (const kata of C) {
     const frame = kata.model.frames[index];
     if (!frame.t) continue;
     let previous,
+      previousPose,
       ratio = 1;
     const steps = 160,
       dt = frame.t / steps;
     for (let n = 0; n <= steps; n++) {
-      const j = solve(evalSeq(kata.model.frames, frame.t0 + (frame.t * n) / steps).pose);
+      const pose = evalSeq(kata.model.frames, frame.t0 + (frame.t * n) / steps).pose;
+      const j = solve(pose);
       if (previous) {
         for (const side of ['L', 'R']) {
           const shoulder = j['sh' + side],
@@ -32,7 +34,7 @@ for (const kata of C) {
             oldHand = rotY(sub(previous['h' + side].w, oldShoulder), -previous.T);
           ratio = Math.max(
             ratio,
-            Math.hypot(...sub(hand, oldHand)) / dt / 3.5,
+            Math.hypot(...sub(hand, oldHand)) / dt / 7,
             angle(upper, oldUpper) / dt / 12,
             angle(rotY(j['h' + side].t, -j.T), rotY(previous['h' + side].t, -previous.T)) / dt / 18,
             angle(j['foot' + side].u, previous['foot' + side].u) / dt / 12,
@@ -44,9 +46,16 @@ for (const kata of C) {
               12,
           );
         }
-        ratio = Math.max(ratio, (Math.abs(j.T - previous.T) * Math.PI) / 180 / dt / 6);
+        // A whole-body pivot is not spinal rotation. Keep the relative waist
+        // turn bound separate from the faster pelvis heading seen in the videos.
+        ratio = Math.max(
+          ratio,
+          (Math.abs(pose.cy - previousPose.cy) * Math.PI) / 180 / dt / 6,
+          (Math.abs(j.yaw - previous.yaw) * Math.PI) / 180 / dt / 12,
+        );
       }
       previous = j;
+      previousPose = pose;
     }
     if (ratio > 1.01) overrides[index] = Math.ceil(frame.t * ratio * 1.15 * 1000) / 1000;
   }

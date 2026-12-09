@@ -1,0 +1,142 @@
+{
+  "kata": "heian-nidan",
+  "count": 7,
+  "before": {
+    "torsoLeanDegrees": 38.928,
+    "hipHeadingFromAttackDegrees": 100,
+    "waistRotationDegrees": 0,
+    "faceYawErrorDegrees": 20,
+    "pelvicInclinationDegrees": 46.397,
+    "kickingHipFlexionDegrees": -5.059,
+    "kickingHipAbductionDegrees": 43.378,
+    "kickingHipRotationDegrees": -10.728,
+    "kickingKneeFlexionDegrees": 19.107,
+    "supportKneeFlexionDegrees": 19.768,
+    "kickHeightAbovePelvisMetres": 0.07,
+    "strikingWristAboveShoulderCentreMetres": -0.044,
+    "strikingElbowFlexionDegrees": 19.066,
+    "supportSoleUpDot": 1,
+    "kickingToeVerticalComponent": 0,
+    "violationsAfterConstraints": 0
+  },
+  "after": {
+    "torsoLeanDegrees": 28.301,
+    "hipHeadingFromAttackDegrees": 105,
+    "waistRotationDegrees": -25,
+    "faceYawErrorDegrees": 0,
+    "pelvicInclinationDegrees": 48.991,
+    "kickingHipFlexionDegrees": -13.169,
+    "kickingHipAbductionDegrees": 44.281,
+    "kickingHipRotationDegrees": -3.178,
+    "kickingKneeFlexionDegrees": 17.066,
+    "supportKneeFlexionDegrees": 16.98,
+    "kickHeightAbovePelvisMetres": 0.185,
+    "strikingWristAboveShoulderCentreMetres": 0.179,
+    "strikingElbowFlexionDegrees": 19.066,
+    "supportSoleUpDot": 1,
+    "kickingToeVerticalComponent": 0,
+    "violationsAfterConstraints": 0
+  },
+  "parts": [
+    [
+      "Torso",
+      "Counterlean 38.928° → 28.301°.",
+      "The former pose leaned markedly away despite a relatively low kick. The lower-kick D view supports a more upright trunk. A is a substantially higher kick and is a variation, not a second angle of the same performer."
+    ],
+    [
+      "Hips",
+      "Pelvis heading 105° from the attack; waist turns 25° toward it.",
+      "The kicking hip remains lifted. The revised leg uses hip extension, abduction and axial rotation together. Pelvic inclination is an authored approximation: a belt under a loose gi cannot establish a precise 3D pelvic angle."
+    ],
+    [
+      "Legs",
+      "Kicking knee 17.066°; supporting knee 16.98°. Kick 0.185m above the pelvis.",
+      "Both knees retain a soft bend. The kick is higher than before and the support leg stays under the body. This targets the moderate-height D variant; it does not reproduce A’s high kick."
+    ],
+    [
+      "Feet",
+      "Support sole stays level; kicking toe axis remains horizontal.",
+      "The support toes pivot away from the attack. The kicking foot presents its blade/heel. A projected foot silhouette can look vertical while its actual heel-to-toe direction is horizontal; the 3D toe axis is tested rather than inferred from one screenshot."
+    ],
+    [
+      "Striking elbow and fist",
+      "Elbow bend 19.066° → 19.066°; wrist 0.179m above the shoulder centre.",
+      "The previous fist was too low and the forearm sloped down. The revised upper-level backfist is higher while retaining a soft elbow. Its endpoint alone cannot validate the backfist’s path or impact direction."
+    ],
+    [
+      "Hikite elbow",
+      "Fist beside the lower ribs; elbow drawn back.",
+      "The non-striking hand stays close to the torso. Rear and front-oblique views are both needed because the gi hides the elbow and fist in some source frames."
+    ],
+    [
+      "Face and neck",
+      "Face error 20° → 0° from the kata direction.",
+      "The waist shares the turn so the neck cap no longer leaves the face turned away. The human renderer anchors the neck above the shoulders and preserves the cervical link and head shape, removing the visible neck stretch and head shear."
+    ]
+  ],
+  "sources": [
+    {
+      "movement": 7,
+      "source": "A",
+      "phase": "extension",
+      "time": 10.6,
+      "frame": 318,
+      "file": "frames/07-A-extension-00318.jpg",
+      "flags": [],
+      "preview": "previews/07-A-extension-00318.jpg",
+      "url": "https://www.youtube.com/watch?v=Hm0r5imC7gI",
+      "title": "Nakamachi Miki Sensei with Heian Nidan!",
+      "channel": "Wael Abdelrazek"
+    },
+    {
+      "movement": 7,
+      "source": "B",
+      "phase": "extension",
+      "time": 13.3133,
+      "frame": 399,
+      "file": "frames/07-B-extension-00399.jpg",
+      "flags": [],
+      "preview": "previews/07-B-extension-00399.jpg",
+      "url": "https://www.youtube.com/watch?v=wLpKAf5GC_s",
+      "title": "Shotokan Karate Basic Kata - Heian Nidan | #shotokan #karate #kata #fitness #workout #training",
+      "channel": "Nicolas Le Berre | The Elastic Warrior"
+    },
+    {
+      "movement": 7,
+      "source": "C",
+      "phase": "extension",
+      "time": 12.479133333333333,
+      "frame": 374,
+      "file": "frames/07-C-extension-00374.jpg",
+      "preview": "previews/07-C-extension-00374.jpg",
+      "width": 360,
+      "height": 640,
+      "review": "Visually checked at native frame rate",
+      "flags": [
+        "Captured from the native-rate 360 × 640 stream; older frames used a higher-resolution stream.",
+        "Kicking foot is near the left source edge; toe shape is not measured from this view."
+      ],
+      "url": "https://www.youtube.com/watch?v=DOqnxsHSvVY",
+      "title": "Heian Nidan Kata",
+      "channel": "KARATE JSA | Jalil Sheikh Ahmadi"
+    },
+    {
+      "movement": 7,
+      "source": "D",
+      "phase": "extension",
+      "time": 5.5,
+      "frame": 165,
+      "file": "frames/07-D-extension-00165.jpg",
+      "flags": ["Kicking foot reaches the source frame edge."],
+      "preview": "previews/07-D-extension-00165.jpg",
+      "url": "https://www.youtube.com/watch?v=31dROHuZP8Q",
+      "title": "Heian Nidan Shotokan Karate Kata",
+      "channel": "Sport Karate Coalition"
+    }
+  ],
+  "limitations": [
+    "Different performers, camera angles, kick heights and instants are not calibrated motion capture.",
+    "C 12.279s was a chamber, not extension; peak corrected to native frame 374 at 12.479s.",
+    "Bone compliance and a good silhouette do not prove technical correctness of every movement."
+  ]
+}

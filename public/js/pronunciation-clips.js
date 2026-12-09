@@ -437,4 +437,7 @@ export const pronunciationClips = {
   づき: 'bcde82461600a21a.mp3',
   もろてうけ: '9fe75e294a5caf2b.mp3',
   かきわけうけ: 'bc19723d148d8a6b.mp3',
+  にじゅういちみぎまんじがまえ: '197a9e24f60c0f8f.mp3',
+  にじゅうにみぎまんじがまえ: 'da427972618b439f.mp3',
+  にじゅうさんひだりまんじがまえ: 'bda2943095c7ce3d.mp3',
 };

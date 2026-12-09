@@ -1,6 +1,6 @@
 import { createForearmTwist } from './mpfb-forearm-twist.js';
 import { createMpfbHands } from './mpfb-hands.js';
-import { fitMpfbArms } from './mpfb-arm-fit.js';
+import { fitConstrainedMpfbArms } from './mpfb-arm-fit.js';
 import { refineMpfbEyes } from './mpfb-eyes.js';
 
 // Retarget solved karate landmarks onto an authored MPFB game_engine skeleton.
@@ -128,7 +128,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
     return offset.add(pel);
   }
   function draw(j, dt = 1 / 60) {
-    j = fitMpfbArms(j);
+    j = fitConstrainedMpfbArms(j);
     const pel = v(j.pel),
       shoulder = v(j.S),
       fwd = v([Math.sin((j.T * Math.PI) / 180), 0, Math.cos((j.T * Math.PI) / 180)]);
@@ -147,24 +147,37 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       place(
         name,
         position,
-        lean.clone().multiply(rotation).multiply(rest.get(name).worldQuaternion),
+        (name === 'pelvis' && j.pelvicTilt
+          ? new THREE.Quaternion().setFromUnitVectors(
+              up,
+              new THREE.Vector3(j.pelvicTilt[0], 1, j.pelvicTilt[2]).normalize(),
+            )
+          : lean.clone()
+        )
+          .multiply(rotation)
+          .multiply(rest.get(name).worldQuaternion),
       );
     });
-    const headRotation = yawRotation(j.head);
-    for (const name of ['neck_01', 'head']) {
-      const position = torsoPoint(
-        rest.get(name).position,
-        pel,
-        shoulder,
-        upperRotation,
-        authoredLean,
-      );
-      place(
-        name,
-        position,
-        lean.clone().multiply(headRotation).multiply(rest.get(name).worldQuaternion),
-      );
-    }
+    const headRotation = (j.pelvicTilt ? new THREE.Quaternion() : lean.clone()).multiply(
+      yawRotation(j.head),
+    );
+    // Anchor the neck above the solved shoulder line and keep its head link
+    // at bind length. Extrapolating torsoPoint above the shoulders while counter-rotating the head shears
+    // the skin shared by neck/head and stretches the visible neck.
+    const neckPosition = rest
+      .get('neck_01')
+      .position.clone()
+      .sub(shoulderCenter)
+      .applyQuaternion(lean.clone().multiply(upperRotation))
+      .add(shoulder);
+    place(
+      'neck_01',
+      neckPosition,
+      headRotation.clone().multiply(rest.get('neck_01').worldQuaternion),
+    );
+    const neck = bones.get('neck_01');
+    const headPosition = neck.localToWorld(rest.get('head').localPosition.clone());
+    place('head', headPosition, headRotation.clone().multiply(rest.get('head').worldQuaternion));
     for (const [side, key, sign] of [
       ['l', 'L', 1],
       ['r', 'R', -1],

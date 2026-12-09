@@ -1,3 +1,5 @@
+import { blendKneeAxis } from './leg-motion.js';
+import { impactProgress, smoothProgress, armProgress, forearmProgress } from './motion-dynamics.js';
 import { interpolateKataJoints } from './kata-joint-motion.js';
 import { orientKataFeet } from './kata-foot-motion.js';
 import { interpolateArms } from './arm-motion.js';
@@ -17,6 +19,8 @@ function segEase(fr, i) {
   const f = fr[i],
     fromRest = fr[i - 1].h > 0 || i === 1,
     toRest = f.h > 0 || i === fr.length - 1;
+  if (f.dynamics)
+    return ['slow', 'flow'].includes(f.dynamics.kind) ? smoothProgress : impactProgress;
   if (f.kime)
     return fromRest ? (t) => Math.pow(t, 1.75) : (t) => 0.45 * t + 0.55 * Math.pow(t, 2.3); // accelerate, stop sharply
   if (fromRest && toRest) return ease.io;
@@ -36,10 +40,27 @@ function evalSeq(fr, time) {
         const pose = lerpPose(from, f.p, fraction, segEase(fr, i));
         if (f.p.kataClearance) {
           pose.kataClearance = true;
+          if (pose.authoredLegAxes)
+            for (const side of ['L', 'R'])
+              pose[side + 'K'] = blendKneeAxis(
+                from[side + 'K'],
+                f.p[side + 'K'],
+                segEase(fr, i)(fraction),
+              );
           orientKataFeet(pose, from, f.p, segEase(fr, i)(fraction));
-          interpolateKataJoints(pose, from, f.p, segEase(fr, i)(fraction));
-        }
-        if (f.jointArms)
+          const progress = f.dynamics
+            ? armProgress(fraction, f.dynamics)
+            : segEase(fr, i)(fraction);
+          const turns = f.dynamics
+            ? Object.fromEntries(
+                ['L', 'R'].map((s) => [
+                  s,
+                  forearmProgress(fraction, from[s + 'H'], f.p[s + 'H'], f.dynamics),
+                ]),
+              )
+            : undefined;
+          interpolateKataJoints(pose, from, f.p, progress, turns);
+        } else if (f.jointArms)
           interpolateArms(
             pose,
             from,

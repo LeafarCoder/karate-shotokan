@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Heian reference library</title
+  ><style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 32px;
+      max-width: 1300px;
+      background: #111827;
+      color: #eef3fb;
+      font: 17px/1.6 system-ui;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.15;
+    }
+    a {
+      color: #8be2d5;
+    }
+    p {
+      color: #b7c5d9;
+      max-width: 90ch;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 24px 0;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 14px;
+      border-bottom: 1px solid #3a4b64;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    details {
+      padding: 10px 0;
+      border-bottom: 1px solid #3a4b64;
+    }
+    summary {
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    :focus-visible {
+      outline: 3px solid #8be2d5;
+    }
+    li {
+      margin: 6px 0;
+    }
+  </style>
+  <h1>Heian reference library</h1>
+  <p>
+    805 screenshots · 21 source videos · all 117 counted movements across five kata. Open a kata for
+    original frames, exact timestamps, source links, phase sequences and viewing limitations.
+  </p>
+  <nav>
+    <a href="timing/index.html">Timing and actual-speed comparisons</a
+    ><a href="pose-review/index.html">Pose corrections: before / after</a
+    ><a href="README.md">Library conventions</a><a href="research-notes.md">Research and findings</a
+    ><a href="catalog.json">App-facing catalog</a>
+  </nav>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Kata</th>
+          <th>Counts</th>
+          <th>Videos</th>
+          <th>Screenshots</th>
+          <th>Indexes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th><a href="kata/heian-shodan/index.html">Heian Shodan</a></th>
+          <td>21</td>
+          <td>4</td>
+          <td>141</td>
+          <td>
+            <a href="kata/heian-shodan/repertoire-21.jpg">Overview</a> ·
+            <a href="kata/heian-shodan/timestamps.csv">Timestamps</a>
+          </td>
+        </tr>
+        <tr>
+          <th><a href="kata/heian-nidan/index.html">Heian Nidan</a></th>
+          <td>26</td>
+          <td>5</td>
+          <td>151</td>
+          <td>
+            <a href="kata/heian-nidan/repertoire-26.jpg">Overview</a> ·
+            <a href="kata/heian-nidan/timestamps.csv">Timestamps</a>
+          </td>
+        </tr>
+        <tr>
+          <th><a href="kata/heian-sandan/index.html">Heian Sandan</a></th>
+          <td>20</td>
+          <td>4</td>
+          <td>131</td>
+          <td>
+            <a href="kata/heian-sandan/repertoire-20.jpg">Overview</a> ·
+            <a href="kata/heian-sandan/timestamps.csv">Timestamps</a>
+          </td>
+        </tr>
+        <tr>
+          <th><a href="kata/heian-yondan/index.html">Heian Yondan</a></th>
+          <td>27</td>
+          <td>4</td>
+          <td>195</td>
+          <td>
+            <a href="kata/heian-yondan/repertoire-27.jpg">Overview</a> ·
+            <a href="kata/heian-yondan/timestamps.csv">Timestamps</a>
+          </td>
+        </tr>
+        <tr>
+          <th><a href="kata/heian-godan/index.html">Heian Godan</a></th>
+          <td>23</td>
+          <td>4</td>
+          <td>187</td>
+          <td>
+            <a href="kata/heian-godan/repertoire-23.jpg">Overview</a> ·
+            <a href="kata/heian-godan/timestamps.csv">Timestamps</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Main count references were visually mapped. Automatically selected transition candidates are
+    clearly labelled; a camera cut or hidden limb cannot establish a 3D joint path. Count
+    conventions and source-specific execution differences remain explicit.
+  </p>
+  <img
+    src="library-overview.jpg"
+    alt="Four-video comparison examples from Shodan, Sandan, Yondan and Godan"
+  />
+  <h2>Find references by technique</h2>
+  <p>
+    Technique keys match the application's vocabulary. Labels are lookup aids; consult
+    source-specific notes before using an image as a pose target.
+  </p>
+  <details>
+    <summary>age · 3 counts</summary>
+    <ul>
+      <li><a href="kata/heian-shodan/index.html#count-7">Heian Shodan 07: Right age-uke</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-8">Heian Shodan 08: Left age-uke</a></li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-9">Heian Shodan 09: Right age-uke — kiai</a>
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>back-empi · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-19"
+          >Heian Sandan 19: Turn: rear elbow + hook punch</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-20"
+          >Heian Sandan 20: Shift: opposite rear elbow + hook punch — kiai</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>chamber · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-5"
+          >Heian Yondan 05: Left kick preparation / closed chamber</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-8"
+          >Heian Yondan 08: Right kick preparation / closed chamber</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>empi · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-7"
+          >Heian Yondan 07: Land with right elbow into left palm</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-10"
+          >Heian Yondan 10: Land with left elbow into right palm</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>empi-palm · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-16"
+          >Heian Godan 16: Right elbow into left palm</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>gedan · 6 counts</summary>
+    <ul>
+      <li><a href="kata/heian-shodan/index.html#count-1">Heian Shodan 01: Left gedan-barai</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-3">Heian Shodan 03: Right gedan-barai</a></li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-6"
+          >Heian Shodan 06: Left gedan-barai / open-hand preparation</a
+        >
+      </li>
+      <li><a href="kata/heian-shodan/index.html#count-10">Heian Shodan 10: Left gedan-barai</a></li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-12">Heian Shodan 12: Right gedan-barai</a>
+      </li>
+      <li><a href="kata/heian-shodan/index.html#count-14">Heian Shodan 14: Left gedan-barai</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary>gedan-side · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-13"
+          >Heian Godan 13: Turn: right low side block</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>grab-zuki · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-18"
+          >Heian Sandan 18: Open-hand preparation and left oi-zuki</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>haishu · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-14"
+          >Heian Godan 14: Slow left haishu / open-hand reach</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>haiwan-open · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-1"
+          >Heian Yondan 01: Left opening open-hand guard</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-2"
+          >Heian Yondan 02: Right opening open-hand guard</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>hiza · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-25"
+          >Heian Yondan 25: Right knee strike — kiai</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>juji-high · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-9"
+          >Heian Godan 09: High open-hand crossed block</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>juji-low · 3 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-3">Heian Yondan 03: Low crossed-fist block</a>
+      </li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-8">Heian Godan 08: Low crossed-fist block</a>
+      </li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-19"
+          >Heian Godan 19: Turning jump into low crossed block — kiai</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>kakiwake · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-14"
+          >Heian Yondan 14: Left diagonal kakiwake-uke</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-18"
+          >Heian Yondan 18: Right diagonal kakiwake-uke</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>koshi · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-11"
+          >Heian Sandan 11: Turn and close: both fists at hips</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>mae · 2 counts</summary>
+    <ul>
+      <li><a href="kata/heian-yondan/index.html#count-15">Heian Yondan 15: Right front kick</a></li>
+      <li><a href="kata/heian-yondan/index.html#count-19">Heian Yondan 19: Left front kick</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary>mae-high · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-12">Heian Yondan 12: Right high front kick</a>
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>manji · 2 counts</summary>
+    <ul>
+      <li><a href="kata/heian-godan/index.html#count-22">Heian Godan 22: Left manji guard</a></li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-23"
+          >Heian Godan 23: Turn through sweeping action into right manji guard</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>mikazuki · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-15"
+          >Heian Godan 15: Right crescent kick to left palm</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>mizu · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-3"
+          >Heian Godan 03: Close feet: left mizu-nagare guard</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-6"
+          >Heian Godan 06: Close feet: right mizu-nagare guard</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>morote · 8 counts</summary>
+    <ul>
+      <li><a href="kata/heian-sandan/index.html#count-7">Heian Sandan 07: Left morote-uke</a></li>
+      <li><a href="kata/heian-yondan/index.html#count-4">Heian Yondan 04: Right morote-uke</a></li>
+      <li><a href="kata/heian-yondan/index.html#count-22">Heian Yondan 22: Left morote-uke</a></li>
+      <li><a href="kata/heian-yondan/index.html#count-23">Heian Yondan 23: Right morote-uke</a></li>
+      <li><a href="kata/heian-yondan/index.html#count-24">Heian Yondan 24: Left morote-uke</a></li>
+      <li><a href="kata/heian-godan/index.html#count-7">Heian Godan 07: Right morote-uke</a></li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-17"
+          >Heian Godan 17: Reinforced guard in kosa-dachi</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-20"
+          >Heian Godan 20: Advance into reinforced block</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>nagashi-gedan · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-21"
+          >Heian Godan 21: Left low / high sweeping action</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>nukite · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-8"
+          >Heian Sandan 08: Right nukite with supporting palm</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>osae · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-10"
+          >Heian Godan 10: Rotate hands and press down</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>shuto · 6 counts</summary>
+    <ul>
+      <li><a href="kata/heian-shodan/index.html#count-18">Heian Shodan 18: Left shuto-uke</a></li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-19"
+          >Heian Shodan 19: Right diagonal shuto-uke</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-20"
+          >Heian Shodan 20: Right shuto-uke after turn</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-21">Heian Shodan 21: Left diagonal shuto-uke</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-26"
+          >Heian Yondan 26: Turn into left shuto-uke</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-27"
+          >Heian Yondan 27: Advance with right shuto-uke</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>shuto-high · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-11"
+          >Heian Yondan 11: High / low open-hand guarding action</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>stamp-empi · 3 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-12"
+          >Heian Sandan 12: Right knee lift, stamp and elbow block</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-14"
+          >Heian Sandan 14: Left knee lift, stamp and elbow block</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-16"
+          >Heian Sandan 16: Right knee lift, stamp and elbow block</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>tettsui · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-4">Heian Shodan 04: Right tettsui-uchi</a>
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-9"
+          >Heian Sandan 09: Spin out into left tettsui</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>tsuki-age · 1 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-godan/index.html#count-18"
+          >Heian Godan 18: Turn into rising fist / uppercut</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>uchi · 4 counts</summary>
+    <ul>
+      <li><a href="kata/heian-sandan/index.html#count-1">Heian Sandan 01: Left uchi-uke</a></li>
+      <li><a href="kata/heian-sandan/index.html#count-4">Heian Sandan 04: Right uchi-uke</a></li>
+      <li><a href="kata/heian-godan/index.html#count-1">Heian Godan 01: Left uchi-uke</a></li>
+      <li><a href="kata/heian-godan/index.html#count-4">Heian Godan 04: Right uchi-uke</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary>uchi-gedan · 4 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-2"
+          >Heian Sandan 02: Close feet: right uchi-uke + left gedan</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-3"
+          >Heian Sandan 03: Reverse simultaneous high / low blocks</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-5"
+          >Heian Sandan 05: Close feet: left uchi-uke + right gedan</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-6"
+          >Heian Sandan 06: Reverse simultaneous high / low blocks</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>uraken · 4 counts</summary>
+    <ul>
+      <li><a href="kata/heian-sandan/index.html#count-13">Heian Sandan 13: Right uraken</a></li>
+      <li><a href="kata/heian-sandan/index.html#count-15">Heian Sandan 15: Left uraken</a></li>
+      <li><a href="kata/heian-sandan/index.html#count-17">Heian Sandan 17: Right uraken</a></li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-13"
+          >Heian Yondan 13: Land in kosa-dachi with right uraken — kiai</a
+        >
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>yoko-uraken · 2 counts</summary>
+    <ul>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-6">Heian Yondan 06: Left yoko-geri + uraken</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-9">Heian Yondan 09: Right yoko-geri + uraken</a>
+      </li>
+    </ul>
+  </details>
+  <details>
+    <summary>zuki · 16 counts</summary>
+    <ul>
+      <li><a href="kata/heian-shodan/index.html#count-2">Heian Shodan 02: Right oi-zuki</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-5">Heian Shodan 05: Left oi-zuki</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-11">Heian Shodan 11: Right oi-zuki</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-13">Heian Shodan 13: Left oi-zuki</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-15">Heian Shodan 15: Right oi-zuki</a></li>
+      <li><a href="kata/heian-shodan/index.html#count-16">Heian Shodan 16: Left oi-zuki</a></li>
+      <li>
+        <a href="kata/heian-shodan/index.html#count-17">Heian Shodan 17: Right oi-zuki — kiai</a>
+      </li>
+      <li>
+        <a href="kata/heian-sandan/index.html#count-10">Heian Sandan 10: Right oi-zuki — kiai</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-16">Heian Yondan 16: Land with right punch</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-17">Heian Yondan 17: Left reverse punch</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-20">Heian Yondan 20: Land with left punch</a>
+      </li>
+      <li>
+        <a href="kata/heian-yondan/index.html#count-21">Heian Yondan 21: Right reverse punch</a>
+      </li>
+      <li><a href="kata/heian-godan/index.html#count-2">Heian Godan 02: Right reverse punch</a></li>
+      <li><a href="kata/heian-godan/index.html#count-5">Heian Godan 05: Left reverse punch</a></li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-11"
+          >Heian Godan 11: Left forward hand action (tate-shuto / punch)</a
+        >
+      </li>
+      <li>
+        <a href="kata/heian-godan/index.html#count-12"
+          >Heian Godan 12: Right advancing punch — kiai</a
+        >
+      </li>
+    </ul>
+  </details>
+</html>

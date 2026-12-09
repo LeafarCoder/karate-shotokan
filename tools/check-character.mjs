@@ -1,5 +1,5 @@
-// Exercise actual Three.js geometry without WebGL. The legacy fingerprint was
-// captured from the original renderer before introducing the detailed model.
+// Exercise actual Three.js geometry without WebGL. The geometry fingerprint
+// includes the lower front stances, rib-level hikite and tucked open-hand thumb.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
@@ -10,7 +10,8 @@ import { mirror } from '../public/js/core/poses.js';
 import { solve, strikePoint } from '../public/js/core/kinematics.js';
 import { evalSeq, seqDuration } from '../public/js/core/animation.js';
 import { KATA } from '../public/js/core/kata.js';
-import { fitMpfbArms, armTorsoPenetration } from '../public/js/scene/mpfb-arm-fit.js';
+import { fitConstrainedMpfbArms, armTorsoPenetration } from '../public/js/scene/mpfb-arm-fit.js';
+import { constrainJoints } from '../public/js/core/joint-limits.js';
 import { loadTestModel } from './load-test-model.mjs';
 
 export function dependencies() {
@@ -30,7 +31,10 @@ export function* poses() {
         // Sample endpoints and intermediate poses, covering bent/straight joints.
         for (let t = 0; t < seqDuration(frames); t += 0.25) {
           const pose = evalSeq(frames, t).pose;
-          yield solve(flipped ? mirror(pose) : pose);
+          yield {
+            ...constrainJoints(solve(flipped ? mirror(pose) : pose)),
+            label: `${tech.id}:${level}:${flipped}:${t}`,
+          };
         }
       }
     }
@@ -40,7 +44,7 @@ export function* poses() {
   const choreography = KATA.frames.slice(KATA.steps[0].last);
   choreography[0] = { ...choreography[0], t: 0 };
   for (let t = 0; t < seqDuration(choreography); t += 0.25)
-    yield solve(evalSeq(choreography, t).pose);
+    yield constrainJoints(solve(evalSeq(choreography, t).pose));
 }
 
 const deps = dependencies();
@@ -201,7 +205,7 @@ assert.equal(mpfb.bones.size, 53);
 let samples = 0;
 for (const pose of poses()) {
   const before = JSON.stringify(pose);
-  const fitted = fitMpfbArms(pose);
+  const fitted = fitConstrainedMpfbArms(pose);
   character.setModel('legacy');
   assert.ok(legacy.visible && !mpfb.group.visible);
   character.draw(pose, 1);
@@ -265,7 +269,16 @@ for (const pose of poses()) {
     ['l', 'L'],
     ['r', 'R'],
   ]) {
-    assert.ok(armTorsoPenetration(fitted, key) < 0.003, key + ' forearm clears clothed torso');
+    assert.ok(
+      armTorsoPenetration(fitted, key) < 0.003,
+      key +
+        ' forearm clears clothed torso: ' +
+        pose.label +
+        ' sample ' +
+        samples +
+        ' overlap ' +
+        armTorsoPenetration(fitted, key),
+    );
     const sh = new THREE.Vector3(...fitted['sh' + key]);
     const elbow = new THREE.Vector3(...fitted['el' + key]);
     const wrist = new THREE.Vector3(...fitted['h' + key].w);
@@ -320,7 +333,63 @@ for (const pose of poses()) {
     ['r', 'R', -1],
   ]) {
     const hand = fitted['h' + key];
-    if (hand.open) continue;
+    // Measure the rendered bones, rather than reusing the curl implementation.
+    for (const finger of ['index', 'middle', 'ring', 'pinky']) {
+      const points = [1, 2, 3].map((n) =>
+        mpfb.bones.get(`${finger}_0${n}_${side}`).getWorldPosition(new THREE.Vector3()),
+      );
+      const tipName = `${finger}_03_${side}`;
+      points.push(mpfb.bones.get(tipName).localToWorld(fingerTips.get(tipName).clone()));
+      const directions = points
+        .slice(0, -1)
+        .map((point, index) => points[index + 1].clone().sub(point).normalize());
+      assert.ok(
+        directions[0].angleTo(new THREE.Vector3(...hand.f)) <= Math.PI / 2 + 0.001,
+        'MCP flexion/spread envelope',
+      );
+      assert.ok(
+        directions[0].angleTo(directions[1]) <= (110 * Math.PI) / 180 + 0.001,
+        'PIP flexion limit',
+      );
+      assert.ok(
+        directions[1].angleTo(directions[2]) <= (80 * Math.PI) / 180 + 0.001,
+        'DIP flexion limit',
+      );
+      const palmNormal = new THREE.Vector3(...hand.f).cross(new THREE.Vector3(...hand.t));
+      assert.ok(
+        Math.abs(directions[0].clone().cross(directions[1]).dot(palmNormal)) < 1e-6,
+        'PIP stays in the finger hinge plane',
+      );
+    }
+    if (hand.open) {
+      const origin = new THREE.Vector3(...hand.w);
+      const thumbAxis = new THREE.Vector3(...hand.t);
+      const fingerOffsets = [];
+      for (const finger of ['index', 'middle', 'ring', 'pinky']) {
+        const name = finger + '_03_' + side;
+        const tip = mpfb.bones.get(name).localToWorld(fingerTips.get(name).clone()).sub(origin);
+        const knuckle = mpfb.bones
+          .get(finger + '_01_' + side)
+          .getWorldPosition(new THREE.Vector3())
+          .sub(origin);
+        assert.ok(
+          Math.abs(tip.dot(thumbAxis) - knuckle.dot(thumbAxis)) < 0.001,
+          'open fingers stay aligned instead of fanning out',
+        );
+        fingerOffsets.push(tip.dot(thumbAxis));
+      }
+      for (let i = 1; i < fingerOffsets.length; i++)
+        assert.ok(
+          Math.abs(fingerOffsets[i] - fingerOffsets[i - 1]) < 0.025,
+          'open fingertips stay together',
+        );
+      const thumbTip = mpfb.bones
+        .get('thumb_03_' + side)
+        .localToWorld(fingerTips.get('thumb_03_' + side).clone())
+        .sub(origin);
+      assert.ok(thumbTip.dot(thumbAxis) < 0.045, 'open-hand thumb tucks toward the palm');
+      continue;
+    }
     const origin = new THREE.Vector3(...hand.w);
     const direction = new THREE.Vector3(...hand.f);
     const palmNormal = direction
@@ -390,7 +459,7 @@ for (const level of mae.levels) {
   const frames = getSeq(mae.id, mae.cat, level);
   for (const side of ['L', 'R']) {
     const finish = frames.find((f) => f.kime).p;
-    const pose = solve(side === 'L' ? mirror(finish) : finish);
+    const pose = constrainJoints(solve(side === 'L' ? mirror(finish) : finish));
     character.draw(pose, 1);
     skin.skeleton.update();
     const tip = skin
@@ -404,8 +473,43 @@ for (const level of mae.levels) {
 }
 assert.equal(
   fingerprint.digest('hex'),
-  '9404af31f260d4d369a56b4e97d1c69a886872cc104021a5f4d6d5c9e7cd8326',
+  'e7d8e9bd9d68f6e0a5590c92495b940b96a5cb0eb26a71fc5347713c9f8ec220',
 );
+// Opening and closing the hand must not introduce a transient finger fan.
+{
+  const sequence = getSeq('shuto_uke', 'x', 'chudan');
+  const open = constrainJoints(solve(sequence.find((f) => f.kime).p));
+  character.setModel('mpfb');
+  const withState = (state) => ({
+    ...open,
+    hL: { ...open.hL, open: state },
+    hR: { ...open.hR, open: state },
+  });
+  character.draw(withState(false), 1);
+  for (let n = 0; n < 72; n++) {
+    const pose = withState(n < 40),
+      fitted = fitConstrainedMpfbArms(pose);
+    character.draw(pose, 1 / 60);
+    deps.scene.updateMatrixWorld(true);
+    for (const [side, key] of [
+      ['l', 'L'],
+      ['r', 'R'],
+    ]) {
+      const axis = new THREE.Vector3(...fitted['h' + key].t);
+      for (const finger of ['index', 'middle', 'ring', 'pinky']) {
+        const name = finger + '_03_' + side;
+        const tip = mpfb.bones.get(name).localToWorld(fingerTips.get(name).clone());
+        const knuckle = mpfb.bones
+          .get(finger + '_01_' + side)
+          .getWorldPosition(new THREE.Vector3());
+        assert.ok(
+          Math.abs(tip.sub(knuckle).dot(axis)) < 0.001,
+          'opening/closing fingers remain adducted',
+        );
+      }
+    }
+  }
+}
 // A failed asset load must leave the original renderer usable and allow retry.
 let tries = 0;
 const statuses = [];

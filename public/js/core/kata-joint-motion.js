@@ -22,13 +22,14 @@ export function captureKataJoint(j, side) {
 function wristOffset({ upper, fore }) {
   return add(mul(upper, B.upper), mul(fore, B.fore));
 }
-export function interpolateKataJoints(pose, from, to, t) {
+export function interpolateKataJoints(pose, from, to, t, turns) {
   for (const side of ['L', 'R']) {
     const start = from[side + 'H'],
       end = to[side + 'H'];
     const a = start.kataJoint,
       b = end.kataJoint;
     if (!a || !b) continue;
+    const rollT = turns?.[side] ?? t;
     if (to.closeChamber && (start.hikite || end.hikite)) {
       // Interpolating shoulder rotations alone swings the wrist out in a wide arc.
       const wrist = lerp3(wristOffset(start.kataJointTarget), wristOffset(end.kataJointTarget), t);
@@ -41,7 +42,7 @@ export function interpolateKataJoints(pose, from, to, t) {
       pose[side + 'H'].kataJointTarget = {
         upper,
         fore,
-        thumb: rotate(cross(bend, fore), fore, a.roll + (b.roll - a.roll) * t),
+        thumb: rotate(cross(bend, fore), fore, a.roll + (b.roll - a.roll) * rollT),
       };
       continue;
     }
@@ -56,7 +57,7 @@ export function interpolateKataJoints(pose, from, to, t) {
       signed(transported, b.hinge, b.upper) * t,
     );
     const fore = rotate(upper, hinge, a.flex + (b.flex - a.flex) * t);
-    const thumb = rotate(cross(hinge, fore), fore, a.roll + (b.roll - a.roll) * t);
+    const thumb = rotate(cross(hinge, fore), fore, a.roll + (b.roll - a.roll) * rollT);
     pose[side + 'H'].kataJointTarget = { upper, fore, thumb };
   }
   return pose;

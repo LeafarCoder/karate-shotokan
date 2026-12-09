@@ -1,7 +1,9 @@
 // Sanity checks for the animation: joint jumps, unreachable targets, feet passing through each other.
 // Usage: node tools/check-kinematics.mjs   (from the project root)
 import assert from 'node:assert/strict';
-import { dot, len, sub } from '../public/js/core/math.js';
+import { FRONT_STANCE } from '../public/js/data/posture.js';
+import { pelvicVector } from '../public/js/core/pelvis-frame.js';
+import { dot, len, sub, nrm, rotY } from '../public/js/core/math.js';
 import { mirror } from '../public/js/core/poses.js';
 import { solve } from '../public/js/core/kinematics.js';
 import { ST, SEQ, getSeq } from '../public/js/core/techniques.js';
@@ -22,15 +24,13 @@ const LV_OF = {
 };
 const report = [];
 // Measure the rendered hip and shoulder lines against the local direction of travel.
-function checkFacing(pose, degrees, name) {
+function checkFacing(pose, degrees, name, hipDegrees = degrees) {
   const j = solve(pose);
-  for (const [left, right] of [
-    [j.hipL, j.hipR],
-    [j.shL, j.shR],
+  for (const [left, right, wanted] of [
+    [j.hipL, j.hipR, pelvicVector([1, 0, 0], hipDegrees, pose.pelvicTilt)],
+    [j.shL, j.shR, rotY([1, 0, 0], degrees)],
   ]) {
-    const [x, , z] = sub(left, right);
-    const yaw = Math.atan2(-z, x);
-    assert.ok(Math.cos(yaw - (degrees * Math.PI) / 180) > 0.999999, name + ' body facing');
+    assert.ok(dot(nrm(sub(left, right)), wanted) > 0.999999, name + ' body facing');
   }
 }
 const finishes = {
@@ -100,21 +100,36 @@ for (const m of [0, 1]) {
         const index = frames.findIndex((f) => f.kime);
         const frame = frames[index];
         const finish = (m ? -1 : 1) * finishes[k];
-        checkFacing(frame.p, finish, name);
+        const standardFront = [
+          'gyaku',
+          'oi',
+          'age',
+          'empi',
+          'nukite',
+          'gedan_barai',
+          'age_uke',
+          'soto_uke',
+          'uchi_uke',
+          'juji_uke',
+        ].includes(k);
+        const hipFinish = standardFront ? finish * FRONT_STANCE.hipShare : finish;
+        checkFacing(frame.p, finish, name, hipFinish);
         const from = frames[index - 1].p.pel[3];
-        if (from !== finish) {
+        if (from !== hipFinish) {
           const start = seqDuration(frames.slice(0, index));
           const nearEnd = evalSeq(frames, start + 0.9 * frame.t).pose.pel[3];
-          const progress = (nearEnd - from) / (finish - from);
+          const progress = (nearEnd - from) / (hipFinish - from);
           assert.ok(progress > 0 && progress < 1, name + ' torso should still be turning');
         }
       }
     }
 }
 check('kata:heian-shodan', KATA.frames);
-for (const [n, , side, technique, heading] of HEIAN_MOVES) {
+for (const [n, stance, side, technique, heading] of HEIAN_MOVES) {
   const finish = heading + (technique === 'oz' ? 0 : side === 'L' ? -45 : 45);
-  checkFacing(KATA.frames[KATA.steps[n].last].p, finish, 'Heian Shodan ' + n);
+  const hip =
+    heading + (technique === 'oz' ? 0 : (side === 'L' ? -1 : 1) * (stance === 'kok' ? 35 : 25));
+  checkFacing(KATA.frames[KATA.steps[n].last].p, finish, 'Heian Shodan ' + n, hip);
 }
 const bad = report.filter((r) => !r.ok);
 for (const r of bad) console.log('FAIL', r);

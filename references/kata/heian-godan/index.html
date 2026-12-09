@@ -1,0 +1,2986 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Heian Godan — video reference repertoire</title
+  ><style>
+    :root {
+      color-scheme: dark;
+      --bg: #111827;
+      --panel: #1b263a;
+      --text: #eef3fb;
+      --muted: #b7c5d9;
+      --line: #3a4b64;
+      --accent: #8be2d5;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    a {
+      color: var(--accent);
+    }
+    header,
+    main {
+      max-width: 1600px;
+      margin: auto;
+      padding: 28px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    h2 {
+      font-size: 25px;
+      margin: 0;
+    }
+    p {
+      max-width: 95ch;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    nav a {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      text-decoration: none;
+      padding: 7px 12px;
+    }
+    .sources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+    .source {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .source small {
+      display: block;
+      color: var(--muted);
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: end;
+      background: #111827f5;
+      padding: 14px 28px;
+      border-block: 1px solid var(--line);
+    }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    select,
+    input {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel);
+      color: var(--text);
+    }
+    section.movement {
+      scroll-margin-top: 100px;
+      border-bottom: 1px solid var(--line);
+      padding: 30px 0;
+    }
+    .number {
+      color: var(--accent);
+      margin-right: 12px;
+    }
+    .movement p {
+      margin: 8px 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    figure button {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: #0b1220;
+      width: 100%;
+      cursor: zoom-in;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: 330px;
+      object-fit: contain;
+    }
+    figcaption {
+      padding: 12px 14px;
+      min-height: 110px;
+    }
+    figcaption strong {
+      display: block;
+    }
+    figcaption small {
+      display: block;
+      color: var(--muted);
+    }
+    .flag {
+      color: #f2c084;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .phase-grid {
+      margin-top: 20px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+      padding-block: 12px;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    dialog {
+      width: min(1200px, 96vw);
+      max-height: 96vh;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    dialog::backdrop {
+      background: #000c;
+    }
+    dialog img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+    }
+    dialog .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    dialog button {
+      font: inherit;
+      padding: 7px 12px;
+      cursor: pointer;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+    .meta {
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1600px;
+      margin: auto;
+      padding: 30px;
+      color: var(--muted);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    ::selection {
+      background: #8be2d5;
+      color: #111827;
+    }
+    @media (max-width: 600px) {
+      header,
+      main {
+        padding: 18px;
+      }
+      .controls {
+        padding: 12px 18px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      figure img {
+        height: 400px;
+      }
+    }
+    @media print {
+      .controls,
+      dialog,
+      nav {
+        display: none;
+      }
+      figure {
+        break-inside: avoid;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+  <header>
+    <h1>Heian Godan<br />Video reference repertoire</h1>
+    <p id="intro"></p>
+    <p>
+      23-count convention. One count can contain several actions. The preparation, extension, return
+      and landing must be distinguished. Left/right refers to the performer. Images retain their
+      source orientation.
+    </p>
+    <nav>
+      <a href="repertoire-23.jpg">23-count overview</a
+      ><a href="phase-sequences.jpg">Key phase sequences</a
+      ><a href="timestamps.csv">Timestamp index (CSV)</a
+      ><a href="manifest.json">Frame manifest (JSON)</a>
+    </nav>
+    <details>
+      <summary>Sources, coverage and sampling method</summary>
+      <div id="sources" class="sources"></div>
+      <p id="method"></p>
+      <p>
+        Preview crops remove excess background; click any screenshot for the full, uncropped source
+        frame and its timestamp. Frames are neither interpolated nor AI-generated. A blurred or
+        occluded limb is flagged rather than reconstructed. The selected source intervals cover the
+        full sequence. Some tutorial sequences use cuts and freeze frames. Exact phase matches in
+        foreshortened views are qualified in their captions. Technique names are reference labels;
+        source-specific differences and automatically selected transition candidates are flagged.
+      </p>
+      <p>
+        Numbering reference:
+        <a href="https://www.shotokan-kata.org/kata/heian-godan/steps">Heian Godan step sequence</a
+        >. Source screenshots and embedded branding belong to their respective creators.
+      </p>
+    </details>
+    <nav id="jump"></nav>
+  </header>
+  <div class="controls">
+    <label
+      >Movement<select id="movement">
+        <option value="all">All 23 counts</option>
+      </select></label
+    ><label
+      >Video source<select id="source">
+        <option value="all">All four sources</option>
+      </select></label
+    ><label
+      >Find a technique<input
+        id="search"
+        type="search"
+        placeholder="e.g. shuto, kick, age" /></label
+    ><span id="status" class="meta" aria-live="polite"></span>
+  </div>
+  <main id="gallery"></main>
+  <dialog id="viewer">
+    <div class="bar">
+      <strong id="viewTitle"></strong><button id="close" autofocus>Close</button>
+    </div>
+    <img id="viewImg" alt="" />
+    <p id="viewMeta"></p>
+    <a id="viewSource" target="_blank" rel="noreferrer">Open source video near this frame</a>
+  </dialog>
+  <footer>
+    Fast actions were reviewed at native frame rate; holds were sampled more sparsely. A pose is a
+    reference frame in a sequence, not a medical joint-angle measurement. This gallery does not
+    change the app's animation.
+  </footer>
+  <script id="data" type="application/json">
+    {
+      "title": "Heian Godan — video reference repertoire",
+      "kataId": "heian-godan",
+      "countConvention": 23,
+      "method": "Native video frames in the mapped kata/teaching interval were analyzed. High-motion spans retain native-rate candidates with 150 ms padding; quieter holds retain 2 fps candidates. Main count references were visually mapped using overview and fine sampling sheets. Additional transition candidates are selected by motion energy and explicitly marked as automatically selected. Camera cuts, freeze frames, occlusions and style differences are retained as limitations; no frames are generated or interpolated.",
+      "review": "Main count references visually reviewed using overview and 0.1–0.2 s sheets; selected kicks and jumps reviewed at native frame rate. Automatically selected transition candidates remain explicitly labelled for inspection.",
+      "sources": {
+        "A": {
+          "id": "NaeQ8nJvR84",
+          "label": "Heian Godan - Enoeda Sensei",
+          "title": "Heian Godan - Enoeda Sensei",
+          "channel": "iZafod",
+          "url": "https://www.youtube.com/watch?v=NaeQ8nJvR84",
+          "duration": 64,
+          "width": 640,
+          "height": 480,
+          "fps": 25.0,
+          "framesAnalyzed": 1007,
+          "adaptiveCandidates": 594,
+          "analysisRange": [14.08, 54.32],
+          "view": "Edited demonstration; frontal, profile and rear camera positions across the sequence. Cuts are not continuous motion.",
+          "lineage": "Shotokan demonstration / tutorial",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+          ],
+          "analysis": "analysis/A-motion.json"
+        },
+        "B": {
+          "id": "dBFe54glhTs",
+          "label": "Heian Godan - Shotokan Karate",
+          "title": "Heian Godan - Shotokan Karate",
+          "channel": "shotokankataman",
+          "url": "https://www.youtube.com/watch?v=dBFe54glhTs",
+          "duration": 170,
+          "width": 900,
+          "height": 720,
+          "fps": 25.0,
+          "framesAnalyzed": 1013,
+          "adaptiveCandidates": 581,
+          "analysisRange": [14.32, 54.8],
+          "view": "Oblique elevated studio view, with additional step-by-step demonstration later. Historical recording; some motion blur.",
+          "lineage": "SKIF demonstration / comparison source",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+          ],
+          "analysis": "analysis/B-motion.json"
+        },
+        "C": {
+          "id": "JA0Ym97vjLg",
+          "label": "Kata Heian Godan Full Tutorial",
+          "title": "Kata Heian Godan Full Tutorial",
+          "channel": "ULTIMATE KARATE",
+          "url": "https://www.youtube.com/watch?v=JA0Ym97vjLg",
+          "duration": 365,
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "framesAnalyzed": 700,
+          "adaptiveCandidates": 475,
+          "analysisRange": [10.083333333333334, 39.20833],
+          "view": "Front and oblique demonstration; camera changes around the embusen. Rear views can hide the kicking leg.",
+          "lineage": "Shotokan demonstration / tutorial",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+          ],
+          "analysis": "analysis/C-motion.json"
+        },
+        "D": {
+          "id": "7QfgTInSGfk",
+          "label": "Heian Godan – Shotokan Karate Kata Tutorial 🥋 | Step-by-Step with Technique Names",
+          "title": "Heian Godan – Shotokan Karate Kata Tutorial 🥋 | Step-by-Step with Technique Names",
+          "channel": "Global Karate Academy",
+          "url": "https://www.youtube.com/watch?v=7QfgTInSGfk",
+          "duration": 294,
+          "width": 1280,
+          "height": 720,
+          "fps": 30.0,
+          "framesAnalyzed": 5206,
+          "adaptiveCandidates": 3424,
+          "analysisRange": [22.5, 196.0],
+          "view": "Step-by-step tutorial with held frames and edited camera changes. Background figures can be mirror reflections.",
+          "lineage": "Shotokan demonstration / tutorial",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+          ],
+          "analysis": "analysis/D-motion.json"
+        }
+      },
+      "movements": [
+        {
+          "number": 1,
+          "name": "Left uchi-uke",
+          "techniqueKeys": ["uchi"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 2,
+          "name": "Right reverse punch",
+          "techniqueKeys": ["zuki"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 3,
+          "name": "Close feet: left mizu-nagare guard",
+          "techniqueKeys": ["mizu"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 4,
+          "name": "Right uchi-uke",
+          "techniqueKeys": ["uchi"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 5,
+          "name": "Left reverse punch",
+          "techniqueKeys": ["zuki"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 6,
+          "name": "Close feet: right mizu-nagare guard",
+          "techniqueKeys": ["mizu"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 7,
+          "name": "Right morote-uke",
+          "techniqueKeys": ["morote"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 8,
+          "name": "Low crossed-fist block",
+          "techniqueKeys": ["juji-low"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 9,
+          "name": "High open-hand crossed block",
+          "techniqueKeys": ["juji-high"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 10,
+          "name": "Rotate hands and press down",
+          "techniqueKeys": ["osae"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 11,
+          "name": "Left forward hand action (tate-shuto / punch)",
+          "techniqueKeys": ["zuki"],
+          "note": "Hand-shape comparison required: source D labels this action tate-shuto-uke. Do not copy the app’s current punch label without checking the open-hand/fist action in each source."
+        },
+        {
+          "number": 12,
+          "name": "Right advancing punch — kiai",
+          "techniqueKeys": ["zuki"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 13,
+          "name": "Turn: right low side block",
+          "techniqueKeys": ["gedan-side"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 14,
+          "name": "Slow left haishu / open-hand reach",
+          "techniqueKeys": ["haishu"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 15,
+          "name": "Right crescent kick to left palm",
+          "techniqueKeys": ["mikazuki"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 16,
+          "name": "Right elbow into left palm",
+          "techniqueKeys": ["empi-palm"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 17,
+          "name": "Reinforced guard in kosa-dachi",
+          "techniqueKeys": ["morote"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 18,
+          "name": "Turn into rising fist / uppercut",
+          "techniqueKeys": ["tsuki-age"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 19,
+          "name": "Turning jump into low crossed block — kiai",
+          "techniqueKeys": ["juji-low"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 20,
+          "name": "Advance into reinforced block",
+          "techniqueKeys": ["morote"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 21,
+          "name": "Left low / high sweeping action",
+          "techniqueKeys": ["nagashi-gedan"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 22,
+          "name": "Left manji guard",
+          "techniqueKeys": ["manji"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        },
+        {
+          "number": 23,
+          "name": "Turn through sweeping action into right manji guard",
+          "techniqueKeys": ["manji"],
+          "note": "Count references use the application’s counting convention. A count can contain several actions; inspect its transition samples and source video before using it as a pose target."
+        }
+      ],
+      "shots": [
+        {
+          "movement": 1,
+          "source": "A",
+          "phase": "reference",
+          "time": 15.6,
+          "frame": 390,
+          "file": "frames/01-A-000390-reference.jpg",
+          "preview": "previews/01-A-000390-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 1,
+          "source": "B",
+          "phase": "reference",
+          "time": 15.8,
+          "frame": 395,
+          "file": "frames/01-B-000395-reference.jpg",
+          "preview": "previews/01-B-000395-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 1,
+          "source": "C",
+          "phase": "reference",
+          "time": 11.583333333333334,
+          "frame": 278,
+          "file": "frames/01-C-000278-reference.jpg",
+          "preview": "previews/01-C-000278-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 1,
+          "source": "D",
+          "phase": "reference",
+          "time": 24.0,
+          "frame": 720,
+          "file": "frames/01-D-000720-reference.jpg",
+          "preview": "previews/01-D-000720-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 2,
+          "source": "A",
+          "phase": "reference",
+          "time": 16.48,
+          "frame": 412,
+          "file": "frames/02-A-000412-reference.jpg",
+          "preview": "previews/02-A-000412-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 2,
+          "source": "B",
+          "phase": "reference",
+          "time": 16.8,
+          "frame": 420,
+          "file": "frames/02-B-000420-reference.jpg",
+          "preview": "previews/02-B-000420-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 2,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 11.875,
+          "frame": 285,
+          "file": "frames/02-C-000285-transition-candidate.jpg",
+          "preview": "previews/02-C-000285-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 2,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 11.958333333333334,
+          "frame": 287,
+          "file": "frames/02-C-000287-transition-candidate.jpg",
+          "preview": "previews/02-C-000287-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 2,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 12.041666666666666,
+          "frame": 289,
+          "file": "frames/02-C-000289-transition-candidate.jpg",
+          "preview": "previews/02-C-000289-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 2,
+          "source": "C",
+          "phase": "reference",
+          "time": 12.291666666666666,
+          "frame": 295,
+          "file": "frames/02-C-000295-reference.jpg",
+          "preview": "previews/02-C-000295-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 2,
+          "source": "D",
+          "phase": "reference",
+          "time": 30.0,
+          "frame": 900,
+          "file": "frames/02-D-000900-reference.jpg",
+          "preview": "previews/02-D-000900-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 3,
+          "source": "A",
+          "phase": "reference",
+          "time": 19.52,
+          "frame": 488,
+          "file": "frames/03-A-000488-reference.jpg",
+          "preview": "previews/03-A-000488-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 3,
+          "source": "B",
+          "phase": "reference",
+          "time": 20.0,
+          "frame": 500,
+          "file": "frames/03-B-000500-reference.jpg",
+          "preview": "previews/03-B-000500-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 3,
+          "source": "C",
+          "phase": "reference",
+          "time": 15.0,
+          "frame": 360,
+          "file": "frames/03-C-000360-reference.jpg",
+          "preview": "previews/03-C-000360-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 3,
+          "source": "D",
+          "phase": "reference",
+          "time": 37.0,
+          "frame": 1110,
+          "file": "frames/03-D-001110-reference.jpg",
+          "preview": "previews/03-D-001110-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 4,
+          "source": "A",
+          "phase": "reference",
+          "time": 21.52,
+          "frame": 538,
+          "file": "frames/04-A-000538-reference.jpg",
+          "preview": "previews/04-A-000538-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 4,
+          "source": "B",
+          "phase": "reference",
+          "time": 22.0,
+          "frame": 550,
+          "file": "frames/04-B-000550-reference.jpg",
+          "preview": "previews/04-B-000550-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 4,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 15.625,
+          "frame": 375,
+          "file": "frames/04-C-000375-transition-candidate.jpg",
+          "preview": "previews/04-C-000375-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 4,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 15.708333333333334,
+          "frame": 377,
+          "file": "frames/04-C-000377-transition-candidate.jpg",
+          "preview": "previews/04-C-000377-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 4,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 15.833333333333334,
+          "frame": 380,
+          "file": "frames/04-C-000380-transition-candidate.jpg",
+          "preview": "previews/04-C-000380-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 4,
+          "source": "C",
+          "phase": "reference",
+          "time": 15.958333333333334,
+          "frame": 383,
+          "file": "frames/04-C-000383-reference.jpg",
+          "preview": "previews/04-C-000383-reference.jpg",
+          "flags": [
+            "Replaces an earlier mistimed reference; preparation image retained separately."
+          ],
+          "review": "Endpoint visually checked at native frame rate"
+        },
+        {
+          "movement": 4,
+          "source": "C",
+          "phase": "preparation",
+          "time": 16.208333333333332,
+          "frame": 389,
+          "file": "frames/04-C-000389-reference.jpg",
+          "preview": "previews/04-C-000389-reference.jpg",
+          "flags": [
+            "This image precedes the final counted posture. Use the corrected reference endpoint, not this preparation, as the held pose."
+          ],
+          "review": "Reclassified during pose review"
+        },
+        {
+          "movement": 4,
+          "source": "D",
+          "phase": "reference",
+          "time": 45.0,
+          "frame": 1350,
+          "file": "frames/04-D-001350-reference.jpg",
+          "preview": "previews/04-D-001350-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 5,
+          "source": "A",
+          "phase": "reference",
+          "time": 22.32,
+          "frame": 558,
+          "file": "frames/05-A-000558-reference.jpg",
+          "preview": "previews/05-A-000558-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 5,
+          "source": "B",
+          "phase": "reference",
+          "time": 23.0,
+          "frame": 575,
+          "file": "frames/05-B-000575-reference.jpg",
+          "preview": "previews/05-B-000575-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 5,
+          "source": "C",
+          "phase": "reference",
+          "time": 17.083333333333332,
+          "frame": 410,
+          "file": "frames/05-C-000410-reference.jpg",
+          "preview": "previews/05-C-000410-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 5,
+          "source": "D",
+          "phase": "reference",
+          "time": 51.0,
+          "frame": 1530,
+          "file": "frames/05-D-001530-reference.jpg",
+          "preview": "previews/05-D-001530-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 6,
+          "source": "A",
+          "phase": "reference",
+          "time": 25.52,
+          "frame": 638,
+          "file": "frames/06-A-000638-reference.jpg",
+          "preview": "previews/06-A-000638-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 6,
+          "source": "B",
+          "phase": "reference",
+          "time": 26.48,
+          "frame": 662,
+          "file": "frames/06-B-000662-reference.jpg",
+          "preview": "previews/06-B-000662-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 6,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 17.541666666666668,
+          "frame": 421,
+          "file": "frames/06-C-000421-transition-candidate.jpg",
+          "preview": "previews/06-C-000421-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 6,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 18.625,
+          "frame": 447,
+          "file": "frames/06-C-000447-transition-candidate.jpg",
+          "preview": "previews/06-C-000447-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 6,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 18.708333333333332,
+          "frame": 449,
+          "file": "frames/06-C-000449-transition-candidate.jpg",
+          "preview": "previews/06-C-000449-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 6,
+          "source": "C",
+          "phase": "reference",
+          "time": 19.0,
+          "frame": 456,
+          "file": "frames/06-C-000456-reference.jpg",
+          "preview": "previews/06-C-000456-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 6,
+          "source": "D",
+          "phase": "reference",
+          "time": 58.0,
+          "frame": 1740,
+          "file": "frames/06-D-001740-reference.jpg",
+          "preview": "previews/06-D-001740-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 7,
+          "source": "A",
+          "phase": "reference",
+          "time": 27.0,
+          "frame": 675,
+          "file": "frames/07-A-000675-reference.jpg",
+          "preview": "previews/07-A-000675-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 7,
+          "source": "B",
+          "phase": "reference",
+          "time": 28.0,
+          "frame": 700,
+          "file": "frames/07-B-000700-reference.jpg",
+          "preview": "previews/07-B-000700-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 7,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 19.541666666666668,
+          "frame": 469,
+          "file": "frames/07-C-000469-transition-candidate.jpg",
+          "preview": "previews/07-C-000469-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 7,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 19.583333333333332,
+          "frame": 470,
+          "file": "frames/07-C-000470-transition-candidate.jpg",
+          "preview": "previews/07-C-000470-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 7,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 19.625,
+          "frame": 471,
+          "file": "frames/07-C-000471-transition-candidate.jpg",
+          "preview": "previews/07-C-000471-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 7,
+          "source": "C",
+          "phase": "reference",
+          "time": 19.791666666666668,
+          "frame": 475,
+          "file": "frames/07-C-000475-reference.jpg",
+          "preview": "previews/07-C-000475-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 7,
+          "source": "D",
+          "phase": "reference",
+          "time": 65.0,
+          "frame": 1950,
+          "file": "frames/07-D-001950-reference.jpg",
+          "preview": "previews/07-D-001950-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 8,
+          "source": "A",
+          "phase": "reference",
+          "time": 28.32,
+          "frame": 708,
+          "file": "frames/08-A-000708-reference.jpg",
+          "preview": "previews/08-A-000708-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 8,
+          "source": "B",
+          "phase": "reference",
+          "time": 29.6,
+          "frame": 740,
+          "file": "frames/08-B-000740-reference.jpg",
+          "preview": "previews/08-B-000740-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 8,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 20.0,
+          "frame": 480,
+          "file": "frames/08-C-000480-transition-candidate.jpg",
+          "preview": "previews/08-C-000480-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 8,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 20.208333333333332,
+          "frame": 485,
+          "file": "frames/08-C-000485-transition-candidate.jpg",
+          "preview": "previews/08-C-000485-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 8,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 20.583333333333332,
+          "frame": 494,
+          "file": "frames/08-C-000494-transition-candidate.jpg",
+          "preview": "previews/08-C-000494-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 8,
+          "source": "C",
+          "phase": "reference",
+          "time": 20.791666666666668,
+          "frame": 499,
+          "file": "frames/08-C-000499-reference.jpg",
+          "preview": "previews/08-C-000499-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 8,
+          "source": "D",
+          "phase": "reference",
+          "time": 72.0,
+          "frame": 2160,
+          "file": "frames/08-D-002160-reference.jpg",
+          "preview": "previews/08-D-002160-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 9,
+          "source": "A",
+          "phase": "reference",
+          "time": 29.0,
+          "frame": 725,
+          "file": "frames/09-A-000725-reference.jpg",
+          "preview": "previews/09-A-000725-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 9,
+          "source": "B",
+          "phase": "reference",
+          "time": 30.2,
+          "frame": 755,
+          "file": "frames/09-B-000755-reference.jpg",
+          "preview": "previews/09-B-000755-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 9,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 20.958333333333332,
+          "frame": 503,
+          "file": "frames/09-C-000503-transition-candidate.jpg",
+          "preview": "previews/09-C-000503-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 9,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.041666666666668,
+          "frame": 505,
+          "file": "frames/09-C-000505-transition-candidate.jpg",
+          "preview": "previews/09-C-000505-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 9,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.166666666666668,
+          "frame": 508,
+          "file": "frames/09-C-000508-transition-candidate.jpg",
+          "preview": "previews/09-C-000508-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 9,
+          "source": "C",
+          "phase": "reference",
+          "time": 21.291666666666668,
+          "frame": 511,
+          "file": "frames/09-C-000511-reference.jpg",
+          "preview": "previews/09-C-000511-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 9,
+          "source": "D",
+          "phase": "reference",
+          "time": 78.0,
+          "frame": 2340,
+          "file": "frames/09-D-002340-reference.jpg",
+          "preview": "previews/09-D-002340-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 10,
+          "source": "A",
+          "phase": "reference",
+          "time": 29.48,
+          "frame": 737,
+          "file": "frames/10-A-000737-reference.jpg",
+          "preview": "previews/10-A-000737-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 10,
+          "source": "B",
+          "phase": "reference",
+          "time": 30.6,
+          "frame": 765,
+          "file": "frames/10-B-000765-reference.jpg",
+          "preview": "previews/10-B-000765-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 10,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.416666666666668,
+          "frame": 514,
+          "file": "frames/10-C-000514-transition-candidate.jpg",
+          "preview": "previews/10-C-000514-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 10,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.5,
+          "frame": 516,
+          "file": "frames/10-C-000516-transition-candidate.jpg",
+          "preview": "previews/10-C-000516-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 10,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.541666666666668,
+          "frame": 517,
+          "file": "frames/10-C-000517-transition-candidate.jpg",
+          "preview": "previews/10-C-000517-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 10,
+          "source": "C",
+          "phase": "reference",
+          "time": 21.666666666666668,
+          "frame": 520,
+          "file": "frames/10-C-000520-reference.jpg",
+          "preview": "previews/10-C-000520-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 10,
+          "source": "D",
+          "phase": "reference",
+          "time": 83.0,
+          "frame": 2490,
+          "file": "frames/10-D-002490-reference.jpg",
+          "preview": "previews/10-D-002490-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 11,
+          "source": "A",
+          "phase": "reference",
+          "time": 29.92,
+          "frame": 748,
+          "file": "frames/11-A-000748-reference.jpg",
+          "preview": "previews/11-A-000748-reference.jpg",
+          "flags": ["Compare open-hand tate-shuto versus fist shape across the sources."],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 11,
+          "source": "B",
+          "phase": "reference",
+          "time": 30.88,
+          "frame": 772,
+          "file": "frames/11-B-000772-reference.jpg",
+          "preview": "previews/11-B-000772-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference.",
+            "Compare open-hand tate-shuto versus fist shape across the sources."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 11,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.708333333333332,
+          "frame": 521,
+          "file": "frames/11-C-000521-transition-candidate.jpg",
+          "preview": "previews/11-C-000521-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase.",
+            "Compare open-hand tate-shuto versus fist shape across the sources."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 11,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.75,
+          "frame": 522,
+          "file": "frames/11-C-000522-transition-candidate.jpg",
+          "preview": "previews/11-C-000522-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase.",
+            "Compare open-hand tate-shuto versus fist shape across the sources."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 11,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 21.833333333333332,
+          "frame": 524,
+          "file": "frames/11-C-000524-transition-candidate.jpg",
+          "preview": "previews/11-C-000524-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase.",
+            "Compare open-hand tate-shuto versus fist shape across the sources."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 11,
+          "source": "C",
+          "phase": "reference",
+          "time": 21.958333333333332,
+          "frame": 527,
+          "file": "frames/11-C-000527-reference.jpg",
+          "preview": "previews/11-C-000527-reference.jpg",
+          "flags": ["Compare open-hand tate-shuto versus fist shape across the sources."],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 11,
+          "source": "D",
+          "phase": "reference",
+          "time": 88.0,
+          "frame": 2640,
+          "file": "frames/11-D-002640-reference.jpg",
+          "preview": "previews/11-D-002640-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer.",
+            "Compare open-hand tate-shuto versus fist shape across the sources."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 12,
+          "source": "A",
+          "phase": "reference",
+          "time": 30.8,
+          "frame": 770,
+          "file": "frames/12-A-000770-reference.jpg",
+          "preview": "previews/12-A-000770-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 12,
+          "source": "B",
+          "phase": "reference",
+          "time": 31.68,
+          "frame": 792,
+          "file": "frames/12-B-000792-reference.jpg",
+          "preview": "previews/12-B-000792-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 12,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 22.166666666666668,
+          "frame": 532,
+          "file": "frames/12-C-000532-transition-candidate.jpg",
+          "preview": "previews/12-C-000532-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 12,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 22.375,
+          "frame": 537,
+          "file": "frames/12-C-000537-transition-candidate.jpg",
+          "preview": "previews/12-C-000537-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 12,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 22.625,
+          "frame": 543,
+          "file": "frames/12-C-000543-transition-candidate.jpg",
+          "preview": "previews/12-C-000543-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 12,
+          "source": "C",
+          "phase": "reference",
+          "time": 22.791666666666668,
+          "frame": 547,
+          "file": "frames/12-C-000547-reference.jpg",
+          "preview": "previews/12-C-000547-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 12,
+          "source": "D",
+          "phase": "reference",
+          "time": 95.0,
+          "frame": 2850,
+          "file": "frames/12-D-002850-reference.jpg",
+          "preview": "previews/12-D-002850-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 13,
+          "source": "A",
+          "phase": "reference",
+          "time": 33.0,
+          "frame": 825,
+          "file": "frames/13-A-000825-reference.jpg",
+          "preview": "previews/13-A-000825-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 13,
+          "source": "B",
+          "phase": "reference",
+          "time": 33.28,
+          "frame": 832,
+          "file": "frames/13-B-000832-reference.jpg",
+          "preview": "previews/13-B-000832-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 13,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 23.0,
+          "frame": 552,
+          "file": "frames/13-C-000552-transition-candidate.jpg",
+          "preview": "previews/13-C-000552-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 13,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 23.625,
+          "frame": 567,
+          "file": "frames/13-C-000567-transition-candidate.jpg",
+          "preview": "previews/13-C-000567-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 13,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 24.166666666666668,
+          "frame": 580,
+          "file": "frames/13-C-000580-transition-candidate.jpg",
+          "preview": "previews/13-C-000580-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 13,
+          "source": "C",
+          "phase": "reference",
+          "time": 24.916666666666668,
+          "frame": 598,
+          "file": "frames/13-C-000598-reference.jpg",
+          "preview": "previews/13-C-000598-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 13,
+          "source": "D",
+          "phase": "reference",
+          "time": 102.0,
+          "frame": 3060,
+          "file": "frames/13-D-003060-reference.jpg",
+          "preview": "previews/13-D-003060-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 14,
+          "source": "A",
+          "phase": "reference",
+          "time": 35.8,
+          "frame": 895,
+          "file": "frames/14-A-000895-reference.jpg",
+          "preview": "previews/14-A-000895-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 14,
+          "source": "B",
+          "phase": "reference",
+          "time": 36.0,
+          "frame": 900,
+          "file": "frames/14-B-000900-reference.jpg",
+          "preview": "previews/14-B-000900-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 14,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 25.083333333333332,
+          "frame": 602,
+          "file": "frames/14-C-000602-transition-candidate.jpg",
+          "preview": "previews/14-C-000602-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 14,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 25.375,
+          "frame": 609,
+          "file": "frames/14-C-000609-transition-candidate.jpg",
+          "preview": "previews/14-C-000609-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 14,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 25.708333333333332,
+          "frame": 617,
+          "file": "frames/14-C-000617-transition-candidate.jpg",
+          "preview": "previews/14-C-000617-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 14,
+          "source": "C",
+          "phase": "reference",
+          "time": 26.416666666666668,
+          "frame": 634,
+          "file": "frames/14-C-000634-reference.jpg",
+          "preview": "previews/14-C-000634-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 14,
+          "source": "D",
+          "phase": "reference",
+          "time": 110.0,
+          "frame": 3300,
+          "file": "frames/14-D-003300-reference.jpg",
+          "preview": "previews/14-D-003300-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 15,
+          "source": "A",
+          "phase": "reference",
+          "time": 37.92,
+          "frame": 948,
+          "file": "frames/15-A-000948-reference.jpg",
+          "preview": "previews/15-A-000948-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 15,
+          "source": "B",
+          "phase": "reference",
+          "time": 38.08,
+          "frame": 952,
+          "file": "frames/15-B-000952-reference.jpg",
+          "preview": "previews/15-B-000952-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 15,
+          "source": "C",
+          "phase": "reference",
+          "time": 27.416666666666668,
+          "frame": 658,
+          "file": "frames/15-C-000658-reference.jpg",
+          "preview": "previews/15-C-000658-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 15,
+          "source": "D",
+          "phase": "reference",
+          "time": 116.0,
+          "frame": 3480,
+          "file": "frames/15-D-003480-reference.jpg",
+          "preview": "previews/15-D-003480-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 16,
+          "source": "A",
+          "phase": "reference",
+          "time": 38.48,
+          "frame": 962,
+          "file": "frames/16-A-000962-reference.jpg",
+          "preview": "previews/16-A-000962-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 16,
+          "source": "B",
+          "phase": "reference",
+          "time": 38.8,
+          "frame": 970,
+          "file": "frames/16-B-000970-reference.jpg",
+          "preview": "previews/16-B-000970-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 16,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 27.583333333333332,
+          "frame": 662,
+          "file": "frames/16-C-000662-transition-candidate.jpg",
+          "preview": "previews/16-C-000662-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 16,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 27.666666666666668,
+          "frame": 664,
+          "file": "frames/16-C-000664-transition-candidate.jpg",
+          "preview": "previews/16-C-000664-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 16,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 27.791666666666668,
+          "frame": 667,
+          "file": "frames/16-C-000667-transition-candidate.jpg",
+          "preview": "previews/16-C-000667-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 16,
+          "source": "C",
+          "phase": "reference",
+          "time": 27.916666666666668,
+          "frame": 670,
+          "file": "frames/16-C-000670-reference.jpg",
+          "preview": "previews/16-C-000670-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 16,
+          "source": "D",
+          "phase": "reference",
+          "time": 123.0,
+          "frame": 3690,
+          "file": "frames/16-D-003690-reference.jpg",
+          "preview": "previews/16-D-003690-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 17,
+          "source": "A",
+          "phase": "reference",
+          "time": 39.72,
+          "frame": 993,
+          "file": "frames/17-A-000993-reference.jpg",
+          "preview": "previews/17-A-000993-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 17,
+          "source": "B",
+          "phase": "reference",
+          "time": 39.8,
+          "frame": 995,
+          "file": "frames/17-B-000995-reference.jpg",
+          "preview": "previews/17-B-000995-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 17,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 28.0,
+          "frame": 672,
+          "file": "frames/17-C-000672-transition-candidate.jpg",
+          "preview": "previews/17-C-000672-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 17,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 28.125,
+          "frame": 675,
+          "file": "frames/17-C-000675-transition-candidate.jpg",
+          "preview": "previews/17-C-000675-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 17,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 28.375,
+          "frame": 681,
+          "file": "frames/17-C-000681-transition-candidate.jpg",
+          "preview": "previews/17-C-000681-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 17,
+          "source": "C",
+          "phase": "reference",
+          "time": 28.5,
+          "frame": 684,
+          "file": "frames/17-C-000684-reference.jpg",
+          "preview": "previews/17-C-000684-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 17,
+          "source": "D",
+          "phase": "reference",
+          "time": 130.0,
+          "frame": 3900,
+          "file": "frames/17-D-003900-reference.jpg",
+          "preview": "previews/17-D-003900-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 18,
+          "source": "A",
+          "phase": "reference",
+          "time": 40.72,
+          "frame": 1018,
+          "file": "frames/18-A-001018-reference.jpg",
+          "preview": "previews/18-A-001018-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 18,
+          "source": "B",
+          "phase": "reference",
+          "time": 40.6,
+          "frame": 1015,
+          "file": "frames/18-B-001015-reference.jpg",
+          "preview": "previews/18-B-001015-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 18,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 28.583333333333332,
+          "frame": 686,
+          "file": "frames/18-C-000686-transition-candidate.jpg",
+          "preview": "previews/18-C-000686-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 18,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 28.75,
+          "frame": 690,
+          "file": "frames/18-C-000690-transition-candidate.jpg",
+          "preview": "previews/18-C-000690-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 18,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 29.083333333333332,
+          "frame": 698,
+          "file": "frames/18-C-000698-transition-candidate.jpg",
+          "preview": "previews/18-C-000698-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 18,
+          "source": "C",
+          "phase": "reference",
+          "time": 29.208333333333332,
+          "frame": 701,
+          "file": "frames/18-C-000701-reference.jpg",
+          "preview": "previews/18-C-000701-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 18,
+          "source": "D",
+          "phase": "reference",
+          "time": 137.0,
+          "frame": 4110,
+          "file": "frames/18-D-004110-reference.jpg",
+          "preview": "previews/18-D-004110-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 41.28,
+          "frame": 1032,
+          "file": "frames/19-A-001032-jump-sequence.jpg",
+          "preview": "previews/19-A-001032-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 41.44,
+          "frame": 1036,
+          "file": "frames/19-A-001036-jump-sequence.jpg",
+          "preview": "previews/19-A-001036-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 41.56,
+          "frame": 1039,
+          "file": "frames/19-A-001039-jump-sequence.jpg",
+          "preview": "previews/19-A-001039-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 41.68,
+          "frame": 1042,
+          "file": "frames/19-A-001042-jump-sequence.jpg",
+          "preview": "previews/19-A-001042-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 41.84,
+          "frame": 1046,
+          "file": "frames/19-A-001046-jump-sequence.jpg",
+          "preview": "previews/19-A-001046-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 42.0,
+          "frame": 1050,
+          "file": "frames/19-A-001050-jump-sequence.jpg",
+          "preview": "previews/19-A-001050-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 42.12,
+          "frame": 1053,
+          "file": "frames/19-A-001053-jump-sequence.jpg",
+          "preview": "previews/19-A-001053-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 42.24,
+          "frame": 1056,
+          "file": "frames/19-A-001056-jump-sequence.jpg",
+          "preview": "previews/19-A-001056-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "reference",
+          "time": 42.4,
+          "frame": 1060,
+          "file": "frames/19-A-001060-reference.jpg",
+          "preview": "previews/19-A-001060-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 19,
+          "source": "A",
+          "phase": "jump sequence",
+          "time": 42.4,
+          "frame": 1060,
+          "file": "frames/19-A-001060-jump-sequence.jpg",
+          "preview": "previews/19-A-001060-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 41.4,
+          "frame": 1035,
+          "file": "frames/19-B-001035-jump-sequence.jpg",
+          "preview": "previews/19-B-001035-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 41.52,
+          "frame": 1038,
+          "file": "frames/19-B-001038-jump-sequence.jpg",
+          "preview": "previews/19-B-001038-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 41.68,
+          "frame": 1042,
+          "file": "frames/19-B-001042-jump-sequence.jpg",
+          "preview": "previews/19-B-001042-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 41.8,
+          "frame": 1045,
+          "file": "frames/19-B-001045-jump-sequence.jpg",
+          "preview": "previews/19-B-001045-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 41.92,
+          "frame": 1048,
+          "file": "frames/19-B-001048-jump-sequence.jpg",
+          "preview": "previews/19-B-001048-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 42.04,
+          "frame": 1051,
+          "file": "frames/19-B-001051-jump-sequence.jpg",
+          "preview": "previews/19-B-001051-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 42.16,
+          "frame": 1054,
+          "file": "frames/19-B-001054-jump-sequence.jpg",
+          "preview": "previews/19-B-001054-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 42.32,
+          "frame": 1058,
+          "file": "frames/19-B-001058-jump-sequence.jpg",
+          "preview": "previews/19-B-001058-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "jump sequence",
+          "time": 42.44,
+          "frame": 1061,
+          "file": "frames/19-B-001061-jump-sequence.jpg",
+          "preview": "previews/19-B-001061-jump-sequence.jpg",
+          "flags": [
+            "Flight / landing sequence; inspect in chronological order.",
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "B",
+          "phase": "reference",
+          "time": 42.48,
+          "frame": 1062,
+          "file": "frames/19-B-001062-reference.jpg",
+          "preview": "previews/19-B-001062-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 29.541666666666668,
+          "frame": 709,
+          "file": "frames/19-C-000709-transition-candidate.jpg",
+          "preview": "previews/19-C-000709-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 29.666666666666668,
+          "frame": 712,
+          "file": "frames/19-C-000712-jump-sequence.jpg",
+          "preview": "previews/19-C-000712-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 29.791666666666668,
+          "frame": 715,
+          "file": "frames/19-C-000715-jump-sequence.jpg",
+          "preview": "previews/19-C-000715-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 29.916666666666668,
+          "frame": 718,
+          "file": "frames/19-C-000718-jump-sequence.jpg",
+          "preview": "previews/19-C-000718-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.083333333333332,
+          "frame": 722,
+          "file": "frames/19-C-000722-jump-sequence.jpg",
+          "preview": "previews/19-C-000722-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 30.083333333333332,
+          "frame": 722,
+          "file": "frames/19-C-000722-transition-candidate.jpg",
+          "preview": "previews/19-C-000722-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.208333333333332,
+          "frame": 725,
+          "file": "frames/19-C-000725-jump-sequence.jpg",
+          "preview": "previews/19-C-000725-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.333333333333332,
+          "frame": 728,
+          "file": "frames/19-C-000728-jump-sequence.jpg",
+          "preview": "previews/19-C-000728-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.458333333333332,
+          "frame": 731,
+          "file": "frames/19-C-000731-jump-sequence.jpg",
+          "preview": "previews/19-C-000731-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 30.458333333333332,
+          "frame": 731,
+          "file": "frames/19-C-000731-transition-candidate.jpg",
+          "preview": "previews/19-C-000731-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.625,
+          "frame": 735,
+          "file": "frames/19-C-000735-jump-sequence.jpg",
+          "preview": "previews/19-C-000735-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "jump sequence",
+          "time": 30.75,
+          "frame": 738,
+          "file": "frames/19-C-000738-jump-sequence.jpg",
+          "preview": "previews/19-C-000738-jump-sequence.jpg",
+          "flags": ["Flight / landing sequence; inspect in chronological order."],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "C",
+          "phase": "reference",
+          "time": 30.791666666666668,
+          "frame": 739,
+          "file": "frames/19-C-000739-reference.jpg",
+          "preview": "previews/19-C-000739-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 138.9,
+          "frame": 4167,
+          "file": "frames/19-D-004167-jump-sequence.jpg",
+          "preview": "previews/19-D-004167-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.06666666666666,
+          "frame": 4172,
+          "file": "frames/19-D-004172-jump-sequence.jpg",
+          "preview": "previews/19-D-004172-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.23333333333332,
+          "frame": 4177,
+          "file": "frames/19-D-004177-jump-sequence.jpg",
+          "preview": "previews/19-D-004177-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.36666666666667,
+          "frame": 4181,
+          "file": "frames/19-D-004181-jump-sequence.jpg",
+          "preview": "previews/19-D-004181-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.53333333333333,
+          "frame": 4186,
+          "file": "frames/19-D-004186-jump-sequence.jpg",
+          "preview": "previews/19-D-004186-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.7,
+          "frame": 4191,
+          "file": "frames/19-D-004191-jump-sequence.jpg",
+          "preview": "previews/19-D-004191-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 139.86666666666667,
+          "frame": 4196,
+          "file": "frames/19-D-004196-jump-sequence.jpg",
+          "preview": "previews/19-D-004196-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 140.03333333333333,
+          "frame": 4201,
+          "file": "frames/19-D-004201-jump-sequence.jpg",
+          "preview": "previews/19-D-004201-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 140.16666666666666,
+          "frame": 4205,
+          "file": "frames/19-D-004205-jump-sequence.jpg",
+          "preview": "previews/19-D-004205-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "jump sequence",
+          "time": 140.33333333333334,
+          "frame": 4210,
+          "file": "frames/19-D-004210-jump-sequence.jpg",
+          "preview": "previews/19-D-004210-jump-sequence.jpg",
+          "flags": [
+            "Tutorial jumps before the held landing; wide camera view.",
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "manually located phase"
+        },
+        {
+          "movement": 19,
+          "source": "D",
+          "phase": "reference",
+          "time": 144.0,
+          "frame": 4320,
+          "file": "frames/19-D-004320-reference.jpg",
+          "preview": "previews/19-D-004320-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 20,
+          "source": "A",
+          "phase": "reference",
+          "time": 43.8,
+          "frame": 1095,
+          "file": "frames/20-A-001095-reference.jpg",
+          "preview": "previews/20-A-001095-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 20,
+          "source": "B",
+          "phase": "reference",
+          "time": 44.0,
+          "frame": 1100,
+          "file": "frames/20-B-001100-reference.jpg",
+          "preview": "previews/20-B-001100-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 20,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 31.375,
+          "frame": 753,
+          "file": "frames/20-C-000753-transition-candidate.jpg",
+          "preview": "previews/20-C-000753-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 20,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 31.416666666666668,
+          "frame": 754,
+          "file": "frames/20-C-000754-transition-candidate.jpg",
+          "preview": "previews/20-C-000754-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 20,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 31.5,
+          "frame": 756,
+          "file": "frames/20-C-000756-transition-candidate.jpg",
+          "preview": "previews/20-C-000756-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 20,
+          "source": "C",
+          "phase": "reference",
+          "time": 31.583333333333332,
+          "frame": 758,
+          "file": "frames/20-C-000758-reference.jpg",
+          "preview": "previews/20-C-000758-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 20,
+          "source": "D",
+          "phase": "reference",
+          "time": 151.0,
+          "frame": 4530,
+          "file": "frames/20-D-004530-reference.jpg",
+          "preview": "previews/20-D-004530-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 21,
+          "source": "A",
+          "phase": "reference",
+          "time": 45.0,
+          "frame": 1125,
+          "file": "frames/21-A-001125-reference.jpg",
+          "preview": "previews/21-A-001125-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 21,
+          "source": "B",
+          "phase": "reference",
+          "time": 45.6,
+          "frame": 1140,
+          "file": "frames/21-B-001140-reference.jpg",
+          "preview": "previews/21-B-001140-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 21,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 32.041666666666664,
+          "frame": 769,
+          "file": "frames/21-C-000769-transition-candidate.jpg",
+          "preview": "previews/21-C-000769-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 21,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 32.5,
+          "frame": 780,
+          "file": "frames/21-C-000780-transition-candidate.jpg",
+          "preview": "previews/21-C-000780-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 21,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 32.583333333333336,
+          "frame": 782,
+          "file": "frames/21-C-000782-transition-candidate.jpg",
+          "preview": "previews/21-C-000782-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 21,
+          "source": "C",
+          "phase": "reference",
+          "time": 32.708333333333336,
+          "frame": 785,
+          "file": "frames/21-C-000785-reference.jpg",
+          "preview": "previews/21-C-000785-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 21,
+          "source": "D",
+          "phase": "reference",
+          "time": 158.0,
+          "frame": 4740,
+          "file": "frames/21-D-004740-reference.jpg",
+          "preview": "previews/21-D-004740-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 22,
+          "source": "A",
+          "phase": "reference",
+          "time": 47.52,
+          "frame": 1188,
+          "file": "frames/22-A-001188-reference.jpg",
+          "preview": "previews/22-A-001188-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 22,
+          "source": "B",
+          "phase": "reference",
+          "time": 48.48,
+          "frame": 1212,
+          "file": "frames/22-B-001212-reference.jpg",
+          "preview": "previews/22-B-001212-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 22,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 33.25,
+          "frame": 798,
+          "file": "frames/22-C-000798-transition-candidate.jpg",
+          "preview": "previews/22-C-000798-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 22,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 33.375,
+          "frame": 801,
+          "file": "frames/22-C-000801-transition-candidate.jpg",
+          "preview": "previews/22-C-000801-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 22,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 33.458333333333336,
+          "frame": 803,
+          "file": "frames/22-C-000803-transition-candidate.jpg",
+          "preview": "previews/22-C-000803-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 22,
+          "source": "C",
+          "phase": "reference",
+          "time": 34.791666666666664,
+          "frame": 835,
+          "file": "frames/22-C-000835-reference.jpg",
+          "preview": "previews/22-C-000835-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 22,
+          "source": "D",
+          "phase": "reference",
+          "time": 168.0,
+          "frame": 5040,
+          "file": "frames/22-D-005040-reference.jpg",
+          "preview": "previews/22-D-005040-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 23,
+          "source": "A",
+          "phase": "reference",
+          "time": 53.28,
+          "frame": 1332,
+          "file": "frames/23-A-001332-reference.jpg",
+          "preview": "previews/23-A-001332-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 23,
+          "source": "B",
+          "phase": "reference",
+          "time": 53.8,
+          "frame": 1345,
+          "file": "frames/23-B-001345-reference.jpg",
+          "preview": "previews/23-B-001345-reference.jpg",
+          "flags": [
+            "Historical recording / SKIF comparison: retain source-specific execution; small or blurred limbs may limit angle inference."
+          ],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 23,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 37.0,
+          "frame": 888,
+          "file": "frames/23-C-000888-transition-candidate.jpg",
+          "preview": "previews/23-C-000888-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 23,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 37.291666666666664,
+          "frame": 895,
+          "file": "frames/23-C-000895-transition-candidate.jpg",
+          "preview": "previews/23-C-000895-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 23,
+          "source": "C",
+          "phase": "transition candidate",
+          "time": 37.583333333333336,
+          "frame": 902,
+          "file": "frames/23-C-000902-transition-candidate.jpg",
+          "preview": "previews/23-C-000902-transition-candidate.jpg",
+          "flags": [
+            "Automatically selected intermediate frame; inspect the sequence before assigning a named subphase."
+          ],
+          "review": "automatic motion selection"
+        },
+        {
+          "movement": 23,
+          "source": "C",
+          "phase": "reference",
+          "time": 38.208333333333336,
+          "frame": 917,
+          "file": "frames/23-C-000917-reference.jpg",
+          "preview": "previews/23-C-000917-reference.jpg",
+          "flags": [],
+          "review": "visually mapped"
+        },
+        {
+          "movement": 23,
+          "source": "D",
+          "phase": "reference",
+          "time": 195.0,
+          "frame": 5850,
+          "file": "frames/23-D-005850-reference.jpg",
+          "preview": "previews/23-D-005850-reference.jpg",
+          "flags": [
+            "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+          ],
+          "review": "visually mapped"
+        }
+      ]
+    }
+  </script>
+  <script>
+    const data = JSON.parse(document.getElementById('data').textContent);
+    const $ = (id) => document.getElementById(id);
+    const mainPhases = new Set(['reference', 'extension', 'kick sequence']);
+    const esc = (s) =>
+      String(s).replace(
+        /[&<>"']/g,
+        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+      );
+    const totalFrames = Object.values(data.sources).reduce((n, s) => n + s.framesAnalyzed, 0);
+    $('intro').textContent =
+      `${data.shots.length} selected screenshots from four videos. All ${data.countConvention} counts have four source references, with extra phase and transition samples.`;
+    $('method').textContent =
+      `${totalFrames.toLocaleString()} original frames analyzed. ${data.method}`;
+    for (const [key, s] of Object.entries(data.sources)) {
+      const box = document.createElement('div');
+      box.className = 'source';
+      box.innerHTML = `<strong>${key} · ${esc(s.label)}</strong><small>${esc(s.channel)} · ${s.duration}s · ${s.width}×${s.height} · ${s.fps.toFixed(2)} fps</small><p>${esc(s.view)}</p><a href="${esc(s.url)}" target="_blank" rel="noreferrer">Original video</a><small>Counts ${s.coverage[0]}–${s.coverage.at(-1)} · ${s.framesAnalyzed.toLocaleString()} frames analyzed · ${s.adaptiveCandidates.toLocaleString()} adaptive candidates</small>`;
+      $('sources').append(box);
+      $('source').add(new Option(key + ' · ' + s.label, key));
+    }
+    for (const m of data.movements) {
+      $('movement').add(new Option(String(m.number).padStart(2, '0') + ' · ' + m.name, m.number));
+      const a = document.createElement('a');
+      a.href = '#count-' + m.number;
+      a.textContent = String(m.number).padStart(2, '0');
+      a.addEventListener('click', () => {
+        $('movement').value = 'all';
+        $('search').value = '';
+        render();
+      });
+      $('jump').append(a);
+    }
+    function show(s) {
+      const source = data.sources[s.source],
+        m = data.movements[s.movement - 1];
+      $('viewTitle').textContent = `${m.number} · ${m.name}`;
+      $('viewImg').src = s.file;
+      $('viewImg').alt = m.name + ' — ' + s.phase;
+      $('viewMeta').textContent =
+        `${s.source} · ${source.label} · ${s.time.toFixed(3)}s · frame ${s.frame} · ${s.phase}. ${s.flags.join(' ')}`;
+      $('viewSource').href = source.url + '&t=' + Math.floor(s.time) + 's';
+      $('viewer').showModal();
+    }
+    function card(s) {
+      const source = data.sources[s.source];
+      const fig = document.createElement('figure');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute(
+        'aria-label',
+        `Open count ${s.movement}, source ${s.source}, ${s.phase}, ${s.time.toFixed(3)} seconds`,
+      );
+      const im = document.createElement('img');
+      im.loading = 'lazy';
+      im.src = s.preview;
+      im.alt = `Count ${s.movement} ${data.movements[s.movement - 1].name}; ${s.phase}; source ${s.source}`;
+      b.append(im);
+      b.onclick = () => show(s);
+      const cap = document.createElement('figcaption');
+      cap.innerHTML = `<strong>${s.source} · ${esc(s.phase)} · ${s.time.toFixed(3)}s</strong><small>${esc(source.label)}</small><small>Frame ${s.frame} · <a href="${esc(source.url)}&t=${Math.floor(s.time)}s" target="_blank" rel="noreferrer">source video</a></small>${s.flags.length ? `<div class="flag">${esc(s.flags.join(' '))}</div>` : ''}`;
+      fig.append(b, cap);
+      return fig;
+    }
+    function render() {
+      const selection = $('movement').value,
+        source = $('source').value,
+        q = $('search').value.toLowerCase();
+      $('gallery').replaceChildren();
+      let visible = 0;
+      for (const m of data.movements) {
+        if (selection !== 'all' && Number(selection) !== m.number) continue;
+        if (q && !(m.name + ' ' + m.note).toLowerCase().includes(q)) continue;
+        const shots = data.shots.filter(
+          (s) => s.movement === m.number && (source === 'all' || s.source === source),
+        );
+        if (!shots.length) continue;
+        const section = document.createElement('section');
+        section.className = 'movement';
+        section.id = 'count-' + m.number;
+        const h = document.createElement('h2');
+        h.innerHTML = `<span class="number">${String(m.number).padStart(2, '0')}</span>${esc(m.name)}`;
+        const p = document.createElement('p');
+        p.textContent = m.note;
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        shots.filter((s) => mainPhases.has(s.phase)).forEach((s) => grid.append(card(s)));
+        section.append(h, p, grid);
+        const extras = shots.filter((s) => !mainPhases.has(s.phase));
+        if (extras.length) {
+          const details = document.createElement('details');
+          details.open = selection !== 'all';
+          const sum = document.createElement('summary');
+          sum.textContent = `${extras.length} additional phase / transition frames`;
+          const g = document.createElement('div');
+          g.className = 'grid phase-grid';
+          extras.forEach((s) => g.append(card(s)));
+          details.append(sum, g);
+          section.append(details);
+        }
+        $('gallery').append(section);
+        visible += shots.length;
+      }
+      $('status').textContent = `${visible} screenshots available`;
+    }
+    $('close').onclick = () => $('viewer').close();
+    $('viewer').addEventListener('click', (e) => {
+      if (e.target === $('viewer')) $('viewer').close();
+    });
+    for (const id of ['movement', 'source', 'search'])
+      $(id).addEventListener(id === 'search' ? 'input' : 'change', render);
+    render();
+  </script>
+</html>

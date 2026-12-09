@@ -1,0 +1,104 @@
+[
+  {
+    "id": "heian-shodan",
+    "first": 15,
+    "last": 17,
+    "angle": 160,
+    "start": 28.984,
+    "end": 32.821,
+    "fps": 24,
+    "frames": 93,
+    "folder": "heian-shodan-15-17",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=q1Rg8rUpjjw",
+      "videoId": "q1Rg8rUpjjw",
+      "start": 32.125,
+      "end": 35.508
+    }
+  },
+  {
+    "id": "heian-nidan",
+    "first": 6,
+    "last": 8,
+    "angle": 90,
+    "start": 10.645000000000001,
+    "end": 14.000451612903229,
+    "fps": 24,
+    "frames": 81,
+    "folder": "heian-nidan-6-8",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=wLpKAf5GC_s",
+      "videoId": "wLpKAf5GC_s",
+      "start": 11.912,
+      "end": 14.514
+    }
+  },
+  {
+    "id": "heian-sandan",
+    "first": 17,
+    "last": 18,
+    "angle": 160,
+    "start": 28.729399999999995,
+    "end": 32.28659999999999,
+    "fps": 24,
+    "frames": 86,
+    "folder": "heian-sandan-17-18",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=1MrRmimBJoA",
+      "videoId": "1MrRmimBJoA",
+      "start": 28.583,
+      "end": 32.008
+    }
+  },
+  {
+    "id": "heian-yondan",
+    "first": 1,
+    "last": 2,
+    "angle": 90,
+    "start": 7.25,
+    "end": 14.55,
+    "fps": 24,
+    "frames": 176,
+    "folder": "heian-yondan-1-2",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=k72E1u962Qg",
+      "videoId": "k72E1u962Qg",
+      "start": 12.2,
+      "end": 19.5
+    }
+  },
+  {
+    "id": "heian-godan",
+    "first": 8,
+    "last": 12,
+    "angle": 15,
+    "start": 16.427400000000002,
+    "end": 19.745400000000004,
+    "fps": 24,
+    "frames": 80,
+    "folder": "heian-godan-8-12",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=JA0Ym97vjLg",
+      "videoId": "JA0Ym97vjLg",
+      "start": 19.792,
+      "end": 22.7
+    }
+  },
+  {
+    "id": "heian-godan",
+    "first": 15,
+    "last": 16,
+    "angle": 90,
+    "start": 23.9124,
+    "end": 27.4854,
+    "fps": 24,
+    "frames": 86,
+    "folder": "heian-godan-15-16",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=JA0Ym97vjLg",
+      "videoId": "JA0Ym97vjLg",
+      "start": 26.867,
+      "end": 28.217
+    }
+  }
+]

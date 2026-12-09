@@ -1,12 +1,15 @@
+import { FRONT_STANCE as FRONT } from '../data/posture.js';
+import { frontStance } from './front-stance.js';
 import { add, rotY } from './math.js';
-import { SHOMEN, LEFT_HANMI, ft, H, W, HK, YOI, OPEN_SIDE, P } from './poses.js';
-import { F, fixAxes, KAMAE, punchL } from './techniques.js';
+import { SHOMEN, LEFT_HANMI, ft, W, HK, YOI, OPEN_SIDE, P } from './poses.js';
+import { ARMS, KAMAE, punchHands, mirrorHands } from './technique-targets.js';
+import { F, fixAxes } from './techniques.js';
 
 /* ================= kata: Heian Shodan ================= */
 function placeIn(o, yaw, c) {
   const T = (v) => rotY(v, yaw),
     at = (v) => add(T(v), [c[0], 0, c[1]]);
-  const rf = (f) => ({ p: at(f.p), d: T(f.d), u: T(f.u) });
+  const rf = (f) => ({ ...f, p: at(f.p), d: T(f.d), u: T(f.u) });
   const rh = (h) => (h.w ? { ...h, p: T(h.p), e: T(h.e), t: T(h.t) } : h);
   const pp = at([o.pel[0], 0, o.pel[2]]);
   const r = {
@@ -18,25 +21,29 @@ function placeIn(o, yaw, c) {
     RH: rh(o.RH),
     head: (o.head || 0) + yaw,
   };
+  if (o.LA) r.LA = T(o.LA);
+  if (o.RA) r.RA = T(o.RA);
   if (o.LK) r.LK = T(o.LK);
   if (o.RK) r.RK = T(o.RK);
   if (o.lean) r.lean = T(o.lean);
+  if (o.pelvicTilt) r.pelvicTilt = T(o.pelvicTilt);
   return r;
 }
 function mirrorIn(o) {
   const mx = (v) => v && [-v[0], v[1], v[2]];
-  const mf = (f) => ({ p: mx(f.p), d: mx(f.d), u: mx(f.u) });
-  const mh = (h) => ({ ...h, p: mx(h.p), e: mx(h.e), t: mx(h.t) });
+  const mf = (f) => ({ ...f, p: mx(f.p), d: mx(f.d), u: mx(f.u) });
   return {
     ...o,
     pel: [-o.pel[0], o.pel[1], o.pel[2], -o.pel[3]],
     L: mf(o.R),
     R: mf(o.L),
-    LH: mh(o.RH),
-    RH: mh(o.LH),
+    ...mirrorHands(o),
+    LA: o.RA && [o.RA[0], -o.RA[1], -o.RA[2]],
+    RA: o.LA && [o.LA[0], -o.LA[1], -o.LA[2]],
     LK: mx(o.RK),
     RK: mx(o.LK),
     lean: mx(o.lean),
+    ...(o.pelvicTilt && { pelvicTilt: mx(o.pelvicTilt) }),
     head: o.head ? -o.head : 0,
     cy: o.cy ? -o.cy : 0,
   };
@@ -44,11 +51,15 @@ function mirrorIn(o) {
 const rotW = (h, y) => (h.w ? { ...h, p: rotY(h.p, y), e: rotY(h.e, y), t: rotY(h.t, y) } : h);
 // stances, left foot forward; the right-foot versions are mirrored
 const KS = {
-  zen: { L: [0.13, 0.46, 0], R: [-0.13, -0.47, -30], pel: [0, 0.74, 0.1] },
+  zen: {
+    L: [FRONT.halfWidth, FRONT.frontZ, 0],
+    R: [-FRONT.halfWidth, FRONT.rearZ, FRONT.rearYaw],
+    pel: [0, FRONT.height, FRONT.pelvisZ],
+  },
   kok: {
     L: [0.04, 0.38, 0],
     R: [-0.04, -0.4, -90],
-    pel: [0, 0.72, -0.16],
+    pel: [0, 0.8, -0.18],
     LK: [0, 0, 1],
     RK: [-1, 0, 0.3],
   },
@@ -57,54 +68,54 @@ const KS = {
 // hand sets, left hand active; yaw = hip rotation relative to the facing direction
 const KH = {
   gb: {
-    prep: {
-      yaw: -10,
-      LH: W([-0.08, 0.62, 0.1], [0.3, -1, 0.5], [0, 0, -1]),
-      RH: W([-0.04, 0.16, 0.36], [-0.3, -1, 0], [1, 0, 0]),
-    },
+    kihonArms: true,
+    prep: { yaw: -10, ...ARMS.gedanPrep },
     kime: { yaw: LEFT_HANMI, ...KAMAE },
   },
   oz: {
-    prep: { yaw: -15, LH: HK(1), RH: H([-0.02, 0.45, 0.44], [-0.3, -1, 0], [1, 0, 0]) },
-    kime: { yaw: SHOMEN, LH: punchL('chudan'), RH: HK(-1) },
+    kihonArms: true,
+    closeChamber: true,
+    // The step starts from the preceding kata stance, keeping its hip turn.
+    prep: { yaw: -15, ...mirrorHands(ARMS.oiPrep) },
+    kime: { yaw: SHOMEN, ...punchHands('L', 'chudan') },
   },
   au: {
-    prep: {
-      yaw: -15,
-      RH: W([0.02, 0.6, 0.36], [-1, -0.6, 0], [1, 0, 0]),
-      LH: W([-0.12, 0.28, 0.22], [1, -0.5, 0.3], [-1, 0, 0]),
-    },
-    kime: { yaw: LEFT_HANMI, LH: W([0.05, 0.8, 0.34], [1, -0.2, 0.6], [0, -1, 0.3]), RH: HK(-1) },
+    kihonArms: true,
+    prep: { yaw: -15, ...ARMS.agePrep },
+    kime: { yaw: LEFT_HANMI, ...ARMS.age },
   },
   tt: {
+    kihonArms: true,
     prep: {
       yaw: -5,
       LH: W([-0.08, 0.8, 0.1], [0.4, -1, 0.3], [0, 0, -1]),
       RH: W([-0.02, 0.4, 0.42], [-0.3, -1, 0], [1, 0, 0]),
     },
-    kime: { yaw: LEFT_HANMI, LH: W([0.1, 0.48, 0.42], [1, -0.5, 0.1], [0, 1, 0]), RH: HK(-1) },
+    kime: { yaw: LEFT_HANMI, LH: W([0.08, 0.56, 0.54], [1, -0.5, 0.1], [0, 1, 0]), RH: HK(-1) },
   },
   su: {
-    prep: {
-      yaw: -25,
-      LH: W([-0.08, 0.64, 0.08], [0.3, -1, 0.5], [0, 0, -1], { open: 1 }),
-      RH: W([0.02, 0.4, 0.44], [-0.3, -1, 0], [1, 0, 0], { open: 1 }),
-    },
-    kime: {
-      yaw: LEFT_HANMI,
-      LH: W([0.12, 0.36, 0.45], [0.4, -1, 0], [-1, 0, 0], { open: 1 }),
-      RH: W([-0.02, 0.36, 0.16], [-1, -0.3, -0.3], [0, 0, 1], { open: 1 }),
-    },
+    kihonArms: true,
+    prep: { yaw: -25, ...ARMS.shutoPrep },
+    kime: { yaw: LEFT_HANMI, ...ARMS.shuto },
   },
   yoi: { kime: { yaw: 0, LH: YOI(1), RH: YOI(-1) } },
 };
 function kLocal(st, side, hs, ph, ex = {}) {
   const s = KS[st],
     h = KH[hs][ph];
+  const stance =
+    st === 'zen'
+      ? frontStance({ torsoYaw: h.yaw })
+      : {
+          pel: [s.pel[0], s.pel[1], s.pel[2], h.yaw * (st === 'kok' ? 35 / 45 : 25 / 45)],
+          cy: h.yaw * (st === 'kok' ? 10 / 45 : 20 / 45),
+          L: ft(s.L[0], s.L[1], s.L[2]),
+          R: ft(s.R[0], s.R[1], s.R[2]),
+        };
   const o = {
-    pel: [s.pel[0], s.pel[1], s.pel[2], h.yaw],
-    L: ft(s.L[0], s.L[1], s.L[2]),
-    R: ft(s.R[0], s.R[1], s.R[2]),
+    ...stance,
+    kihonArms: KH[hs].kihonArms,
+    closeChamber: KH[hs].closeChamber,
     LH: h.LH,
     RH: h.RH,
   };
@@ -192,6 +203,7 @@ function buildHeian() {
       nc = [piv[0] - rr[0], piv[2] - rr[2]];
       if (n === 7) {
         const o = kLocal('zen', 'L', 'gb', 'kime', { label: 'Mão esquerda abre' });
+        o.kihonArms = false;
         o.LH = W([0.03, 0.8, 0.3], [0.6, -1, 0.2], [-1, 0, 0], { open: 1 });
         o.pel = [o.pel[0], o.pel[1], o.pel[2], -30];
         fr.push(F(P(placeIn(o, yaw, c)), 0.5, 0.15));
@@ -204,6 +216,8 @@ function buildHeian() {
       const Lp = side === 'L' ? mv : piv,
         Rp = side === 'L' ? piv : mv;
       const mid = {
+        kihonArms: loc.kihonArms,
+        closeChamber: loc.closeChamber,
         pel: [(Lp[0] + Rp[0]) / 2, 0.8, (Lp[2] + Rp[2]) / 2, my + loc.pel[3]],
         L: ft(Lp[0], Lp[2], my),
         R: ft(Rp[0], Rp[2], my),
@@ -216,13 +230,23 @@ function buildHeian() {
         F(P(mid), fast ? 0.3 : Math.abs(turn) >= 180 ? 0.75 : Math.abs(turn) >= 90 ? 0.6 : 0.45, 0),
       );
     }
-    pose = P(placeIn(kLocal(st, side, hs, 'kime', { label: kiai ? 'Kiai!' : 'Kime' }), ny, nc));
+    const finish = kLocal(st, side, hs, 'kime', { label: kiai ? 'Kiai!' : 'Kime' });
+    if (hs === 'tt') {
+      // The front foot stays withdrawn for the hammer-fist (renoji-dachi).
+      const short = kLocal('zen', side, hs, 'kime', {
+        L: ft(0.13, 0.13),
+        pel: [0, 0.87, -0.12, -25],
+      });
+      Object.assign(finish, short);
+    }
+    pose = P(placeIn(finish, ny, nc));
     const f = F(pose, fast ? 0.26 : 0.35, kiai ? 1.1 : n === 16 ? 0.2 : 0.5, { kime: 1 });
+    if (hs === 'au') {
+      fr.at(-1).jointArms = true;
+      f.jointArms = true;
+    }
     f.kiai = kiai;
     fr.push(f);
-    if (hs === 'oz') {
-      for (let i = first; i < fr.length; i++) fr[i].p.closeChamber = true;
-    }
     steps.push({ k: n, first, last: fr.length - 1, c: nc });
     feet = { L: pose.L.p, R: pose.R.p };
     yaw = ny;

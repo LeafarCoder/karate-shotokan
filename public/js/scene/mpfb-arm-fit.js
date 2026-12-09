@@ -1,6 +1,7 @@
-import { add, sub, mul, len, nrm, rotY, ortho } from '../core/math.js';
+import { add, sub, mul, len, nrm, rotY, ortho, rotate, cross, dot } from '../core/math.js';
 import { ik2 } from '../core/kinematics.js';
 import { B } from '../core/poses.js';
+import { constrainJoints } from '../core/joint-limits.js';
 
 // MPFB's clothed torso is wider than the original stick figure. The expanded
 // envelope includes a forearm's radius, so clearing a wrist alone is not enough.
@@ -75,6 +76,34 @@ function fitArm(pose, side) {
     let pole = elbowOffset ? add(authored, mul(ortho(outward, direction), elbowOffset)) : authored;
     if (len(pole) < 0.001) pole = ortho(rotY([side === 'L' ? 1 : -1, 0, 0], pose.T), direction);
     solved = ik2(shoulder, wrist, B.upper, B.fore, pole);
+    // Across-body chambers need the elbow to swivel around a fixed wrist.
+    // Pushing that wrist toward its own side erases the technique's chamber.
+    if (hand.oppositeHip && lateral < -0.02 && bodyPoint(hand.w, pose)[1] < 0.32) {
+      const clearance = (arm) =>
+        Math.max(
+          segmentPenetration(arm.mid, arm.end, pose),
+          segmentPenetration(shoulder, arm.mid, pose, 0.4, 0.3 * tucked),
+        );
+      if (clearance(solved) >= 0.001) {
+        let found = false;
+        for (let step = 1; step <= 36 && !found; step++) {
+          for (const turn of [-1, 1]) {
+            const candidate = ik2(
+              shoulder,
+              wrist,
+              B.upper,
+              B.fore,
+              rotate(pole, direction, (turn * step * Math.PI) / 36),
+            );
+            if (clearance(candidate) < 0.001) {
+              solved = candidate;
+              found = true;
+              break;
+            }
+          }
+        }
+      }
+    }
     const overlap = Math.max(
       segmentPenetration(solved.mid, solved.end, pose),
       // The sleeve attaches to the torso. During a chamber transition let
@@ -94,7 +123,18 @@ function fitArm(pose, side) {
   const elbow = solved.mid,
     end = solved.end;
   const forward = nrm(sub(end, elbow));
-  let thumb = ortho(hand.t, forward);
+  // Carry forearm twist with the fitted elbow plane. Projecting the old
+  // thumb directly onto the new forearm changed palm rotation when clearance
+  // moved the elbow, especially during a low punch returning to hikite.
+  const oldAxis = nrm(cross(sub(oldElbow, shoulder), hand.f)),
+    newAxis = nrm(cross(sub(elbow, shoulder), forward)),
+    oldNeutral = cross(oldAxis, hand.f),
+    newNeutral = cross(newAxis, forward),
+    twist = Math.atan2(dot(cross(oldNeutral, hand.t), hand.f), dot(oldNeutral, hand.t));
+  let thumb = hand.preserveForearmRoll
+    ? rotate(newNeutral, forward, twist)
+    : ortho(hand.t, forward);
+  if (len(thumb) < 0.001) thumb = ortho(hand.t, forward);
   thumb = len(thumb) < 0.001 ? ortho(rotY([1, 0, 0], pose.T), forward) : thumb;
   return { elbow, hand: { ...hand, w: end, f: forward, t: nrm(thumb) } };
 }
@@ -103,4 +143,15 @@ export function fitMpfbArms(pose) {
   const left = fitArm(pose, 'L'),
     right = fitArm(pose, 'R');
   return { ...pose, elL: left.elbow, elR: right.elbow, hL: left.hand, hR: right.hand };
+}
+
+export function fitConstrainedMpfbArms(pose) {
+  let result = constrainJoints(pose);
+  // Clearance and ROM are intersecting requirements. Reproject instead of
+  // allowing the wider mesh's clearance pass to undo the anatomical limits.
+  for (let pass = 0; pass < 8; pass++) {
+    result = constrainJoints(fitMpfbArms(result));
+    if (Math.max(armTorsoPenetration(result, 'L'), armTorsoPenetration(result, 'R')) < 0.001) break;
+  }
+  return result;
 }

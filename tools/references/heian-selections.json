@@ -1,0 +1,835 @@
+{
+  "heian-shodan": {
+    "name": "Heian Shodan",
+    "count": 21,
+    "sources": {
+      "A": {
+        "id": "bpUAkkrwNVs",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Edited demonstration; frontal, profile and rear camera positions across the sequence. Cuts are not continuous motion."
+      },
+      "B": {
+        "id": "9D2yOzDsW8k",
+        "lineage": "SKIF demonstration / comparison source",
+        "view": "Oblique elevated studio view, with additional step-by-step demonstration later. Historical recording; some motion blur."
+      },
+      "C": {
+        "id": "q1Rg8rUpjjw",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Front and oblique demonstration; camera changes around the embusen. Rear views can hide the kicking leg."
+      },
+      "D": {
+        "id": "she8aP-54aA",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Step-by-step tutorial with held frames and edited camera changes. Background figures can be mirror reflections."
+      }
+    },
+    "times": {
+      "A": [
+        16, 18, 20, 22, 23.5, 25.5, 27.5, 29.5, 31.5, 33.5, 35, 37, 39, 40.5, 42, 43.2, 45, 48, 50,
+        52, 54
+      ],
+      "B": [
+        16.3, 18, 19.5, 20.8, 22, 24, 25.3, 26.8, 28.5, 30.3, 31.6, 33.1, 34.4, 35.8, 37.5, 38.5,
+        39.9, 42, 43.8, 45.4, 47.8
+      ],
+      "C": [
+        12.3, 14, 15.3, 16.3, 17.2, 19, 20.5, 21.5, 23, 25.5, 27, 28.5, 30, 31.5, 32.9, 34.1, 35.2,
+        37, 38.3, 40.1, 42.6
+      ],
+      "D": [
+        24, 30, 39, 45, 52, 60, 67, 75, 82, 90, 97, 104, 111, 118, 124, 131, 137, 144, 151, 159, 166
+      ]
+    },
+    "labels": [
+      "Left gedan-barai",
+      "Right oi-zuki",
+      "Right gedan-barai",
+      "Right tettsui-uchi",
+      "Left oi-zuki",
+      "Left gedan-barai / open-hand preparation",
+      "Right age-uke",
+      "Left age-uke",
+      "Right age-uke — kiai",
+      "Left gedan-barai",
+      "Right oi-zuki",
+      "Right gedan-barai",
+      "Left oi-zuki",
+      "Left gedan-barai",
+      "Right oi-zuki",
+      "Left oi-zuki",
+      "Right oi-zuki — kiai",
+      "Left shuto-uke",
+      "Right diagonal shuto-uke",
+      "Right shuto-uke after turn",
+      "Left diagonal shuto-uke"
+    ],
+    "review": "Main count references visually reviewed using overview and 0.1–0.2 s sheets; selected kicks and jumps reviewed at native frame rate. Automatically selected transition candidates remain explicitly labelled for inspection.",
+    "extras": [],
+    "techniqueKeys": [
+      ["gedan"],
+      ["zuki"],
+      ["gedan"],
+      ["tettsui"],
+      ["zuki"],
+      ["gedan"],
+      ["age"],
+      ["age"],
+      ["age"],
+      ["gedan"],
+      ["zuki"],
+      ["gedan"],
+      ["zuki"],
+      ["gedan"],
+      ["zuki"],
+      ["zuki"],
+      ["zuki"],
+      ["shuto"],
+      ["shuto"],
+      ["shuto"],
+      ["shuto"]
+    ]
+  },
+  "heian-sandan": {
+    "name": "Heian Sandan",
+    "count": 20,
+    "sources": {
+      "A": {
+        "id": "l_q0uYdcbk0",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Edited demonstration; frontal, profile and rear camera positions across the sequence. Cuts are not continuous motion."
+      },
+      "B": {
+        "id": "28T1JbwbjuE",
+        "lineage": "SKIF demonstration / comparison source",
+        "view": "Oblique elevated studio view, with additional step-by-step demonstration later. Historical recording; some motion blur."
+      },
+      "C": {
+        "id": "1MrRmimBJoA",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Front and oblique demonstration; camera changes around the embusen. Rear views can hide the kicking leg."
+      },
+      "D": {
+        "id": "x4kdJap9HQ8",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Step-by-step tutorial with held frames and edited camera changes. Background figures can be mirror reflections."
+      }
+    },
+    "times": {
+      "A": [
+        13.5, 14.8, 15.5, 17.5, 18.8, 19.5, 21.1, 22.2, 23.6, 25.5, 29.5, 32, 32.8, 34.3, 35.1,
+        36.4, 37.2, 40.3, 42.8, 44.4
+      ],
+      "B": [
+        21.3, 22.45, 23.2, 25.3, 26.4, 27.2, 29, 30.3, 31.7, 33.5, 37, 39.8, 41, 42.4, 43.5, 44.9,
+        46, 49, 53.8, 55.8
+      ],
+      "C": [
+        11.4, 11.9, 12.4, 13.5, 14.45, 15, 16, 17.4, 18.1, 19.3, 22.6, 24.3, 25, 26.5, 27.1, 28.5,
+        29, 31.7, 34, 36
+      ],
+      "D": [
+        27, 30.9, 38, 47, 50.2, 57, 65, 73, 81, 89, 99, 103.6, 108, 114.8, 120, 127.5, 135, 150,
+        154.1, 162
+      ]
+    },
+    "labels": [
+      "Left uchi-uke",
+      "Close feet: right uchi-uke + left gedan",
+      "Reverse simultaneous high / low blocks",
+      "Right uchi-uke",
+      "Close feet: left uchi-uke + right gedan",
+      "Reverse simultaneous high / low blocks",
+      "Left morote-uke",
+      "Right nukite with supporting palm",
+      "Spin out into left tettsui",
+      "Right oi-zuki — kiai",
+      "Turn and close: both fists at hips",
+      "Right knee lift, stamp and elbow block",
+      "Right uraken",
+      "Left knee lift, stamp and elbow block",
+      "Left uraken",
+      "Right knee lift, stamp and elbow block",
+      "Right uraken",
+      "Open-hand preparation and left oi-zuki",
+      "Turn: rear elbow + hook punch",
+      "Shift: opposite rear elbow + hook punch — kiai"
+    ],
+    "review": "Main count references visually reviewed using overview and 0.1–0.2 s sheets; selected kicks and jumps reviewed at native frame rate. Automatically selected transition candidates remain explicitly labelled for inspection.",
+    "extras": [
+      {
+        "movement": 12,
+        "source": "B",
+        "time": 39.3,
+        "phase": "raised knee",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "B",
+        "time": 39.8,
+        "phase": "landing",
+        "flags": []
+      },
+      {
+        "movement": 13,
+        "source": "B",
+        "time": 40.2,
+        "phase": "backfist delivery",
+        "flags": []
+      },
+      {
+        "movement": 14,
+        "source": "B",
+        "time": 42.0,
+        "phase": "raised knee",
+        "flags": []
+      },
+      {
+        "movement": 14,
+        "source": "B",
+        "time": 42.4,
+        "phase": "landing",
+        "flags": []
+      },
+      {
+        "movement": 15,
+        "source": "B",
+        "time": 43.0,
+        "phase": "backfist delivery",
+        "flags": []
+      },
+      {
+        "movement": 16,
+        "source": "B",
+        "time": 44.4,
+        "phase": "raised knee",
+        "flags": []
+      },
+      {
+        "movement": 16,
+        "source": "B",
+        "time": 44.9,
+        "phase": "landing",
+        "flags": []
+      },
+      {
+        "movement": 17,
+        "source": "B",
+        "time": 45.4,
+        "phase": "backfist delivery",
+        "flags": []
+      }
+    ],
+    "techniqueKeys": [
+      ["uchi"],
+      ["uchi-gedan"],
+      ["uchi-gedan"],
+      ["uchi"],
+      ["uchi-gedan"],
+      ["uchi-gedan"],
+      ["morote"],
+      ["nukite"],
+      ["tettsui"],
+      ["zuki"],
+      ["koshi"],
+      ["stamp-empi"],
+      ["uraken"],
+      ["stamp-empi"],
+      ["uraken"],
+      ["stamp-empi"],
+      ["uraken"],
+      ["grab-zuki"],
+      ["back-empi"],
+      ["back-empi"]
+    ]
+  },
+  "heian-yondan": {
+    "name": "Heian Yondan",
+    "count": 27,
+    "sources": {
+      "A": {
+        "id": "xRcRatDcsV0",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Edited demonstration; frontal, profile and rear camera positions across the sequence. Cuts are not continuous motion."
+      },
+      "B": {
+        "id": "qxw4Guoogu0",
+        "lineage": "SKIF demonstration / comparison source",
+        "view": "Oblique elevated studio view, with additional step-by-step demonstration later. Historical recording; some motion blur."
+      },
+      "C": {
+        "id": "k72E1u962Qg",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Front and oblique demonstration; camera changes around the embusen. Rear views can hide the kicking leg."
+      },
+      "D": {
+        "id": "kdmMFNIjYAI",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Step-by-step tutorial with held frames and edited camera changes. Background figures can be mirror reflections."
+      }
+    },
+    "times": {
+      "A": [
+        19, 24, 26.3, 26.8, 27.7, 28.6, 29.8, 30.65, 31, 32.2, 33.6, 34.1, 35.5, 38.5, 41.0, 41.56,
+        42.2, 44.5, 47.35, 48, 48.6, 50.5, 52.5, 53.5, 54.8, 57.5, 58.5
+      ],
+      "B": [
+        18, 25, 28.5, 29.8, 30.25, 30.6, 31.7, 32.1, 32.5, 33.6, 35, 35.75, 37.5, 40.5, 43.4, 44.2,
+        44.9, 47, 49.4, 50.1, 50.6, 52, 53.5, 54.3, 56.8, 58.5, 60.5
+      ],
+      "C": [
+        15, 20, 21.791666666666668, 22.791666666666668, 23.291666666666668, 23.6, 24.4, 25, 25.3,
+        26, 26.9, 27.5, 28.7, 32.4, 34.3, 35.1, 35.7, 37.8, 39.8, 40.6, 41.1, 42.2, 43.2, 44, 44.8,
+        46.5, 48.5
+      ],
+      "D": [
+        21, 35, 44, 53, 60, 65, 75, 82, 88, 97, 111, 120, 128, 138, 144, 146.85, 150, 164, 169,
+        172.6, 175.5, 186, 192, 201, 207, 216, 225
+      ]
+    },
+    "labels": [
+      "Left opening open-hand guard",
+      "Right opening open-hand guard",
+      "Low crossed-fist block",
+      "Right morote-uke",
+      "Left kick preparation / closed chamber",
+      "Left yoko-geri + uraken",
+      "Land with right elbow into left palm",
+      "Right kick preparation / closed chamber",
+      "Right yoko-geri + uraken",
+      "Land with left elbow into right palm",
+      "High / low open-hand guarding action",
+      "Right high front kick",
+      "Land in kosa-dachi with right uraken — kiai",
+      "Left diagonal kakiwake-uke",
+      "Right front kick",
+      "Land with right punch",
+      "Left reverse punch",
+      "Right diagonal kakiwake-uke",
+      "Left front kick",
+      "Land with left punch",
+      "Right reverse punch",
+      "Left morote-uke",
+      "Right morote-uke",
+      "Left morote-uke",
+      "Right knee strike — kiai",
+      "Turn into left shuto-uke",
+      "Advance with right shuto-uke"
+    ],
+    "review": "Main count references visually reviewed using overview and 0.1–0.2 s sheets; selected kicks and jumps reviewed at native frame rate. Automatically selected transition candidates remain explicitly labelled for inspection.",
+    "extras": [
+      {
+        "movement": 6,
+        "source": "A",
+        "time": 28.35,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 6,
+        "source": "A",
+        "time": 28.8,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "A",
+        "time": 30.8,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "A",
+        "time": 31.25,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "A",
+        "time": 33.85,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "A",
+        "time": 34.3,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 6,
+        "source": "B",
+        "time": 30.3,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 6,
+        "source": "B",
+        "time": 30.9,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "B",
+        "time": 32.2,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "B",
+        "time": 32.8,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "B",
+        "time": 35.55,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "B",
+        "time": 35.92,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 6,
+        "source": "C",
+        "time": 23.35,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 6,
+        "source": "C",
+        "time": 23.8,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "C",
+        "time": 25.05,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 9,
+        "source": "C",
+        "time": 25.5,
+        "phase": "retraction",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "C",
+        "time": 27.28,
+        "phase": "chamber",
+        "flags": []
+      },
+      {
+        "movement": 12,
+        "source": "C",
+        "time": 27.75,
+        "phase": "retraction",
+        "flags": []
+      }
+    ],
+    "techniqueKeys": [
+      ["haiwan-open"],
+      ["haiwan-open"],
+      ["juji-low"],
+      ["morote"],
+      ["chamber"],
+      ["yoko-uraken"],
+      ["empi"],
+      ["chamber"],
+      ["yoko-uraken"],
+      ["empi"],
+      ["shuto-high"],
+      ["mae-high"],
+      ["uraken"],
+      ["kakiwake"],
+      ["mae"],
+      ["zuki"],
+      ["zuki"],
+      ["kakiwake"],
+      ["mae"],
+      ["zuki"],
+      ["zuki"],
+      ["morote"],
+      ["morote"],
+      ["morote"],
+      ["hiza"],
+      ["shuto"],
+      ["shuto"]
+    ]
+  },
+  "heian-godan": {
+    "name": "Heian Godan",
+    "count": 23,
+    "sources": {
+      "A": {
+        "id": "NaeQ8nJvR84",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Edited demonstration; frontal, profile and rear camera positions across the sequence. Cuts are not continuous motion."
+      },
+      "B": {
+        "id": "dBFe54glhTs",
+        "lineage": "SKIF demonstration / comparison source",
+        "view": "Oblique elevated studio view, with additional step-by-step demonstration later. Historical recording; some motion blur."
+      },
+      "C": {
+        "id": "JA0Ym97vjLg",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Front and oblique demonstration; camera changes around the embusen. Rear views can hide the kicking leg."
+      },
+      "D": {
+        "id": "7QfgTInSGfk",
+        "lineage": "Shotokan demonstration / tutorial",
+        "view": "Step-by-step tutorial with held frames and edited camera changes. Background figures can be mirror reflections."
+      }
+    },
+    "times": {
+      "A": [
+        15.6, 16.5, 19.5, 21.5, 22.3, 25.5, 27, 28.3, 29, 29.48, 29.9, 30.8, 33, 35.8, 37.9, 38.5,
+        39.7, 40.7, 42.4, 43.8, 45, 47.5, 53.3
+      ],
+      "B": [
+        15.8, 16.8, 20, 22, 23, 26.5, 28, 29.6, 30.2, 30.6, 30.9, 31.7, 33.3, 36, 38.1, 38.8, 39.8,
+        40.6, 42.5, 44, 45.6, 48.5, 53.8
+      ],
+      "C": [
+        11.6, 12.3, 15, 15.958333333333334, 17.1, 19, 19.8, 20.8, 21.3, 21.65, 21.95, 22.8, 24.9,
+        26.4, 27.4, 27.9, 28.5, 29.2, 30.8, 31.6, 32.7, 34.8, 38.2
+      ],
+      "D": [
+        24, 30, 37, 45, 51, 58, 65, 72, 78, 83, 88, 95, 102, 110, 116, 123, 130, 137, 144, 151, 158,
+        168, 195
+      ]
+    },
+    "labels": [
+      "Left uchi-uke",
+      "Right reverse punch",
+      "Close feet: left mizu-nagare guard",
+      "Right uchi-uke",
+      "Left reverse punch",
+      "Close feet: right mizu-nagare guard",
+      "Right morote-uke",
+      "Low crossed-fist block",
+      "High open-hand crossed block",
+      "Rotate hands and press down",
+      "Left forward hand action (tate-shuto / punch)",
+      "Right advancing punch — kiai",
+      "Turn: right low side block",
+      "Slow left haishu / open-hand reach",
+      "Right crescent kick to left palm",
+      "Right elbow into left palm",
+      "Reinforced guard in kosa-dachi",
+      "Turn into rising fist / uppercut",
+      "Turning jump into low crossed block — kiai",
+      "Advance into reinforced block",
+      "Left low / high sweeping action",
+      "Left manji guard",
+      "Turn through sweeping action into right manji guard"
+    ],
+    "review": "Main count references visually reviewed using overview and 0.1–0.2 s sheets; selected kicks and jumps reviewed at native frame rate. Automatically selected transition candidates remain explicitly labelled for inspection.",
+    "extras": [
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.28,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.42,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.56,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.7,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.84,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 41.98,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 42.12,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 42.26,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "A",
+        "time": 42.4,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 41.4,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 41.53,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 41.66,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 41.79,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 41.92,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 42.05,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 42.18,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 42.31,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "B",
+        "time": 42.44,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 29.66,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 29.7963,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 29.9325,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.0688,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.205,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.3412,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.4775,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.6137,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "C",
+        "time": 30.75,
+        "phase": "jump sequence",
+        "flags": ["Flight / landing sequence; inspect in chronological order."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 138.9,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.06,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.22,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.38,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.54,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.7,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 139.86,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 140.02,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 140.18,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      },
+      {
+        "movement": 19,
+        "source": "D",
+        "time": 140.34,
+        "phase": "jump sequence",
+        "flags": ["Tutorial jumps before the held landing; wide camera view."]
+      }
+    ],
+    "techniqueKeys": [
+      ["uchi"],
+      ["zuki"],
+      ["mizu"],
+      ["uchi"],
+      ["zuki"],
+      ["mizu"],
+      ["morote"],
+      ["juji-low"],
+      ["juji-high"],
+      ["osae"],
+      ["zuki"],
+      ["zuki"],
+      ["gedan-side"],
+      ["haishu"],
+      ["mikazuki"],
+      ["empi-palm"],
+      ["morote"],
+      ["tsuki-age"],
+      ["juji-low"],
+      ["morote"],
+      ["nagashi-gedan"],
+      ["manji"],
+      ["manji"]
+    ]
+  }
+}

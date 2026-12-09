@@ -1,3 +1,5 @@
+import { winterMountainGeometry } from './winter-mountains.js';
+import { createPolarBear } from './polar-bear.js';
 import { createWinterShrine } from './winter-shrine.js';
 
 export function winterHeight(x, z) {
@@ -37,7 +39,7 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
       distance = 11 + random() * 33;
     const x = Math.cos(angle) * distance,
       z = Math.sin(angle) * distance;
-    if (z < -9 && x > -12 && x < 8) continue;
+    if ((z < -9 && x > -12 && x < 8) || Math.hypot(x + 5, z + 20) < 3) continue;
     const size = 0.7 + random() * 1.15,
       base = winterHeight(x, z);
     addM(
@@ -108,39 +110,23 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   }
   for (let i = 0; i < 12; i++) {
     const angle = i * 2.4,
-      distance = 62 + random() * 30;
-    const height = 12 + random() * 14,
-      radius = 12 + random() * 12;
-    const x = Math.cos(angle) * distance,
-      z = Math.sin(angle) * distance;
-    // One surface with a snowline: overlapping coplanar cones caused flickering.
-    const mountain = new THREE.ConeGeometry(radius, height, 9, 4).toNonIndexed();
-    const points = mountain.attributes.position,
-      colors = [];
-    for (let vertex = 0; vertex < points.count; vertex++) {
-      const px = points.getX(vertex),
-        pz = points.getZ(vertex),
-        py = points.getY(vertex);
-      const heading = Math.atan2(pz, px);
-      const ridge = 1 + 0.14 * Math.sin(heading * 3 + angle) + 0.06 * Math.cos(heading * 5);
-      points.setX(vertex, px * ridge);
-      points.setZ(vertex, pz * ridge);
-      const snowline = 0.38 + Math.sin(heading * 4 + angle) * 0.065;
-      const snowy = py / height + 0.5 > snowline;
-      const color = new THREE.Color(snowy ? 0xddeaf4 : i % 2 ? 0x7d94a8 : 0x8fa6b9);
-      colors.push(color.r, color.g, color.b);
-    }
-    mountain.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    mountain.computeVertexNormals();
+      distance = 72 + random() * 30;
+    const mountain = winterMountainGeometry(THREE, {
+      width: 60 + random() * 25,
+      depth: 40 + random() * 20,
+      height: 14 + random() * 12,
+      seed: i * 1.71 + 3,
+    });
     addM(
       mountain,
-      std({ vertexColors: true, flatShading: true, roughness: 1 }),
-      x,
-      height * 0.3 - 3,
-      z,
+      std({ vertexColors: true, roughness: 1 }),
+      Math.cos(angle) * distance,
+      0,
+      Math.sin(angle) * distance,
       { ry: angle, cast: false },
     ).name = 'winter-mountain';
   }
+  const updateBear = createPolarBear({ THREE, envGroup, std, heightAt: winterHeight, random });
 
   const snowCount = 2400;
   const flakes = new Float32Array(snowCount * 3);
@@ -190,6 +176,7 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   let time = 0;
   return (dt) => {
     time += dt;
+    updateBear(dt);
     for (let i = 0; i < fall.length; i++) {
       const n = i * 3;
       flakes[n] += dt * (0.2 + Math.sin(time * 0.35 + i) * 0.12);

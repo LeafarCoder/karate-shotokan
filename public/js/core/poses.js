@@ -1,3 +1,5 @@
+import { HIKITE } from '../data/posture.js';
+import { pelvicVector } from './pelvis-frame.js';
 import {
   D2R,
   add,
@@ -43,10 +45,14 @@ function H(p, e, t, o = {}) {
   return { p, e, t, open: !!o.open, w: !!o.w };
 }
 const W = (p, e, t, o = {}) => H(p, e, t, { ...o, w: true });
-const HK = (s, height = 0.12) => ({
-  ...H([s * 0.17, height, -0.04], [s * 0.3, 0, -1], [s, 0, 0]),
+const HK = (s, height = HIKITE.height) => ({
+  ...H(
+    [s * HIKITE.lateral, height, HIKITE.forward],
+    [s * HIKITE.elbowLateral, HIKITE.elbowDown, HIKITE.elbowBack],
+    [s, 0, 0],
+  ),
   hikite: true,
-}); // hikite: fist at the hip, palm up
+}); // hikite: beside the lower ribs, palm up; elbow drawn back
 const YOI = (s) => H([s * 0.12, -0.02, 0.17], [s * 0.3, 0, -1], [-s, 0, 0]); // fists in front of the thighs
 const OPEN_SIDE = (s) => H([s * 0.21, -0.04, 0.02], [0, 0, -1], [0, 0, 1], { open: 1 }); // open hands by the thighs
 const GUARD_L = H([0.12, 0.4, 0.26], [0.6, -1, 0], [0, 1, 0]);
@@ -67,6 +73,8 @@ function P(o) {
     let a = cross(nrm(c.e), u);
     if (len(a) < 0.3) a = cross(nrm(c.e), [0, -1, 0]);
     c.e = nrm(a);
+    if (h.fixedAxis) c.fixedAxis = true;
+    if (h.oppositeHip) c.oppositeHip = true;
     if (h.hikite) c.hikite = true;
     if (h.lowGuard) c.lowGuard = true;
     c.straight = len(d) > 0.5;
@@ -79,16 +87,23 @@ function P(o) {
   };
   // The knee is a hinge. From the authored kneecap direction (K) we derive the hinge axis, stored relative
   // to the pelvis. The solver always bends the knee around that axis, so it can never bend backwards.
-  const hip = (s) => add([o.pel[0], o.pel[1], o.pel[2]], rotY([s * B.hipW, 0, 0], yaw));
+  const hip = (s) =>
+    add([o.pel[0], o.pel[1], o.pel[2]], pelvicVector([s * B.hipW, 0, 0], yaw, o.pelvicTilt));
   const axis = (K, foot, s, A) => {
     if (A) return nrm(A);
     K = nrm(K);
     let a = cross(K, nrm(sub(foot.p, hip(s))));
-    if (len(a) < 0.3) a = cross(K, [0, -1, 0]);
+    if (len(a) < (o.authoredLegAxes ? 1e-6 : 0.3)) a = cross(K, [0, -1, 0]);
     return nrm(a);
   };
   return {
+    ...(o.frontStance && { frontStance: true }),
+    ...(o.kihonArms && { kihonArms: true }),
+    ...(o.authoredLegAxes && { authoredLegAxes: true }),
+    ...(o.swingFoot && { swingFoot: { ...o.swingFoot } }),
+    ...(o.closeChamber && { closeChamber: true }),
     pel: o.pel.slice(),
+    ...(o.pelvicTilt && { pelvicTilt: o.pelvicTilt.slice() }),
     cy: o.cy || 0,
     lean: o.lean || [0, 0, 0],
     head: o.head || 0,
@@ -112,8 +127,16 @@ function mirror(p) {
     straight: h.straight,
     ...(h.roll !== undefined && { roll: -h.roll }),
     ...(h.hikite && { hikite: true }),
+    ...(h.oppositeHip && { oppositeHip: true }),
     ...(h.lowGuard && { lowGuard: true }),
     ...(h.chamberBlend && { chamberBlend: h.chamberBlend }),
+    ...(h.kataJointTarget && {
+      kataJointTarget: {
+        upper: m(h.kataJointTarget.upper),
+        fore: m(h.kataJointTarget.fore),
+        thumb: m(h.kataJointTarget.thumb),
+      },
+    }),
     ...(h.jointPath && {
       jointPath: {
         upper: m(h.jointPath.upper),
@@ -123,8 +146,14 @@ function mirror(p) {
     }),
   });
   return {
+    ...(p.frontStance && { frontStance: true }),
+    ...(p.kataClearance && { kataClearance: true }),
+    ...(p.closeChamber && { closeChamber: true }),
+    ...(p.authoredLegAxes && { authoredLegAxes: true }),
+    ...(p.swingFoot && { swingFoot: { L: p.swingFoot.R || 0, R: p.swingFoot.L || 0 } }),
     pel: [-p.pel[0], p.pel[1], p.pel[2], -p.pel[3]],
     cy: -p.cy,
+    ...(p.pelvicTilt && { pelvicTilt: m(p.pelvicTilt) }),
     lean: m(p.lean),
     head: -p.head,
     L: mf(p.R),
@@ -138,6 +167,10 @@ function mirror(p) {
 }
 function lerpFoot(a, b, t, oa, ob, continuousDetour = false) {
   const p = lerp3(a.p, b.p, t);
+  const bendAlignment =
+    a.bendAligned || b.bendAligned
+      ? { bendAligned: lerp(Number(a.bendAligned || 0), Number(b.bendAligned || 0), t) }
+      : {};
   const dx = b.p[0] - a.p[0],
     dz = b.p[2] - a.p[2],
     hd = Math.hypot(dx, dz);
@@ -187,6 +220,7 @@ function lerpFoot(a, b, t, oa, ob, continuousDetour = false) {
     return {
       p,
       toeLift,
+      ...bendAlignment,
       d: [Math.sin(h) * Math.cos(pi), -Math.sin(pi), Math.cos(h) * Math.cos(pi)],
       u: [Math.sin(h) * Math.sin(pi), Math.cos(pi), Math.cos(h) * Math.sin(pi)],
     };
@@ -199,21 +233,34 @@ function lerpFoot(a, b, t, oa, ob, continuousDetour = false) {
   const swing = Math.atan2(sine, dot(a.d, b.d));
   const d = rotate(a.d, axis, swing * t);
   const roll = signedAngle(rotate(a.u, axis, swing), b.u, b.d);
-  return { p, d, u: rotate(rotate(a.u, axis, swing * t), d, roll * t), toeLift };
+  return {
+    ...bendAlignment,
+    p,
+    d,
+    u: rotate(rotate(a.u, axis, swing * t), d, roll * t),
+    toeLift,
+  };
 }
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 function lerpHand(a, b, ka, kt) {
+  let rollProgress = ka;
   const p = lerp3(a.p, b.p, ka);
   if ((a.lowGuard && b.hikite) || (a.hikite && b.lowGuard)) {
     // The straight path to the hip cuts across the raised thigh.
     p[1] += 0.1 * Math.sin(Math.PI * ka);
+    // The raised return path advances the wrist faster than the straight
+    // blend. Keep its explicit forearm roll coordinated with that path.
+    const path = sub(b.p, a.p);
+    if (dot(path, path) > 1e-8) rollProgress = clamp01(dot(sub(p, a.p), path) / dot(path, path));
   }
   return {
     p,
     e: lerp3(a.e, b.e, ka),
     t: lerp3(a.t, b.t, kt),
     open: ka < 0.5 ? a.open : b.open,
-    ...(a.roll !== undefined && b.roll !== undefined && { roll: lerp(a.roll, b.roll, ka) }),
+    ...((a.oppositeHip || b.oppositeHip) && { oppositeHip: true }),
+    ...(a.roll !== undefined &&
+      b.roll !== undefined && { roll: lerp(a.roll, b.roll, rollProgress) }),
   };
 }
 // raw = linear time 0..1 inside the segment, ez = easing for this segment
@@ -224,6 +271,13 @@ function lerpPose(a, b, raw, ez = (t) => t) {
     kd = ez(clamp01(raw / 0.8));
   const ktw = kt * kt * (3 - 2 * kt);
   return {
+    ...((a.authoredLegAxes || b.authoredLegAxes) && { authoredLegAxes: true }),
+    ...((a.swingFoot || b.swingFoot) && {
+      swingFoot: {
+        L: lerp(a.swingFoot?.L || 0, b.swingFoot?.L || 0, k),
+        R: lerp(a.swingFoot?.R || 0, b.swingFoot?.R || 0, k),
+      },
+    }),
     pel: [
       lerp(a.pel[0], b.pel[0], k),
       lerp(a.pel[1], b.pel[1], k),
@@ -231,6 +285,9 @@ function lerpPose(a, b, raw, ez = (t) => t) {
       lerp(a.pel[3], b.pel[3], k),
     ],
     cy: lerp(a.cy, b.cy, k),
+    ...((a.pelvicTilt || b.pelvicTilt) && {
+      pelvicTilt: lerp3(a.pelvicTilt || [0, 0, 0], b.pelvicTilt || [0, 0, 0], k),
+    }),
     lean: lerp3(a.lean, b.lean, k),
     head: lerp(a.head, b.head, kd),
     L: lerpFoot(a.L, b.L, k, a.R, b.R, !!b.kataClearance),

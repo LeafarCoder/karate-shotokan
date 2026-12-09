@@ -1,4 +1,5 @@
 import { kihonName, kataName } from './technique-names.js';
+import { constrainJoints } from './core/joint-limits.js';
 import { initWalkthrough } from './walkthrough.js';
 import { handlePlaybackKey } from './playback-keys.js';
 import { initMenuKeyboard } from './menu-keys.js';
@@ -75,7 +76,7 @@ function build() {
   STRIKE = strike;
   HIKITE = hik;
   const k = fr.find((f) => f.kime);
-  TARGET = strike && k ? strikePoint(solve(k.p), strike, t.footSurface) : null;
+  TARGET = strike && k ? strikePoint(constrainJoints(solve(k.p)), strike, t.footSurface) : null;
   clock = 0;
   paintHighlights();
 }

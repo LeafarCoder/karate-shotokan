@@ -2,6 +2,7 @@ import { rotY } from './math.js';
 import { ft, YOI, P } from './poses.js';
 import { F, fixAxes } from './techniques.js';
 import { placeIn } from './kata.js';
+import { preparationHands, stampLift, jumpPhases, wristEscape } from './heian-phases.js';
 import { HEIAN_TECHNIQUES } from '../data/heian-techniques.js';
 import { rawHeianPose as rawPose, heianHands as hands } from './heian-poses.js';
 
@@ -38,6 +39,10 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
       if (feet[support][1] > 0.12) support = support === 'L' ? 'R' : 'L';
       const local = rotY(raw[support].p, move.yaw);
       nextC = [feet[support][0] - local[0], feet[support][2] - local[2]];
+      if (move.travel === 'advance') {
+        const offset = rotY([0, 0, 0.12], move.yaw);
+        nextC = [c[0] + offset[0], c[1] + offset[2]];
+      }
       if (move.travel === 'slide') nextC = [c[0] + (move.active === 'L' ? 0.4 : -0.4), c[1]];
     }
     let technique = HEIAN_TECHNIQUES[move.tech];
@@ -52,72 +57,68 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
     }
     const side = SIDE[move.active];
     const label = side[0] + ' ' + technique[0];
+    if (move.keepUpper) {
+      const previous = frames.at(-1).p;
+      raw.pel[3] = previous.pel[3] - move.yaw;
+      raw.cy = previous.cy;
+      raw.head = previous.head - move.yaw;
+    }
     let target = P(placeIn({ ...raw, label }, move.yaw, nextC));
+    if (move.keepUpper) {
+      const previous = frames.at(-1).p;
+      target.LH = { ...previous.LH };
+      target.RH = { ...previous.RH };
+    }
     if (move.travel === 'still') target = { ...target, L: frames.at(-1).p.L, R: frames.at(-1).p.R };
+    const previous = frames.at(-1).p;
+    const positioned = (pose, label, yaw = move.yaw) => P(placeIn({ ...pose, label }, yaw, nextC));
+    const keepKickGuard = (pose) =>
+      ['mae', 'mae-high'].includes(move.tech)
+        ? { ...pose, LH: previous.LH, RH: previous.RH, kihonArms: true }
+        : pose;
+    target = keepKickGuard(target);
     if (move.travel === 'kick' && move.tech !== 'chamber') {
-      frames.push(
-        F(
-          P(placeIn({ ...rawPose(move, true), label: 'Elevar o joelho' }, move.yaw, nextC)),
-          0.35,
-          0.08,
-        ),
-      );
+      frames.push(F(keepKickGuard(positioned(rawPose(move, true), 'Elevar o joelho')), 0.35, 0.08));
       if (move.tech === 'mikazuki') {
         const arc = rawPose(move);
-        arc[move.active].p = [move.active === 'L' ? 0.48 : -0.48, 0.88, 0.36];
-        frames.push(F(P(placeIn({ ...arc, label: 'Arco do pontapé' }, move.yaw, nextC)), 0.22, 0));
+        arc[move.active].p = [0.55, 1.08, -0.28];
+        frames.push(F(positioned(arc, 'Arco exterior do pontapé'), 0.22, 0));
       }
     } else if (move.tech === 'stamp-empi') {
-      const lift = {
-        ...raw,
-        L: { ...raw.L, p: raw.L.p.slice() },
-        R: { ...raw.R, p: raw.R.p.slice() },
-      };
-      lift[move.active].p[1] = 0.45;
-      frames.push(F(P(placeIn({ ...lift, label: 'Elevar o joelho' }, move.yaw, nextC)), 0.45, 0));
-    } else if (move.spin || move.travel === 'jump') {
-      const middle = {
-        ...raw,
-        pel: raw.pel.slice(),
-        L: { ...raw.L, p: raw.L.p.slice() },
-        R: { ...raw.R, p: raw.R.p.slice() },
-      };
-      if (move.travel === 'jump') {
-        middle.pel[1] += 0.34;
-        middle.L.p[1] += 0.48;
-        middle.R.p[1] += 0.48;
-      }
+      frames.push(F(positioned(stampLift(raw, move), 'Joelho junto à perna de apoio'), 0.45, 0));
+    } else if (move.travel === 'jump') {
+      const [crouch, tuck, descent] = jumpPhases(raw);
+      frames.push(F(positioned(crouch, 'Flexão para impulsionar', facing), 0.25, 0));
+      frames.push(
+        F(positioned(tuck, 'Salto: recolher os dois joelhos', (facing + move.yaw) / 2), 0.3, 0),
+      );
+      frames.push(F(positioned(descent, 'Preparar a aterragem', move.yaw), 0.2, 0));
+    } else if (move.spin) {
       frames.push(
         F(
-          P(
-            placeIn(
-              { ...middle, label: move.travel === 'jump' ? 'Salto e rotação' : 'Rodar' },
-              (facing + move.yaw) / 2,
-              nextC,
-            ),
-          ),
-          0.55,
+          positioned(wristEscape(raw), 'Libertar o pulso por trás das costas', facing + 90),
+          0.4,
           0,
         ),
       );
+      frames.push(F(positioned(raw, 'Rodar e abrir o braço', move.yaw - 90), 0.4, 0));
     } else if (move.tech === 'grab-zuki' || move.sweep) {
+      const sweep = rawPose({
+        ...move,
+        tech: 'nagashi-gedan',
+        stance: 'zen',
+        active: move.active === 'L' ? 'R' : 'L',
+      });
       frames.push(
         F(
-          P(
-            placeIn(
-              {
-                ...raw,
-                ...hands(move.sweep ? 'nagashi-gedan' : 'shuto'),
-                label: 'Mão aberta e controlo',
-              },
-              move.yaw,
-              nextC,
-            ),
-          ),
-          0.9,
-          0.15,
+          positioned(move.sweep ? sweep : { ...raw, ...hands('shuto') }, 'Mão aberta e controlo'),
+          0.65,
+          0.1,
         ),
       );
+    } else {
+      const prep = preparationHands(move);
+      if (prep) frames.push(F(positioned({ ...raw, ...prep }, 'Preparar a técnica'), 0.3, 0));
     }
     const kiai = definition.kiai.includes(n);
     frames.push({
@@ -138,8 +139,15 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
       kana: side[1] + ' ' + technique[2],
       st: STANCE_NAMES[move.stance],
       dir: direction(move.yaw),
-      how: technique[3],
+      how: move.keepUpper
+        ? 'Junta os pés em heisoku-dachi, mantendo a combinação dos braços e a direção do olhar.'
+        : move.sweep
+          ? 'Executa a passagem de mão aberta em zenkutsu-dachi e transfere o peso para trás, terminando em manji-gamae e kōkutsu-dachi.'
+          : technique[3],
       pts: [
+        ...(move.kickLevel === 'jodan'
+          ? ['Pontapé dirigido ao nível da cabeça; conserva a guarda anterior.']
+          : []),
         move.travel === 'still'
           ? 'Mantém os pés e trabalha a coordenação dos braços.'
           : 'Olha na direção do movimento antes de deslocar os pés.',
@@ -148,15 +156,29 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
           : 'Coordena a técnica com a chegada à posição.',
       ],
       kiai,
-      strike: move.travel === 'kick' ? move.active + 'F' : move.active + 'H',
+      strike:
+        move.tech === 'hiza'
+          ? move.active + 'K'
+          : ['empi', 'empi-palm', 'stamp-empi'].includes(move.tech)
+            ? move.active + 'E'
+            : move.tech === 'shuto-high'
+              ? 'RH'
+              : move.travel === 'kick'
+                ? move.active + 'F'
+                : move.active + 'H',
       hikite: null,
     });
     // A kick finishes at extension, then folds before the next step/turn.
     // Never sweep an extended leg straight across the torso into a new stance.
     if (move.travel === 'kick' && !['chamber', 'hiza'].includes(move.tech)) {
-      const retracted = P(
-        placeIn({ ...rawPose(move, true), label: 'Recolher a perna' }, move.yaw, nextC),
-      );
+      const recoil = rawPose(move, true);
+      if (move.tech === 'mikazuki') {
+        recoil.pel[3] = 180;
+        recoil[move.active].p = [0.28, 0.6, -0.36];
+        recoil[move.active + 'K'] = [0, 0, -1];
+        recoil[move.active === 'L' ? 'R' : 'L'].d = [0, 0, -1];
+      }
+      const retracted = keepKickGuard(positioned(recoil, 'Recolher a perna'));
       frames.push(F(retracted, 0.32, 0.08));
       feet = { L: retracted.L.p, R: retracted.R.p };
     } else feet = { L: target.L.p, R: target.R.p };

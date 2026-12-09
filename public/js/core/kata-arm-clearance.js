@@ -1,3 +1,4 @@
+import { HIKITE } from '../data/posture.js';
 import { turnKataVector } from './kata-foot-motion.js';
 import { add, sub, mul, len, nrm, rotY, ortho, cross, dot } from './math.js';
 import { B } from './poses.js';
@@ -15,7 +16,11 @@ function bodyRadii(y) {
         : 1;
   return [(0.205 + 0.035 * chest) * cap, (0.165 + 0.01 * chest) * cap];
 }
-function intrusion(p) {
+function intrusion(point, lean = [0, 0, 0]) {
+  // The head and chest follow the authored torso lean, not a vertical column
+  // above the pelvis. Keep collision checks in that same moving frame.
+  const fraction = Math.max(0, Math.min(1, point[1] / B.shY));
+  const p = sub(point, mul(lean, fraction));
   let value = 0;
   const radii = bodyRadii(p[1]);
   if (radii && radii[0] > 0.001)
@@ -24,21 +29,24 @@ function intrusion(p) {
   value = Math.max(value, 1 - head / 0.157);
   return Math.max(0, value);
 }
-function segmentIntrusion(a, b, from = 0) {
+function segmentIntrusion(a, b, from = 0, lean = [0, 0, 0]) {
   let worst = 0;
   for (let n = 0; n <= 16; n++) {
     const t = from + ((1 - from) * n) / 16;
-    worst = Math.max(worst, intrusion(add(mul(a, 1 - t), mul(b, t))));
+    worst = Math.max(worst, intrusion(add(mul(a, 1 - t), mul(b, t)), lean));
   }
   return worst;
 }
 export function kataArmIntrusion(joints, side) {
   const local = (p) => rotY(sub(p, joints.pel), -joints.T);
+  const lean = rotY(joints.lean, -joints.T);
   return Math.max(
-    segmentIntrusion(local(joints['sh' + side]), local(joints['el' + side]), 0.48),
+    segmentIntrusion(local(joints['sh' + side]), local(joints['el' + side]), 0.48, lean),
     segmentIntrusion(
       local(joints['el' + side]),
       local(add(joints['h' + side].w, mul(joints['h' + side].f, 0.19))),
+      0,
+      lean,
     ),
   );
 }
@@ -61,9 +69,13 @@ function outside(wrist, side, hip) {
 function clearArm(joints, side, source) {
   const sign = side === 'L' ? 1 : -1;
   const shoulder = rotY(sub(joints['sh' + side], joints.pel), -joints.T);
+  const lean = rotY(joints.lean, -joints.T);
   const hand = source[side + 'H'];
   const joint = hand.kataJointTarget;
-  const chamber = !joint && source.closeChamber && hand.hikite;
+  const chamber = !joint && source.kihonArms && hand.hikite;
+  // Keep the kihon arm solution whenever the authored pose already clears the gi.
+  if (!joint && !chamber && source.kihonArms && kataArmIntrusion(joints, side) < 0.0005)
+    return { elbow: joints['el' + side], hand: joints['h' + side] };
   const target = joint
     ? add(shoulder, add(mul(joint.upper, B.upper), mul(joint.fore, B.fore)))
     : hand.p;
@@ -75,8 +87,11 @@ function clearArm(joints, side, source) {
   let pole = joint?.upper ?? [sign, 0, 0];
   if (chamber) {
     // Place the wrist beside the gi and let the elbow fold behind the shoulder.
-    wrist = [sign * 0.235, target[1], -0.025];
-    pole = [sign * 0.55, 0, -1];
+    wrist = [sign * HIKITE.lateral, target[1], HIKITE.forward];
+    pole = [sign * HIKITE.elbowLateral, HIKITE.elbowDown, HIKITE.elbowBack];
+  } else if (!joint && source.kihonArms) {
+    pole = rotY(sub(joints['el' + side], joints['sh' + side]), -joints.T);
+    wrist = rotY(sub(joints['h' + side].w, joints.pel), -joints.T);
   } else if (!joint) {
     wrist = outside(target, side, hip);
   }
@@ -88,12 +103,13 @@ function clearArm(joints, side, source) {
     result = ik2(shoulder, wrist, B.upper, B.fore, pole);
     const tip = add(result.end, mul(nrm(sub(result.end, result.mid)), 0.19));
     const hit = Math.max(
-      segmentIntrusion(shoulder, result.mid, 0.48),
-      segmentIntrusion(result.mid, tip),
+      segmentIntrusion(shoulder, result.mid, 0.48, lean),
+      segmentIntrusion(result.mid, tip, 0, lean),
     );
     if (hit < 0.0005) break;
+    if (joint || source.kihonArms) pole = add(pole, [sign * hit, 0, 0]);
     wrist =
-      joint || chamber
+      joint || source.kihonArms
         ? add(wrist, [sign * 0.3 * hit, 0, 0.1 * hit])
         : outside(add(wrist, [sign * 0.3 * hit, 0, 0.03 * hit]), side, hip);
   }

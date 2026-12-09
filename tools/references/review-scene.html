@@ -1,0 +1,131 @@
+<!doctype html><meta charset="utf-8" /><style>
+  body {
+    margin: 0;
+    background: #142034;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+<script src="/vendor/three/three.min.js"></script>
+<script src="/vendor/three/GLTFLoader.js"></script>
+<script type="module">
+  const prefix = new URLSearchParams(location.search).has('before') ? '/before' : '';
+  const [
+    { KATA_CATALOG },
+    { evalSeq },
+    { solve },
+    { constrainJoints, measureJoints },
+    { createMpfbCharacter },
+  ] = await Promise.all([
+    import(prefix + '/js/data/kata-catalog.js'),
+    import(prefix + '/js/core/animation.js'),
+    import(prefix + '/js/core/kinematics.js'),
+    import(prefix + '/js/core/joint-limits.js'),
+    import(prefix + '/js/scene/character-mpfb.js'),
+  ]);
+  const { getSeq } = await import(prefix + '/js/core/techniques.js');
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x142034);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(520, 600);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  document.body.append(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xdce9ff, 0x535363, 1.3));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  sun.position.set(3, 5, 4);
+  scene.add(sun);
+  scene.add(new THREE.GridHelper(16, 64, 0x536079, 0x2d3d56));
+  const metadata = await fetch('/models/mpfb-human.json').then((r) => r.json());
+  const gltf = await new Promise((ok, fail) =>
+    new THREE.GLTFLoader().load('/models/mpfb-human.glb', ok, undefined, fail),
+  );
+  const model = createMpfbCharacter({ THREE, scene, root: gltf.scene, metadata });
+  const camera = new THREE.OrthographicCamera(-1.3, 1.3, 1.5, -1.5, 0.01, 100);
+  window.catalog = KATA_CATALOG.map((k) => ({
+    id: k.id,
+    name: k.name,
+    steps: k.model.steps.slice(1, -1).map((s) => ({ n: s.k, time: s.tA, start: s.tB })),
+  }));
+  window.capture = (id, count, angle = 20, time) => {
+    const k = KATA_CATALOG.find((k) => k.id === id);
+    const s = k.model.steps[count];
+    const j = constrainJoints(solve(evalSeq(k.model.frames, time ?? s.tA + 0.001).pose));
+    const center = new THREE.Vector3(...j.pel);
+    center.y = 0.96;
+    const yaw = (angle * Math.PI) / 180;
+    camera.position.copy(center).add(new THREE.Vector3(Math.sin(yaw) * 5, 0.6, Math.cos(yaw) * 5));
+    camera.lookAt(center);
+    model.draw(j, 1);
+    renderer.render(scene, camera);
+    return {
+      image: renderer.domElement.toDataURL('image/jpeg', 0.9).split(',')[1],
+      metrics: measureJoints(j),
+    };
+  };
+  window.capturePosture = (id, index, angle = 15, heading = 0) => {
+    let pose;
+    if (id.startsWith('kata:')) {
+      const k = KATA_CATALOG.find((k) => k.id === id.slice(5));
+      pose = k.model.frames[k.model.steps[index].last].p;
+    } else pose = getSeq(id, id === 'zenkutsu' ? 'dachi' : 'te', 'chudan')[index].p;
+    const j = constrainJoints(solve(pose)),
+      center = new THREE.Vector3(...j.pel);
+    center.y = 0.96;
+    camera.left = -1.3;
+    camera.right = 1.3;
+    camera.top = 1.5;
+    camera.bottom = -1.5;
+    camera.up.set(0, 1, 0);
+    camera.updateProjectionMatrix();
+    const yaw = ((angle + heading) * Math.PI) / 180;
+    camera.position.copy(center).add(new THREE.Vector3(Math.sin(yaw) * 5, 0.6, Math.cos(yaw) * 5));
+    camera.lookAt(center);
+    model.draw(j, 1);
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/jpeg', 0.92).split(',')[1];
+  };
+  window.captureHead = (id, count, angle = 20) => {
+    const k = KATA_CATALOG.find((k) => k.id === id),
+      s = k.model.steps[count];
+    const j = constrainJoints(solve(evalSeq(k.model.frames, s.tA + 0.00001).pose));
+    model.draw(j, 1);
+    const center = model.bones.get('head').getWorldPosition(new THREE.Vector3());
+    center.y -= 0.03;
+    camera.left = -0.36;
+    camera.right = 0.36;
+    camera.top = 0.415;
+    camera.bottom = -0.415;
+    camera.up.set(0, 1, 0);
+    camera.updateProjectionMatrix();
+    const yaw = ((j.head + angle) * Math.PI) / 180;
+    camera.position.copy(center).add(new THREE.Vector3(Math.sin(yaw) * 5, 0.2, Math.cos(yaw) * 5));
+    camera.lookAt(center);
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/jpeg', 0.94).split(',')[1];
+  };
+  window.captureHand = (id, count, side = 'L') => {
+    scene.children.filter((o) => o.type === 'GridHelper').forEach((o) => (o.visible = false));
+    const k = KATA_CATALOG.find((k) => k.id === id);
+    const j = constrainJoints(solve(evalSeq(k.model.frames, k.model.steps[count].tA + 0.001).pose));
+    const h = j['h' + side];
+    const center = new THREE.Vector3(...h.w).addScaledVector(new THREE.Vector3(...h.f), 0.085);
+    camera.left = -0.16;
+    camera.right = 0.16;
+    camera.top = 0.185;
+    camera.bottom = -0.185;
+    camera.updateProjectionMatrix();
+    camera.up.set(...h.f);
+    const normal = new THREE.Vector3(...h.f).cross(new THREE.Vector3(...h.t));
+    camera.position
+      .copy(center)
+      .addScaledVector(normal, side === 'L' ? 0.7 : -0.7)
+      .addScaledVector(new THREE.Vector3(...h.t), 0.13);
+    camera.lookAt(center);
+    model.draw(j, 1);
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/jpeg', 0.9).split(',')[1];
+  };
+  window.ready = true;
+</script>

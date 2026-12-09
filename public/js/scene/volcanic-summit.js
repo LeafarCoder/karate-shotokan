@@ -1,4 +1,6 @@
-export const VOLCANIC_CRATER = { x: -2.8, z: -7.2, radius: 4.1, level: -0.75 };
+import { createVolcanicDetails, riverBankHeight } from './volcanic-details.js';
+
+export const VOLCANIC_CRATER = { x: -2.8, z: -7.2, radius: 4.1, level: 0.05 };
 const CRATER = VOLCANIC_CRATER;
 const OUTLETS = [
   [2.8, 39, 0.22],
@@ -31,8 +33,8 @@ export function summitHeight(x, z) {
     height += (Math.min(height, bed) - height) * channel;
   }
   // Just enough level rock for the five kata, blending immediately into the slope.
-  const shoulder = smooth(Math.max(Math.abs(x + 0.15) - 2.45, Math.abs(z - 0.6) - 3.45) / 1.5);
-  return -0.025 + shoulder * (height + 0.025);
+  const shoulder = smooth(Math.max(Math.abs(x + 0.15) - 2.45, Math.abs(z - 0.6) - 3.7) / 1.5);
+  return riverBankHeight(x, z, -0.025 + shoulder * (height + 0.025));
 }
 
 function lavaMaterial(THREE, stretch = 1) {
@@ -208,17 +210,30 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
       { s: [1.4, 0.6 + random(), 1], ry: a, cast: false },
     );
   }
-  for (let i = 0; i < 11; i++) {
-    const a = i * 2.4,
-      distance = 68 + random() * 30;
-    addM(
-      new THREE.ConeGeometry(9 + random() * 13, 9 + random() * 16, 7),
+  const { riverMaterial } = createVolcanicDetails({
+    THREE,
+    envGroup,
+    std,
+    addM,
+    random,
+    heightAt: summitHeight,
+    lavaMaterial,
+  });
+  streamMaterials.push(riverMaterial);
+  // Distant peaks meet the lower landscape; their bases no longer float at eye level.
+  for (let i = 0; i < 15; i++) {
+    const angle = i * 2.4,
+      distance = 80 + random() * 45;
+    const height = 65 + random() * 40;
+    const peak = addM(
+      new THREE.ConeGeometry(18 + random() * 22, height, 9),
       std({ color: i % 2 ? 0x292735 : 0x383040, flatShading: true }),
-      Math.cos(a) * distance,
-      -5,
-      Math.sin(a) * distance,
-      { ry: a, cast: false },
+      Math.cos(angle) * distance,
+      -65 + height / 2,
+      Math.sin(angle) * distance,
+      { ry: angle, cast: false },
     );
+    peak.name = 'volcanic-distant-peak';
   }
   let time = 0;
   const update = (dt) => {

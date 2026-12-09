@@ -1,0 +1,152 @@
+movement,name,source,video_id,phase,seconds,frame,image,youtube_url,review,notes
+1,Left opening double block,A,Hm0r5imC7gI,reference,6.1,183,frames/01-A-reference-00183.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=6s,,
+1,Left opening double block,B,wLpKAf5GC_s,reference,9.8098,294,frames/01-B-reference-00294.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=9s,,
+1,Left opening double block,C,DOqnxsHSvVY,reference,8.5085,255,frames/01-C-reference-00255.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=8s,,
+1,Left opening double block,D,31dROHuZP8Q,reference,1.333333,40,frames/01-D-reference-00040.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=1s,,
+1,Left opening double block,E,rgs1ysn0R-0,reference,13.291667,319,frames/01-E-reference-00319.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=13s,,
+2,Left-facing follow-up / tettsui,A,Hm0r5imC7gI,preparation,6.733333,202,frames/02-A-preparation-00202.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=6s,,Very fast action: residual source motion blur.
+2,Left-facing follow-up / tettsui,A,Hm0r5imC7gI,transition,6.8,204,frames/02-A-transition-00204.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=6s,,Very fast action: residual source motion blur.
+2,Left-facing follow-up / tettsui,A,Hm0r5imC7gI,reference,6.833333,205,frames/02-A-reference-00205.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=6s,,Very fast action: residual source motion blur.
+2,Left-facing follow-up / tettsui,A,Hm0r5imC7gI,transition,6.9,207,frames/02-A-transition-00207.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=6s,,Very fast action: residual source motion blur.
+2,Left-facing follow-up / tettsui,B,wLpKAf5GC_s,reference,10.276933,308,frames/02-B-reference-00308.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=10s,,
+2,Left-facing follow-up / tettsui,C,DOqnxsHSvVY,reference,9.042367,271,frames/02-C-reference-00271.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=9s,,
+2,Left-facing follow-up / tettsui,D,31dROHuZP8Q,reference,1.933333,58,frames/02-D-reference-00058.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=1s,,
+2,Left-facing follow-up / tettsui,E,rgs1ysn0R-0,reference,13.958333,335,frames/02-E-reference-00335.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=13s,,
+3,Left-facing middle punch,A,Hm0r5imC7gI,reference,7.3,219,frames/03-A-reference-00219.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=7s,,
+3,Left-facing middle punch,B,wLpKAf5GC_s,reference,10.7107,321,frames/03-B-reference-00321.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=10s,,
+3,Left-facing middle punch,C,DOqnxsHSvVY,reference,9.6096,288,frames/03-C-reference-00288.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=9s,,
+3,Left-facing middle punch,D,31dROHuZP8Q,reference,2.533333,76,frames/03-D-reference-00076.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=2s,,
+3,Left-facing middle punch,E,rgs1ysn0R-0,reference,14.291667,343,frames/03-E-reference-00343.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=14s,,
+4,Right opening double block,A,Hm0r5imC7gI,reference,8.5,255,frames/04-A-reference-00255.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=8s,,
+4,Right opening double block,B,wLpKAf5GC_s,reference,11.6116,348,frames/04-B-reference-00348.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=11s,,
+4,Right opening double block,C,DOqnxsHSvVY,reference,10.5105,315,frames/04-C-reference-00315.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=10s,,
+4,Right opening double block,D,31dROHuZP8Q,reference,3.8,114,frames/04-D-reference-00114.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=3s,,
+4,Right opening double block,E,rgs1ysn0R-0,reference,15.416667,370,frames/04-E-reference-00370.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=15s,,
+5,Right-facing follow-up / tettsui,A,Hm0r5imC7gI,preparation,9.033333,271,frames/05-A-preparation-00271.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=9s,,Very fast action: residual source motion blur.
+5,Right-facing follow-up / tettsui,A,Hm0r5imC7gI,transition,9.1,273,frames/05-A-transition-00273.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=9s,,Very fast action: residual source motion blur.
+5,Right-facing follow-up / tettsui,A,Hm0r5imC7gI,reference,9.133333,274,frames/05-A-reference-00274.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=9s,,Very fast action: residual source motion blur.
+5,Right-facing follow-up / tettsui,A,Hm0r5imC7gI,transition,9.2,276,frames/05-A-transition-00276.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=9s,,Very fast action: residual source motion blur.
+5,Right-facing follow-up / tettsui,B,wLpKAf5GC_s,reference,11.9119,357,frames/05-B-reference-00357.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=11s,,
+5,Right-facing follow-up / tettsui,C,DOqnxsHSvVY,reference,10.944267,328,frames/05-C-reference-00328.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=10s,,
+5,Right-facing follow-up / tettsui,D,31dROHuZP8Q,reference,4.133333,124,frames/05-D-reference-00124.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=4s,,
+5,Right-facing follow-up / tettsui,E,rgs1ysn0R-0,reference,16.041667,385,frames/05-E-reference-00385.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=16s,,
+6,Right-facing middle punch,A,Hm0r5imC7gI,reference,9.6,288,frames/06-A-reference-00288.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=9s,,
+6,Right-facing middle punch,B,wLpKAf5GC_s,reference,12.4124,372,frames/06-B-reference-00372.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=12s,,
+6,Right-facing middle punch,C,DOqnxsHSvVY,reference,11.5115,345,frames/06-C-reference-00345.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=11s,,
+6,Right-facing middle punch,D,31dROHuZP8Q,reference,4.666667,140,frames/06-D-reference-00140.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=4s,,
+6,Right-facing middle punch,E,rgs1ysn0R-0,reference,16.5,396,frames/06-E-reference-00396.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=16s,,
+7,Right yoko-geri keage + uraken,A,Hm0r5imC7gI,preparation,10.2,306,frames/07-A-preparation-00306.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=10s,,
+7,Right yoko-geri keage + uraken,A,Hm0r5imC7gI,chamber,10.4,312,frames/07-A-chamber-00312.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=10s,,
+7,Right yoko-geri keage + uraken,A,Hm0r5imC7gI,extension,10.6,318,frames/07-A-extension-00318.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=10s,,
+7,Right yoko-geri keage + uraken,A,Hm0r5imC7gI,retraction,10.8,324,frames/07-A-retraction-00324.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=10s,,
+7,Right yoko-geri keage + uraken,B,wLpKAf5GC_s,chamber,13.1131,393,frames/07-B-chamber-00393.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=13s,,
+7,Right yoko-geri keage + uraken,B,wLpKAf5GC_s,extension,13.3133,399,frames/07-B-extension-00399.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=13s,,
+7,Right yoko-geri keage + uraken,B,wLpKAf5GC_s,retraction,13.5135,405,frames/07-B-retraction-00405.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=13s,,
+7,Right yoko-geri keage + uraken,C,DOqnxsHSvVY,preparation,12.012,360,frames/07-C-chamber-00360.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s,Corrected by native-frame review,Before the kick chamber; not a chamber endpoint.
+7,Right yoko-geri keage + uraken,C,DOqnxsHSvVY,chamber,12.278933,368,frames/07-C-extension-00368.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s,Corrected by native-frame review,Earlier extension label was wrong: the knee is still chambered.
+7,Right yoko-geri keage + uraken,C,DOqnxsHSvVY,extension approach,12.4124,372,frames/07-C-retraction-00372.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s,Corrected by native-frame review,"The leg is opening; this is before peak extension, not retraction."
+7,Right yoko-geri keage + uraken,C,DOqnxsHSvVY,extension,12.479133333333333,374,frames/07-C-extension-00374.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s,Visually checked at native frame rate,Captured from the native-rate 360 × 640 stream; older frames used a higher-resolution stream. Kicking foot is near the left source edge; toe shape is not measured from this view.
+7,Right yoko-geri keage + uraken,C,DOqnxsHSvVY,retraction,12.645966666666666,379,frames/07-C-retraction-00379.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s,Visually checked at native frame rate,Captured from the native-rate 360 × 640 stream; older frames used a higher-resolution stream.
+7,Right yoko-geri keage + uraken,D,31dROHuZP8Q,chamber,5.2,156,frames/07-D-chamber-00156.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=5s,,Kicking foot reaches the source frame edge.
+7,Right yoko-geri keage + uraken,D,31dROHuZP8Q,extension,5.5,165,frames/07-D-extension-00165.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=5s,,Kicking foot reaches the source frame edge.
+7,Right yoko-geri keage + uraken,D,31dROHuZP8Q,retraction,5.7,171,frames/07-D-retraction-00171.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=5s,,Kicking foot reaches the source frame edge.
+7,Right yoko-geri keage + uraken,E,rgs1ysn0R-0,chamber,17.625,423,frames/07-E-chamber-00423.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=17s,,Frontal/rear projection can hide the degree of leg extension; compare other sources. Kick sequence reference; this view is not used to measure extension.
+7,Right yoko-geri keage + uraken,E,rgs1ysn0R-0,kick sequence,18.333333,440,frames/07-E-kick sequence-00440.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=18s,,Frontal/rear projection can hide the degree of leg extension; compare other sources. Kick sequence reference; this view is not used to measure extension.
+7,Right yoko-geri keage + uraken,E,rgs1ysn0R-0,retraction,18.583333,446,frames/07-E-retraction-00446.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=18s,,Frontal/rear projection can hide the degree of leg extension; compare other sources. Kick sequence reference; this view is not used to measure extension.
+8,Left shuto-uke after the kick,A,Hm0r5imC7gI,landing,11.1,333,frames/08-A-landing-00333.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=11s,,
+8,Left shuto-uke after the kick,A,Hm0r5imC7gI,reference,11.7,351,frames/08-A-reference-00351.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=11s,,
+8,Left shuto-uke after the kick,B,wLpKAf5GC_s,reference,14.2142,426,frames/08-B-reference-00426.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=14s,,
+8,Left shuto-uke after the kick,C,DOqnxsHSvVY,reference,13.246567,397,frames/08-C-reference-00397.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=13s,,
+8,Left shuto-uke after the kick,D,31dROHuZP8Q,reference,6.3,189,frames/08-D-reference-00189.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=6s,,
+8,Left shuto-uke after the kick,E,rgs1ysn0R-0,reference,19.0,456,frames/08-E-reference-00456.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=19s,,
+9,Right shuto-uke,A,Hm0r5imC7gI,reference,12.933333,388,frames/09-A-reference-00388.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=12s,,
+9,Right shuto-uke,B,wLpKAf5GC_s,reference,15.2152,456,frames/09-B-reference-00456.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=15s,,
+9,Right shuto-uke,C,DOqnxsHSvVY,reference,14.047367,421,frames/09-C-reference-00421.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=14s,,
+9,Right shuto-uke,D,31dROHuZP8Q,reference,7.2,216,frames/09-D-reference-00216.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=7s,,
+9,Right shuto-uke,E,rgs1ysn0R-0,reference,20.0,480,frames/09-E-reference-00480.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=20s,,
+10,Left shuto-uke,A,Hm0r5imC7gI,reference,13.866667,416,frames/10-A-reference-00416.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=13s,,
+10,Left shuto-uke,B,wLpKAf5GC_s,reference,16.4164,492,frames/10-B-reference-00492.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=16s,,
+10,Left shuto-uke,C,DOqnxsHSvVY,reference,14.948267,448,frames/10-C-reference-00448.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=14s,,
+10,Left shuto-uke,D,31dROHuZP8Q,reference,8.2,246,frames/10-D-reference-00246.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=8s,,
+10,Left shuto-uke,E,rgs1ysn0R-0,reference,21.083333,506,frames/10-E-reference-00506.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=21s,,
+11,Right nukite + left osae-uke,A,Hm0r5imC7gI,reference,14.7,441,frames/11-A-reference-00441.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=14s,,
+11,Right nukite + left osae-uke,B,wLpKAf5GC_s,reference,16.983633,509,frames/11-B-reference-00509.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=16s,,
+11,Right nukite + left osae-uke,C,DOqnxsHSvVY,reference,16.5165,495,frames/11-C-reference-00495.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=16s,,
+11,Right nukite + left osae-uke,D,31dROHuZP8Q,reference,9.5,285,frames/11-D-reference-00285.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=9s,,
+11,Right nukite + left osae-uke,E,rgs1ysn0R-0,reference,22.083333,530,frames/11-E-reference-00530.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=22s,,
+12,Left shuto-uke after the large turn,A,Hm0r5imC7gI,turn,15.8,474,frames/12-A-turn-00474.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=15s,,
+12,Left shuto-uke after the large turn,A,Hm0r5imC7gI,reference,16.3,489,frames/12-A-reference-00489.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=16s,,
+12,Left shuto-uke after the large turn,B,wLpKAf5GC_s,reference,18.184833,545,frames/12-B-reference-00545.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=18s,,
+12,Left shuto-uke after the large turn,C,DOqnxsHSvVY,reference,18.952267,568,frames/12-C-reference-00568.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=18s,,
+12,Left shuto-uke after the large turn,D,31dROHuZP8Q,reference,11.666667,350,frames/12-D-reference-00350.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=11s,,
+12,Left shuto-uke after the large turn,E,rgs1ysn0R-0,reference,23.291667,559,frames/12-E-reference-00559.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=23s,,
+13,Right diagonal shuto-uke,A,Hm0r5imC7gI,reference,16.866667,506,frames/13-A-reference-00506.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=16s,,
+13,Right diagonal shuto-uke,B,wLpKAf5GC_s,reference,19.285933,578,frames/13-B-reference-00578.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=19s,,
+13,Right diagonal shuto-uke,C,DOqnxsHSvVY,reference,19.786433,593,frames/13-C-reference-00593.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=19s,,
+13,Right diagonal shuto-uke,D,31dROHuZP8Q,reference,12.4,372,frames/13-D-reference-00372.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=12s,,Edited/partial-frame view; compare a full-sequence source for the landing.
+13,Right diagonal shuto-uke,E,rgs1ysn0R-0,reference,24.416667,586,frames/13-E-reference-00586.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=24s,,
+14,Right shuto-uke after changing direction,A,Hm0r5imC7gI,turn,17.0,510,frames/14-A-turn-00510.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=17s,,
+14,Right shuto-uke after changing direction,A,Hm0r5imC7gI,reference,17.5,525,frames/14-A-reference-00525.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=17s,,
+14,Right shuto-uke after changing direction,B,wLpKAf5GC_s,reference,20.587233,617,frames/14-B-reference-00617.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=20s,,
+14,Right shuto-uke after changing direction,C,DOqnxsHSvVY,reference,20.987633,629,frames/14-C-reference-00629.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=20s,,
+14,Right shuto-uke after changing direction,D,31dROHuZP8Q,reference,13.9,417,frames/14-D-reference-00417.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=13s,,Edited/partial-frame view; compare a full-sequence source for the landing.
+14,Right shuto-uke after changing direction,E,rgs1ysn0R-0,reference,25.583333,614,frames/14-E-reference-00614.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=25s,,
+15,Left diagonal shuto-uke,A,Hm0r5imC7gI,reference,18.8,564,frames/15-A-reference-00564.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=18s,,
+15,Left diagonal shuto-uke,B,wLpKAf5GC_s,reference,21.287933,638,frames/15-B-reference-00638.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=21s,,
+15,Left diagonal shuto-uke,C,DOqnxsHSvVY,reference,21.788433,653,frames/15-C-reference-00653.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=21s,,
+15,Left diagonal shuto-uke,D,31dROHuZP8Q,reference,14.6,438,frames/15-D-reference-00438.jpg,https://www.youtube.com/watch?v=31dROHuZP8Q&t=14s,,Edited/partial-frame view; compare a full-sequence source for the landing.
+15,Left diagonal shuto-uke,E,rgs1ysn0R-0,reference,26.5,636,frames/15-E-reference-00636.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=26s,,
+16,Right uchi-uke in left front stance,A,Hm0r5imC7gI,reference,20.2,606,frames/16-A-reference-00606.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=20s,,
+16,Right uchi-uke in left front stance,B,wLpKAf5GC_s,reference,22.188833,665,frames/16-B-reference-00665.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=22s,,
+16,Right uchi-uke in left front stance,C,DOqnxsHSvVY,reference,22.889533,686,frames/16-C-reference-00686.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=22s,,
+16,Right uchi-uke in left front stance,E,rgs1ysn0R-0,reference,27.708333,665,frames/16-E-reference-00665.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=27s,,
+17,Right mae-geri keage,A,Hm0r5imC7gI,chamber,22.2,666,frames/17-A-chamber-00666.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=22s,,
+17,Right mae-geri keage,A,Hm0r5imC7gI,extension,22.433333,673,frames/17-A-extension-00673.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=22s,,
+17,Right mae-geri keage,A,Hm0r5imC7gI,retraction,22.633333,679,frames/17-A-retraction-00679.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=22s,,
+17,Right mae-geri keage,B,wLpKAf5GC_s,chamber,22.589233,677,frames/17-B-chamber-00677.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=22s,,
+17,Right mae-geri keage,B,wLpKAf5GC_s,extension,22.789433,683,frames/17-B-extension-00683.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=22s,,
+17,Right mae-geri keage,B,wLpKAf5GC_s,retraction,22.989633,689,frames/17-B-retraction-00689.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=22s,,
+17,Right mae-geri keage,C,DOqnxsHSvVY,extension,24.1241,723,frames/17-C-extension-00723.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=24s,,Rear view: kicking leg is foreshortened / partially occluded.
+17,Right mae-geri keage,E,rgs1ysn0R-0,kick sequence,29.25,702,frames/17-E-kick sequence-00702.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=29s,,Frontal/rear projection can hide the degree of leg extension; compare other sources. Kick sequence reference; this view is not used to measure extension.
+18,Left gyaku-zuki after the right kick,A,Hm0r5imC7gI,reference,23.1,693,frames/18-A-reference-00693.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=23s,,
+18,Left gyaku-zuki after the right kick,B,wLpKAf5GC_s,reference,23.390033,701,frames/18-B-reference-00701.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=23s,,
+18,Left gyaku-zuki after the right kick,C,DOqnxsHSvVY,reference,24.691333,740,frames/18-C-reference-00740.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=24s,,
+18,Left gyaku-zuki after the right kick,E,rgs1ysn0R-0,reference,30.0,720,frames/18-E-reference-00720.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=30s,,
+19,Left uchi-uke,A,Hm0r5imC7gI,reference,24.0,720,frames/19-A-reference-00720.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=24s,,
+19,Left uchi-uke,B,wLpKAf5GC_s,reference,24.190833,725,frames/19-B-reference-00725.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=24s,,
+19,Left uchi-uke,C,DOqnxsHSvVY,reference,25.492133,764,frames/19-C-reference-00764.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=25s,,
+19,Left uchi-uke,E,rgs1ysn0R-0,reference,30.791667,739,frames/19-E-reference-00739.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=30s,,
+20,Left mae-geri keage,A,Hm0r5imC7gI,chamber,24.8,744,frames/20-A-chamber-00744.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=24s,,
+20,Left mae-geri keage,A,Hm0r5imC7gI,extension,25.0,750,frames/20-A-extension-00750.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=25s,,
+20,Left mae-geri keage,A,Hm0r5imC7gI,retraction,25.2,756,frames/20-A-retraction-00756.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=25s,,
+20,Left mae-geri keage,B,wLpKAf5GC_s,chamber,24.491133,734,frames/20-B-chamber-00734.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=24s,,
+20,Left mae-geri keage,B,wLpKAf5GC_s,extension,24.691333,740,frames/20-B-extension-00740.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=24s,,
+20,Left mae-geri keage,B,wLpKAf5GC_s,retraction,24.891533,746,frames/20-B-retraction-00746.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=24s,,
+20,Left mae-geri keage,C,DOqnxsHSvVY,extension,26.3263,789,frames/20-C-extension-00789.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=26s,,Rear view: kicking leg is foreshortened / partially occluded.
+20,Left mae-geri keage,E,rgs1ysn0R-0,kick sequence,31.416667,754,frames/20-E-kick sequence-00754.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=31s,,Frontal/rear projection can hide the degree of leg extension; compare other sources. Kick sequence reference; this view is not used to measure extension.
+21,Right gyaku-zuki after the left kick,A,Hm0r5imC7gI,reference,25.7,771,frames/21-A-reference-00771.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=25s,,
+21,Right gyaku-zuki after the left kick,B,wLpKAf5GC_s,reference,25.291933,758,frames/21-B-reference-00758.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=25s,,
+21,Right gyaku-zuki after the left kick,C,DOqnxsHSvVY,reference,26.960267,808,frames/21-C-reference-00808.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=26s,,
+21,Right gyaku-zuki after the left kick,E,rgs1ysn0R-0,reference,32.0,768,frames/21-E-reference-00768.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=32s,,
+22,Right morote-uke,A,Hm0r5imC7gI,reference,26.8,804,frames/22-A-reference-00804.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=26s,,
+22,Right morote-uke,B,wLpKAf5GC_s,reference,26.192833,785,frames/22-B-reference-00785.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=26s,,
+22,Right morote-uke,C,DOqnxsHSvVY,reference,27.761067,832,frames/22-C-reference-00832.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=27s,,
+22,Right morote-uke,E,rgs1ysn0R-0,reference,32.708333,785,frames/22-E-reference-00785.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=32s,,
+23,Left gedan-barai,A,Hm0r5imC7gI,turn,27.6,828,frames/23-A-turn-00828.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=27s,,
+23,Left gedan-barai,A,Hm0r5imC7gI,reference,28.1,843,frames/23-A-reference-00843.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=28s,,
+23,Left gedan-barai,B,wLpKAf5GC_s,reference,27.193833,815,frames/23-B-reference-00815.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=27s,,
+23,Left gedan-barai,C,DOqnxsHSvVY,reference,29.396033,881,frames/23-C-reference-00881.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=29s,,
+23,Left gedan-barai,E,rgs1ysn0R-0,reference,34.583333,830,frames/23-E-reference-00830.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=34s,,
+24,Right age-uke,A,Hm0r5imC7gI,reference,29.3,879,frames/24-A-reference-00879.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=29s,,
+24,Right age-uke,B,wLpKAf5GC_s,reference,28.395033,851,frames/24-B-reference-00851.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=28s,,
+24,Right age-uke,C,DOqnxsHSvVY,reference,30.397033,911,frames/24-C-reference-00911.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=30s,,
+24,Right age-uke,E,rgs1ysn0R-0,reference,35.583333,854,frames/24-E-reference-00854.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=35s,,
+25,Right gedan-barai,A,Hm0r5imC7gI,turn,30.0,900,frames/25-A-turn-00900.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=30s,,
+25,Right gedan-barai,A,Hm0r5imC7gI,reference,30.7,921,frames/25-A-reference-00921.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=30s,,
+25,Right gedan-barai,B,wLpKAf5GC_s,reference,29.496133,884,frames/25-B-reference-00884.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=29s,,
+25,Right gedan-barai,C,DOqnxsHSvVY,reference,31.398033,941,frames/25-C-reference-00941.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=31s,,Performer approaches the source frame edge.
+25,Right gedan-barai,E,rgs1ysn0R-0,reference,37.708333,905,frames/25-E-reference-00905.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=37s,,
+26,Left age-uke,A,Hm0r5imC7gI,reference,32.0,960,frames/26-A-reference-00960.jpg,https://www.youtube.com/watch?v=Hm0r5imC7gI&t=32s,,
+26,Left age-uke,B,wLpKAf5GC_s,reference,30.597233,917,frames/26-B-reference-00917.jpg,https://www.youtube.com/watch?v=wLpKAf5GC_s&t=30s,,
+26,Left age-uke,C,DOqnxsHSvVY,reference,32.098733,962,frames/26-C-reference-00962.jpg,https://www.youtube.com/watch?v=DOqnxsHSvVY&t=32s,,Performer approaches the source frame edge.
+26,Left age-uke,E,rgs1ysn0R-0,reference,38.5,924,frames/26-E-reference-00924.jpg,https://www.youtube.com/watch?v=rgs1ysn0R-0&t=38s,,

@@ -14,7 +14,9 @@ function kneeFlexion(joints, side) {
     shin = nrm(sub(foot.p, knee));
   // Signed flexion against the toe/sole lateral axis, rather than the
   // unsigned angle between bones (which also accepts a backward knee).
-  return Math.atan2(dot(cross(thigh, shin), nrm(cross(foot.u, foot.d))), dot(thigh, shin));
+  const sign = Math.sign(dot(cross(thigh, shin), nrm(cross(foot.u, foot.d)))) || 1;
+  // Foot axial rotation changes the projection of the bend, not its magnitude.
+  return sign * Math.acos(Math.max(-1, Math.min(1, dot(thigh, shin))));
 }
 {
   const { model } = KATA_CATALOG.find((kata) => kata.id === 'heian-yondan');
@@ -50,6 +52,28 @@ function kneeFlexion(joints, side) {
           assert.ok(Math.abs(wrist[2]) < 0.05, 'Shodan ' + step + ': wrist finishes ahead of hip');
         }
       }
+    }
+  }
+}
+// The same finish in two kata must survive turns and character-specific fitting.
+for (const [step, otherKata, otherStep] of [
+  [2, 'heian-sandan', 10],
+  [18, 'heian-nidan', 8],
+]) {
+  const atFinish = (id, count) => {
+    const { model } = KATA_CATALOG.find((k) => k.id === id);
+    return solve(evalSeq(model.frames, model.steps[count].tA + 0.001).pose);
+  };
+  const shodan = atFinish('heian-shodan', step),
+    other = atFinish(otherKata, otherStep);
+  for (const [a, b] of [
+    [shodan, other],
+    [fitMpfbArms(shodan), fitMpfbArms(other)],
+  ]) {
+    const local = (rig, point) => rotY(sub(point, rig.pel), -rig.T);
+    for (const side of ['L', 'R']) {
+      assert.ok(len(sub(local(a, a['el' + side]), local(b, b['el' + side]))) < 1e-6);
+      assert.ok(len(sub(local(a, a['h' + side].w), local(b, b['h' + side].w))) < 1e-6);
     }
   }
 }
@@ -119,7 +143,10 @@ for (const kata of KATA_CATALOG) {
         // Independent renderer-sized head and torso checks, including fingertips.
         const tip = add(hand.w, mul(hand.f, hand.open ? 0.19 : 0.1));
         for (let i = 0; i <= 24; i++) {
-          const p = rotY(sub(add(mul(elbow, 1 - i / 24), mul(tip, i / 24)), j.pel), -j.T);
+          const point = rotY(sub(add(mul(elbow, 1 - i / 24), mul(tip, i / 24)), j.pel), -j.T);
+          // Match the chest/head frame to the renderer's authored torso lean.
+          const fraction = Math.max(0, Math.min(1, point[1] / 0.52));
+          const p = sub(point, mul(rotY(j.lean, -j.T), fraction));
           assert.ok(
             Math.hypot(p[0], p[1] - 0.725, p[2]) > 0.145,
             `${kata.id} hand/forearm enters head`,
@@ -128,7 +155,7 @@ for (const kata of KATA_CATALOG) {
             const chest = Math.max(0, Math.min(1, (p[1] - 0.18) / 0.16));
             assert.ok(
               Math.hypot(p[0] / (0.195 + 0.035 * chest), p[2] / (0.15 + 0.01 * chest)) > 0.98,
-              `${kata.id} forearm enters rendered torso`,
+              `${kata.id} frame ${index} sample ${n} ${side} forearm enters rendered torso: ${p}`,
             );
           }
         }

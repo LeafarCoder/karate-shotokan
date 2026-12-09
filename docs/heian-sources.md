@@ -38,3 +38,14 @@ Kicks retract before the subsequent step or turn.
 body/head clearance, fixed arm lengths, rigid foot bases and angular speeds.
 `tools/time-kata-motion.mjs` regenerates the transition timing corrections from
 the unretimed kata definitions after a choreography change.
+
+## Curated video and image library
+
+See [references/README.md](../references/README.md) and
+[references/catalog.json](../references/catalog.json) for the reusable, attributed
+five-kata collection: 799 screenshots, 21 video sources, all 117 counted
+movements, and mappings to the app technique keys. Each of Shodan, Sandan,
+Yondan and Godan has four source videos per count. The offline entry point is
+[references/index.html](../references/index.html);
+[research notes](../references/research-notes.md) retain source differences,
+review status and findings relevant to future animation corrections.

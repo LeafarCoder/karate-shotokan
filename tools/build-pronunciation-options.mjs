@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { TECHS } from '../public/js/data/techniques.js';
 import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
 import { kihonName, kataName } from '../public/js/technique-names.js';
+import { kataCountKana } from '../public/js/data/kata.js';
 import { pronunciationKey } from '../public/js/pronunciation-audio.js';
 
 const manifest = new URL('./pronunciation-phrases.json', import.meta.url);
@@ -19,6 +20,12 @@ function add(text) {
   }
 }
 const before = phrases.size;
+for (const kata of KATA_CATALOG) {
+  for (const info of kata.info) {
+    if (!info.n) continue;
+    add(kataCountKana(info.n) + '、' + info.kana);
+  }
+}
 for (const side of [true, false]) {
   for (const height of [true, false]) {
     const options = { side, height };

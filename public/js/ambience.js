@@ -1,3 +1,5 @@
+import { startVolcanicTexture } from './volcanic-audio.js';
+
 // Each layer filters stereo noise into a different frequency band. Independent
 // swells keep the larger sounds moving without replaying a fixed recording.
 const environments = {
@@ -29,8 +31,6 @@ const environments = {
       [90, 0.52, 5.2],
       [460, 0.16, 8.7],
     ],
-    detail: 'lava',
-    interval: [3, 7],
   },
   neve: {
     layers: [
@@ -109,7 +109,12 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
   output.gain.setValueAtTime(0, now);
   output.gain.linearRampToValueAtTime(0.52, now + 0.7);
   output.connect(master);
-  const sources = environment === 'natureza' ? startForest(ctx, noise, output) : [];
+  const sources =
+    environment === 'natureza'
+      ? startForest(ctx, noise, output)
+      : environment === 'vulcao'
+        ? startVolcanicTexture(ctx, output)
+        : [];
   for (const [cutoff, level, period] of layers) {
     const source = ctx.createBufferSource();
     source.buffer = noise;
@@ -189,9 +194,6 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
             pan,
           );
         }
-      } else if (detail === 'lava') {
-        note(start, 0.55, [80 * pitch, 145 * pitch, 55 * pitch], 0.12, 'sine', pan);
-        note(start + 0.08, 0.18, [340 * pitch, 90 * pitch], 0.035, 'triangle', pan);
       } else {
         note(start, 0.14, [215 * pitch, 142 * pitch], 0.07, 'triangle', pan);
         note(start + 0.025, 0.11, [450 * pitch, 310 * pitch], 0.023, 'sine', pan);
@@ -208,7 +210,13 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
     output.gain.setValueAtTime(0.52 * Math.min(1, (time - now) / 0.7), time);
     output.gain.linearRampToValueAtTime(0, end);
     for (const source of sources) source.stop(end);
-    sources[0].onended = () => output.disconnect();
+    const previousEnd = sources[0]?.onended;
+    if (sources[0])
+      sources[0].onended = () => {
+        previousEnd?.();
+        output.disconnect();
+      };
+    else output.disconnect();
   };
 }
 

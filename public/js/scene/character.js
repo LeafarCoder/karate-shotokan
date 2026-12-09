@@ -1,5 +1,6 @@
 import { createCharacter as createLegacyCharacter } from './character-legacy.js';
 import { createMpfbCharacter } from './character-mpfb.js';
+import { constrainJoints } from '../core/joint-limits.js';
 
 export function createCharacter(dependencies) {
   const { THREE, onStatus = () => {} } = dependencies;
@@ -56,7 +57,8 @@ export function createCharacter(dependencies) {
     return desired;
   }
   return {
-    draw: (pose, dt) => (desired === 'mpfb' && mpfb ? mpfb : legacy).draw(pose, dt),
+    draw: (pose, dt) =>
+      (desired === 'mpfb' && mpfb ? mpfb : legacy).draw(constrainJoints(pose), dt),
     setModel,
     // Exposed for deterministic asset checks, without changing the existing API.
     load,

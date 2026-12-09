@@ -4,7 +4,9 @@ import { KATA_CATALOG, kataById } from '../public/js/data/kata-catalog.js';
 import { createKataPlayback, crossedKiai } from '../public/js/core/kata-playback.js';
 import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
-import { B } from '../public/js/core/poses.js';
+import { B, mirror } from '../public/js/core/poses.js';
+import { getSeq, SEQ } from '../public/js/core/techniques.js';
+import { rotY, sub } from '../public/js/core/math.js';
 import { pronunciationClips } from '../public/js/pronunciation-clips.js';
 import { kataCountKana } from '../public/js/data/kata.js';
 import { pronunciationKey } from '../public/js/pronunciation-audio.js';
@@ -88,6 +90,60 @@ for (const [index, [id, count, kiai]] of expected.entries()) {
       assert.ok(joints['foot' + side].p[1] > -0.03, 'feet stay above the floor');
     }
     samples++;
+  }
+}
+// Ordinary kihon retain their shared targets. Kata-specific crossed guards and
+// supporting palms are checked geometrically in check-heian-landmarks.mjs.
+// Compare the actual catalogue keyframes with their standalone equivalents, including
+// the opposite hand and left/right reflection after the kata has turned on the floor.
+const sharedCounts = [
+  ['shodan', 2, 'oi'],
+  ['shodan', 5, 'oi', true],
+  ['shodan', 8, 'age_uke'],
+  ['shodan', 18, 'shuto_uke'],
+  ['nidan', 9, 'shuto_uke', true],
+  ['nidan', 23, 'gedan_barai'],
+  ['sandan', 1, 'uchi_uke'],
+  ['sandan', 10, 'oi'],
+];
+for (const [kata, n, technique, mirrored, level = 'chudan'] of sharedCounts) {
+  const { model } = kataById('heian-' + kata);
+  const pose = model.frames[model.steps[n].last].p;
+  // Compare authored targets before either playback path applies character clearance.
+  const finish = SEQ[technique](level).find((f) => f.kime).p;
+  const reference = mirrored ? mirror(finish) : finish;
+  for (const hand of ['LH', 'RH']) {
+    const actual = pose[hand],
+      wanted = reference[hand];
+    for (const key of ['p', 't'])
+      assert.ok(distance(actual[key], wanted[key]) < 1e-8, kata + ' ' + n + ' ' + hand + '.' + key);
+    assert.equal(actual.open, wanted.open);
+    assert.equal(actual.hikite, wanted.hikite);
+  }
+}
+for (const [kata, n, level] of [
+  ['nidan', 17, 'chudan'],
+  ['nidan', 20, 'chudan'],
+  ['yondan', 12, 'jodan'],
+]) {
+  const { model, moves } = kataById('heian-' + kata);
+  const { active, yaw } = moves[n - 1],
+    support = active === 'R' ? 'L' : 'R';
+  const sequence = getSeq('mae', '', level);
+  const { first, last } = model.steps[n];
+  for (const [frame, referenceIndex] of [
+    [first, 1],
+    [last, 2],
+    [last + 1, 3],
+  ]) {
+    const pose = model.frames[frame].p;
+    const source = sequence[referenceIndex].p;
+    const reference = active === 'L' ? mirror(source) : source;
+    const ankle = (p) => sub(p[active].p, p[support].p);
+    assert.ok(distance(rotY(ankle(pose), -yaw), ankle(reference)) < 1e-8);
+    for (const axis of ['d', 'u'])
+      assert.ok(distance(rotY(pose[active][axis], -yaw), reference[active][axis]) < 1e-8);
+    assert.equal(pose[active].toeLift, reference[active].toeLift);
   }
 }
 const sandan = kataById('heian-sandan');

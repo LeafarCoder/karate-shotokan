@@ -219,7 +219,7 @@ HEIAN_MOVES.forEach(([n, st, side, hs]) => {
     rom: sd.rom + ' ' + t[0],
     kj: sd.kj + t[1],
     kana: sd.kana + ' ' + t[2],
-    st: sd.rom + ' ' + ST_NAME[st],
+    st: sd.rom + ' ' + (n === 4 ? 'renoji-dachi' : ST_NAME[st]),
     dir: x[0],
     how: x[1],
     pts: x[2],

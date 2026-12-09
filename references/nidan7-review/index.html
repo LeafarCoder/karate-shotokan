@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Nidan 7 pose audit</title
+  ><style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font: 17px/1.5 system-ui;
+      background: #142034;
+      color: #eef3fb;
+      max-width: 1250px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    a {
+      color: #8be2d5;
+    }
+    .pair,
+    .refs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 100%;
+      max-height: 650px;
+      object-fit: contain;
+    }
+    td,
+    th {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #536079;
+      vertical-align: top;
+    }
+    table {
+      border-collapse: collapse;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    p {
+      max-width: 95ch;
+    }
+    h2 {
+      margin-top: 2rem;
+    }
+    @media (max-width: 650px) {
+      .pair,
+      .refs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <h1>Heian Nidan 7 — pose and anatomy review</h1>
+  <p>
+    The pose was still inaccurate in several visible respects. The revised pose reduces excess
+    counterlean, raises the middle-level kick and upper-level backfist, shares the face turn with
+    the waist, and fixes the human neck/head deformation. The moderate-height D demonstration is the
+    main height/posture target; higher-kick variations remain explicit.
+  </p>
+  <p>
+    <a href="../../docs/nidan7-pose-audit.md">Evidence and limitations</a> ·
+    <a href="audit.json">Measured app coordinates</a> ·
+    <a href="../head-review/index.html">Neck/head close-ups</a> ·
+    <a href="../kata/heian-nidan/count-07-phases.jpg">Chamber, extension and recoil references</a>
+  </p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Body part</th>
+          <th>App finding / correction</th>
+          <th>Reference interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Torso</th>
+          <td>Counterlean 38.928° → 28.301°.</td>
+          <td>
+            The former pose leaned markedly away despite a relatively low kick. The lower-kick D
+            view supports a more upright trunk. A is a substantially higher kick and is a variation,
+            not a second angle of the same performer.
+          </td>
+        </tr>
+        <tr>
+          <th>Hips</th>
+          <td>Pelvis heading 105° from the attack; waist turns 25° toward it.</td>
+          <td>
+            The kicking hip remains lifted. The revised leg uses hip extension, abduction and axial
+            rotation together. Pelvic inclination is an authored approximation: a belt under a loose
+            gi cannot establish a precise 3D pelvic angle.
+          </td>
+        </tr>
+        <tr>
+          <th>Legs</th>
+          <td>Kicking knee 17.066°; supporting knee 16.98°. Kick 0.185m above the pelvis.</td>
+          <td>
+            Both knees retain a soft bend. The kick is higher than before and the support leg stays
+            under the body. This targets the moderate-height D variant; it does not reproduce A’s
+            high kick.
+          </td>
+        </tr>
+        <tr>
+          <th>Feet</th>
+          <td>Support sole stays level; kicking toe axis remains horizontal.</td>
+          <td>
+            The support toes pivot away from the attack. The kicking foot presents its blade/heel. A
+            projected foot silhouette can look vertical while its actual heel-to-toe direction is
+            horizontal; the 3D toe axis is tested rather than inferred from one screenshot.
+          </td>
+        </tr>
+        <tr>
+          <th>Striking elbow and fist</th>
+          <td>Elbow bend 19.066° → 19.066°; wrist 0.179m above the shoulder centre.</td>
+          <td>
+            The previous fist was too low and the forearm sloped down. The revised upper-level
+            backfist is higher while retaining a soft elbow. Its endpoint alone cannot validate the
+            backfist’s path or impact direction.
+          </td>
+        </tr>
+        <tr>
+          <th>Hikite elbow</th>
+          <td>Fist beside the lower ribs; elbow drawn back.</td>
+          <td>
+            The non-striking hand stays close to the torso. Rear and front-oblique views are both
+            needed because the gi hides the elbow and fist in some source frames.
+          </td>
+        </tr>
+        <tr>
+          <th>Face and neck</th>
+          <td>Face error 20° → 0° from the kata direction.</td>
+          <td>
+            The waist shares the turn so the neck cap no longer leaves the face turned away. The
+            human renderer anchors the neck above the shoulders and preserves the cervical link and
+            head shape, removing the visible neck stretch and head shear.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Front oblique</h2>
+  <div class="pair">
+    <figure>
+      <img src="before/heian-nidan-07--90.jpg" alt="Previous pose" />
+      <figcaption>Previous pose</figcaption>
+    </figure>
+    <figure>
+      <img src="after/heian-nidan-07--90.jpg" alt="Corrected pose" />
+      <figcaption>Corrected pose · same fixed camera</figcaption>
+    </figure>
+  </div>
+  <h2>Along the attack line</h2>
+  <div class="pair">
+    <figure>
+      <img src="before/heian-nidan-07-0.jpg" alt="Previous pose" />
+      <figcaption>Previous pose</figcaption>
+    </figure>
+    <figure>
+      <img src="after/heian-nidan-07-0.jpg" alt="Corrected pose" />
+      <figcaption>Corrected pose · same fixed camera</figcaption>
+    </figure>
+  </div>
+  <h2>Rear oblique</h2>
+  <div class="pair">
+    <figure>
+      <img src="before/heian-nidan-07-90.jpg" alt="Previous pose" />
+      <figcaption>Previous pose</figcaption>
+    </figure>
+    <figure>
+      <img src="after/heian-nidan-07-90.jpg" alt="Corrected pose" />
+      <figcaption>Corrected pose · same fixed camera</figcaption>
+    </figure>
+  </div>
+  <h2>Independent video references at extension</h2>
+  <p>
+    These are different performers. Source C’s earlier “extension” at 12.279s was incorrectly timed;
+    it is retained as a chamber. Native-frame review places its peak at 12.479s. Source E is
+    excluded from extension measurements because its frontal projection and timing do not clearly
+    establish full extension.
+  </p>
+  <div class="refs">
+    <figure>
+      <img
+        src="../kata/heian-nidan/previews/07-A-extension-00318.jpg"
+        alt="Source A count 7 extension"
+      />
+      <figcaption>
+        <a href="https://www.youtube.com/watch?v=Hm0r5imC7gI&t=10s"
+          >A · Nakamachi Miki Sensei with Heian Nidan! · 10.600s</a
+        >
+        <p>Rear / three-quarter view; source resolution is 400 × 400</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img
+        src="../kata/heian-nidan/previews/07-B-extension-00399.jpg"
+        alt="Source B count 7 extension"
+      />
+      <figcaption>
+        <a href="https://www.youtube.com/watch?v=wLpKAf5GC_s&t=13s"
+          >B · Shotokan Karate Basic Kata - Heian Nidan | #shotokan #karate #kata #fitness #workout
+          #training · 13.313s</a
+        >
+        <p>Front, side and rear as performer changes direction</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img
+        src="../kata/heian-nidan/previews/07-C-extension-00374.jpg"
+        alt="Source C count 7 extension"
+      />
+      <figcaption>
+        <a href="https://www.youtube.com/watch?v=DOqnxsHSvVY&t=12s"
+          >C · Heian Nidan Kata · 12.479s</a
+        >
+        <p>
+          Oblique view; some rear-facing actions overlap in projection Captured from the native-rate
+          360 × 640 stream; older frames used a higher-resolution stream. Kicking foot is near the
+          left source edge; toe shape is not measured from this view.
+        </p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img
+        src="../kata/heian-nidan/previews/07-D-extension-00165.jpg"
+        alt="Source D count 7 extension"
+      />
+      <figcaption>
+        <a href="https://www.youtube.com/watch?v=31dROHuZP8Q&t=5s"
+          >D · Heian Nidan Shotokan Karate Kata · 5.500s</a
+        >
+        <p>
+          Closer oblique view; edited clip covers opening through count 15 Kicking foot reaches the
+          source frame edge.
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+  <h2>What this can establish</h2>
+  <p>
+    Pose direction, support-foot contact, broad counterbalance, gaze and joint limits can be
+    checked. Hidden hip rotation, exact centre of mass, impact force and precise 3D angles cannot be
+    measured from these uncalibrated images. The final pose is a constrained reconstruction, not
+    captured motion or an instructor certification.
+  </p>
+</html>

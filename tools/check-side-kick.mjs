@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
+import { evalSeq } from '../public/js/core/animation.js';
+import { solve } from '../public/js/core/kinematics.js';
+import { mirror } from '../public/js/core/poses.js';
+import { hipAngles, hipDirection, hipNeutralHinge } from '../public/js/core/hip-motion.js';
+import { constrainJoints, jointViolations, measureJoints } from '../public/js/core/joint-limits.js';
+import { fitConstrainedMpfbArms } from '../public/js/scene/mpfb-arm-fit.js';
+import { rotate, len, sub, nrm, dot } from '../public/js/core/math.js';
+
+// Known cardinal and combined rotations must round-trip in joint coordinates.
+// A 90° flexed hip with 30° abduction is not 90° of pure abduction.
+for (const sign of [-1, 1])
+  for (const [flexion, abduction, rotation] of [
+    [0, 0, 0],
+    [90, 0, 0],
+    [0, 30, 0],
+    [90, 30, -40],
+    [110, 40, 35],
+    [-20, -15, 20],
+  ]) {
+    const upper = hipDirection(flexion, abduction, sign);
+    const hinge = rotate(
+      hipNeutralHinge(flexion, abduction, sign),
+      upper,
+      (sign * rotation * Math.PI) / 180,
+    );
+    const shin = rotate(upper, hinge, Math.PI / 3);
+    const measured = hipAngles(upper, shin, sign);
+    for (const [axis, expected] of Object.entries({ flexion, abduction, rotation }))
+      assert.ok(
+        Math.abs(measured[axis] - expected) < 1e-8,
+        `${sign} ${axis} coordinate round-trip`,
+      );
+  }
+const kata = KATA_CATALOG.find((k) => k.id === 'heian-nidan');
+const step = kata.model.steps[7];
+const frames = kata.model.frames;
+let samples = 0;
+for (const flipped of [false, true]) {
+  const side = flipped ? 'L' : 'R',
+    support = flipped ? 'R' : 'L';
+  const evaluate = (time) => {
+    const pose = evalSeq(frames, time).pose;
+    return solve(flipped ? mirror(pose) : pose);
+  };
+  const raw = evaluate(step.tA);
+  assert.deepEqual(jointViolations(raw), [], 'reference endpoint fits ROM before projection');
+  for (const rig of [raw, constrainJoints(raw), fitConstrainedMpfbArms(raw)]) {
+    const values = measureJoints(rig);
+    const kick = nrm(sub(rig['foot' + side].p, rig.pel));
+    const horizontalKick = nrm([kick[0], 0, kick[2]]);
+    assert.ok(
+      dot(horizontalKick, rig['foot' + support].d) < Math.cos((140 * Math.PI) / 180),
+      'support toes pivot away from the kick',
+    );
+    assert.ok(
+      Math.abs(rig['foot' + side].d[1]) < 0.02,
+      'kicking toes stay horizontal on both renderers',
+    );
+    assert.ok(
+      dot(nrm(rig.lean), horizontalKick) < -0.95,
+      'torso counterbalances away from the kick',
+    );
+    const leanAngle =
+      (Math.atan2(Math.hypot(rig.lean[0], rig.lean[2]), rig.S[1] - rig.pel[1]) * 180) / Math.PI;
+    assert.ok(
+      leanAngle > 20 && leanAngle < 35,
+      'moderate counterlean matches the lower-kick reference',
+    );
+    const gaze = [Math.sin((rig.head * Math.PI) / 180), 0, Math.cos((rig.head * Math.PI) / 180)];
+    assert.ok(
+      dot(gaze, horizontalKick) > Math.cos((5 * Math.PI) / 180),
+      'face looks toward the kick after neck limits',
+    );
+    assert.ok(
+      rig['h' + side].w[1] > rig.S[1] + 0.13,
+      'uraken reaches upper level instead of dropping below the shoulder',
+    );
+    assert.ok(
+      rig['foot' + side].p[1] > rig.pel[1] + 0.15,
+      'middle-level snap kick rises above the belt',
+    );
+    assert.ok(
+      rig['hip' + side][1] > rig['hip' + support][1] + 0.1,
+      'pelvic tilt lifts the kicking hip',
+    );
+
+    const knee = values.find((v) => v.joint === 'knee' && v.axis === 'flexion' && v.side === side);
+    const standing = values.find(
+      (v) => v.joint === 'knee' && v.axis === 'flexion' && v.side === support,
+    );
+    assert.ok(
+      knee.value < 35,
+      'strike extends the kicking knee instead of folding it to 90 degrees',
+    );
+    assert.ok(standing.value < 30, 'supporting leg stands tall');
+    assert.ok(rig['foot' + side].p[1] > rig.pel[1], 'kick retains its authored height');
+    assert.ok(
+      len(sub(rig['foot' + side].p, raw['foot' + side].p)) < 1e-6,
+      'limits preserve strike reach',
+    );
+    for (const v of values.filter((v) => ['hip', 'knee', 'ankle'].includes(v.joint)))
+      assert.ok(
+        v.value >= v.range[0] - 0.01 && v.value <= v.range[1] + 0.01,
+        `${v.side} ${v.joint}.${v.axis}`,
+      );
+  }
+  let previous;
+  for (let time = step.tB; time < kata.model.steps[8].tA; time += 0.004) {
+    const source = evaluate(time),
+      rig = fitConstrainedMpfbArms(source);
+    assert.deepEqual(jointViolations(rig), []);
+    assert.ok(
+      len(sub(rig['foot' + support].p, source['foot' + support].p)) < 1e-5,
+      'support ankle remains planted through the kick',
+    );
+    if (previous)
+      for (const s of ['L', 'R']) {
+        const direction = (j) => nrm(sub(j['knee' + s], j['hip' + s]));
+        assert.ok(
+          dot(direction(rig), direction(previous)) > Math.cos(12 * 0.004),
+          'continuous final knee path',
+        );
+      }
+    previous = rig;
+    samples++;
+  }
+  // Both sides of the boundaries must use the same bend plane and foot frame.
+  for (let index = step.first; index <= kata.model.steps[8].last; index++) {
+    for (const boundary of [frames[index].t0, frames[index].ta]) {
+      const a = evaluate(boundary - 1e-7),
+        b = evaluate(boundary + 1e-7);
+      for (const s of ['L', 'R']) {
+        assert.ok(
+          len(sub(a['knee' + s], b['knee' + s])) < 1e-4,
+          'no knee snap at transition/hold boundary',
+        );
+        assert.ok(dot(a['foot' + s].u, b['foot' + s].u) > 0.99999, 'no foot flip at boundary');
+      }
+    }
+  }
+}
+console.log(
+  `Side-kick checks passed: joint coordinates, extended Nidan 7, both sides, planted support ankle, fixed strike target and ${samples} transition samples.`,
+);

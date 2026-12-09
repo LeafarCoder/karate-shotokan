@@ -1,3 +1,4 @@
+import { pelvicVector } from '../core/pelvis-frame.js';
 import { D2R, add, sub, mul, cross, len, nrm, ortho, anyPerp, rotate, rotY } from '../core/math.js';
 
 export function createCharacter({ THREE, scene, M, MAT }) {
@@ -103,7 +104,7 @@ export function createCharacter({ THREE, scene, M, MAT }) {
       y = cross(z, x);
     if (h.open) {
       setM(box, add(h.w, mul(z, 0.085)), x, y, z, 0.085, 0.028, 0.19);
-      ball(nub, add(add(h.w, mul(z, 0.03)), mul(x, 0.05)), 0.02);
+      ball(nub, add(add(h.w, mul(z, 0.05)), mul(x, 0.035)), 0.014);
     } else {
       setM(box, add(h.w, mul(z, 0.05)), x, y, z, 0.088, 0.078, 0.1);
       ball(nub, add(add(h.w, mul(z, 0.035)), mul(x, 0.05)), 0.022);
@@ -122,13 +123,14 @@ export function createCharacter({ THREE, scene, M, MAT }) {
   }
 
   function draw(j) {
-    const fwdP = rotY([0, 0, 1], j.yaw),
+    const fwdP = pelvicVector([0, 0, 1], j.yaw, j.pelvicTilt),
       fwdT = rotY([0, 0, 1], j.T);
     const p = j.pel,
       top = add(add(p, [0, 0.27, 0]), mul(j.lean, 0.45));
     seg(P3.abd, add(p, [0, -0.05, 0]), top, 0.155, fwdP, 0.105);
     seg(P3.chest, add(top, [0, -0.03, 0]), add(j.S, [0, 0.05, 0]), 0.19, fwdT, 0.115);
-    seg(P3.pelv, add(p, [0, -0.1, 0]), add(p, [0, 0.06, 0]), 0.17, fwdP, 0.115);
+    const pelvisUp = pelvicVector([0, 1, 0], j.yaw, j.pelvicTilt);
+    seg(P3.pelv, add(p, mul(pelvisUp, -0.1)), add(p, mul(pelvisUp, 0.06)), 0.17, fwdP, 0.115);
     const bc = add(add(p, [0, 0.11, 0]), mul(j.lean, 0.2));
     seg(P3.belt, add(bc, [0, -0.028, 0]), add(bc, [0, 0.028, 0]), 0.166, fwdP, 0.12);
     const kn = add(bc, mul(fwdP, 0.12)),

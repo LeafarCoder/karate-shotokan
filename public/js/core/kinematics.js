@@ -1,6 +1,8 @@
+import { pelvicVector, tiltVector } from './pelvis-frame.js';
 import { clearKataArms } from './kata-arm-clearance.js';
 import { add, sub, mul, cross, len, nrm, lerp, ortho, anyPerp, rotY } from './math.js';
 import { B } from './poses.js';
+import { alignSwingFoot, alignBendFoot } from './leg-motion.js';
 
 /* ================= kinematics ================= */
 function ik2(a, t, l1, l2, pole, fb) {
@@ -55,21 +57,32 @@ function solve(ps) {
   const pel = [ps.pel[0], ps.pel[1], ps.pel[2]],
     yaw = ps.pel[3],
     T = yaw + ps.cy;
-  const hipL = add(pel, rotY([B.hipW, 0, 0], yaw)),
-    hipR = add(pel, rotY([-B.hipW, 0, 0], yaw));
+  const hipL = add(pel, pelvicVector([B.hipW, 0, 0], yaw, ps.pelvicTilt)),
+    hipR = add(pel, pelvicVector([-B.hipW, 0, 0], yaw, ps.pelvicTilt));
   // A kneecap target projected onto a high kick changes sign as the ankle
   // rises above the hip. Use the foot's lateral hinge axis instead: toe/sole
   // pitch must never reverse the knee's flexion direction.
   const leg = (hip, foot, axis) => {
-    const hinge = ps.kataClearance ? nrm(cross(foot.u, foot.d)) : rotY(axis, yaw);
+    const hinge =
+      ps.kataClearance && !ps.authoredLegAxes ? nrm(cross(foot.u, foot.d)) : rotY(axis, yaw);
     const pole = cross(nrm(sub(foot.p, hip)), hinge);
     return ik2(hip, foot.p, B.thigh, B.shin, pole);
   };
   const lL = leg(hipL, ps.L, ps.LK),
     lR = leg(hipR, ps.R, ps.RK);
   const S = add(add(pel, [0, B.shY, 0]), ps.lean);
-  const shL = add(S, rotY([B.shW, 0, 0], T)),
-    shR = add(S, rotY([-B.shW, 0, 0], T));
+  const shL = add(
+      S,
+      ps.pelvicTilt
+        ? tiltVector(rotY([B.shW, 0, 0], T), [ps.lean[0] / B.shY, 0, ps.lean[2] / B.shY])
+        : rotY([B.shW, 0, 0], T),
+    ),
+    shR = add(
+      S,
+      ps.pelvicTilt
+        ? tiltVector(rotY([-B.shW, 0, 0], T), [ps.lean[0] / B.shY, 0, ps.lean[2] / B.shY])
+        : rotY([-B.shW, 0, 0], T),
+    );
   const wl = add(pel, rotY(clearShoulder(clearBody(ps.LH.p), 1), T)),
     wr = add(pel, rotY(clearShoulder(clearBody(ps.RH.p), -1), T));
   const elbowPole = (sh, w, A) => cross(nrm(sub(w, sh)), nrm(rotY(A, T)));
@@ -90,18 +103,35 @@ function solve(ps) {
       t = ortho(rotY(h.jointPath?.thumb ?? h.t, T), f);
       t = len(t) < 1e-3 ? anyPerp(f) : nrm(t);
     }
-    return { w, f, t, open: h.open, chamberBlend: h.chamberBlend ?? 0 };
+    return {
+      w,
+      f,
+      t,
+      open: h.open,
+      oppositeHip: !!h.oppositeHip,
+      chamberBlend: h.chamberBlend ?? 0,
+      ...(h.roll !== undefined && { preserveForearmRoll: true }),
+    };
   };
   const joints = {
     pel,
+    ...(ps.pelvicTilt && { pelvicTilt: ps.pelvicTilt }),
     yaw,
     T,
     hipL,
     hipR,
     kneeL: lL.mid,
     kneeR: lR.mid,
-    footL: { ...ps.L, p: lL.end },
-    footR: { ...ps.R, p: lR.end },
+    footL: alignBendFoot(
+      alignSwingFoot({ ...ps.L, p: lL.end }, hipL, lL.mid, ps.swingFoot?.L),
+      hipL,
+      lL.mid,
+    ),
+    footR: alignBendFoot(
+      alignSwingFoot({ ...ps.R, p: lR.end }, hipR, lR.mid, ps.swingFoot?.R),
+      hipR,
+      lR.mid,
+    ),
     S,
     shL,
     shR,
@@ -122,6 +152,8 @@ function strikePoint(j, key, footSurface) {
   }
   if (key === 'RE') return j.elR;
   if (key === 'LE') return j.elL;
+  if (key === 'RK') return j.kneeR;
+  if (key === 'LK') return j.kneeL;
   const f = key === 'RF' ? j.footR : j.footL;
   // Centre of the plantar pad beneath the toe joint, in the local foot frame.
   if (footSurface === 'koshi') return add(add(f.p, mul(f.d, 0.13)), mul(f.u, -0.075));
