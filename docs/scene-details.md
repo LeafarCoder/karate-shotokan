@@ -11,3 +11,9 @@ Other scenes get a small number of peripheral details: a side bench and folded t
 The [latest forest/river comparison](../references/forest-review/index.html) shows the fuller canopy and both directions along the river. Water and irregular banks now span 200 m, beyond the 70 m fog horizon even at the maximum orbit distance. Ripple spacing is preserved as the river grows, and the repeated bank stones use one instanced draw batch. Regression checks cover both endpoints, ground clearance, bank continuity, low-plant variety and canopy coverage around the clearing.
 
 The saved [scene comparison](../references/scene-review/index.html) uses the same fixed cameras and human model before and after. Rebuild the captures with `node tools/references/render-poses.mjs --scenes`, then run `node tools/references/build-scene-review.mjs`. Baseline captures accept the renderer's `--baseline /snapshot/root --stage before` options.
+
+## Lighthouse beacon
+
+The beach lighthouse has a warm lens and a softly fading, fog-aware beam. It makes one full revolution every 30 seconds, including while the technique playback is paused. The existing reduced-motion preference keeps the beacon static. One local spotlight is limited to 24 m and casts no shadows, keeping its light away from the training area. The preview renderer also reports shader errors so a lit lens alone cannot hide a missing beam.
+
+[Two phase views](../references/lighthouse-review/index.html) show the same camera at 0 and 7.5 seconds. Rebuild them with `node tools/references/render-poses.mjs --scenes --only praia --output references/lighthouse-review`.

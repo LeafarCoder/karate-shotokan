@@ -1,3 +1,4 @@
+import { createLighthouseBeacon } from './lighthouse-beacon.js';
 import { beachHeight } from './beach-landscape.js';
 
 // Distant landmarks and small edge details give the clearing a readable scale.
@@ -115,7 +116,26 @@ function beachLandmarks({ THREE, envGroup, std, addM, rng }) {
   const dark = std({ color: 0x3f4b4d });
   addM(new THREE.CylinderGeometry(0.28, 0.4, 1.7, 12), plaster, x, y + 0.85, z, { cast: false });
   addM(new THREE.CylinderGeometry(0.38, 0.38, 0.1, 12), dark, x, y + 1.75, z, { cast: false });
-  addM(new THREE.CylinderGeometry(0.23, 0.23, 0.34, 8), dark, x, y + 1.96, z, { cast: false });
+  addM(
+    new THREE.CylinderGeometry(0.23, 0.23, 0.34, 8),
+    std({ color: 0xc2d6d1, roughness: 0.2, transparent: true, opacity: 0.22, depthWrite: false }),
+    x,
+    y + 1.96,
+    z,
+    { cast: false },
+  );
+  for (let i = 0; i < 4; i++) {
+    const angle = Math.PI / 4 + (i * Math.PI) / 2;
+    addM(
+      new THREE.CylinderGeometry(0.014, 0.014, 0.34, 5),
+      dark,
+      x + Math.cos(angle) * 0.22,
+      y + 1.96,
+      z + Math.sin(angle) * 0.22,
+      { cast: false },
+    );
+  }
+  const updateBeacon = createLighthouseBeacon({ THREE, envGroup, x, y: y + 1.96, z });
   addM(new THREE.ConeGeometry(0.38, 0.25, 12), roof, x, y + 2.25, z, { cast: false });
   fallenLog(THREE, addM, std, -10.5, -4.5, 2.1, 0.35);
   // A weathered fence follows the inland dune edge, outside the practice area.
@@ -144,6 +164,7 @@ function beachLandmarks({ THREE, envGroup, std, addM, rng }) {
     }
     previous = point;
   }
+  return updateBeacon;
 }
 
 function forestDetails({ THREE, envGroup, std, addM, rng }) {
@@ -267,7 +288,12 @@ function createSkyLife({ THREE, envGroup, kind, rng }) {
 }
 
 export function createOutdoorDetails(dependencies) {
-  if (dependencies.kind === 'praia') beachLandmarks(dependencies);
+  let updateLandmarks = () => {};
+  if (dependencies.kind === 'praia') updateLandmarks = beachLandmarks(dependencies);
   else forestDetails(dependencies);
-  return createSkyLife(dependencies);
+  const updateSky = createSkyLife(dependencies);
+  return (dt) => {
+    updateLandmarks(dt);
+    updateSky(dt);
+  };
 }

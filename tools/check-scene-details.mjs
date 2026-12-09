@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createForestVegetation, forestPlantable } from '../public/js/scene/forest-vegetation.js';
 import { createNatureStream, NATURE_STREAM_LENGTH } from '../public/js/scene/outdoor-water.js';
+import { createLighthouseBeacon } from '../public/js/scene/lighthouse-beacon.js';
 import { createSceneAccents } from '../public/js/scene/scene-accents.js';
 import { winterHeight } from '../public/js/scene/winter-sanctuary.js';
 import { beachHeight } from '../public/js/scene/beach-landscape.js';
@@ -160,4 +161,39 @@ for (const [kind, heightAt] of [
 }
 console.log(
   `Scene details passed: ${envGroup.children.length} vegetation batches, ${instances} instances, ${triangles} triangles; layered canopy, clear training/stream/path areas, bounded wind and peripheral accents.`,
+);
+
+const beaconGroup = new THREE.Group();
+const turn = createLighthouseBeacon({ THREE, envGroup: beaconGroup, x: 47, y: 5, z: -8 });
+const rotor = beaconGroup.getObjectByName('lighthouse-beacon'),
+  start = rotor.rotation.y;
+const source = rotor.position.clone(),
+  spot = rotor.getObjectByName('lighthouse-beacon-light');
+assert(
+  spot.isSpotLight && !spot.castShadow,
+  'beacon uses one local light without a shadow-map pass',
+);
+assert(spot.distance < 30, 'beam cannot reach the training area from the distant cape');
+turn(0);
+assert.equal(rotor.rotation.y, start, 'static initial beacon for reduced motion');
+turn(7.5);
+assert(
+  Math.abs(rotor.rotation.y - start - Math.PI / 2) < 1e-10,
+  'slow quarter turn in 7.5 seconds',
+);
+turn(22.5);
+assert(Math.abs(rotor.rotation.y - start) < 1e-10, 'one full rotation every 30 seconds');
+assert(rotor.position.equals(source), 'light rotates about the fixed lantern');
+const beam = rotor.getObjectByName('lighthouse-light-beam');
+beam.geometry.computeBoundingBox();
+assert(
+  beam.geometry.boundingBox.min.z >= -1e-5 && beam.geometry.boundingBox.max.z <= 24.001,
+  'beam begins at the lamp and stays local',
+);
+assert(
+  beam.material.transparent && !beam.material.depthWrite && beam.material.fog,
+  'beam fades without blocking objects or ignoring fog',
+);
+console.log(
+  'Lighthouse beacon passed: 30-second rotation, fixed source, short local light, fog-aware beam and static initial state.',
 );

@@ -111,6 +111,8 @@ try {
       m.error ? p.reject(m.error) : p.resolve(m.result);
     }
     if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
+      errors.push(m.params.args);
   };
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
@@ -146,8 +148,12 @@ try {
       if (only && only !== kind) continue;
       for (const view of kind === 'natureza'
         ? ['practice', 'landscape', 'river', 'river-reverse']
-        : ['practice', 'landscape']) {
-        const r = await evaluate(`window.captureEnvironment('${kind}','${view}')`);
+        : kind === 'praia'
+          ? ['practice', 'landscape', 'beacon', 'beacon-quarter']
+          : ['practice', 'landscape']) {
+        const r = await evaluate(
+          `window.captureEnvironment('${kind}','${view}',${view === 'beacon-quarter' ? 7.5 : 0})`,
+        );
         await writeFile(resolve(output, `${kind}-${view}.jpg`), Buffer.from(r.image, 'base64'));
         await writeFile(
           resolve(output, `${kind}-${view}.json`),
@@ -283,6 +289,7 @@ try {
       await writeFile(resolve(output, `hand-${id}-${n}.jpg`), Buffer.from(data, 'base64'));
     }
   }
+  if (errors.length) throw new Error(JSON.stringify(errors));
   await send('Browser.close');
 } finally {
   ws?.close();

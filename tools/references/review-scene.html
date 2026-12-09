@@ -49,7 +49,7 @@
     steps: k.model.steps.slice(1, -1).map((s) => ({ n: s.k, time: s.tA, start: s.tB })),
   }));
   let environmentReview;
-  window.captureEnvironment = async (kind, view) => {
+  window.captureEnvironment = async (kind, view, elapsed = 0) => {
     if (!environmentReview) {
       const { createEnvironments } = await import(prefix + '/js/scene/environments.js');
       const world = new THREE.Scene();
@@ -100,6 +100,11 @@
     if (view === 'practice') {
       camera.position.set(4.5, 2.8, 7.5);
       camera.lookAt(0, 1, 0);
+    } else if (view.startsWith('beacon')) {
+      const beacon = world.getObjectByName('lighthouse-beacon');
+      const origin = beacon.getWorldPosition(new THREE.Vector3());
+      camera.position.set(origin.x - 10, origin.y + 3, origin.z + 12);
+      camera.lookAt(origin.x, origin.y, origin.z - 4);
     } else if (view === 'river' || view === 'river-reverse') {
       const sign = view === 'river' ? 1 : -1;
       camera.position.set(sign * 7, 2.4, 1);
@@ -109,7 +114,7 @@
       camera.lookAt(0, 2, -5);
     }
     env.prepareEnvironment(camera);
-    env.updateEnvironment(0);
+    env.updateEnvironment(elapsed);
     await new Promise((resolve) => setTimeout(resolve, 300));
     renderer.render(world, camera);
     const stats = {
