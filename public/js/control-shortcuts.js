@@ -177,9 +177,6 @@ export function initControlShortcuts() {
         if (element) delete element.dataset.shortcut;
       }
     }
-    document.getElementById('shortcutsStatus').textContent = toggle.checked
-      ? 'As teclas também aparecem no canto de cada controlo.'
-      : 'Etiquetas ocultas. Os atalhos continuam disponíveis.';
   }
   const groups = new Map();
   for (const binding of CONTROL_SHORTCUTS) {

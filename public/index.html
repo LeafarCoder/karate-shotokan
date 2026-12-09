@@ -88,7 +88,13 @@
               aria-controls="kataTray"
             ></button>
             <div class="tool-tray kata-tray" id="kataTray" hidden>
-              <h2>Kata</h2>
+              <div class="kata-header">
+                <h2>Kata</h2>
+                <label class="sound-option compact-toggle" for="showKataPath">
+                  <span>Mostrar percurso</span>
+                  <input type="checkbox" id="showKataPath" role="switch" checked />
+                </label>
+              </div>
               <div
                 class="list kata-list"
                 id="kataCatalog"
@@ -176,72 +182,94 @@
                 ></button>
                 <div class="tool-tray settings-tray" id="settingsTray" hidden>
                   <h2>Definições</h2>
-                  <div id="installSection">
-                    <button id="installApp" class="install-app">
-                      <svg data-lucide="download" aria-hidden="true"></svg>Instalar aplicação
-                    </button>
-                    <p id="installStatus" class="install-status" role="status"></p>
-                  </div>
-                  <label class="sound-option keyboard-option" for="keyboardShortcuts">
-                    <span>Mostrar atalhos de teclado</span>
-                    <input type="checkbox" id="keyboardShortcuts" role="switch" />
-                  </label>
                   <label class="sound-option" for="showTarget">
                     <span>Mostrar alvo <small>Bola vermelha</small></span>
                     <input type="checkbox" id="showTarget" role="switch" checked />
                   </label>
                   <fieldset class="name-settings">
-                    <legend>Nomes das técnicas</legend>
-                    <p>Escolhe o que aparece no nome e é pronunciado.</p>
-                    <label class="sound-option" for="includeSide">
-                      <span>Incluir o lado <small>Hidari / Migi</small></span>
+                    <legend>
+                      Nomes das técnicas
+                      <button
+                        type="button"
+                        class="setting-help"
+                        data-hint="Escolhe o que aparece no nome e é pronunciado."
+                        data-icon="circle-question-mark"
+                        aria-label="Sobre os nomes das técnicas"
+                        aria-expanded="false"
+                      ></button>
+                    </legend>
+                    <div class="sound-option name-option">
+                      <label for="includeSide">Incluir o lado</label>
+                      <button
+                        type="button"
+                        class="setting-help"
+                        data-hint="Hidari (esquerda) ou Migi (direita)."
+                        data-icon="circle-question-mark"
+                        aria-label="Sobre incluir o lado"
+                        aria-expanded="false"
+                      ></button>
                       <input type="checkbox" id="includeSide" role="switch" />
-                    </label>
-                    <label class="sound-option" for="includeHeight">
-                      <span>Incluir a altura <small>Jōdan / Chūdan / Gedan</small></span>
+                    </div>
+                    <div class="sound-option name-option">
+                      <label for="includeHeight">Incluir a altura</label>
+                      <button
+                        type="button"
+                        class="setting-help"
+                        data-hint="Jōdan (alta), Chūdan (média) ou Gedan (baixa)."
+                        data-icon="circle-question-mark"
+                        aria-label="Sobre incluir a altura"
+                        aria-expanded="false"
+                      ></button>
                       <input type="checkbox" id="includeHeight" role="switch" />
-                    </label>
+                    </div>
                     <output id="namePreview" aria-live="polite"></output>
                   </fieldset>
-                  <h2 id="characterLabel">Modelo</h2>
-                  <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
-                    <button data-character="karate" aria-pressed="false">
-                      <svg data-lucide="user-round" aria-hidden="true"></svg
-                      ><span>Karate <small>Protótipo</small></span>
-                    </button>
-                    <button data-character="mpfb" aria-pressed="false">
-                      <svg data-lucide="user-round" aria-hidden="true"></svg><span>Humano</span>
-                    </button>
-                    <button data-character="kento" aria-pressed="false">
-                      <svg data-lucide="user-round" aria-hidden="true"></svg
-                      ><span>Kento <small>Teste</small></span>
-                    </button>
-                    <button data-character="legacy" aria-pressed="true">
-                      <svg data-lucide="person-standing" aria-hidden="true"></svg
-                      ><span>Figura</span>
-                    </button>
-                  </div>
-                  <p
-                    id="characterStatus"
-                    class="character-status"
-                    role="status"
-                    aria-live="polite"
-                  ></p>
-                  <p id="kentoCredits" class="character-status" hidden>
-                    <a
-                      href="https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Kento Push up</a
+                  <div id="localModels" hidden>
+                    <h2 id="characterLabel">Modelo</h2>
+                    <div
+                      class="seg"
+                      id="characterSeg"
+                      role="group"
+                      aria-labelledby="characterLabel"
                     >
-                    por Bazsi1986 ·
-                    <a
-                      href="https://creativecommons.org/licenses/by/4.0/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >CC BY 4.0</a
-                    >. Rig e pose base adaptados para esta app.
-                  </p>
+                      <button data-character="karate" aria-pressed="false">
+                        <svg data-lucide="user-round" aria-hidden="true"></svg
+                        ><span>Karate <small>Protótipo</small></span>
+                      </button>
+                      <button data-character="mpfb" aria-pressed="false">
+                        <svg data-lucide="user-round" aria-hidden="true"></svg><span>Humano</span>
+                      </button>
+                      <button data-character="kento" aria-pressed="false">
+                        <svg data-lucide="user-round" aria-hidden="true"></svg
+                        ><span>Kento <small>Teste</small></span>
+                      </button>
+                      <button data-character="legacy" aria-pressed="true">
+                        <svg data-lucide="person-standing" aria-hidden="true"></svg
+                        ><span>Figura</span>
+                      </button>
+                    </div>
+                    <p
+                      id="characterStatus"
+                      class="character-status"
+                      role="status"
+                      aria-live="polite"
+                    ></p>
+                    <p id="kentoCredits" class="character-status" hidden>
+                      <a
+                        href="https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Kento Push up</a
+                      >
+                      por Bazsi1986 ·
+                      <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >CC BY 4.0</a
+                      >. Rig e pose base adaptados para esta app.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -429,10 +457,13 @@
                   aria-controls="shortcutsTray"
                 ></button>
                 <div class="tool-tray shortcuts-tray" id="shortcutsTray" hidden>
-                  <h2>Atalhos de teclado</h2>
-                  <p id="shortcutsStatus">
-                    Passa o rato pelos controlos para descobrir cada atalho.
-                  </p>
+                  <div class="shortcuts-header">
+                    <h2>Atalhos de teclado</h2>
+                    <label class="sound-option compact-toggle" for="keyboardShortcuts">
+                      <span>Mostrar atalhos</span>
+                      <input type="checkbox" id="keyboardShortcuts" role="switch" />
+                    </label>
+                  </div>
                   <div id="shortcutsList"></div>
                 </div>
               </div>

@@ -38,7 +38,7 @@ export function setKeyPoints(list, points) {
 
 export function initPanelTooltips(panel, pronounce) {
   const tip = document.createElement('div');
-  tip.id = 'panelTooltip';
+  tip.id = panel.id === 'detailPanel' ? 'panelTooltip' : panel.id + 'Tooltip';
   tip.className = 'panel-tooltip';
   tip.setAttribute('role', 'tooltip');
   tip.hidden = true;
@@ -85,7 +85,7 @@ export function initPanelTooltips(panel, pronounce) {
       japanese.textContent = kanji;
       tip.replaceChildren(japanese, ' ' + meaning);
     } else {
-      tip.textContent = 'Lê-se: ' + button.dataset.reading;
+      tip.textContent = button.dataset.hint ?? 'Lê-se: ' + button.dataset.reading;
     }
     button.setAttribute('aria-expanded', 'true');
     button.setAttribute('aria-describedby', tip.id);
@@ -93,7 +93,7 @@ export function initPanelTooltips(panel, pronounce) {
     position();
   }
   panel.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-reading], [data-term]');
+    const button = event.target.closest('[data-hint], [data-reading], [data-term]');
     if (!button) return;
     if (button.dataset.term) pronounce(GLOSS[button.dataset.term][1]);
     if (pinned && button === anchor) return close();
@@ -102,7 +102,7 @@ export function initPanelTooltips(panel, pronounce) {
   });
   // Reading hints are also available without activating the button.
   function preview(event) {
-    const button = event.target.closest('[data-reading]');
+    const button = event.target.closest('[data-hint], [data-reading]');
     if (button && button !== anchor) open(button);
   }
   panel.addEventListener('focusin', preview);
@@ -131,7 +131,7 @@ export function initPanelTooltips(panel, pronounce) {
       event.stopPropagation();
       close();
     }
-    if (event.key === ' ' && event.target.closest('[data-term], [data-reading]'))
+    if (event.key === ' ' && event.target.closest('[data-hint], [data-term], [data-reading]'))
       event.stopPropagation();
   });
   window.addEventListener('resize', position);

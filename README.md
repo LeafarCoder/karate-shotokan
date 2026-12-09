@@ -141,7 +141,7 @@ The former Workers configuration has been removed. See [Pages Git integration](h
 ### Instalar no telemóvel
 
 A app é uma PWA: publica `public/` num endereço HTTPS. Em Android, usa
-**Definições → Instalar aplicação** ou a opção de instalação do navegador.
+a opção de instalação do navegador.
 No iPhone, abre no Safari e escolhe **Partilhar → Adicionar ao ecrã principal**,
 com **Abrir como aplicação** ativo. O ícone abre a app sem a barra do navegador.
 
@@ -155,7 +155,7 @@ os ícones e a lista versionada de ficheiros. `npm test` verifica essa lista.
 
 ### Kento experimental character
 
-Select **Definições → Modelo → Kento · Teste** to try Bazsi1986's rigged karate
+On localhost, select **Definições → Modelo → Kento · Teste** to try Bazsi1986's rigged karate
 character. It loads independently and uses the existing techniques and kata.
 Figura remains the default; Humano remains available. The character is CC BY 4.0,
 with visible attribution in Settings and full provenance in `THIRD_PARTY.md`.

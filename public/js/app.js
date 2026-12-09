@@ -29,6 +29,7 @@ const lastKataStep = () => KATA_INFO.length - 1;
 /* ================= state ================= */
 const $ = (id) => document.getElementById(id);
 const closePanelTooltip = initPanelTooltips($('detailPanel'), (kana) => speak(kana));
+initPanelTooltips($('settingsTray'));
 const state = {
   cat: 'te',
   id: 'gyaku',
@@ -50,6 +51,16 @@ $('showTarget').addEventListener('change', (event) => {
   state.showTarget = event.target.checked;
   try {
     localStorage.setItem('kihon3d.showTarget', String(state.showTarget));
+  } catch {}
+});
+const pathToggle = $('showKataPath');
+try {
+  pathToggle.checked = localStorage.getItem('kihon3d.showKataPath') !== 'false';
+} catch {}
+pathToggle.addEventListener('change', () => {
+  setKataMode(state.mode === 'kata', pathToggle.checked);
+  try {
+    localStorage.setItem('kihon3d.showKataPath', String(pathToggle.checked));
   } catch {}
 });
 const nameOptions = { side: false, height: false };
@@ -599,7 +610,7 @@ function setMode(m) {
     state.playing = false;
     kStep = -1;
     lastIdx = -1;
-    setKataMode(true);
+    setKataMode(true, pathToggle.checked);
     $('tategaki').textContent = selectedKata.kanji;
     renderList();
     renderOpts();
@@ -619,9 +630,12 @@ function setMode(m) {
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => selectEnvironment(b.dataset.env)));
-document.querySelectorAll('#characterSeg button').forEach((button) => {
-  button.onclick = () => setCharacterModel(button.dataset.character);
-});
+if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+  $('localModels').hidden = false;
+  document.querySelectorAll('#characterSeg button').forEach((button) => {
+    button.onclick = () => setCharacterModel(button.dataset.character);
+  });
+}
 function updateNamePreview() {
   $('namePreview').textContent =
     'Exemplo: ' +

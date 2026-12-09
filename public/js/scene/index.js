@@ -363,8 +363,8 @@ export function createScene({ THREE, state, getRoles }) {
     anim = null;
     syncRot();
   }
-  function setKataMode(enabled) {
-    markerGroup.visible = enabled;
+  function setKataMode(enabled, showPath = true) {
+    markerGroup.visible = enabled && showPath;
     arrow.visible = !enabled;
   }
   function drawTarget(position, pulse, reduce) {

@@ -613,10 +613,46 @@ input:focus-visible {
   font: 500 11px / 1.4 var(--sans);
   text-align: center;
 }
-.keyboard-option {
-  gap: 12px;
-  margin-bottom: 18px;
+.sound-option.compact-toggle {
+  justify-content: flex-start;
+  width: fit-content;
+  min-height: 36px;
+  gap: 10px;
+  margin-bottom: 4px;
   font-size: 13px;
+}
+.compact-toggle input[role='switch'] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--chip);
+}
+.compact-toggle input[role='switch']::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.compact-toggle input[role='switch']:checked {
+  background: var(--beni);
+  border-color: var(--beni);
+}
+.compact-toggle input[role='switch']:checked::before {
+  transform: translateX(14px);
+  background: #fff;
+}
+.compact-toggle input[role='switch']:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 /* modes */
 .modebar {
@@ -1060,6 +1096,26 @@ body:not([data-env='vazio']) .tategaki {
   background: var(--ink);
   color: var(--surface);
 }
+.shortcuts-header,
+.kata-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+:is(.shortcuts-header, .kata-header) h2,
+:is(.shortcuts-header, .kata-header) .compact-toggle {
+  margin: 0;
+}
+:is(.shortcuts-header, .kata-header) .compact-toggle {
+  flex: none;
+  font-size: 12px;
+}
+.kata-header {
+  margin-bottom: 12px;
+  row-gap: 4px;
+}
 .settings-tray {
   width: 290px;
 }
@@ -1073,13 +1129,32 @@ body:not([data-env='vazio']) .tategaki {
   font-size: 14px;
   font-weight: 700;
 }
-.name-settings p {
-  margin: 6px 0 12px;
+.name-settings .name-option {
+  justify-content: flex-start;
+  gap: 4px;
 }
-.name-settings small {
-  display: block;
+.name-option input {
+  margin-left: auto;
+}
+.setting-help {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
   color: var(--muted);
-  font-size: 12px;
+  cursor: pointer;
+}
+.setting-help svg {
+  width: 16px;
+  height: 16px;
+}
+#characterSeg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 #namePreview {
   display: block;
@@ -2382,8 +2457,7 @@ body.tour-active {
     overflow: visible;
     pointer-events: auto;
   }
-  body .stage .playback-dock .help-tools,
-  .keyboard-option {
+  body .stage .playback-dock .help-tools {
     display: none;
   }
   .stage > #tourHelp {
@@ -2515,30 +2589,4 @@ body.tour-active {
     top: calc(var(--edge-top) + 54px);
     bottom: calc(var(--edge-bottom) + 108px);
   }
-}
-
-.install-app {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.install-app svg {
-  width: 18px;
-  height: 18px;
-}
-.install-status {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.install-status:empty {
-  display: none;
 }

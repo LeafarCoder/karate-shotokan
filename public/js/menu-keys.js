@@ -105,6 +105,7 @@ export function initMenuKeyboard() {
         (!movements?.hidden && movements?.contains(document.activeElement) ? movements : null);
       if (!scope) return;
       if (event.key === 'Escape') {
+        if (event.target.closest?.('[data-hint][aria-expanded="true"]')) return;
         event.preventDefault();
         event.stopPropagation();
         if (tray) {
