@@ -171,6 +171,8 @@ input:focus-visible {
 
 /* ---------- stage ---------- */
 .stage {
+  --scene-brand-height: 46px;
+  --scene-control-gap: 10px;
   container-type: inline-size;
   position: relative;
   background: var(--stage);
@@ -220,11 +222,12 @@ input:focus-visible {
   position: absolute;
   left: 12px;
   top: 10px;
-  padding: 5px 10px 5px 5px;
+  height: var(--scene-brand-height);
+  padding: 5px 12px 5px 5px;
   border-radius: 999px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   pointer-events: none;
 }
 .brand img {
@@ -233,15 +236,13 @@ input:focus-visible {
   border-radius: 8px;
 }
 .brand b {
+  display: block;
+  line-height: 1;
   font-family: var(--sans);
   font-style: italic;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.02em;
-}
-.brand span {
-  font-size: 13px;
-  color: var(--muted);
 }
 .phase {
   padding: 2px 12px;
@@ -886,11 +887,11 @@ body:not([data-env='vazio']) .tategaki {
 .scene-tools {
   position: absolute;
   z-index: 3;
-  top: 70px;
+  top: calc(20px + var(--scene-brand-height) + var(--scene-control-gap));
   left: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--scene-control-gap);
   touch-action: manipulation;
 }
 .scene-tools:has(#techniqueTray:not([hidden])) {
@@ -1147,10 +1148,13 @@ body:not([data-env='vazio']) .tategaki {
   }
 }
 @media (max-width: 980px) {
+  .stage {
+    --scene-control-gap: 6px;
+  }
   .scene-tools {
     left: 12px;
-    top: 62px;
-    gap: 6px;
+    top: calc(12px + var(--scene-brand-height) + var(--scene-control-gap));
+    gap: var(--scene-control-gap);
     flex-direction: row;
   }
   .scene-tools > .tool-group > .tool-button {
@@ -2187,7 +2191,7 @@ body.tour-active {
     top: var(--edge-top);
   }
   .scene-tools {
-    top: calc(var(--edge-top) + 52px);
+    top: calc(var(--edge-top) + var(--scene-brand-height) + var(--scene-control-gap));
   }
   .stage-footer,
   .playback-dock {
