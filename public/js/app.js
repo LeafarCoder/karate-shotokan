@@ -348,6 +348,21 @@ for (const [control, initial] of [
     } else if (!control.checked && automaticSpeech) pronunciation.cancel();
   });
 }
+// Both menus control the same persisted audio channels, including keyboard changes.
+for (const [id, control] of [
+  ['movementKataCount', countSwitch],
+  ['movementKiaiSound', kiaiSwitch],
+]) {
+  const toggle = $(id);
+  toggle.checked = control.checked;
+  control.addEventListener('change', () => {
+    toggle.checked = control.checked;
+  });
+  toggle.addEventListener('change', () => {
+    control.checked = toggle.checked;
+    control.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+}
 function unlockSound() {
   soundUnlocked = true;
   syncAmbience();

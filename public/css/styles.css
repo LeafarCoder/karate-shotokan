@@ -1794,8 +1794,8 @@ body[data-mode='kata'] #phaseTxt {
   left: 0;
   width: 240px;
   max-width: calc(100vw - 24px);
-  height: 200px;
-  max-height: 34svh;
+  height: 280px;
+  max-height: 42svh;
   display: flex;
   flex-direction: column;
   padding: 8px;
@@ -1809,15 +1809,40 @@ body[data-mode='kata'] #phaseTxt {
   display: none;
 }
 .movement-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   margin: 0;
   min-height: 28px;
-}
-.movement-path {
   flex: none;
+}
+.kata-movements .compact-toggle {
+  flex: none;
+  white-space: nowrap;
+  min-height: 28px;
+  margin: 0;
+  font-size: 11px;
+  gap: 6px;
+}
+.kata-movements .compact-toggle input {
+  width: 28px;
+  height: 16px;
+}
+.kata-movements .compact-toggle input::before {
+  width: 10px;
+  height: 10px;
+  top: 2px;
+  left: 2px;
+}
+.kata-movements .compact-toggle input:checked::before {
+  transform: translateX(12px);
+}
+.movement-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 6px;
+  flex: none;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
 }
 .movement-header h2 {
   font-size: 14px;

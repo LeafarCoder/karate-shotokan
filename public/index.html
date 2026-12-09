@@ -149,11 +149,31 @@
               <header class="movement-header">
                 <h2 id="kataMovementsTitle">Heian Shodan</h2>
               </header>
-              <label class="sound-option compact-toggle movement-path" for="movementKataPath">
-                <span>Mostrar percurso</span>
-                <input type="checkbox" id="movementKataPath" role="switch" checked />
-              </label>
               <ol class="steplist" id="stepList" aria-label="Movimentos de Heian Shodan"></ol>
+              <div class="movement-options" role="group" aria-label="Opções do kata">
+                <label class="sound-option compact-toggle movement-path" for="movementKataPath">
+                  <span>Percurso</span>
+                  <input type="checkbox" id="movementKataPath" role="switch" checked />
+                </label>
+                <label class="sound-option compact-toggle" for="movementKataCount">
+                  <span>Contagem</span>
+                  <input
+                    type="checkbox"
+                    id="movementKataCount"
+                    role="switch"
+                    aria-label="Contagem do kata"
+                  />
+                </label>
+                <label class="sound-option compact-toggle" for="movementKiaiSound">
+                  <span>Kiai</span>
+                  <input
+                    type="checkbox"
+                    id="movementKiaiSound"
+                    role="switch"
+                    aria-label="Kiai do kata"
+                  />
+                </label>
+              </div>
             </section>
             <div class="phase" id="phase"><span class="dot"></span><span id="phaseTxt"></span></div>
             <div class="legend">
