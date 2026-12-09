@@ -2342,7 +2342,7 @@ body.tour-active {
   }
 }
 
-/* A single thumb-friendly rail on phones; menus live outside its scroll area. */
+/* Fixed phone controls keep playback separate from the explanation menus. */
 @media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
   .stage {
     display: block;
@@ -2368,13 +2368,82 @@ body.tour-active {
     align-items: center;
     gap: 2px;
     width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
+    justify-content: center;
+    overflow: visible;
     pointer-events: auto;
   }
-  .playback-dock::-webkit-scrollbar {
+  body .stage .playback-dock .help-tools,
+  .keyboard-option {
     display: none;
   }
+  .stage > #tourHelp {
+    position: absolute;
+    top: var(--edge-top);
+    right: var(--edge-right);
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    z-index: 4;
+  }
+  .mobile-explanation-bar:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px max(8px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-right));
+    background: var(--bg);
+  }
+  .mobile-explanation-bar .dock-pair {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    flex: none;
+  }
+  .mobile-explanation-bar .tool-button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 8px;
+    border-radius: 10px;
+  }
+  .mobile-explanation-bar .tool-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mobile-explanation-bar .panel-toggle {
+    position: static;
+    height: 36px;
+    min-height: 36px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 6px;
+    gap: 4px;
+    flex: 0 1 auto;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .app:has(.mobile-explanation-bar:not([hidden])) .stage {
+    --viewer-height: min(76svh, 680px);
+  }
+  .app:has(.mobile-explanation-bar:not([hidden])):has(.panel-toggle[aria-expanded='false']) .stage {
+    --viewer-height: calc(100svh - 48px - env(safe-area-inset-bottom));
+  }
+  .stage .counter {
+    font-size: 12px;
+    min-width: 44px;
+  }
+  .stage .stage-readout .phase {
+    height: 36px;
+    min-height: 36px;
+    padding-block: 4px;
+    display: flex;
+    align-items: center;
+  }
+
   .stage .playback-dock :is(.dock-pair, .help-tools, .animation-controls) {
     display: flex;
     flex-direction: row;
@@ -2405,13 +2474,17 @@ body.tour-active {
     position: absolute;
     left: 0;
     bottom: 54px;
+    height: 36px;
+    display: flex;
+    align-items: center;
     max-width: 45%;
   }
-  .stage .stagesay {
+  .stage #stageSay {
     position: absolute;
     inset: auto var(--edge-right) calc(var(--edge-bottom) + 54px) auto;
     max-width: 49%;
     min-height: 36px;
+    height: 36px;
   }
   .mobile-tray.tool-tray {
     position: fixed;
