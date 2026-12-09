@@ -14,6 +14,7 @@ const arg = (key) => {
 };
 const only = arg('--only');
 const angles = (arg('--angles') || '15,90').split(',').map(Number);
+const sceneReview = process.argv.includes('--scenes');
 const postureReview = process.argv.includes('--postures');
 const headReview = process.argv.includes('--head');
 const timingClips = process.argv.includes('--timing');
@@ -23,11 +24,13 @@ if (!['before', 'after'].includes(stage)) throw new Error('Stage must be before 
 const output = resolve(
   root,
   arg('--output') ||
-    (postureReview
-      ? 'references/posture-review'
-      : headReview
-        ? 'references/head-review'
-        : 'references/pose-review/renders'),
+    (sceneReview
+      ? 'references/scene-review'
+      : postureReview
+        ? 'references/posture-review'
+        : headReview
+          ? 'references/head-review'
+          : 'references/pose-review/renders'),
   stage,
 );
 await mkdir(output, { recursive: true });
@@ -116,7 +119,11 @@ try {
       ws.send(JSON.stringify({ id, method, params }));
     });
   const evaluate = async (expression) => {
-    const r = await send('Runtime.evaluate', { expression, returnByValue: true });
+    const r = await send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
     if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails));
     return r.result.value;
   };
@@ -134,7 +141,20 @@ try {
   }
   if (!ready) throw new Error('Review scene failed to load');
   const catalog = await evaluate('window.catalog');
-  if (postureReview) {
+  if (sceneReview) {
+    for (const kind of ['dojo', 'natureza', 'praia', 'vulcao', 'neve']) {
+      if (only && only !== kind) continue;
+      for (const view of ['practice', 'landscape']) {
+        const r = await evaluate(`window.captureEnvironment('${kind}','${view}')`);
+        await writeFile(resolve(output, `${kind}-${view}.jpg`), Buffer.from(r.image, 'base64'));
+        await writeFile(
+          resolve(output, `${kind}-${view}.json`),
+          JSON.stringify(r.stats, null, 2) + '\n',
+        );
+      }
+      console.log('Rendered environment', stage, kind);
+    }
+  } else if (postureReview) {
     const cases = [
       ['gyaku', 0, 'gyaku-kamae', 0],
       ['gyaku', 1, 'gyaku-finish', 0],

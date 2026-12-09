@@ -48,6 +48,74 @@
     name: k.name,
     steps: k.model.steps.slice(1, -1).map((s) => ({ n: s.k, time: s.tA, start: s.tB })),
   }));
+  let environmentReview;
+  window.captureEnvironment = async (kind, view) => {
+    if (!environmentReview) {
+      const { createEnvironments } = await import(prefix + '/js/scene/environments.js');
+      const world = new THREE.Scene();
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x8a90a2, 0.6);
+      const light = new THREE.DirectionalLight(0xffffff, 0.72);
+      light.castShadow = true;
+      light.shadow.mapSize.set(2048, 2048);
+      Object.assign(light.shadow.camera, {
+        left: -3.2,
+        right: 3.2,
+        top: 3.2,
+        bottom: -3.2,
+        near: 0.5,
+        far: 30,
+      });
+      light.shadow.bias = -0.0006;
+      const rim = new THREE.DirectionalLight(0xffffff, 0.28);
+      rim.position.set(-3, 2.5, -2.5);
+      world.add(hemi, light, light.target, rim, model.group);
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(6, 96),
+        new THREE.MeshStandardMaterial(),
+      );
+      floor.rotation.x = -Math.PI / 2;
+      world.add(floor);
+      const env = createEnvironments({
+        THREE,
+        scene: world,
+        renderer,
+        hemi,
+        sun: light,
+        rim,
+        floor,
+        state: { env: 'dojo' },
+      });
+      environmentReview = { world, env, light };
+    }
+    const { world, env, light } = environmentReview;
+    renderer.setSize(1200, 800);
+    renderer.outputEncoding = THREE.LinearEncoding;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    env.setEnv(kind);
+    light.position.set(env.envLight.sx, env.envLight.sy, env.envLight.sz);
+    model.draw(constrainJoints(solve(getSeq('gyaku', 'te', 'chudan')[1].p)), 1);
+    const camera = new THREE.PerspectiveCamera(view === 'practice' ? 35 : 55, 1.5, 0.05, 160);
+    if (view === 'practice') {
+      camera.position.set(4.5, 2.8, 7.5);
+      camera.lookAt(0, 1, 0);
+    } else {
+      camera.position.set(-3.5, 3.8, 8.5);
+      camera.lookAt(0, 2, -5);
+    }
+    env.prepareEnvironment(camera);
+    env.updateEnvironment(0);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    renderer.render(world, camera);
+    const stats = {
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+    };
+    return { image: renderer.domElement.toDataURL('image/jpeg', 0.92).split(',')[1], stats };
+  };
   window.capture = (id, count, angle = 20, time) => {
     const k = KATA_CATALOG.find((k) => k.id === id);
     const s = k.model.steps[count];

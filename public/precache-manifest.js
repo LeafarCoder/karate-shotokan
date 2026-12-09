@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '081324e901806c36',
+  revision: 'bd61703e02681326',
   files: [
     './css/styles.css',
     './icons/app-180.png',
@@ -62,6 +62,7 @@ self.__PRECACHE = {
     './js/scene/character.js',
     './js/scene/dojo-garden.js',
     './js/scene/environments.js',
+    './js/scene/forest-vegetation.js',
     './js/scene/index.js',
     './js/scene/mpfb-arm-fit.js',
     './js/scene/mpfb-eyes.js',
@@ -71,6 +72,7 @@ self.__PRECACHE = {
     './js/scene/outdoor-water.js',
     './js/scene/polar-bear-walk.js',
     './js/scene/polar-bear.js',
+    './js/scene/scene-accents.js',
     './js/scene/volcanic-details.js',
     './js/scene/volcanic-summit.js',
     './js/scene/winter-mountains.js',

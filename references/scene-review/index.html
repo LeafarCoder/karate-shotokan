@@ -1,0 +1,325 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Scene detail review · Embusen</title
+><style>
+  body {
+    background: #142133;
+    color: #edf0fa;
+    font: 17px/1.5 system-ui;
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px;
+  }
+  a {
+    color: #8ce0d4;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    display: block;
+  }
+  figcaption {
+    padding: 8px;
+  }
+  section {
+    margin: 40px 0;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td,
+  th {
+    padding: 6px 16px;
+    text-align: left;
+    border-bottom: 1px solid #35445a;
+  }
+  @media (max-width: 700px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }</style
+><a href="../index.html">Reference library</a>
+<h1>Scene detail review</h1>
+<p>
+  Fixed cameras and the same human model compare the scene revisions. Details stay around the edges
+  so the kata area remains clear. Forest foliage uses instancing; individual leaves add geometric
+  detail while reducing the number of drawing batches.
+</p>
+<section>
+  <h2>Forest</h2>
+  <p>
+    Visible branching trunks, smaller layered leaves, airy mixed canopy, low ferns, grass and leaf
+    litter.
+  </p>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/natureza-practice.jpg"
+        alt="Forest, before, practice camera"
+      />
+      <figcaption>before · practice camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/natureza-practice.jpg" alt="Forest, after, practice camera" />
+      <figcaption>after · practice camera</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/natureza-landscape.jpg"
+        alt="Forest, before, landscape camera"
+      />
+      <figcaption>before · landscape camera</figcaption>
+    </figure>
+    <figure>
+      <img
+        loading="lazy"
+        src="after/natureza-landscape.jpg"
+        alt="Forest, after, landscape camera"
+      />
+      <figcaption>after · landscape camera</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr>
+      <th>Fixed-view renderer counter</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+    <tr>
+      <td>calls</td>
+      <td>172</td>
+      <td>109</td>
+    </tr>
+    <tr>
+      <td>triangles</td>
+      <td>65025</td>
+      <td>301670</td>
+    </tr>
+    <tr>
+      <td>geometries</td>
+      <td>167</td>
+      <td>103</td>
+    </tr>
+  </table>
+</section>
+<section>
+  <h2>Dojo</h2>
+  <p>A small side-wall bench and folded towel, outside the practice floor.</p>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/dojo-practice.jpg" alt="Dojo, before, practice camera" />
+      <figcaption>before · practice camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/dojo-practice.jpg" alt="Dojo, after, practice camera" />
+      <figcaption>after · practice camera</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/dojo-landscape.jpg" alt="Dojo, before, landscape camera" />
+      <figcaption>before · landscape camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/dojo-landscape.jpg" alt="Dojo, after, landscape camera" />
+      <figcaption>after · landscape camera</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr>
+      <th>Fixed-view renderer counter</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+    <tr>
+      <td>calls</td>
+      <td>176</td>
+      <td>178</td>
+    </tr>
+    <tr>
+      <td>triangles</td>
+      <td>49114</td>
+      <td>49186</td>
+    </tr>
+    <tr>
+      <td>geometries</td>
+      <td>141</td>
+      <td>143</td>
+    </tr>
+  </table>
+</section>
+<section>
+  <h2>Beach</h2>
+  <p>Two small shoreline pockets of shells and weathered seaweed stems.</p>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/praia-practice.jpg" alt="Beach, before, practice camera" />
+      <figcaption>before · practice camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/praia-practice.jpg" alt="Beach, after, practice camera" />
+      <figcaption>after · practice camera</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/praia-landscape.jpg" alt="Beach, before, landscape camera" />
+      <figcaption>before · landscape camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/praia-landscape.jpg" alt="Beach, after, landscape camera" />
+      <figcaption>after · landscape camera</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr>
+      <th>Fixed-view renderer counter</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+    <tr>
+      <td>calls</td>
+      <td>39</td>
+      <td>41</td>
+    </tr>
+    <tr>
+      <td>triangles</td>
+      <td>77886</td>
+      <td>78414</td>
+    </tr>
+    <tr>
+      <td>geometries</td>
+      <td>34</td>
+      <td>36</td>
+    </tr>
+  </table>
+</section>
+<section>
+  <h2>Volcano</h2>
+  <p>Muted mineral crust at existing rocky outcrops.</p>
+  <div class="pair">
+    <figure>
+      <img loading="lazy" src="before/vulcao-practice.jpg" alt="Volcano, before, practice camera" />
+      <figcaption>before · practice camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/vulcao-practice.jpg" alt="Volcano, after, practice camera" />
+      <figcaption>after · practice camera</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/vulcao-landscape.jpg"
+        alt="Volcano, before, landscape camera"
+      />
+      <figcaption>before · landscape camera</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" src="after/vulcao-landscape.jpg" alt="Volcano, after, landscape camera" />
+      <figcaption>after · landscape camera</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr>
+      <th>Fixed-view renderer counter</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+    <tr>
+      <td>calls</td>
+      <td>57</td>
+      <td>58</td>
+    </tr>
+    <tr>
+      <td>triangles</td>
+      <td>95001</td>
+      <td>96729</td>
+    </tr>
+    <tr>
+      <td>geometries</td>
+      <td>46</td>
+      <td>47</td>
+    </tr>
+  </table>
+</section>
+<section>
+  <h2>Snow sanctuary</h2>
+  <p>A sparse approach trail and small icicles beneath the shrine eave.</p>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/neve-practice.jpg"
+        alt="Snow sanctuary, before, practice camera"
+      />
+      <figcaption>before · practice camera</figcaption>
+    </figure>
+    <figure>
+      <img
+        loading="lazy"
+        src="after/neve-practice.jpg"
+        alt="Snow sanctuary, after, practice camera"
+      />
+      <figcaption>after · practice camera</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <figure>
+      <img
+        loading="lazy"
+        src="before/neve-landscape.jpg"
+        alt="Snow sanctuary, before, landscape camera"
+      />
+      <figcaption>before · landscape camera</figcaption>
+    </figure>
+    <figure>
+      <img
+        loading="lazy"
+        src="after/neve-landscape.jpg"
+        alt="Snow sanctuary, after, landscape camera"
+      />
+      <figcaption>after · landscape camera</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr>
+      <th>Fixed-view renderer counter</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+    <tr>
+      <td>calls</td>
+      <td>89</td>
+      <td>91</td>
+    </tr>
+    <tr>
+      <td>triangles</td>
+      <td>81162</td>
+      <td>83970</td>
+    </tr>
+    <tr>
+      <td>geometries</td>
+      <td>63</td>
+      <td>65</td>
+    </tr>
+  </table>
+</section>
+<p>
+  These are renderer counters from the saved desktop view, including the human model and shadows.
+  They are not phone frame-rate measurements. The foliage increases triangle detail; instancing
+  reduces draw calls. Procedural animation respects the existing reduced-motion preference.
+</p>

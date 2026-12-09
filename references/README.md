@@ -119,3 +119,7 @@ rendered angles per count, linked reference images, hand close-ups and phase
 sequences. [The implementation notes](../docs/kata-pose-corrections.md) explain
 technique decisions and limitations. Four mistimed main frames were reclassified
 as preparations and replaced at native video frame timestamps.
+
+## Scene detail comparison
+
+[Fixed-camera scene review](scene-review/index.html) compares the forest greenery and restrained details in all five environments. [Implementation notes](../docs/scene-details.md) cover clear-space and geometry budgets.

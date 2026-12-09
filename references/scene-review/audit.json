@@ -1,0 +1,77 @@
+[
+  {
+    "id": "natureza",
+    "before": {
+      "calls": 172,
+      "triangles": 65025,
+      "geometries": 167,
+      "textures": 19
+    },
+    "after": {
+      "calls": 109,
+      "triangles": 301670,
+      "geometries": 103,
+      "textures": 19
+    }
+  },
+  {
+    "id": "dojo",
+    "before": {
+      "calls": 176,
+      "triangles": 49114,
+      "geometries": 141,
+      "textures": 25
+    },
+    "after": {
+      "calls": 178,
+      "triangles": 49186,
+      "geometries": 143,
+      "textures": 26
+    }
+  },
+  {
+    "id": "praia",
+    "before": {
+      "calls": 39,
+      "triangles": 77886,
+      "geometries": 34,
+      "textures": 18
+    },
+    "after": {
+      "calls": 41,
+      "triangles": 78414,
+      "geometries": 36,
+      "textures": 18
+    }
+  },
+  {
+    "id": "vulcao",
+    "before": {
+      "calls": 57,
+      "triangles": 95001,
+      "geometries": 46,
+      "textures": 18
+    },
+    "after": {
+      "calls": 58,
+      "triangles": 96729,
+      "geometries": 47,
+      "textures": 18
+    }
+  },
+  {
+    "id": "neve",
+    "before": {
+      "calls": 89,
+      "triangles": 81162,
+      "geometries": 63,
+      "textures": 18
+    },
+    "after": {
+      "calls": 91,
+      "triangles": 83970,
+      "geometries": 65,
+      "textures": 18
+    }
+  }
+]

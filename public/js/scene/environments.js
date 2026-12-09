@@ -1,8 +1,10 @@
+import { createSceneAccents } from './scene-accents.js';
+import { createForestVegetation } from './forest-vegetation.js';
 import { createOutdoorDetails } from './outdoor-details.js';
-import { createBeachLandscape } from './beach-landscape.js';
+import { createBeachLandscape, beachHeight } from './beach-landscape.js';
 import { createDojoGarden } from './dojo-garden.js';
-import { createVolcanicSummit } from './volcanic-summit.js';
-import { createWinterSanctuary } from './winter-sanctuary.js';
+import { createVolcanicSummit, summitHeight } from './volcanic-summit.js';
+import { createWinterSanctuary, winterHeight } from './winter-sanctuary.js';
 import {
   createNatureStream,
   createCoastalPines,
@@ -396,68 +398,13 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         }),
         0.003,
       ).position.z = 1.6;
-      animateEnvironment = createNatureStream({ THREE, envGroup, std, addM, ctex, rng });
-      const r = rng(11),
-        trunk = std({ color: 0x5b3f2a }),
-        pine = [std({ color: 0x2f5a34 }), std({ color: 0x3a6b3c }), std({ color: 0x274d2e })],
-        leaf = [std({ color: 0x4f8a3f }), std({ color: 0x5d9644 }), std({ color: 0x3f7a3a })],
-        sak = std({ color: 0xf1b6c8, roughness: 0.8 });
-      for (let i = 0; i < 60; i++) {
-        const a = r() * Math.PI * 2,
-          d = 9 + r() * 30,
-          x = Math.cos(a) * d,
-          z = Math.sin(a) * d + 1.6,
-          s = 0.8 + r() * 0.9;
-        if (r() < 0.55) {
-          addM(new THREE.CylinderGeometry(0.08 * s, 0.12 * s, 1 * s, 8), trunk, x, 0.5 * s, z);
-          for (let k = 0; k < 3; k++)
-            addM(
-              new THREE.ConeGeometry((1.1 - k * 0.28) * s, 1.3 * s, 9),
-              pine[(i + k) % 3],
-              x,
-              (1.2 + k * 0.7) * s,
-              z,
-            );
-        } else {
-          addM(new THREE.CylinderGeometry(0.1 * s, 0.15 * s, 1.6 * s, 8), trunk, x, 0.8 * s, z);
-          addM(new THREE.IcosahedronGeometry(1.0 * s, 1), leaf[i % 3], x, 2.1 * s, z);
-          addM(
-            new THREE.IcosahedronGeometry(0.7 * s, 1),
-            leaf[(i + 1) % 3],
-            x + 0.5 * s,
-            1.8 * s,
-            z + 0.2 * s,
-          );
-        }
-      }
-      [
-        [-9, -6],
-        [10, -8],
-        [-10, 7],
-        [9.5, 9],
-      ].forEach(([x, z], i) => {
-        addM(new THREE.CylinderGeometry(0.11, 0.16, 1.8, 8), trunk, x, 0.9, z, { rz: 0.08 });
-        [
-          [0, 2.3, 0, 1],
-          [0.6, 2.0, 0.3, 0.75],
-          [-0.5, 2.1, -0.2, 0.8],
-          [0.1, 2.7, 0.4, 0.6],
-        ].forEach(([dx, y, dz, s]) =>
-          addM(new THREE.IcosahedronGeometry(s, 1), sak, x + dx, y, z + dz),
-        );
-        for (let p = 0; p < 14; p++) {
-          const pa = r() * 6.28,
-            pd = r() * 1.6;
-          addM(
-            new THREE.CircleGeometry(0.05, 5),
-            std({ color: 0xf4c3d1 }),
-            x + Math.cos(pa) * pd,
-            0.01,
-            z + Math.sin(pa) * pd,
-            { rx: -Math.PI / 2, cast: false, recv: true },
-          );
-        }
-      });
+      const streamMotion = createNatureStream({ THREE, envGroup, std, addM, ctex, rng });
+      const forestMotion = createForestVegetation({ THREE, envGroup, std, rng });
+      animateEnvironment = (dt) => {
+        streamMotion(dt);
+        forestMotion(dt);
+      };
+      const r = rng(11);
       const rock = std({ color: 0x8d8f8a, roughness: 0.95, flatShading: true });
       for (let i = 0; i < 14; i++) {
         const a = r() * 6.28,
@@ -652,6 +599,21 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     document.body.dataset.env = name;
     clearEnv();
     ENVS[name]();
+    createSceneAccents({
+      THREE,
+      envGroup,
+      std,
+      addM,
+      kind: name,
+      heightAt:
+        name === 'praia'
+          ? beachHeight
+          : name === 'vulcao'
+            ? summitHeight
+            : name === 'neve'
+              ? winterHeight
+              : undefined,
+    });
     if (name === 'praia' || name === 'natureza') {
       const animateDetails = createOutdoorDetails({ THREE, envGroup, std, addM, rng, kind: name });
       const animateScene = animateEnvironment;

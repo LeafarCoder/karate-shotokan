@@ -146,6 +146,26 @@ export function createWinterShrine({ THREE, envGroup, std, x, y, z }) {
     paperFold.position.set(px, 2.48, 1.53);
     shrine.add(paperFold);
   }
+  // Small icicles under the front eave reward a closer look without adding
+  // another landmark or obscuring the shrine's silhouette.
+  const icicles = new THREE.InstancedMesh(
+    new THREE.ConeGeometry(1, 1, 6),
+    std({ color: 0xc2d8e3, roughness: 0.28, transparent: true, opacity: 0.72 }),
+    12,
+  );
+  icicles.name = 'sanctuary-eave-icicles';
+  for (let i = 0; i < 12; i++) {
+    const px = -2.75 + i * 0.5,
+      ratio = Math.abs(px) / 3.1,
+      roofY = 2.85 + 0.95 * (1 - ratio ** 1.5) + 0.14 * ratio ** 8,
+      length = 0.12 + (i % 4) * 0.045;
+    dummy.position.set(px, roofY - length / 2, 2.4);
+    dummy.rotation.set(0, 0, Math.PI);
+    dummy.scale.set(0.018, length, 0.018);
+    dummy.updateMatrix();
+    icicles.setMatrixAt(i, dummy.matrix);
+  }
+  shrine.add(icicles);
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
   for (const [material, matrices] of batches) {
     const mesh = new THREE.InstancedMesh(unitBox, material, matrices.length);

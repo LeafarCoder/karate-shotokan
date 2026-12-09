@@ -167,54 +167,6 @@ function forestDetails({ THREE, envGroup, std, addM, rng }) {
       recv: true,
     });
   }
-  // Fern-like leaf clusters, instanced so detail does not multiply draw calls.
-  const vertices = [];
-  for (let branch = 0; branch < 7; branch++) {
-    const angle = (branch * Math.PI * 2) / 7;
-    for (let leaf = 1; leaf <= 4; leaf++) {
-      const t = leaf / 5,
-        length = 0.6 * t,
-        width = 0.16 * (1 - t);
-      const cx = Math.cos(angle) * length,
-        cz = Math.sin(angle) * length;
-      vertices.push(
-        cx,
-        0.5 * Math.sin(t * 2),
-        cz,
-        cx - Math.sin(angle) * width,
-        0.35 * Math.sin(t * 2),
-        cz + Math.cos(angle) * width,
-        cx + Math.cos(angle) * 0.14,
-        0.5 * Math.sin(t * 2 + 0.2),
-        cz + Math.sin(angle) * 0.14,
-      );
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  geometry.computeVertexNormals();
-  const ferns = new THREE.InstancedMesh(
-    geometry,
-    std({ color: 0x436d3d, roughness: 1, side: THREE.DoubleSide }),
-    180,
-  );
-  ferns.name = 'woodland-ferns';
-  const transform = new THREE.Object3D();
-  for (let i = 0; i < ferns.count; i++) {
-    const a = r() * Math.PI * 2,
-      distance = 9 + r() * 15;
-    const x = Math.cos(a) * distance,
-      z = 1.6 + Math.sin(a) * distance;
-    transform.position.set(x, 0.012, z);
-    // Leave the stream, its bridge, and the path open.
-    if (Math.abs(z + 6.4) < 2.2 || (x > 5 && Math.abs(z - 4) < 1.6)) transform.position.z += 4.5;
-    transform.rotation.y = r() * Math.PI * 2;
-    transform.scale.setScalar(0.6 + r() * 1.1);
-    transform.updateMatrix();
-    ferns.setMatrixAt(i, transform.matrix);
-  }
-  ferns.instanceMatrix.needsUpdate = true;
-  envGroup.add(ferns);
 }
 
 function createSkyLife({ THREE, envGroup, kind, rng }) {

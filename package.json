@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "node tools/serve.mjs",
     "check": "node tools/check-syntax.mjs",
-    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-head.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-heian-landmarks.mjs && node tools/check-posture-consistency.mjs && node tools/check-kata-motion.mjs && node tools/check-kata-rhythm.mjs && node tools/check-kata-menu-keys.mjs && node tools/check-extra-scenes.mjs && node tools/check-pwa.mjs && node tools/check-mpfb-eyes.mjs && node tools/check-joint-limits.mjs && node tools/check-side-kick.mjs && node tools/check-kento.mjs",
+    "test": "node tools/check-kinematics.mjs && node tools/check-character.mjs && node tools/check-mpfb-head.mjs && node tools/check-mpfb-motion.mjs && node tools/check-playback.mjs && node tools/check-playback-keys.mjs && node tools/check-heian-catalog.mjs && node tools/check-heian-landmarks.mjs && node tools/check-posture-consistency.mjs && node tools/check-kata-motion.mjs && node tools/check-kata-rhythm.mjs && node tools/check-kata-menu-keys.mjs && node tools/check-extra-scenes.mjs && node tools/check-scene-details.mjs && node tools/check-pwa.mjs && node tools/check-mpfb-eyes.mjs && node tools/check-joint-limits.mjs && node tools/check-side-kick.mjs && node tools/check-kento.mjs",
     "test:karate-model": "node tools/check-karate-model.mjs",
     "deploy:check": "node tools/build-pwa.mjs && cf pages deployments create karate-shotokan --branch main --dry-run",
     "deploy": "node tools/build-pwa.mjs && cf pages deployments create karate-shotokan --branch main",
