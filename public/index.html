@@ -129,7 +129,11 @@
             ></button>
           </header>
           <div class="reference-picker">
-            <select id="floatingReferenceSource" aria-label="Vídeo da referência na cena"></select>
+            <button
+              type="button"
+              id="floatingReferenceSource"
+              aria-label="Vídeo da referência na cena"
+            ></button>
           </div>
           <div id="floatingReferenceImage"></div>
           <p id="floatingReferenceCaption"></p>
@@ -600,10 +604,14 @@
                   >Vídeo de referência</label
                 >
                 <div class="reference-picker">
-                  <select id="referenceSource" aria-label="Vídeo de referência"></select>
+                  <button
+                    type="button"
+                    id="referenceSource"
+                    aria-label="Vídeo de referência"
+                  ></button>
                 </div>
                 <p class="reference-description">
-                  A mesma fonte é usada na janela da cena. Toca numa imagem para ampliar.
+                  Compara os vídeos ou filtra por uma fonte. Toca numa imagem para ampliar.
                 </p>
                 <div id="referenceImages" aria-live="polite"></div>
               </details>

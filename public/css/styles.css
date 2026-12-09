@@ -2587,21 +2587,6 @@ body.tour-active {
   font-size: 13px;
   color: var(--muted);
 }
-.kata-references select,
-.reference-floating select {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 40px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--ink);
-  background: var(--surface);
-  font: inherit;
-  text-overflow: ellipsis;
-}
 .reference-description,
 .stepcard .reference-description {
   margin: 8px 0 16px;
@@ -2665,13 +2650,6 @@ body.tour-active {
 .reference-caption span {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-.reference-caption a {
-  color: var(--ink);
-  text-underline-offset: 3px;
-}
-.reference-caption a:hover {
-  color: var(--beni);
 }
 .reference-item.is-expanded {
   grid-column: 1 / -1;
@@ -2741,32 +2719,12 @@ body.tour-active {
 .reference-picker {
   position: relative;
 }
-.reference-picker::after {
-  content: '';
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border: solid var(--muted);
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-.reference-picker select {
-  appearance: none;
-}
 .reference-floating .reference-picker {
   margin: 0 6px 4px;
 }
 .reference-floating header button {
   width: 32px;
   height: 32px;
-}
-.reference-floating select {
-  font-size: 12px;
-  background: var(--chip);
-  border-radius: 8px;
 }
 .reference-floating .reference-picture {
   height: 220px;
@@ -2786,16 +2744,158 @@ body.tour-active {
   .reference-floating .reference-picture {
     height: 142px;
   }
-  .reference-floating select {
-    font-size: 11px;
-    min-height: 34px;
-    padding: 5px;
-  }
   .reference-floating > p {
     font-size: 11px;
   }
 }
 
-.reference-picker select {
-  padding-inline-end: 28px;
+/* Compact reference controls use the same surfaces and focus colour as the panel. */
+.kata-references,
+#referenceImages,
+.reference-picker {
+  min-width: 0;
+  max-width: 100%;
+}
+.reference-select {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 22px;
+  text-align: left;
+}
+.reference-select span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reference-select svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.reference-select svg {
+  transform: rotate(90deg);
+}
+.reference-select[aria-expanded='true'] svg {
+  transform: rotate(-90deg);
+}
+.reference-select:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+.reference-select:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.reference-options {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+  padding: 4px;
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--surface);
+}
+.reference-options[hidden],
+.reference-tooltip[hidden] {
+  display: none;
+}
+.reference-option {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.reference-option[aria-selected='true'] {
+  background: var(--chip);
+  font-weight: 700;
+}
+.reference-option:hover,
+.reference-option:focus-visible {
+  background: var(--chip);
+  outline-offset: -2px;
+}
+.reference-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.reference-image-wrap {
+  position: relative;
+}
+.reference-external {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.reference-external svg {
+  width: 16px;
+  height: 16px;
+}
+.reference-external:hover {
+  background: var(--chip);
+  color: var(--ink);
+}
+.reference-caption strong {
+  overflow-wrap: anywhere;
+}
+.reference-floating .reference-select {
+  font-size: 12px;
+  padding-inline: 8px;
+}
+.reference-floating .reference-option {
+  font-size: 12px;
+  padding-inline: 8px;
+}
+@media (pointer: coarse) {
+  .reference-option {
+    min-height: 44px;
+  }
+  .reference-external {
+    width: 40px;
+    height: 40px;
+  }
 }

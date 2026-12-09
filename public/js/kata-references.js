@@ -1,4 +1,5 @@
 import { icon } from './icons.js';
+import { referencePicker, referenceTooltips } from './reference-picker.js';
 
 const PHASES = {
   reference: 'Execução',
@@ -123,10 +124,16 @@ function enableReferenceDrag(popup) {
 export function initKataReferences({ getContext }) {
   const gallery = document.getElementById('kataReferences');
   const body = document.getElementById('referenceImages');
-  const select = document.getElementById('referenceSource');
+  let gallerySource = 'all';
+  const select = referencePicker('referenceSource', (value) => {
+    gallerySource = value;
+    if (value !== 'all') changeSource(value);
+    else renderGallery();
+  });
+  referenceTooltips();
   const floating = document.getElementById('referenceFloating');
   enableReferenceDrag(floating);
-  const floatingSelect = document.getElementById('floatingReferenceSource');
+  const floatingSelect = referencePicker('floatingReferenceSource', changeSource);
   const floatingImage = document.getElementById('floatingReferenceImage');
   const floatingCaption = document.getElementById('floatingReferenceCaption');
   const setting = document.getElementById('showReferenceFloating');
@@ -171,15 +178,14 @@ export function initKataReferences({ getContext }) {
       );
     return cache.get(id);
   }
-  function populateSelect(target) {
-    target.replaceChildren();
-    for (const [key, value] of Object.entries(data.sources)) {
-      const option = node('option', '', videoLabel(value));
-      option.title = value.title;
-      option.value = key;
-      target.append(option);
-    }
-    target.value = source;
+  function populateSelect(target, all = false) {
+    const entries = Object.entries(data.sources).map(([key, value]) => ({
+      key,
+      name: videoLabel(value),
+      title: value.title,
+    }));
+    if (all) entries.unshift({ key: 'all', name: 'Todos os vídeos' });
+    target.populate(entries, all ? gallerySource : source);
   }
   function renderFloating() {
     floating.hidden =
@@ -211,10 +217,14 @@ export function initKataReferences({ getContext }) {
     floatingCaption.textContent = `${context.step} · ${referencePhase(frame.phase)}`;
   }
   function renderGallery() {
+    const frames =
+      gallerySource === 'all'
+        ? Object.keys(data.sources).flatMap((key) => movementReferences(data, context.step, key))
+        : movementReferences(data, context.step, gallerySource);
     body.replaceChildren();
     expanded = null;
-    document.getElementById('referenceCount').textContent = String(sequence.length);
-    if (!sequence.length) {
+    document.getElementById('referenceCount').textContent = String(frames.length);
+    if (!frames.length) {
       body.append(
         node(
           'p',
@@ -226,59 +236,55 @@ export function initKataReferences({ getContext }) {
     }
     const grid = node('div', 'reference-grid');
     body.append(grid);
-    let shown = 0;
-    const more = node('button', 'btn reference-more');
-    more.type = 'button';
-    function append() {
-      for (const frame of sequence.slice(shown, shown + 8)) {
-        const figure = node('figure', 'reference-item');
-        const button = node('button', 'reference-image-button');
-        button.type = 'button';
-        button.setAttribute('aria-expanded', 'false');
-        button.setAttribute(
-          'aria-label',
-          `Ampliar ${referencePhase(frame.phase)}, ${stamp(frame.time)}`,
-        );
-        button.append(
-          picture(
-            frame,
-            context.kataId,
-            `${context.kataName}, movimento ${frame.movement}, ${referencePhase(frame.phase)}`,
-          ),
-        );
-        const hint = node('span', 'reference-zoom');
-        hint.innerHTML = icon('scan-eye');
-        button.append(hint);
-        button.onclick = () => {
-          const opening = !figure.classList.contains('is-expanded');
-          if (expanded) {
-            expanded.classList.remove('is-expanded');
-            expanded.querySelector('button').setAttribute('aria-expanded', 'false');
-          }
-          figure.classList.toggle('is-expanded', opening);
-          button.setAttribute('aria-expanded', String(opening));
-          expanded = opening ? figure : null;
-        };
-        const caption = node('figcaption', 'reference-caption');
-        caption.append(
-          node('strong', '', referencePhase(frame.phase)),
-          node('span', '', `${stamp(frame.time)} · fotograma ${frame.frame}`),
-        );
-        const link = node('a', '', data.sources[source].channel + ' · Ver no YouTube');
-        link.href = data.sources[source].url + `&t=${Math.floor(frame.time)}s`;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        caption.append(link);
-        figure.append(button, caption);
-        grid.append(figure);
-      }
-      shown = Math.min(sequence.length, shown + 8);
-      more.hidden = shown === sequence.length;
-      more.textContent = `Ver mais imagens (${sequence.length - shown})`;
+    for (const frame of frames) {
+      const figure = node('figure', 'reference-item');
+      const button = node('button', 'reference-image-button');
+      button.type = 'button';
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute(
+        'aria-label',
+        `Ampliar ${referencePhase(frame.phase)}, ${stamp(frame.time)}`,
+      );
+      button.append(
+        picture(
+          frame,
+          context.kataId,
+          `${context.kataName}, movimento ${frame.movement}, ${referencePhase(frame.phase)}`,
+        ),
+      );
+      const hint = node('span', 'reference-zoom');
+      hint.innerHTML = icon('scan-eye');
+      button.append(hint);
+      button.onclick = () => {
+        const opening = !figure.classList.contains('is-expanded');
+        if (expanded) {
+          expanded.classList.remove('is-expanded');
+          expanded.querySelector('button').setAttribute('aria-expanded', 'false');
+        }
+        figure.classList.toggle('is-expanded', opening);
+        button.setAttribute('aria-expanded', String(opening));
+        expanded = opening ? figure : null;
+      };
+      const imageWrap = node('div', 'reference-image-wrap');
+      const caption = node('figcaption', 'reference-caption');
+      caption.append(
+        node('strong', '', videoLabel(data.sources[frame.source])),
+        node('span', '', `${referencePhase(frame.phase)} · ${stamp(frame.time)}`),
+      );
+      const link = node('a', 'reference-external');
+      link.innerHTML = icon('external-link');
+      const video = data.sources[frame.source];
+      const url = new URL(video.url);
+      url.searchParams.set('t', `${Math.floor(frame.time)}s`);
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `Ver no YouTube: ${videoLabel(video)}, ${stamp(frame.time)}`);
+      link.dataset.referenceTip = 'Ver no YouTube';
+      imageWrap.append(button, link);
+      figure.append(imageWrap, caption);
+      grid.append(figure);
     }
-    more.onclick = append;
-    body.append(more);
-    append();
   }
   function changeSource(value) {
     source = value;
@@ -286,14 +292,14 @@ export function initKataReferences({ getContext }) {
     try {
       localStorage.setItem(`kihon3d.referenceSource.${context.kataId}`, source);
     } catch {}
-    select.value = floatingSelect.value = source;
+    if (gallerySource !== 'all') gallerySource = source;
+    select.value = gallerySource;
+    floatingSelect.value = source;
     sequence = movementReferences(data, context.step, source);
     painted = '';
     if (gallery.open) renderGallery();
     renderFloating();
   }
-  select.onchange = () => changeSource(select.value);
-  floatingSelect.onchange = () => changeSource(floatingSelect.value);
   async function sync() {
     context = getContext();
     const request = ++token;
@@ -316,7 +322,8 @@ export function initKataReferences({ getContext }) {
       if (request !== token) return;
       data = result;
       source = selectedSource(context.kataId, data);
-      populateSelect(select);
+      if (gallerySource !== 'all' && !data.sources[gallerySource]) gallerySource = 'all';
+      populateSelect(select, true);
       populateSelect(floatingSelect);
       floatingSelect.disabled = select.disabled = false;
       sequence = movementReferences(data, context.step, source);
@@ -354,7 +361,20 @@ export function initKataReferences({ getContext }) {
   // Image navigation must not advance the kata or toggle playback underneath it.
   for (const root of [gallery, floating])
     root.addEventListener('keydown', (event) => {
-      if ([' ', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(event.key)) event.stopPropagation();
+      if (
+        [
+          ' ',
+          'ArrowLeft',
+          'ArrowRight',
+          'ArrowUp',
+          'ArrowDown',
+          'Home',
+          'End',
+          'Enter',
+          'Escape',
+        ].includes(event.key)
+      )
+        event.stopPropagation();
       if (event.key === 'Escape' && expanded) {
         expanded.classList.remove('is-expanded');
         expanded.querySelector('button').setAttribute('aria-expanded', 'false');

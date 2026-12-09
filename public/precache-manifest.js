@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '8f3a08e41af3ed07',
+  revision: 'a70058935fa46937',
   files: [
     './css/styles.css',
     './icons/app-180.png',
@@ -56,6 +56,7 @@ self.__PRECACHE = {
     './js/pronunciation-clips.js',
     './js/pronunciation.js',
     './js/pwa.js',
+    './js/reference-picker.js',
     './js/scene-controls.js',
     './js/scene/beach-landscape.js',
     './js/scene/character-legacy.js',
