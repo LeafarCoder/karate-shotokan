@@ -104,32 +104,53 @@
             </div>
           </div>
         </div>
-        <section
-          class="kata-movements kata-only"
-          id="kataMovements"
-          aria-labelledby="kataMovementsTitle"
+
+        <aside
+          class="reference-floating"
+          id="referenceFloating"
+          aria-label="Referência visual do movimento"
           hidden
         >
-          <button type="button" class="btn kata-back" id="changeKata">
-            <svg data-lucide="chevron-left" aria-hidden="true"></svg>
-            <span>Escolher outro kata</span>
-          </button>
-          <header class="movement-header">
-            <div>
-              <h2 id="kataMovementsTitle">Heian Shodan</h2>
-              <p>Escolhe um movimento para começar daí.</p>
-            </div>
+          <header>
+            <span
+              class="reference-grip"
+              tabindex="0"
+              role="group"
+              aria-label="Mover referência com as teclas de seta"
+              title="Arrasta para mover ou usa as teclas de seta"
+              >Referência</span
+            >
             <button
+              type="button"
               class="icon-action"
-              id="closeMovements"
-              aria-label="Fechar movimentos"
+              id="closeReferenceFloating"
+              aria-label="Fechar referência na cena"
               data-icon="x"
             ></button>
           </header>
-          <ol class="steplist" id="stepList" aria-label="Movimentos de Heian Shodan"></ol>
-        </section>
+          <div class="reference-picker">
+            <select id="floatingReferenceSource" aria-label="Vídeo da referência na cena"></select>
+          </div>
+          <div id="floatingReferenceImage"></div>
+          <p id="floatingReferenceCaption"></p>
+        </aside>
         <div class="stage-footer">
           <div class="stage-readout">
+            <section
+              class="kata-movements kata-only"
+              id="kataMovements"
+              aria-labelledby="kataMovementsTitle"
+              hidden
+            >
+              <header class="movement-header">
+                <h2 id="kataMovementsTitle">Heian Shodan</h2>
+              </header>
+              <label class="sound-option compact-toggle movement-path" for="movementKataPath">
+                <span>Mostrar percurso</span>
+                <input type="checkbox" id="movementKataPath" role="switch" checked />
+              </label>
+              <ol class="steplist" id="stepList" aria-label="Movimentos de Heian Shodan"></ol>
+            </section>
             <div class="phase" id="phase"><span class="dot"></span><span id="phaseTxt"></span></div>
             <div class="legend">
               <span><i style="background: var(--beni)"></i>Superfície de impacto</span>
@@ -185,6 +206,10 @@
                   <label class="sound-option" for="showTarget">
                     <span>Mostrar alvo <small>Bola vermelha</small></span>
                     <input type="checkbox" id="showTarget" role="switch" checked />
+                  </label>
+                  <label class="sound-option" for="showReferenceFloating">
+                    <span>Referência na cena <small>Imagens do movimento do kata</small></span>
+                    <input type="checkbox" id="showReferenceFloating" role="switch" />
                   </label>
                   <fieldset class="name-settings">
                     <legend>
@@ -565,6 +590,23 @@
               <p id="scHow"></p>
               <h3 class="detail-heading">Pontos-chave</h3>
               <ul id="scPts"></ul>
+              <details class="kata-references" id="kataReferences" hidden>
+                <summary>
+                  <span>Imagens de referência</span
+                  ><span class="reference-count" id="referenceCount"></span
+                  ><svg data-lucide="chevron-right" aria-hidden="true"></svg>
+                </summary>
+                <label class="reference-source-label" for="referenceSource"
+                  >Vídeo de referência</label
+                >
+                <div class="reference-picker">
+                  <select id="referenceSource" aria-label="Vídeo de referência"></select>
+                </div>
+                <p class="reference-description">
+                  A mesma fonte é usada na janela da cena. Toca numa imagem para ampliar.
+                </p>
+                <div id="referenceImages" aria-live="polite"></div>
+              </details>
             </div>
             <h3 class="detail-heading">Ver demonstrações</h3>
             <div class="video-links" id="kataVideos"></div>

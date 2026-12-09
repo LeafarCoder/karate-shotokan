@@ -2,8 +2,27 @@
 
 The durable, versioned reference library for future kata and technique reference
 features. Start with `catalog.json`; collections live under `kata/<kata-id>/`.
-This directory is intentionally outside `public/`: it is research material and
-is not included in the deployed app or its offline precache.
+This directory is intentionally outside `public/`: it preserves the research
+originals. The app publishes the selected preview images and source metadata in
+`public/references/`; original frames and research videos remain here.
+
+## In-app movement references
+
+Each counted kata movement has an expandable reference gallery in its explanation.
+The video selector there (and in the optional floating scene window) remembers a
+single source per kata. Missing source coverage is shown explicitly; playback
+never substitutes another video. Enable the window with **Referência na cena** in
+Settings. Its images follow movement progress using their relative source times;
+this is an illustrative sequence, not calibrated synchronization or motion capture.
+
+`karateka-boxes.json` stores performer bounding boxes and preview checksums.
+`tools/references/detect-karateka.swift` uses macOS Vision person and pose detection;
+four failed detections have manually reviewed boxes. The app uses padded SVG
+viewports centred on these boxes, preserving the original pixels and orientation.
+Already cropped source limbs cannot be recovered. Regenerate the public selection
+with `python3 tools/references/build-app-references.py`, then run
+`npm run test:references`. Images load on demand and are excluded from the shell
+precache to keep installation small.
 
 ## Browse all five kata
 

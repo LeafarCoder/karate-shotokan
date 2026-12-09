@@ -112,7 +112,7 @@ export function initMenuKeyboard() {
           const opener = triggers.find((button) => button.dataset.tray === tray.id);
           opener?.click();
           opener?.focus();
-        } else document.getElementById('closeMovements').click();
+        } else triggers.find((button) => button.dataset.tray === 'kataTray')?.focus();
         return;
       }
       const active = document.activeElement;

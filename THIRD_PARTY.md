@@ -52,6 +52,17 @@ All interface icons are from [Lucide](https://lucide.dev/), distributed by the
 only the icons used by this application into `public/js/icons.js`; regenerate them
 with `npm run icons:build`. The full license is in `public/vendor/lucide/LICENSE`.
 
+## Kata reference images
+
+`public/references/` contains 805 selected preview stills from the 21 YouTube
+videos catalogued in `references/kata/*/manifest.json`. Each public collection's
+`index.json` retains the channel, video title, original URL, exact timestamp and
+frame number. The app displays attribution and timestamped links beside images.
+The floating window uses the same selected video as the gallery. These stills
+remain the work of their respective video creators; they are not app-authored
+illustrations. Centred SVG viewports add framing margin without altering pixels
+or mirroring the source. Full source frames and research videos are not deployed.
+
 ## Beach ambience
 
 The beach plays a short excerpt of Sonothèque ADVL’s European herring gull flight calls, recorded in Normandy. The excerpt is filtered, normalized, and faded for mixing with the surf. [Original recording (XC707075), CC0 1.0](https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3)

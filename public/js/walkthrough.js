@@ -232,7 +232,6 @@ export function initWalkthrough() {
     closeTrays();
     const stepTarget = document.querySelector(STEPS[index].target);
     if (compact.matches) {
-      document.getElementById('kataMovements').hidden = true;
       const panelToggle = document.getElementById('panelToggle');
       if (panelToggle.getAttribute('aria-expanded') === 'true') {
         // Keep the collapsed panel and its accessibility state in sync.

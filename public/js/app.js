@@ -4,6 +4,7 @@ import { initWalkthrough } from './walkthrough.js';
 import { handlePlaybackKey } from './playback-keys.js';
 import { initMenuKeyboard } from './menu-keys.js';
 import { renderVideoLinks } from './data/videos.js';
+import { initKataReferences } from './kata-references.js';
 import { initSceneControls, paintPlayButton } from './scene-controls.js';
 import { add } from './core/math.js';
 import { mirror } from './core/poses.js';
@@ -30,6 +31,15 @@ const lastKataStep = () => KATA_INFO.length - 1;
 const $ = (id) => document.getElementById(id);
 const closePanelTooltip = initPanelTooltips($('detailPanel'), (kana) => speak(kana));
 initPanelTooltips($('settingsTray'));
+const kataReferences = initKataReferences({
+  getContext: () => ({
+    kataId: selectedKata.id,
+    kataName: selectedKata.name,
+    step: kStep,
+    count: selectedKata.info.length - 2,
+    active: state.mode === 'kata',
+  }),
+});
 const state = {
   cat: 'te',
   id: 'gyaku',
@@ -53,16 +63,22 @@ $('showTarget').addEventListener('change', (event) => {
     localStorage.setItem('kihon3d.showTarget', String(state.showTarget));
   } catch {}
 });
-const pathToggle = $('showKataPath');
+const pathToggles = [$('showKataPath'), $('movementKataPath')];
+let showKataPath = true;
 try {
-  pathToggle.checked = localStorage.getItem('kihon3d.showKataPath') !== 'false';
+  showKataPath = localStorage.getItem('kihon3d.showKataPath') !== 'false';
 } catch {}
-pathToggle.addEventListener('change', () => {
-  setKataMode(state.mode === 'kata', pathToggle.checked);
-  try {
-    localStorage.setItem('kihon3d.showKataPath', String(pathToggle.checked));
-  } catch {}
-});
+for (const toggle of pathToggles) {
+  toggle.checked = showKataPath;
+  toggle.addEventListener('change', () => {
+    showKataPath = toggle.checked;
+    for (const control of pathToggles) control.checked = showKataPath;
+    setKataMode(state.mode === 'kata', showKataPath);
+    try {
+      localStorage.setItem('kihon3d.showKataPath', String(showKataPath));
+    } catch {}
+  });
+}
 const nameOptions = { side: false, height: false };
 for (const [option, id] of [
   ['side', 'includeSide'],
@@ -159,6 +175,12 @@ function loop(now) {
       onStep();
       if (state.playing && k > 0) cueKataStep(k, true);
     }
+    const referenceStep = KATA.steps[kStep];
+    kataReferences.tick(
+      referenceStep
+        ? (clock - referenceStep.tB) / Math.max(0.001, referenceStep.tA - referenceStep.tB)
+        : 0,
+    );
     // The frame index changes at the START of a strike, before its kime.
     // Trigger once when forward playback crosses the actual impact timestamp.
     if (crossedKiai(KATA.frames, previousClock, clock)) showKiai();
@@ -491,6 +513,7 @@ function cueKataStep(k, timed = false) {
   speak(text, 0.85, [$('stepReading'), $('stageSay')], true, remainingTime);
 }
 function onStep() {
+  void kataReferences.sync();
   closePanelTooltip();
   const i = KATA_INFO[kStep];
   const name = kataStepName(kStep);
@@ -596,7 +619,7 @@ function renderKataList() {
 function setMode(m) {
   state.mode = m;
   document.body.dataset.mode = m;
-  frameMovementPanel();
+  $('kataMovements').hidden = m !== 'kata';
   paintKataSelection();
   document
     .querySelectorAll('[data-mode-trigger]')
@@ -610,7 +633,7 @@ function setMode(m) {
     state.playing = false;
     kStep = -1;
     lastIdx = -1;
-    setKataMode(true, pathToggle.checked);
+    setKataMode(true, showKataPath);
     $('tategaki').textContent = selectedKata.kanji;
     renderList();
     renderOpts();
@@ -623,6 +646,7 @@ function setMode(m) {
     build();
     renderAll();
   }
+  void kataReferences.sync();
   try {
     localStorage.setItem('kihon3d.mode', m);
   } catch (e) {}
@@ -729,8 +753,6 @@ function selectKata(id, open = false) {
   renderVideoLinks($('kataVideos'), next.id);
   if (open) {
     setMode('kata');
-    $('kataMovements').hidden = false;
-    frameMovementPanel();
     document.querySelector('[data-tray="kataTray"]').setAttribute('aria-expanded', 'false');
     $('kataTray').hidden = true;
     kStep = kAt(clock);
@@ -738,33 +760,13 @@ function selectKata(id, open = false) {
     $('tategaki').textContent = next.kanji;
     onStep();
     kPlay();
-    $('closeMovements').focus();
+    $('stepList').querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
   }
   paintKataSelection();
   try {
     localStorage.setItem('kihon3d.kata', next.id);
   } catch {}
 }
-$('changeKata').onclick = () => {
-  $('kataMovements').hidden = true;
-  frameMovementPanel();
-  const chooser = document.querySelector('[data-tray="kataTray"]');
-  if (chooser.getAttribute('aria-expanded') !== 'true') chooser.click();
-  $('kataCatalog').querySelector('[aria-pressed="true"]')?.focus();
-};
-$('closeMovements').onclick = () => {
-  $('kataMovements').hidden = true;
-  frameMovementPanel();
-  document.querySelector('[data-tray="kataTray"]').focus();
-};
-
-function frameMovementPanel() {
-  const panel = $('kataMovements');
-  state.sceneInset =
-    state.mode === 'kata' && !panel.hidden ? panel.offsetLeft + panel.offsetWidth : 0;
-}
-new ResizeObserver(frameMovementPanel).observe($('stage'));
-
 initMenuKeyboard();
 initSceneControls();
 build();

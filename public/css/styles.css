@@ -1096,26 +1096,6 @@ body:not([data-env='vazio']) .tategaki {
   background: var(--ink);
   color: var(--surface);
 }
-.shortcuts-header,
-.kata-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-:is(.shortcuts-header, .kata-header) h2,
-:is(.shortcuts-header, .kata-header) .compact-toggle {
-  margin: 0;
-}
-:is(.shortcuts-header, .kata-header) .compact-toggle {
-  flex: none;
-  font-size: 12px;
-}
-.kata-header {
-  margin-bottom: 12px;
-  row-gap: 4px;
-}
 .settings-tray {
   width: 290px;
 }
@@ -1534,11 +1514,29 @@ select:focus-visible {
   pointer-events: none;
 }
 .stage-readout {
+  position: relative;
   display: grid;
   justify-items: start;
   align-content: end;
   gap: 6px;
   max-width: 220px;
+}
+body[data-mode='kata'] .stage-readout {
+  width: 220px;
+  min-width: 0;
+}
+body[data-mode='kata'] .stage-readout .phase {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 18px;
+}
+body[data-mode='kata'] .phase .dot {
+  flex-shrink: 0;
+}
+body[data-mode='kata'] #phaseTxt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .playback-dock {
   position: relative;
@@ -1712,6 +1710,26 @@ select:focus-visible {
 .shortcuts-tray {
   width: 480px;
 }
+.shortcuts-header,
+.kata-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+:is(.shortcuts-header, .kata-header) h2,
+:is(.shortcuts-header, .kata-header) .compact-toggle {
+  margin: 0;
+}
+:is(.shortcuts-header, .kata-header) .compact-toggle {
+  flex: none;
+  font-size: 12px;
+}
+.kata-header {
+  margin-bottom: 12px;
+  row-gap: 4px;
+}
 .shortcuts-tray h3 {
   margin: 18px 0 8px;
   font-size: 12px;
@@ -1772,42 +1790,39 @@ select:focus-visible {
 .kata-movements {
   position: absolute;
   z-index: 3;
-  top: 110px;
-  bottom: 112px;
-  left: 152px;
-  width: 290px;
-  max-width: calc(100% - 98px);
-  max-height: 560px;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 240px;
+  max-width: calc(100vw - 24px);
+  height: 200px;
+  max-height: 34svh;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 8px;
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
   touch-action: pan-y;
+  pointer-events: auto;
 }
 .kata-movements[hidden] {
   display: none;
 }
 .movement-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 12px;
+  margin: 0;
+  min-height: 28px;
+}
+.movement-path {
+  flex: none;
 }
 .movement-header h2 {
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.3;
-  margin: 0 0 4px;
-}
-.movement-header p {
-  font-size: 12px;
-  color: var(--muted);
   margin: 0;
-}
-.movement-header .icon-action {
-  margin: -8px -8px 0 0;
 }
 .kata-movements .steplist {
   min-height: 0;
@@ -1821,24 +1836,16 @@ select:focus-visible {
 }
 .kata-movements .steplist button {
   grid-template-columns: 2ch minmax(0, 1fr);
-  gap: 10px;
-  min-height: 44px;
+  gap: 6px;
+  min-height: 28px;
   font-size: 13px;
-  padding: 8px;
+  padding: 3px 4px;
 }
 .kata-movements .steplist em {
   display: none;
 }
 .kata-movements .steplist li.on button {
   background: var(--chip);
-}
-.kata-movements .actions {
-  margin-top: 12px;
-}
-.kata-movements .btn {
-  padding: 8px;
-  min-height: 40px;
-  font-size: 12px;
 }
 .kata-tray .tech {
   width: 100%;
@@ -1889,14 +1896,6 @@ select:focus-visible {
   .animation-controls .counter {
     margin-right: 4px;
     font-size: 12px;
-  }
-  .kata-movements {
-    top: 90px;
-    bottom: 126px;
-    left: 64px;
-    width: clamp(160px, 42vw, 230px);
-    max-width: calc(100% - 80px);
-    padding: 12px;
   }
   .legend {
     display: none;
@@ -2151,25 +2150,6 @@ body.tour-active {
   }
 }
 
-.kata-back {
-  width: 100%;
-  min-height: 38px;
-  margin-bottom: 14px;
-  padding: 8px;
-  background: var(--chip);
-  font-size: 13px;
-  line-height: 1.3;
-  text-align: left;
-}
-.kata-back svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.kata-back:hover {
-  background: color-mix(in srgb, var(--ink) 10%, var(--chip));
-}
-
 .voice-style {
   display: grid;
   gap: 8px;
@@ -2371,23 +2351,6 @@ body.tour-active {
   .walkthrough-actions button {
     min-height: 44px;
   }
-  .kata-movements {
-    top: calc(var(--edge-top) + 104px);
-    bottom: calc(var(--edge-bottom) + var(--transport-height) + 8px);
-    left: var(--edge-left);
-    width: clamp(194px, 46vw, 240px);
-  }
-  .kata-movements .movement-header {
-    align-items: center;
-    margin-bottom: 4px;
-  }
-  .kata-movements .movement-header p {
-    display: none;
-  }
-  .kata-movements .kata-back {
-    min-height: 44px;
-    margin-bottom: 4px;
-  }
   .stage:has(.tool-tray:not([hidden])) .stage-readout,
   .stage:has(.tool-tray:not([hidden])) .stagesay {
     visibility: hidden;
@@ -2414,10 +2377,6 @@ body.tour-active {
   .scene-tools .tool-tray {
     left: -206px;
     max-height: calc(var(--viewer-height) - var(--edge-top) - 64px);
-  }
-  .kata-movements {
-    top: calc(var(--edge-top) + 52px);
-    width: 230px;
   }
 }
 
@@ -2585,8 +2544,258 @@ body.tour-active {
   .mobile-tray#shortcutsTray {
     width: min(480px, calc(100vw - 24px));
   }
-  .stage .kata-movements {
-    top: calc(var(--edge-top) + 54px);
-    bottom: calc(var(--edge-bottom) + 108px);
+}
+
+.kata-references {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.kata-references[hidden],
+.reference-floating[hidden],
+.reference-more[hidden] {
+  display: none;
+}
+.kata-references > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.kata-references > summary::-webkit-details-marker {
+  display: none;
+}
+.kata-references > summary > svg {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+}
+.kata-references[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.reference-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.reference-source-label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.kata-references select,
+.reference-floating select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.reference-description,
+.stepcard .reference-description {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 12px;
+}
+.reference-item {
+  min-width: 0;
+  margin: 0;
+}
+.reference-image-button {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.reference-picture {
+  display: block;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.reference-zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.reference-zoom svg {
+  width: 16px;
+  height: 16px;
+}
+.reference-caption {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.reference-caption strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.reference-caption span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.reference-caption a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.reference-caption a:hover {
+  color: var(--beni);
+}
+.reference-item.is-expanded {
+  grid-column: 1 / -1;
+}
+.reference-item.is-expanded .reference-picture {
+  height: min(460px, 60vh);
+}
+.reference-item.is-expanded .reference-image-button {
+  cursor: zoom-out;
+}
+.reference-more {
+  width: 100%;
+  margin-top: 16px;
+}
+.reference-empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.reference-image-button:focus-visible,
+.kata-references summary:focus-visible {
+  outline: 2px solid var(--beni);
+  outline-offset: 3px;
+}
+.reference-floating {
+  position: absolute;
+  z-index: 4;
+  top: 100px;
+  right: 16px;
+  width: 190px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+}
+.reference-floating header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.reference-grip,
+#floatingReferenceImage {
+  cursor: grab;
+  touch-action: none;
+}
+.reference-grip {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 1;
+  gap: 6px;
+}
+.reference-grip::before {
+  content: '';
+  width: 8px;
+  height: 12px;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.3px) 0 0 / 4px 4px;
+  color: var(--muted);
+}
+.reference-grip:active,
+#floatingReferenceImage:active {
+  cursor: grabbing;
+}
+.reference-picker {
+  position: relative;
+}
+.reference-picker::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.reference-picker select {
+  appearance: none;
+}
+.reference-floating .reference-picker {
+  margin: 0 6px 4px;
+}
+.reference-floating header button {
+  width: 32px;
+  height: 32px;
+}
+.reference-floating select {
+  font-size: 12px;
+  background: var(--chip);
+  border-radius: 8px;
+}
+.reference-floating .reference-picture {
+  height: 220px;
+}
+.reference-floating > p {
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+@media (max-width: 680px) {
+  .reference-floating {
+    width: min(154px, 44vw);
+    top: 82px;
+    right: 10px;
   }
+  .reference-floating .reference-picture {
+    height: 142px;
+  }
+  .reference-floating select {
+    font-size: 11px;
+    min-height: 34px;
+    padding: 5px;
+  }
+  .reference-floating > p {
+    font-size: 11px;
+  }
+}
+
+.reference-picker select {
+  padding-inline-end: 28px;
 }

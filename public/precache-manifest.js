@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: 'f6ce0fd07e2ad2f4',
+  revision: '8f3a08e41af3ed07',
   files: [
     './css/styles.css',
     './icons/app-180.png',
@@ -47,6 +47,7 @@ self.__PRECACHE = {
     './js/data/techniques.js',
     './js/data/videos.js',
     './js/icons.js',
+    './js/kata-references.js',
     './js/menu-keys.js',
     './js/mobile-view.js',
     './js/panel-tooltips.js',
