@@ -100,6 +100,10 @@
     if (view === 'practice') {
       camera.position.set(4.5, 2.8, 7.5);
       camera.lookAt(0, 1, 0);
+    } else if (view === 'river' || view === 'river-reverse') {
+      const sign = view === 'river' ? 1 : -1;
+      camera.position.set(sign * 7, 2.4, 1);
+      camera.lookAt(sign * 25, 0.6, -6.4);
     } else {
       camera.position.set(-3.5, 3.8, 8.5);
       camera.lookAt(0, 2, -5);

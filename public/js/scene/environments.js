@@ -369,7 +369,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       ]);
       scene.fog = new THREE.Fog(0xdbe9ea, 16, 70);
       ground(
-        80,
+        120,
         std({
           map: noiseTex(
             '#5e724b',

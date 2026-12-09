@@ -1,7 +1,9 @@
+import { natureStreamCenter } from './outdoor-water.js';
+
 // Layered woodland, with exposed trunks and real leaf silhouettes rather than
 // solid canopy balls. Repeated vegetation is batched into instanced meshes.
-export function forestPlantable(x, z, radius = 6.7) {
-  const stream = -6.4 + Math.sin(x * 0.24) * 0.85 + Math.sin(x * 0.49) * 0.25;
+export function forestPlantable(x, z, radius = 5.8) {
+  const stream = natureStreamCenter(x);
   const path = 2.6 + Math.sin(((x - 5.8) / 0.65) * 0.18) * 2.1;
   return (
     Math.hypot(x, z - 1.6) > radius &&
@@ -123,6 +125,60 @@ function grassGeometry(THREE) {
   return g;
 }
 
+function rosetteGeometry(THREE) {
+  const vertices = [];
+  for (let leaf = 0; leaf < 8; leaf++) {
+    const a = leaf * 2.4,
+      dx = Math.cos(a),
+      dz = Math.sin(a);
+    const sections = [
+      [0, 0, 0],
+      [0.15, 0.17, 0.055],
+      [0.31, 0.23, 0.065],
+      [0.47, 0.15, 0],
+    ];
+    for (let i = 0; i < sections.length - 1; i++) {
+      const [r, y, w] = sections[i],
+        [nr, ny, nw] = sections[i + 1];
+      const points = [
+        [dx * r - dz * w, y, dz * r + dx * w],
+        [dx * r + dz * w, y, dz * r - dx * w],
+        [dx * nr - dz * nw, ny, dz * nr + dx * nw],
+        [dx * nr + dz * nw, ny, dz * nr - dx * nw],
+      ];
+      for (const index of [0, 1, 2, 1, 3, 2]) vertices.push(...points[index]);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function mossGeometry(THREE) {
+  const vertices = [];
+  for (let i = 0; i < 14; i++) {
+    const a = (i * Math.PI * 2) / 14,
+      b = ((i + 1) * Math.PI * 2) / 14;
+    const r = 0.8 + Math.sin(i * 1.7) * 0.15,
+      nr = 0.8 + Math.sin((i + 1) * 1.7) * 0.15;
+    vertices.push(
+      0,
+      0.035,
+      0,
+      Math.cos(a) * r,
+      0,
+      Math.sin(a) * r,
+      Math.cos(b) * nr,
+      0,
+      Math.sin(b) * nr,
+    );
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
 export function createForestVegetation({ THREE, envGroup, std, rng }) {
   const random = rng(411),
     dummy = new THREE.Object3D(),
@@ -151,7 +207,9 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
   const leafGeometryCache = cached(leafGeometry),
     needleGeometryCache = cached(needleGeometry),
     fernGeometryCache = cached(fernGeometry),
-    grassGeometryCache = cached(grassGeometry);
+    grassGeometryCache = cached(grassGeometry),
+    rosetteGeometryCache = cached(rosetteGeometry),
+    mossGeometryCache = cached(mossGeometry);
   const bark = std({ color: 0xffffff, roughness: 1 });
   const leaf = wind(
     std({ color: 0xffffff, roughness: 1, side: THREE.DoubleSide, vertexColors: true }),
@@ -182,15 +240,15 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
   }
   const green = [0x426746, 0x537546, 0x63814d, 0x385c40, 0x70874d];
   const trees = [];
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 96; i++) {
     let x, z;
     do {
-      const a = random() * Math.PI * 2,
-        d = 10 + random() * 27;
+      const a = i * 2.399963 + random() * 0.45,
+        d = i % 3 === 0 ? 25 + random() * 25 : 9.5 + random() * 13;
       x = Math.cos(a) * d;
       z = 1.6 + Math.sin(a) * d;
     } while (!forestPlantable(x, z, 9));
-    trees.push({ x, z, height: 5.5 + random() * 3.5, kind: i % 6 === 0 ? 'pine' : 'broadleaf' });
+    trees.push({ x, z, height: 5.5 + random() * 3.5, kind: i % 7 === 0 ? 'pine' : 'broadleaf' });
   }
   // A handful of nearer trees establish scale without enclosing the clearing.
   trees.push(
@@ -200,6 +258,8 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
   );
   for (const tree of trees) {
     const { x, z, height: h, kind } = tree,
+      distant = Math.hypot(x, z - 1.6) > 24,
+      baseLeafColor = new THREE.Color(green[Math.floor(random() * green.length)]),
       lean = (random() - 0.5) * 1.4;
     const trunkPoints = [
       new THREE.Vector3(x, 0, z),
@@ -211,7 +271,7 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
       limb(
         trunkPoints[j],
         trunkPoints[j + 1],
-        (0.25 - j * 0.062) * (h / 8),
+        0.25 * 0.63 ** j * (h / 8),
         j % 2 ? 0x74624c : 0x5b4b3b,
       );
     // Root flares keep the stem visually connected to the forest floor.
@@ -257,7 +317,7 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
           radius = crown === 6 ? 0.35 : 1.1 + random() * 0.6;
         const center = new THREE.Vector3(
           x + lean + Math.cos(a) * radius,
-          h * ([0.48, 0.65, 0.82, 0.7, 0.9, 0.56, 0.74][crown] + random() * 0.06),
+          h * ([0.4, 0.58, 0.76, 0.62, 0.9, 0.5, 0.7][crown] + random() * 0.06),
           z + Math.sin(a) * radius,
         );
         const start = trunkPoints[(crown % 2) + 1];
@@ -274,14 +334,14 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
             );
           limb(center, end, 0.022);
         }
-        for (let n = 0; n < 200; n++) {
+        for (let n = 0; n < (distant ? 160 : 300); n++) {
           const az = random() * Math.PI * 2,
             r = Math.sqrt(random()),
             lift = (random() - 0.5) * 1.4;
           const p = center
             .clone()
             .add(new THREE.Vector3(Math.cos(az) * r * 1.05, lift, Math.sin(az) * r * 0.9));
-          const size = 0.18 + random() * 0.16;
+          const size = (distant ? 0.3 : 0.24) + random() * 0.16;
           add(
             'forest-leaves',
             leafGeometryCache(),
@@ -289,43 +349,91 @@ export function createForestVegetation({ THREE, envGroup, std, rng }) {
             p,
             [size, size, size],
             [-Math.PI / 2 + (random() - 0.5) * 1.8, random() * Math.PI * 2, random() * Math.PI * 2],
-            kind === 'flower' ? (n % 4 ? 0xc99fa7 : 0x66805a) : green[(crown + n) % green.length],
+            kind === 'flower'
+              ? n % 4
+                ? 0xc99fa7
+                : 0x66805a
+              : baseLeafColor.clone().multiplyScalar(0.86 + random() * 0.22),
           );
         }
       }
     }
   }
-  // Ground cover stays low, clustered and discontinuous, leaving visible soil.
-  const clusters = [
-    [-8, 4],
-    [8, 7],
-    [-12, -11],
-    [13, -11],
-    [-16, 9],
-    [17, 3],
-    [-10, 14],
-    [9, 16],
-  ];
-  for (let i = 0; i < 360; i++) {
+  // Multiple low-plant layers follow the actual tree roots and stream banks.
+  const clusters = trees.map((tree) => [tree.x, tree.z]);
+  for (let i = 0; i < 38; i++) {
+    const x = -45 + (i * 90) / 37;
+    clusters.push([x, natureStreamCenter(x) + (i % 2 ? 2.3 : -2.3)]);
+  }
+  clusters.push([-6, 4], [6, 5], [-5, 7], [5, 8], [-7, -1], [7, -1]);
+  for (let i = 0; i < clusters.length * 13; i++) {
     const anchor = clusters[i % clusters.length],
       a = random() * Math.PI * 2,
-      d = Math.sqrt(random()) * 3.1;
+      d = Math.sqrt(random()) * 2.4;
     const x = anchor[0] + Math.cos(a) * d,
       z = anchor[1] + Math.sin(a) * d;
     if (!forestPlantable(x, z)) continue;
-    const fern = i % 4 === 0,
-      size = fern ? 0.45 + random() * 0.5 : 0.65 + random() * 0.9;
+    const type =
+      i % 5 === 0 ? 'woodland-ferns' : i % 3 === 0 ? 'woodland-rosettes' : 'woodland-grasses';
+    const geometry =
+      type === 'woodland-ferns'
+        ? fernGeometryCache()
+        : type === 'woodland-rosettes'
+          ? rosetteGeometryCache()
+          : grassGeometryCache();
+    const size =
+      type === 'woodland-ferns'
+        ? 0.5 + random() * 0.45
+        : type === 'woodland-rosettes'
+          ? 0.65 + random() * 0.6
+          : 0.65 + random() * 0.9;
     add(
-      fern ? 'woodland-ferns' : 'woodland-grasses',
-      fern ? fernGeometryCache() : grassGeometryCache(),
+      type,
+      geometry,
       lowGreen,
       new THREE.Vector3(x, 0.012, z),
       [size, size, size],
       [0, random() * Math.PI * 2, 0],
-      green[i % green.length],
+      type === 'woodland-rosettes' ? 0x365f43 : green[i % green.length],
     );
+    if (i % 11 === 0)
+      add(
+        'woodland-moss',
+        mossGeometryCache(),
+        lowGreen,
+        new THREE.Vector3(x, 0.006, z),
+        [0.5 + random() * 0.6, 1, 0.4 + random() * 0.5],
+        [0, random() * 6, 0],
+        0x526c40,
+      );
   }
-  for (let i = 0; i < 650; i++) {
+  for (let i = 0; i < trees.length; i += 3) {
+    const tree = trees[i],
+      cx = tree.x + Math.cos(i) * 1.4,
+      cz = tree.z + Math.sin(i) * 1.4;
+    if (!forestPlantable(cx, cz, 7)) continue;
+    for (let leafIndex = 0; leafIndex < 150; leafIndex++) {
+      const a = random() * Math.PI * 2,
+        r = Math.sqrt(random()) * 0.7;
+      const p = new THREE.Vector3(
+        cx + Math.cos(a) * r,
+        0.22 + random() * 0.38,
+        cz + Math.sin(a) * r,
+      );
+      if (!forestPlantable(p.x, p.z)) continue;
+      const size = 0.13 + random() * 0.13;
+      add(
+        'woodland-shrubs',
+        leafGeometryCache(),
+        leaf,
+        p,
+        [size, size, size],
+        [-Math.PI / 2 + (random() - 0.5) * 1.4, random() * 6, random() * 6],
+        new THREE.Color(0x3c6547).multiplyScalar(0.88 + random() * 0.2),
+      );
+    }
+  }
+  for (let i = 0; i < 1600; i++) {
     const a = random() * Math.PI * 2,
       d = 7 + random() * 18,
       x = Math.cos(a) * d,

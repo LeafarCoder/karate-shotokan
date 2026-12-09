@@ -1,14 +1,19 @@
+export const NATURE_STREAM_LENGTH = 200;
+export const natureStreamCenter = (x) =>
+  -6.4 + Math.sin(x * 0.24) * 0.85 + Math.sin(x * 0.49) * 0.25;
+
 // Shallow water ribbons stay outside the practice area and use lightweight moving textures.
 export function waterRibbon(THREE, center, halfWidth, y, material, length = 48) {
   const positions = [],
     uvs = [],
     indices = [];
-  const segments = 120;
+  const segments = Math.max(120, Math.ceil(length * 3));
   for (let i = 0; i <= segments; i++) {
     const t = i / segments,
       x = (t - 0.5) * length;
     const z = center(x);
-    positions.push(x, y, z - halfWidth, x, y, z + halfWidth);
+    const width = typeof halfWidth === 'function' ? halfWidth(x) : halfWidth;
+    positions.push(x, y, z - width, x, y, z + width);
     uvs.push(t, 0, t, 1);
     if (i < segments) {
       const a = i * 2;
@@ -49,32 +54,57 @@ export function waterTexture(ctex, coastal = false) {
 }
 
 export function createNatureStream({ THREE, envGroup, std, addM, ctex, rng }) {
-  const center = (x) => -6.4 + Math.sin(x * 0.24) * 0.85 + Math.sin(x * 0.49) * 0.25;
+  const center = natureStreamCenter;
   const water = waterTexture(ctex);
-  const bank = waterRibbon(THREE, center, 1.15, 0.008, std({ color: 0x9b9980, roughness: 1 }));
+  water.repeat.set(NATURE_STREAM_LENGTH / 4, 1);
+  const waterWidth = (x) => 0.78 + Math.sin(x * 0.4) * 0.05;
+  const bank = waterRibbon(
+    THREE,
+    center,
+    (x) => 1.15 + Math.sin(x * 0.6) * 0.09,
+    0.008,
+    std({ color: 0x9b9980, roughness: 1 }),
+    NATURE_STREAM_LENGTH,
+  );
   const stream = waterRibbon(
     THREE,
     center,
-    0.78,
+    waterWidth,
     0.021,
     std({ map: water, roughness: 0.38, metalness: 0 }),
+    NATURE_STREAM_LENGTH,
   );
+  bank.name = 'woodland-stream-bank';
+  stream.name = 'woodland-stream';
   envGroup.add(bank, stream);
   const rock = std({ color: 0x777e70, roughness: 1, flatShading: true });
-  const moss = std({ color: 0x657947, roughness: 1 });
-  const r = rng(39);
-  for (let i = 0; i < 54; i++) {
-    const x = -22 + i * 0.83,
+  const bridgeX = -5.3,
+    r = rng(39),
+    dummy = new THREE.Object3D();
+  // The river and its irregular banks continue well beyond the fog horizon.
+  const stones = new THREE.InstancedMesh(
+    new THREE.DodecahedronGeometry(1, 0),
+    std({ color: 0xffffff, roughness: 1, flatShading: true }),
+    260,
+  );
+  stones.name = 'woodland-bank-stones';
+  let count = 0;
+  for (let i = 0; i < 260; i++) {
+    const x = -98 + (i * 196) / 259 + (r() - 0.5) * 0.24,
       side = i % 2 ? -1 : 1;
-    const z = center(x) + side * (0.9 + r() * 0.2);
-    const size = 0.14 + r() * 0.2;
-    addM(new THREE.DodecahedronGeometry(size, 0), i % 5 ? rock : moss, x, size * 0.35, z, {
-      cast: false,
-      recv: true,
-      s: [1.4, 0.65, 1],
-      ry: r() * 6,
-    });
+    if (Math.abs(x - bridgeX) < 1.0) continue;
+    const z = center(x) + side * (waterWidth(x) + 0.14 + r() * 0.24),
+      size = 0.13 + r() * 0.22;
+    dummy.position.set(x, size * 0.35, z);
+    dummy.scale.set(size * (1.1 + r() * 0.5), size * 0.65, size);
+    dummy.rotation.set(0, r() * 6, 0);
+    dummy.updateMatrix();
+    stones.setMatrixAt(count, dummy.matrix);
+    stones.setColorAt(count++, new THREE.Color(i % 5 ? 0x777e70 : 0x657947));
   }
+  stones.count = count;
+  stones.receiveShadow = true;
+  envGroup.add(stones);
   // Stepping stones downstream from the bridge.
   for (let i = 0; i < 5; i++) {
     const x = 3.2 + Math.sin(i) * 0.17,
@@ -86,8 +116,7 @@ export function createNatureStream({ THREE, envGroup, std, addM, ctex, rng }) {
       ry: i,
     });
   }
-  const timber = std({ color: 0x77523b, roughness: 0.9 });
-  const bridgeX = -5.3,
+  const timber = std({ color: 0x77523b, roughness: 0.9 }),
     bridgeZ = center(bridgeX);
   const arch = (t) => 0.12 + Math.sin(t * Math.PI) * 0.35;
   const rail = (a, b) => {

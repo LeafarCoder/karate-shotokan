@@ -123,3 +123,7 @@ as preparations and replaced at native video frame timestamps.
 ## Scene detail comparison
 
 [Fixed-camera scene review](scene-review/index.html) compares the forest greenery and restrained details in all five environments. [Implementation notes](../docs/scene-details.md) cover clear-space and geometry budgets.
+
+## Fuller woodland and longer river
+
+[Latest forest review](forest-review/index.html) compares the denser canopy, varied low plants and 200 m river from four fixed views, including both river directions.
