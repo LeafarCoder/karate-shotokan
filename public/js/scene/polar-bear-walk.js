@@ -1,5 +1,15 @@
 const turn = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
+// Whole route envelope, including randomized bends/lap lengths. The clearance
+// covers the nose, body and moving paws at any heading, not just the root point.
+export const BEAR_WALK_BOUNDS = Object.freeze({
+  minX: -6.2,
+  maxX: 3.6,
+  minZ: -53.5,
+  maxZ: -19.49,
+  clearance: 2.5,
+});
+
 // Long, gently meandering straights join semicircles with a four-metre minimum
 // radius. This open snow corridor stays behind the training area and beside the
 // shrine. Position and heading always come from the same advancing path.

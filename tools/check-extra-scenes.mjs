@@ -151,6 +151,23 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
         'no overlapping mountain caps',
       );
     }
+    const mountainBounds = mountains.map((mountain) => new THREE.Box3().setFromObject(mountain));
+    const bearBounds = new THREE.Box3();
+    // Exercise the real winter layout, not just an isolated bear on empty ground.
+    // Nose, paws and body must stay outside the mountain footprints on every lap.
+    for (let frame = 0; frame < 1200; frame++) {
+      update(0.5);
+      bear.updateWorldMatrix(true, true);
+      bearBounds.setFromObject(bear).expandByScalar(0.25);
+      for (const ridge of mountainBounds) {
+        const overlaps =
+          bearBounds.min.x <= ridge.max.x &&
+          bearBounds.max.x >= ridge.min.x &&
+          bearBounds.min.z <= ridge.max.z &&
+          bearBounds.max.z >= ridge.min.z;
+        assert.ok(!overlaps, 'the entire walking bear clears every mountain and its foothills');
+      }
+    }
     const shrine = group.getObjectByName('winter-sanctuary');
     assert.ok(shrine);
     assert.ok(

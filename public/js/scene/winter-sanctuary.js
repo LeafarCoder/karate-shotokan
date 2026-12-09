@@ -1,6 +1,7 @@
 import { winterMountainGeometry } from './winter-mountains.js';
 import { createPolarBear } from './polar-bear.js';
 import { createWinterShrine } from './winter-shrine.js';
+import { BEAR_WALK_BOUNDS } from './polar-bear-walk.js';
 
 export function winterHeight(x, z) {
   const distance = Math.hypot(x, z);
@@ -108,6 +109,12 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
     glow.position.set(x, base + 1.2, z);
     envGroup.add(glow);
   }
+  const route = BEAR_WALK_BOUNDS;
+  const bearCorridor = new THREE.Box3(
+    new THREE.Vector3(route.minX - route.clearance, -Infinity, route.minZ - route.clearance),
+    new THREE.Vector3(route.maxX + route.clearance, Infinity, route.maxZ + route.clearance),
+  );
+  const mountainBounds = new THREE.Box3();
   for (let i = 0; i < 12; i++) {
     const angle = i * 2.4,
       distance = 72 + random() * 30;
@@ -117,14 +124,39 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
       height: 14 + random() * 12,
       seed: i * 1.71 + 3,
     });
-    addM(
+    const ridge = addM(
       mountain,
       std({ vertexColors: true, roughness: 1 }),
       Math.cos(angle) * distance,
       0,
       Math.sin(angle) * distance,
       { ry: angle, cast: false },
-    ).name = 'winter-mountain';
+    );
+    ridge.name = 'winter-mountain';
+    // Broad, rotated ridge meshes reach much farther than their centre points.
+    // Move the entire mountain outward until even its foothills leave room for
+    // every randomized lap and the bear's full silhouette.
+    ridge.updateMatrixWorld(true);
+    mountainBounds.setFromObject(ridge);
+    if (mountainBounds.intersectsBox(bearCorridor)) {
+      const dx = Math.cos(angle),
+        dz = Math.sin(angle);
+      const exitX =
+        Math.abs(dx) < 1e-8
+          ? Infinity
+          : (dx > 0
+              ? bearCorridor.max.x - mountainBounds.min.x
+              : bearCorridor.min.x - mountainBounds.max.x) / dx;
+      const exitZ =
+        Math.abs(dz) < 1e-8
+          ? Infinity
+          : (dz > 0
+              ? bearCorridor.max.z - mountainBounds.min.z
+              : bearCorridor.min.z - mountainBounds.max.z) / dz;
+      const shift = Math.min(exitX, exitZ) + 0.1;
+      ridge.position.x += dx * shift;
+      ridge.position.z += dz * shift;
+    }
   }
   const updateBear = createPolarBear({ THREE, envGroup, std, heightAt: winterHeight, random });
 
