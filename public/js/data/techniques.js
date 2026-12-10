@@ -417,9 +417,9 @@ const TECHS = [
   {
     id: 'empi',
     cat: 'te',
-    rom: 'Empi-uchi',
-    kj: '猿臂打ち',
-    kana: 'えんぴうち',
+    rom: 'Mae-empi',
+    kj: '前猿臂',
+    kana: 'まええんぴ',
     base: 'migi',
     levels: ['chudan'],
     def: 'chudan',
