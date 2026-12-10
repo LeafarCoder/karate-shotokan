@@ -1,3 +1,4 @@
+import { palmFrame } from '../core/poses.js';
 import { pelvicVector } from '../core/pelvis-frame.js';
 import { D2R, add, sub, mul, cross, len, nrm, ortho, anyPerp, rotate, rotY } from '../core/math.js';
 
@@ -106,8 +107,10 @@ export function createCharacter({ THREE, scene, M, MAT }) {
       setM(box, add(h.w, mul(z, 0.085)), x, y, z, 0.085, 0.028, 0.19);
       ball(nub, add(add(h.w, mul(z, 0.05)), mul(x, 0.035)), 0.014);
     } else {
-      setM(box, add(h.w, mul(z, 0.05)), x, y, z, 0.088, 0.078, 0.1);
-      ball(nub, add(add(h.w, mul(z, 0.035)), mul(x, 0.05)), 0.022);
+      // The folded knuckles sit off the wrist axis when the fist rests against the other sleeve.
+      const grip = add(h.w, mul(x, h.gripInset || 0));
+      setM(box, add(grip, mul(z, 0.05)), x, y, z, 0.088, 0.078, 0.1);
+      ball(nub, add(add(grip, mul(z, 0.035)), mul(x, 0.05)), 0.022);
     }
   }
   function drawFoot(box, toes, f) {
@@ -172,8 +175,8 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     seg(P3.faR, j.elR, j.hR.w, 0.043, fwdT);
     ball(P3.wrL, j.hL.w, 0.032);
     ball(P3.wrR, j.hR.w, 0.032);
-    drawHand(P3.handL, P3.thL, j.hL);
-    drawHand(P3.handR, P3.thR, j.hR);
+    drawHand(P3.handL, P3.thL, palmFrame(j.hL, 'L'));
+    drawHand(P3.handR, P3.thR, palmFrame(j.hR, 'R'));
     ball(P3.hipL, j.hipL, 0.085);
     ball(P3.hipR, j.hipR, 0.085);
     for (const side of ['L', 'R']) {

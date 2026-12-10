@@ -22,13 +22,17 @@ export function captureKataJoint(j, side) {
 function wristOffset({ upper, fore }) {
   return add(mul(upper, B.upper), mul(fore, B.fore));
 }
-export function interpolateKataJoints(pose, from, to, t, turns) {
+export function interpolateKataJoints(pose, from, to, progress, turns, leadingArm) {
   for (const side of ['L', 'R']) {
     const start = from[side + 'H'],
       end = to[side + 'H'];
     const a = start.kataJoint,
       b = end.kataJoint;
     if (!a || !b) continue;
+    // A hand coming up from a closed chamber needs a head start to pass
+    // in front of the fist. An already-open hand can move with the elbow.
+    const lead = start.open ? 1.5 : 4.5;
+    const t = side === leadingArm ? 1 - (1 - progress) ** lead : progress;
     const rollT = turns?.[side] ?? t;
     if (to.closeChamber && (start.hikite || end.hikite)) {
       // Interpolating shoulder rotations alone swings the wrist out in a wide arc.
@@ -58,7 +62,16 @@ export function interpolateKataJoints(pose, from, to, t, turns) {
     );
     const fore = rotate(upper, hinge, a.flex + (b.flex - a.flex) * t);
     const thumb = rotate(cross(hinge, fore), fore, a.roll + (b.roll - a.roll) * rollT);
-    pose[side + 'H'].kataJointTarget = { upper, fore, thumb };
+    // Let the receiving forearm unfold in front of the closing fist, then
+    // settle onto the parallel contact pose. Reverse the arc on departure.
+    const target = { upper, fore, thumb };
+    if (leadingArm) {
+      const arc = side === leadingArm ? 30 : 20;
+      const yaw = (leadingArm === 'L' ? arc : -arc) * Math.sin(Math.PI * progress);
+      target.fore = rotY(fore, yaw);
+      target.thumb = rotY(thumb, yaw);
+    }
+    pose[side + 'H'].kataJointTarget = target;
   }
   return pose;
 }

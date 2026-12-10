@@ -102,8 +102,10 @@ for (const fit of [constrainJoints, fitConstrainedMpfbArms]) {
     const j = at(id, n),
       other = a === 'L' ? 'R' : 'L';
     assert.ok(
-      len(sub(j['el' + a], palm(j['h' + other]))) < 0.085,
-      'elbow meets the receiving palm',
+      !j['h' + a].open &&
+        j['h' + other].open &&
+        local(j, palm(j['h' + other]))[2] > local(j, j['el' + a])[2],
+      'open palm stays in front of the active elbow',
     );
   }
   for (const [id, n] of [

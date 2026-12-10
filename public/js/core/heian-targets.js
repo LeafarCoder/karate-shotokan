@@ -20,6 +20,8 @@ const ordinary = {
   uchi: ARMS.uchi,
   gedan: KAMAE,
   age: ARMS.age,
+  empi: ARMS.maeEmpi,
+  'empi-palm': ARMS.maeEmpi,
 };
 export function heianHands(tech, stance) {
   if (ordinary[tech]) return { ...ordinary[tech], kihonArms: true };
@@ -75,12 +77,6 @@ export function heianHands(tech, stance) {
       return pair(
         { ...H([-0.18, 0.24, 0.22], [0, -0.3, 1], [0, 1, 0]), oppositeHip: true },
         arm([-0.24, 0.14, 0.09], [-0.3, 0.3, -0.05], [0, 1, 0]),
-      );
-    case 'empi':
-    case 'empi-palm':
-      return pair(
-        arm([-0.12, 0.45, 0.3], [0.14, 0.42, 0.28], [0, -1, 0]),
-        arm([0.08, 0.38, 0.27], [-0.18, 0.27, 0.15], [0, 0, 1], true),
       );
     case 'shuto-high':
       return pair(

@@ -58,6 +58,20 @@ const OPEN_SIDE = (s) => H([s * 0.21, -0.04, 0.02], [0, 0, -1], [0, 0, 1], { ope
 const GUARD_L = H([0.12, 0.4, 0.26], [0.6, -1, 0], [0, 1, 0]);
 const GUARD_R = H([-0.1, 0.36, 0.18], [-0.6, -1, 0], [0, 1, 0]);
 
+// The receiving hand turns at the wrist after the forearm reaches its roll
+// limit. A small inward bend keeps its upright face against the other elbow.
+export function palmFrame(hand, side) {
+  if (!hand.palmContact) return hand;
+  const angle = (side === 'L' ? -1 : 1) * D2R * hand.palmContact;
+  const t = rotate(hand.t, hand.f, 5 * angle);
+  return { ...hand, t, f: rotate(hand.f, t, 6 * angle) };
+}
+
+// Position of the shoulder socket relative to the centre of the upper chest.
+export function shoulderOffset(sign, protraction = 0) {
+  return rotY([sign * B.shW, 0, 0], -sign * protraction);
+}
+
 function P(o) {
   const yaw = o.pel[3],
     T = yaw + (o.cy || 0);
@@ -68,11 +82,14 @@ function P(o) {
       : { p: h.p, e: h.e, t: h.t, open: h.open };
   const cv = (h, s) => {
     const c = cv0(h),
-      d = sub(c.p, [s * B.shW, B.shY, 0]),
+      d = sub(c.p, add([0, B.shY, 0], shoulderOffset(s, h.shoulderProtraction))),
       u = nrm(d);
     let a = cross(nrm(c.e), u);
     if (len(a) < 0.3) a = cross(nrm(c.e), [0, -1, 0]);
     c.e = nrm(a);
+    if (h.shoulderProtraction) c.shoulderProtraction = h.shoulderProtraction;
+    if (h.palmContact) c.palmContact = h.palmContact;
+    if (h.gripInset) c.gripInset = h.gripInset;
     if (h.fixedAxis) c.fixedAxis = true;
     if (h.oppositeHip) c.oppositeHip = true;
     if (h.hikite) c.hikite = true;
@@ -125,6 +142,9 @@ function mirror(p) {
     t: m(h.t),
     open: h.open,
     straight: h.straight,
+    ...(h.shoulderProtraction && { shoulderProtraction: h.shoulderProtraction }),
+    ...(h.palmContact && { palmContact: h.palmContact }),
+    ...(h.gripInset && { gripInset: h.gripInset }),
     ...(h.roll !== undefined && { roll: -h.roll }),
     ...(h.hikite && { hikite: true }),
     ...(h.oppositeHip && { oppositeHip: true }),
@@ -258,6 +278,15 @@ function lerpHand(a, b, ka, kt) {
     e: lerp3(a.e, b.e, ka),
     t: lerp3(a.t, b.t, kt),
     open: ka < 0.5 ? a.open : b.open,
+    ...((a.shoulderProtraction || b.shoulderProtraction) && {
+      shoulderProtraction: lerp(a.shoulderProtraction || 0, b.shoulderProtraction || 0, ka),
+    }),
+    ...((a.palmContact || b.palmContact) && {
+      palmContact: lerp(a.palmContact || 0, b.palmContact || 0, ka),
+    }),
+    ...((a.gripInset || b.gripInset) && {
+      gripInset: lerp(a.gripInset || 0, b.gripInset || 0, ka),
+    }),
     ...((a.oppositeHip || b.oppositeHip) && { oppositeHip: true }),
     ...(a.roll !== undefined &&
       b.roll !== undefined && { roll: lerp(a.roll, b.roll, rollProgress) }),

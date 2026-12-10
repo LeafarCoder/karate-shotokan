@@ -1,12 +1,12 @@
 // Exercise actual Three.js geometry without WebGL. The geometry fingerprint
-// includes the lower front stances, rib-level hikite and tucked open-hand thumb.
+// includes the lower front stances, rib-level hikite and shoulder-height mae-empi.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
 import { createCharacter } from '../public/js/scene/character.js';
 import { TECHS } from '../public/js/data/techniques.js';
 import { getSeq } from '../public/js/core/techniques.js';
-import { mirror } from '../public/js/core/poses.js';
+import { mirror, palmFrame } from '../public/js/core/poses.js';
 import { solve, strikePoint } from '../public/js/core/kinematics.js';
 import { evalSeq, seqDuration } from '../public/js/core/animation.js';
 import { KATA } from '../public/js/core/kata.js';
@@ -332,7 +332,7 @@ for (const pose of poses()) {
     ['l', 'L', 1],
     ['r', 'R', -1],
   ]) {
-    const hand = fitted['h' + key];
+    const hand = palmFrame(fitted['h' + key], key);
     // Measure the rendered bones, rather than reusing the curl implementation.
     for (const finger of ['index', 'middle', 'ring', 'pinky']) {
       const points = [1, 2, 3].map((n) =>
@@ -473,7 +473,7 @@ for (const level of mae.levels) {
 }
 assert.equal(
   fingerprint.digest('hex'),
-  'e7d8e9bd9d68f6e0a5590c92495b940b96a5cb0eb26a71fc5347713c9f8ec220',
+  '6a377a53b5458fb1518753dfb242fd98b88aacf114d450bd8f5c1d2c3241fddf',
 );
 // Opening and closing the hand must not introduce a transient finger fan.
 {

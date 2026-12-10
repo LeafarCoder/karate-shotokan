@@ -1,3 +1,4 @@
+import { palmFrame } from '../core/poses.js';
 import { createForearmTwist } from './mpfb-forearm-twist.js';
 import { createMpfbHands } from './mpfb-hands.js';
 import { fitConstrainedMpfbArms } from './mpfb-arm-fit.js';
@@ -242,7 +243,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       const armPlane = elbow.clone().sub(sh).cross(wrist.clone().sub(elbow)).normalize();
       aim('upperarm_' + side, sh, elbow, armPlane, armPlanes[side]);
       aim('lowerarm_' + side, elbow, wrist, armPlane, armPlanes[side]);
-      poseHand(side, hand, dt);
+      poseHand(side, palmFrame(hand, key), dt);
       // The IK solver keeps a small bend even at full extension. Its plane
       // fixes leg roll independently of where the torso or the toes point.
       const kneePlane = knee.clone().sub(hip).cross(ankle.clone().sub(knee)).normalize();

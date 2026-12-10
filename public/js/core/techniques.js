@@ -1,6 +1,15 @@
 import { FRONT_STANCE as FRONT } from '../data/posture.js';
 import { frontStance } from './front-stance.js';
-import { LV, KAMAE, punchHands, punchL, punchR, ARMS, maeFoot } from './technique-targets.js';
+import {
+  LV,
+  KAMAE,
+  punchHands,
+  punchL,
+  punchR,
+  ARMS,
+  maeFoot,
+  mirrorHands,
+} from './technique-targets.js';
 import { prepareFrontStancePose } from './posture-motion.js';
 import { setHandRollKeys } from './arm-motion.js';
 import {
@@ -278,8 +287,7 @@ const SEQ = {
     const A = P({ ...z, ...KAMAE, label: 'Kamae' });
     const K = P({
       ...zenL(undefined, SHOMEN),
-      LH: HK(1),
-      RH: H([0, 0.54, 0.16], [0, 0, 1], [1, 0, 0]),
+      ...mirrorHands(ARMS.maeEmpi),
       label: 'Kime',
     });
     return [F(A, 0, 0.7), F(K, 0.28, 0.8, { e: 'out', kime: 1 }), F(A, 0.6, 0)];

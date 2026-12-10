@@ -128,6 +128,9 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
         kiai ? 0.85 : 0.35,
         { kime: true },
       ),
+      ...(['empi', 'empi-palm'].includes(move.tech) && {
+        leadingArm: move.active === 'L' ? 'R' : 'L',
+      }),
       kiai,
     });
     steps.push({ k: n, first, last: frames.length - 1, c: nextC });

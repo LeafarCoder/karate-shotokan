@@ -71,7 +71,8 @@ for (const kata of sequences) {
   for (const time of times)
     for (const flipped of [false, true]) {
       const raw = evalSeq(kata.frames, time).pose;
-      model.draw(constrainJoints(solve(flipped ? mirror(raw) : raw)), 1 / 60);
+      const joints = constrainJoints(solve(flipped ? mirror(raw) : raw));
+      model.draw(joints, 1 / 60);
       if (kata.id === 'heian-nidan' && kata.extra.includes(time)) {
         const side = flipped ? 'l' : 'r';
         const toes = model.bones
@@ -88,9 +89,10 @@ for (const kata of sequences) {
         .multiplyScalar(0.5);
       assert.ok(
         Math.abs(
-          neck.getWorldPosition(new THREE.Vector3()).distanceTo(shoulder) - neckOffset.length(),
+          neck.getWorldPosition(new THREE.Vector3()).distanceTo(new THREE.Vector3(...joints.S)) -
+            neckOffset.length(),
         ) < 1e-6,
-        'neck root must retain its clearance above the shoulder line',
+        'neck root stays anchored to the upper chest as the shoulders move forward',
       );
       assert.ok(
         neck.getWorldPosition(new THREE.Vector3()).y > shoulder.y,

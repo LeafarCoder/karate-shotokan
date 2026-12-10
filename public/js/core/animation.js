@@ -59,7 +59,14 @@ function evalSeq(fr, time) {
                 ]),
               )
             : undefined;
-          interpolateKataJoints(pose, from, f.p, progress, turns);
+          interpolateKataJoints(
+            pose,
+            from,
+            f.p,
+            progress,
+            turns,
+            f.leadingArm ?? fr[i - 1].leadingArm,
+          );
         } else if (f.jointArms)
           interpolateArms(
             pose,

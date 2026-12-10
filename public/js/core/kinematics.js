@@ -1,7 +1,7 @@
 import { pelvicVector, tiltVector } from './pelvis-frame.js';
 import { clearKataArms } from './kata-arm-clearance.js';
 import { add, sub, mul, cross, len, nrm, lerp, ortho, anyPerp, rotY } from './math.js';
-import { B } from './poses.js';
+import { B, shoulderOffset } from './poses.js';
 import { alignSwingFoot, alignBendFoot } from './leg-motion.js';
 
 /* ================= kinematics ================= */
@@ -44,10 +44,12 @@ function clearBody(p) {
   return [p[0] * s, p[1], p[2] * s];
 }
 // a wrist cannot fold onto its own shoulder: paths that pass too close are bent around the front of it
-function clearShoulder(p, s) {
-  const S = [s * B.shW, B.shY, 0],
+function clearShoulder(p, s, protraction) {
+  const S = add([0, B.shY, 0], shoulderOffset(s, protraction)),
     d = sub(p, S),
-    r = 0.26,
+    // A protracted socket advances toward a folded hand. Keep the usual
+    // chest clearance without pushing the hand forward with the shoulder.
+    r = 0.26 - S[2],
     L = len(d);
   if (L >= r) return p;
   const dir = nrm(add(d, [0, 0, (r - L) * 2.4]));
@@ -71,20 +73,19 @@ function solve(ps) {
   const lL = leg(hipL, ps.L, ps.LK),
     lR = leg(hipR, ps.R, ps.RK);
   const S = add(add(pel, [0, B.shY, 0]), ps.lean);
-  const shL = add(
+  // Protracting the shoulder rotates the clavicle around the upper chest.
+  // Move the socket as well as turning its joint frame for cross-body reaches.
+  const shoulder = (side, sign) => {
+    const offset = rotY(shoulderOffset(sign, ps[side + 'H'].shoulderProtraction), T);
+    return add(
       S,
-      ps.pelvicTilt
-        ? tiltVector(rotY([B.shW, 0, 0], T), [ps.lean[0] / B.shY, 0, ps.lean[2] / B.shY])
-        : rotY([B.shW, 0, 0], T),
-    ),
-    shR = add(
-      S,
-      ps.pelvicTilt
-        ? tiltVector(rotY([-B.shW, 0, 0], T), [ps.lean[0] / B.shY, 0, ps.lean[2] / B.shY])
-        : rotY([-B.shW, 0, 0], T),
+      ps.pelvicTilt ? tiltVector(offset, [ps.lean[0] / B.shY, 0, ps.lean[2] / B.shY]) : offset,
     );
-  const wl = add(pel, rotY(clearShoulder(clearBody(ps.LH.p), 1), T)),
-    wr = add(pel, rotY(clearShoulder(clearBody(ps.RH.p), -1), T));
+  };
+  const shL = shoulder('L', 1),
+    shR = shoulder('R', -1);
+  const wl = add(pel, rotY(clearShoulder(clearBody(ps.LH.p), 1, ps.LH.shoulderProtraction), T)),
+    wr = add(pel, rotY(clearShoulder(clearBody(ps.RH.p), -1, ps.RH.shoulderProtraction), T));
   const elbowPole = (sh, w, A) => cross(nrm(sub(w, sh)), nrm(rotY(A, T)));
   function arm(sh, wrist, h) {
     if (!h.jointPath) return ik2(sh, wrist, B.upper, B.fore, elbowPole(sh, wrist, h.e));
@@ -108,6 +109,9 @@ function solve(ps) {
       f,
       t,
       open: h.open,
+      ...(h.shoulderProtraction && { shoulderProtraction: h.shoulderProtraction }),
+      ...(h.palmContact && { palmContact: h.palmContact }),
+      ...(h.gripInset && { gripInset: h.gripInset }),
       oppositeHip: !!h.oppositeHip,
       chamberBlend: h.chamberBlend ?? 0,
       ...(h.roll !== undefined && { preserveForearmRoll: true }),

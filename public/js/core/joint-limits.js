@@ -70,6 +70,14 @@ function neutralHinge(upper, sign, arm) {
 function limb(j, side, arm) {
   const sign = side === 'L' ? 1 : -1;
   const b = basis(j, arm);
+  // A reaching shoulder blade turns the socket toward the chest midline.
+  // Measure humeral rotation in that socket frame; keep the elbow hinge and ROM.
+  const protraction = arm && j['h' + side].shoulderProtraction;
+  if (protraction) {
+    const yaw = -sign * protraction * R;
+    b.x = rotate(b.x, b.y, yaw);
+    b.z = rotate(b.z, b.y, yaw);
+  }
   const start = j[(arm ? 'sh' : 'hip') + side];
   const mid = j[(arm ? 'el' : 'knee') + side];
   const end = arm ? j['h' + side].w : j['foot' + side].p;

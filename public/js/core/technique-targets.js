@@ -1,4 +1,4 @@
-import { air, H, W, HK } from './poses.js';
+import { air, B, H, W, HK, shoulderOffset } from './poses.js';
 
 const LV = {
   jodan: { rom: 'Jōdan', kj: '上段', kana: 'じょうだん', pt: 'cara e queixo', y: 0.66, z: 0.5 },
@@ -14,6 +14,33 @@ const punchL = (lv) => H([0, LV[lv].y, LV[lv].z], [0.3, -1, 0], [-1, 0, 0]);
 
 export function punchHands(side, level) {
   return side === 'L' ? { LH: punchL(level), RH: HK(-1) } : { LH: HK(1), RH: punchR(level) };
+}
+
+function maeEmpiHands() {
+  const protraction = 10;
+  const [shoulderX, , shoulderZ] = shoulderOffset(1, protraction);
+  const elbowX = 0.2143;
+  const elbowZ = shoulderZ + Math.sqrt(B.upper ** 2 - (elbowX - shoulderX) ** 2);
+  // Opposing wrist directions on parallel lines. Their perpendicular spacing
+  // is the combined thickness of the two tapered sleeves where they meet.
+  const sine = 0.07434 / (2 * elbowX);
+  const wristX = elbowX - B.fore * Math.sqrt(1 - sine ** 2);
+  const wristDepth = B.fore * sine;
+  const pole = [0, 0, 1];
+  return {
+    LH: {
+      ...H([wristX, B.shY, elbowZ - wristDepth], pole, [0, 0, -1]),
+      shoulderProtraction: protraction,
+      gripInset: 0.013,
+      fixedAxis: true,
+    },
+    RH: {
+      ...H([-wristX, B.shY, elbowZ + wristDepth], pole, [0, 1, 0], { open: true }),
+      palmContact: 1,
+      shoulderProtraction: protraction,
+      fixedAxis: true,
+    },
+  };
 }
 
 const ARMS = {
@@ -41,6 +68,7 @@ const ARMS = {
     LH: W([-0.08, 0.64, 0.08], [0.3, -1, 0.5], [0, 0, -1], { open: 1 }),
     RH: W([0.02, 0.4, 0.44], [-0.3, -1, 0], [1, 0, 0], { open: 1 }),
   },
+  maeEmpi: maeEmpiHands(),
   nukite: {
     RH: H([0, 0.45, 0.54], [-0.3, -1, 0], [0, 1, 0], { open: 1 }),
     LH: H([0.02, 0.3, 0.3], [1, -0.4, -0.3], [0, 0, -1], { open: 1 }),
