@@ -236,13 +236,18 @@ export function createScene({ THREE, state, getRoles }) {
     sun.target.position.set(indoor ? 0 : cam.tx, 0, indoor ? 0 : cam.tz);
   }
   function syncRot() {
-    const v = Math.round(((cam.az % 360) + 360) % 360);
+    // A selected preset stays active throughout the move to its destination.
+    const az = anim?.a1 ?? cam.az;
+    const el = anim?.e1 ?? cam.el;
     document
       .querySelectorAll('.vbtn[data-az]')
       .forEach((b) =>
         b.setAttribute(
           'aria-pressed',
-          String(Math.abs(+b.dataset.az - v) < 1 && Math.abs(+b.dataset.el - cam.el) < 1),
+          String(
+            Math.abs(((((+b.dataset.az - az) % 360) + 540) % 360) - 180) < 1 &&
+              Math.abs(+b.dataset.el - el) < 1,
+          ),
         ),
       );
   }
@@ -280,6 +285,7 @@ export function createScene({ THREE, state, getRoles }) {
   function animateCamTo(az, el) {
     let d = ((((az - cam.az) % 360) + 540) % 360) - 180;
     anim = { a0: cam.az, a1: cam.az + d, e0: cam.el, e1: el, t: 0 };
+    syncRot();
   }
   const ptrs = new Map();
   const cvs = renderer.domElement;
@@ -287,6 +293,7 @@ export function createScene({ THREE, state, getRoles }) {
     cvs.setPointerCapture(e.pointerId);
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     anim = null;
+    syncRot();
   });
   function panCamera(dx, dy) {
     const unitsPerPixel = (2 * cam.dist * Math.tan((camera.fov * D2R) / 2)) / cvs.clientHeight;
@@ -357,6 +364,7 @@ export function createScene({ THREE, state, getRoles }) {
     autoRot = !autoRot;
     anim = null;
     $('autoRot').setAttribute('aria-pressed', String(autoRot));
+    syncRot();
   }
   function setAzimuth(az) {
     cam.az = az;

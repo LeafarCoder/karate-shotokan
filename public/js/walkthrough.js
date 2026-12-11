@@ -101,7 +101,7 @@ export function initWalkthrough() {
     speed.dispatchEvent(new Event('input', { bubbles: true }));
     const orbit = document.getElementById('autoRot');
     if (orbit.getAttribute('aria-pressed') !== 'true') orbit.click();
-    const views = ['0', '90', '180', '270'].map((az) =>
+    const views = ['90', '180', '270', '0'].map((az) =>
       cameraMenu.querySelector(`[data-az="${az}"]`),
     );
     let view = 0;
