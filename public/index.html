@@ -502,7 +502,8 @@
                   <div class="row">
                     <label>Cenário</label>
                     <div class="seg envseg" id="envSeg">
-                      <button data-env="vazio">Vazio</button><button data-env="dojo">Dojo</button
+                      <button data-env="dojo">Dojo</button
+                      ><button data-env="ferroviarios">Dojo Barreiro</button
                       ><button data-env="natureza">Natureza</button
                       ><button data-env="praia">Praia</button
                       ><button data-env="vulcao">Vulcão</button
@@ -558,10 +559,24 @@
       ></button>
       <div class="panel-clip">
         <aside class="panel" id="detailPanel" aria-label="Explicação da técnica">
-          <nav class="sec study-entry" aria-label="Biblioteca de estudo">
-            <a href="./library.html" target="_blank" rel="noopener">Biblioteca de treino</a>
-            <small>Termos japoneses, prática e vídeos · abre noutro separador</small>
-          </nav>
+          <section class="sec info dojo-detail" id="dojoDetail" aria-labelledby="dojoTitle" hidden>
+            <button type="button" class="dojo-back" id="dojoBack">
+              <svg data-lucide="arrow-left" aria-hidden="true"></svg>
+              <span>Voltar ao treino</span>
+            </button>
+            <h2 id="dojoTitle" tabindex="-1"></h2>
+            <div class="kanji" id="dojoJapanese" lang="ja"></div>
+            <p class="dojo-reading" id="dojoReading"></p>
+            <div id="dojoText"></div>
+            <h3>Dōjō Kun · Os cinco princípios</h3>
+            <p>
+              Cada máxima começa por hitotsu, «um»: todas têm igual importância. Na parede, lê-se de
+              cima para baixo e da direita para a esquerda.
+            </p>
+            <ul class="dojo-principles" id="dojoPrinciples"></ul>
+            <h3>Fontes</h3>
+            <div class="dojo-sources" id="dojoSources"></div>
+          </section>
           <div class="sec info kihon-only" id="info">
             <div class="head">
               <div id="nameBox">

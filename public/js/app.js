@@ -7,6 +7,7 @@ import { renderKataFlyout } from './kata-chooser.js';
 import { renderVideoLinks } from './data/videos.js';
 import { initKataReferences } from './kata-references.js';
 import { initSceneControls, paintPlayButton } from './scene-controls.js';
+import { initDojoPanel } from './dojo-panel.js';
 import { add } from './core/math.js';
 import { mirror } from './core/poses.js';
 import { solve, strikePoint } from './core/kinematics.js';
@@ -33,6 +34,7 @@ const lastKataStep = () => KATA_INFO.length - 1;
 const $ = (id) => document.getElementById(id);
 const stageCallout = createStageCallout($('kiaiFx'));
 const closePanelTooltip = initPanelTooltips($('detailPanel'), (kana) => speak(kana));
+const dojoPanel = initDojoPanel({ closeTooltip: closePanelTooltip });
 initPanelTooltips($('settingsTray'));
 const kataReferences = initKataReferences({
   getContext: () => ({
@@ -142,6 +144,7 @@ const {
   THREE: window.THREE,
   state,
   getRoles: () => ({ strike: STRIKE, hikite: HIKITE }),
+  onSelectTopic: (id) => dojoPanel.show(id),
 });
 
 /* ================= loop ================= */
@@ -297,6 +300,7 @@ function renderAll() {
   renderInfo();
 }
 function select(id) {
+  dojoPanel.close();
   const t = TECHS.find((x) => x.id === id);
   state.id = id;
   state.cat = t.cat;
@@ -325,6 +329,7 @@ function syncAmbience() {
   ambience.update(state.env, ambienceSwitch.checked && soundUnlocked);
 }
 function selectEnvironment(name) {
+  dojoPanel.close();
   setEnv(name);
   syncAmbience();
 }
@@ -602,6 +607,7 @@ function updateKataNavigation() {
   $('kNext').disabled = time >= KATA.steps.at(-1).tA - 1e-5;
 }
 function kNext() {
+  dojoPanel.close();
   const destination = kataPlayback.step(1);
   state.playing = false;
   updKPlay();
@@ -609,6 +615,7 @@ function kNext() {
   if (destination !== 0 || clock >= KATA.opening.end) cueKataStep(destination);
 }
 function kPrev() {
+  dojoPanel.close();
   const destination = kataPlayback.step(-1);
   state.playing = false;
   updKPlay();
@@ -641,6 +648,7 @@ function renderKataList() {
     .forEach(
       (b) =>
         (b.onclick = () => {
+          dojoPanel.close();
           kataPlayback.seek(+b.dataset.k);
           clock = kataPlayback.playback.time;
           kStep = +b.dataset.k;
@@ -653,6 +661,7 @@ function renderKataList() {
     );
 }
 function setMode(m) {
+  dojoPanel.close();
   stageCallout.clear();
   state.mode = m;
   document.body.dataset.mode = m;
@@ -814,11 +823,11 @@ renderAll();
 renderKataList();
 renderKataCatalog();
 let savedEnv = 'dojo',
-  savedMode = 'kihon',
+  savedMode = 'kata',
   savedKata = 'heian-shodan';
 try {
   savedEnv = localStorage.getItem('kihon3d.env') || 'dojo';
-  savedMode = localStorage.getItem('kihon3d.mode') || 'kihon';
+  savedMode = localStorage.getItem('kihon3d.mode') || 'kata';
   savedKata = localStorage.getItem('kihon3d.kata') || 'heian-shodan';
 } catch (e) {}
 const requestedKata = new URLSearchParams(location.search).get('kata');

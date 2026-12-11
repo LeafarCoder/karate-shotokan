@@ -30,6 +30,7 @@ const names = [
   'volume-2',
   'speech',
   'chevron-left',
+  'arrow-left',
   'chevron-right',
   'external-link',
 ];

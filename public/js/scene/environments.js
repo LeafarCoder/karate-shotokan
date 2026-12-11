@@ -2,7 +2,13 @@ import { createSceneAccents } from './scene-accents.js';
 import { createForestVegetation } from './forest-vegetation.js';
 import { createOutdoorDetails } from './outdoor-details.js';
 import { createBeachLandscape, beachHeight } from './beach-landscape.js';
+import { createFerroviariosHall } from './ferroviarios-hall.js';
 import { createDojoGarden } from './dojo-garden.js';
+import { createDojoSurfaces } from './dojo-surfaces.js';
+import { createDojoEquipment } from './dojo-equipment.js';
+import { createDojoStudent } from './dojo-student.js';
+import { createDojoGroup } from './dojo-group.js';
+import { createDojoScrolls } from './dojo-scrolls.js';
 import { createVolcanicSummit, summitHeight } from './volcanic-summit.js';
 import { createWinterSanctuary, winterHeight } from './winter-sanctuary.js';
 import {
@@ -81,12 +87,20 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   }
   let animateEnvironment = () => {};
   let dojoCeiling = null;
+  let ferroviariosHall = null;
+  let dojoStudent = null;
+  let dojoGroup = null;
+  let dojoSurfaces = null;
   let beachSun = null;
   const sunDirection = new THREE.Vector3(-30, 2.4, -125);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
     animateEnvironment = () => {};
     dojoCeiling = null;
+    ferroviariosHall = null;
+    dojoStudent = null;
+    dojoGroup = null;
+    dojoSurfaces = null;
     beachSun = null;
     sun.castShadow = true;
     sun.shadow.radius = 1;
@@ -98,7 +112,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         if (n.geometry) n.geometry.dispose();
         if (n.material)
           [].concat(n.material).forEach((m) => {
-            ['map', 'alphaMap'].forEach((k) => m[k] && m[k].dispose());
+            ['map', 'alphaMap', 'bumpMap', 'roughnessMap'].forEach((k) => m[k] && m[k].dispose());
             m.dispose();
           });
       });
@@ -115,34 +129,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     envGroup.add(m);
     return m;
   }
-  function scrollTex(text, red) {
-    return ctex(256, 512, (x, w, h) => {
-      x.fillStyle = '#efe4c8';
-      x.fillRect(0, 0, w, h);
-      x.fillStyle = '#7a5a3a';
-      x.fillRect(0, 0, w, 18);
-      x.fillRect(0, h - 18, w, 18);
-      x.fillStyle = '#1b1712';
-      x.font = '800 92px "Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif';
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      [...text].forEach((ch, i) => x.fillText(ch, w / 2, 90 + i * 112));
-      if (red) {
-        x.fillStyle = '#b8253f';
-        x.fillRect(w / 2 + 46, h - 110, 34, 34);
-      }
-    });
-  }
-
   const ENVS = {
-    vazio() {
-      hemi.color.set(0xffffff);
-      hemi.groundColor.set(0x8a90a2);
-      hemi.intensity = 0.75;
-      sun.color.set(0xffffff);
-      sun.intensity = 0.5;
-      Object.assign(envLight, { sx: 2.2, sy: 5.2, sz: 3.2 });
-    },
     dojo() {
       // Diffuse ceiling bounce and a restrained overhead key, rather than outdoor sun.
       hemi.color.set(0xfff5e8);
@@ -154,71 +141,14 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       rim.intensity = 0.08;
       Object.assign(envLight, { sx: 0, sy: 4.1, sz: 0.8 });
       scene.background = new THREE.Color(0x2a1e15);
-      const planks = ctex(
-        512,
-        512,
-        (x, w, h) => {
-          const r = rng(7);
-          const rows = 8,
-            rh = h / rows;
-          for (let i = 0; i < rows; i++) {
-            let px = -r() * 200;
-            while (px < w) {
-              const L = 160 + r() * 220,
-                c = 128 + r() * 30;
-              x.fillStyle = `rgb(${c | 0},${(c * 0.8) | 0},${(c * 0.6) | 0})`;
-              x.fillRect(px, i * rh, L, rh);
-              x.strokeStyle = 'rgba(60,35,15,.35)';
-              x.lineWidth = 1;
-              for (let g = 0; g < 5; g++) {
-                x.beginPath();
-                const yy = i * rh + 4 + r() * (rh - 8);
-                x.moveTo(px, yy);
-                x.bezierCurveTo(
-                  px + L * 0.3,
-                  yy + r() * 6 - 3,
-                  px + L * 0.6,
-                  yy + r() * 6 - 3,
-                  px + L,
-                  yy,
-                );
-                x.stroke();
-              }
-              x.fillStyle = 'rgba(40,22,10,.55)';
-              x.fillRect(px, i * rh, 2, rh);
-              px += L;
-            }
-            x.fillStyle = 'rgba(40,22,10,.5)';
-            x.fillRect(0, i * rh, w, 2);
-          }
-        },
-        [9, 9],
-      );
-      const fl = new THREE.Mesh(
-        new THREE.PlaneGeometry(18, 18),
-        std({ map: planks, roughness: 0.96, metalness: 0 }),
-      );
+      const surfaces = (dojoSurfaces = createDojoSurfaces({ THREE, std, ctex }));
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), surfaces.floor);
+      fl.name = 'dojo-wood-floor';
       fl.rotation.x = -Math.PI / 2;
       fl.receiveShadow = true;
       envGroup.add(fl);
-      const shoji = ctex(
-        512,
-        512,
-        (x, w, h) => {
-          x.fillStyle = '#efe6d2';
-          x.fillRect(0, 0, w, h);
-          x.fillStyle = '#4a3020';
-          const wh = h * 0.72;
-          x.fillRect(0, wh, w, h - wh);
-          x.fillStyle = '#3a2416';
-          x.fillRect(0, wh, w, 8);
-          for (let i = 0; i <= 4; i++) x.fillRect((i * w) / 4 - 3, 0, 6, wh);
-          for (let j = 0; j <= 6; j++) x.fillRect(0, (j * wh) / 6 - 2, w, 4);
-          x.fillRect(0, 0, w, 10);
-        },
-        [6, 1],
-      );
-      const wallMat = std({ map: shoji, roughness: 0.9 });
+      const shoji = surfaces.shoji.map;
+      const wallMat = surfaces.shoji;
       [
         [0, 9, Math.PI],
         [-9, 0, Math.PI / 2],
@@ -244,7 +174,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       rearWall(0.9, 4.4, -8.55, 2.2);
       rearWall(12.3, 4.4, 2.85, 2.2);
       rearWall(4.8, 1.1, -5.7, 3.85);
-      const beam = std({ color: 0x3a2416, roughness: 0.7 });
+      const beam = surfaces.darkWood;
       for (let i = -3; i <= 3; i++) {
         // Leave the doorway and the kamiza clear of structural posts.
         (i === -2 || i === 0 ? [8.9] : [-8.9, 8.9]).forEach((z) =>
@@ -262,7 +192,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       dojoCeiling = new THREE.Group();
       envGroup.add(dojoCeiling);
       dojoCeiling.add(
-        addM(new THREE.PlaneGeometry(18, 18), std({ color: 0x71614f }), 0, 4.4, 0, {
+        addM(new THREE.PlaneGeometry(18, 18), surfaces.ceiling, 0, 4.4, 0, {
           rx: Math.PI / 2,
           cast: false,
           recv: true,
@@ -273,46 +203,49 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
           addM(new THREE.BoxGeometry(0.18, 0.22, 18), beam, x, 4.28, 0, { cast: false }),
         ),
       );
-      createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGroup: dojoCeiling });
+      const updateGarden = createDojoGarden({
+        THREE,
+        envGroup,
+        std,
+        addM,
+        ctex,
+        ceilingGroup: dojoCeiling,
+        surfaces,
+      });
+      dojoStudent = createDojoStudent({ THREE, envGroup, std });
+      dojoGroup = createDojoGroup({ THREE, envGroup, std });
+      animateEnvironment = (dt) => {
+        dojoStudent.update(dt);
+        dojoGroup.update(dt);
+        updateGarden(dt);
+      };
       // kamiza: shelf, scroll and a small rack
       addM(new THREE.BoxGeometry(3.2, 0.12, 0.5), beam, 0, 1.0, -8.72, { cast: false });
       addM(new THREE.BoxGeometry(3.2, 0.9, 0.06), std({ color: 0x5a3a24 }), 0, 0.55, -8.92, {
         cast: false,
       });
-      addM(
-        new THREE.PlaneGeometry(0.95, 1.9),
-        std({ map: scrollTex('空手道', 1), roughness: 0.95 }),
-        1.15,
-        2.1,
-        -8.68,
-        { cast: false },
-      );
-      addM(
-        new THREE.PlaneGeometry(0.6, 1.2),
-        std({ map: scrollTex('忍', 0), roughness: 0.95 }),
-        -2.35,
-        2.15,
-        -8.68,
-        { cast: false },
-      );
-      addM(
-        new THREE.PlaneGeometry(0.6, 1.2),
-        std({ map: scrollTex('礼', 0), roughness: 0.95 }),
-        2.35,
-        2.15,
-        -8.68,
-        { cast: false },
-      );
+      createDojoScrolls({ THREE, addM, std, ctex });
       // The supplied photograph keeps its original aspect ratio inside a wooden frame.
       const portrait = new THREE.TextureLoader().load(
         new URL('../../images/dojo/founder.png', import.meta.url).href,
       );
       portrait.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      addM(new THREE.BoxGeometry(1.12, 1.64, 0.1), beam, -0.5, 1.9, -8.7, { cast: false });
-      addM(new THREE.PlaneGeometry(1.02, 1.54), std({ color: 0xe9dfcc }), -0.5, 1.9, -8.64, {
+      const founderFrame = addM(new THREE.BoxGeometry(1.12, 1.64, 0.1), beam, -0.5, 1.9, -8.7, {
         cast: false,
       });
-      addM(
+      founderFrame.userData.dojoTopic = 'funakoshi';
+      const founderMount = addM(
+        new THREE.PlaneGeometry(1.02, 1.54),
+        std({ color: 0xe9dfcc }),
+        -0.5,
+        1.9,
+        -8.64,
+        {
+          cast: false,
+        },
+      );
+      founderMount.userData.dojoTopic = 'funakoshi';
+      const founderPortrait = addM(
         new THREE.PlaneGeometry(0.9, (0.9 * 356) / 247),
         std({ map: portrait, roughness: 1 }),
         -0.5,
@@ -320,6 +253,8 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         -8.62,
         { cast: false },
       );
+      founderPortrait.name = 'dojo-founder-portrait';
+      founderPortrait.userData.dojoTopic = 'funakoshi';
       // Caption sits in the lower mount, beneath the unaltered photograph.
       const founderName = ctex(1024, 128, (context, width, height) => {
         context.fillStyle = '#e9dfcc';
@@ -340,20 +275,50 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       );
       caption.name = 'dojo-founder-name';
       caption.userData.label = 'Gichin Funakoshi';
+      caption.userData.dojoTopic = 'funakoshi';
       const pot = std({ color: 0x2d4a3a, roughness: 0.6 });
       addM(new THREE.CylinderGeometry(0.12, 0.1, 0.22, 16), pot, -1.1, 1.17, -8.7, { cast: false });
       addM(new THREE.SphereGeometry(0.18, 10, 8), std({ color: 0x5f7d3a }), -1.1, 1.38, -8.7, {
         cast: false,
         s: [1, 0.8, 1],
       });
-      const mk = std({ color: 0x8a6236, roughness: 0.6 });
-      [6.5, 7.2].forEach((x) => {
-        addM(new THREE.BoxGeometry(0.12, 1.6, 0.12), mk, x, 0.8, -8.7);
+      createDojoEquipment({ THREE, envGroup, std, surfaces });
+    },
+    ferroviarios() {
+      hemi.color.set(0xe9f1f3);
+      hemi.groundColor.set(0xa59a7d);
+      hemi.intensity = 0.9;
+      sun.color.set(0xfff1d8);
+      sun.intensity = 0.38;
+      sun.shadow.radius = 4;
+      rim.color.set(0xd0e7f2);
+      rim.intensity = 0.15;
+      Object.assign(envLight, { sx: 3.8, sy: 5.8, sz: 1.5 });
+      scene.background = new THREE.Color(0xc7d9de);
+      const crestTexture = new THREE.TextureLoader().load(
+        new URL('../../images/ferroviarios/club-crest.png', import.meta.url).href,
+      );
+      const chartTexture = new THREE.TextureLoader().load(
+        new URL('../../images/ferroviarios/karate-chart.png', import.meta.url).href,
+      );
+      const muralTexture = new THREE.TextureLoader().load(
+        new URL('../../images/ferroviarios/sports-mural.png', import.meta.url).href,
+      );
+      const founderTexture = new THREE.TextureLoader().load(
+        new URL('../../images/dojo/founder.png', import.meta.url).href,
+      );
+      founderTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      ferroviariosHall = createFerroviariosHall({
+        THREE,
+        envGroup,
+        std,
+        ctex,
+        noiseTex,
+        crestTexture,
+        chartTexture,
+        muralTexture,
+        founderTexture,
       });
-      addM(new THREE.BoxGeometry(0.25, 0.25, 0.25), std({ color: 0x3c2a1c }), 6.85, 1.45, -8.7);
-      // makiwara
-      addM(new THREE.BoxGeometry(0.12, 1.35, 0.08), mk, 7.6, 0.68, -5, {});
-      addM(new THREE.BoxGeometry(0.16, 0.3, 0.12), std({ color: 0xc9b48a }), 7.6, 1.15, -4.95);
     },
     natureza() {
       hemi.color.set(0xd8ecff);
@@ -433,20 +398,20 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       }
     },
     vulcao() {
-      hemi.color.set(0xa6afd5);
-      hemi.groundColor.set(0x45323b);
-      hemi.intensity = 0.7;
-      sun.color.set(0xc0c9ed);
+      hemi.color.set(0xb9c0c3);
+      hemi.groundColor.set(0x39322a);
+      hemi.intensity = 0.8;
+      sun.color.set(0xc9c9c1);
       sun.intensity = 0.65;
       rim.color.set(0xff7844);
       rim.intensity = 0.45;
       Object.assign(envLight, { sx: -6, sy: 9, sz: 5 });
       scene.background = gradTex([
-        [0, '#080d20'],
-        [0.55, '#25263b'],
-        [1, '#79505a'],
+        [0, '#161b20'],
+        [0.5, '#464a49'],
+        [1, '#82786b'],
       ]);
-      scene.fog = new THREE.FogExp2(0x36303f, 0.012);
+      scene.fog = new THREE.FogExp2(0x68665e, 0.009);
       animateEnvironment = createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex });
     },
     neve() {
@@ -605,6 +570,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       std,
       addM,
       kind: name,
+      surfaces: dojoSurfaces,
       heightAt:
         name === 'praia'
           ? beachHeight
@@ -622,7 +588,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         animateDetails(dt);
       };
     }
-    floor.visible = name === 'vazio';
+    floor.visible = false;
     document
       .querySelectorAll('#envSeg button')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.env === name)));
@@ -635,6 +601,9 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     if (!reducedMotion.matches) animateEnvironment(dt);
   }
   function prepareEnvironment(camera) {
+    dojoStudent?.prepare(camera, reducedMotion.matches);
+    dojoGroup?.prepare(camera, reducedMotion.matches);
+    ferroviariosHall?.prepare(camera);
     // A sky body has a fixed direction, without shoreline parallax when panning.
     if (beachSun) {
       beachSun.position.copy(camera.position).add(sunDirection);

@@ -905,14 +905,14 @@ body[data-mode='kihon'] .kata-only {
 .envseg button {
   font-size: 13px;
 }
-body:not([data-env='vazio']) .brand,
-body:not([data-env='vazio']) .phase,
-body:not([data-env='vazio']) .legend {
+body[data-env] .brand,
+body[data-env] .phase,
+body[data-env] .legend {
   background: color-mix(in srgb, var(--surface) 82%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-body:not([data-env='vazio']) .tategaki {
+body[data-env] .tategaki {
   color: #fff;
   opacity: 0.22;
 }
@@ -1352,22 +1352,75 @@ body:not([data-env='vazio']) .tategaki {
   font-size: 14px;
   line-height: 1.65;
 }
-.study-entry a {
+.dojo-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
   color: var(--ink);
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 500;
+}
+.dojo-back svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.dojo-back:hover {
+  border-color: var(--muted);
+}
+.dojo-back:active {
+  background: var(--line);
+}
+.dojo-detail[hidden],
+.show-dojo-detail > :is(.kihon-only, .kata-only) {
+  display: none;
+}
+.dojo-detail h2 {
+  margin-top: 20px;
+}
+#dojoTitle:focus {
+  outline: none;
+}
+.dojo-detail .kanji {
+  overflow-wrap: anywhere;
+}
+.dojo-reading {
+  color: var(--muted);
+}
+.dojo-principles {
+  list-style: none;
+  padding: 0;
+}
+.dojo-principles li {
+  border-top: 1px solid var(--line);
+}
+.dojo-principles button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.dojo-principles button:is(:hover, [aria-pressed='true']) {
+  color: var(--beni);
+  text-decoration: underline;
   text-underline-offset: 4px;
 }
-.study-entry a:hover {
-  color: var(--beni);
+.dojo-sources {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
 }
-.study-entry a:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-}
-.study-entry small {
-  display: block;
-  color: var(--muted);
-  margin-top: 4px;
+.dojo-sources a {
+  color: var(--ink);
+  text-underline-offset: 4px;
 }
 .video-links {
   display: grid;

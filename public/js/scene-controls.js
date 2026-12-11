@@ -26,8 +26,8 @@ export function initSceneControls() {
     }
   });
   const environmentIcons = {
-    vazio: 'square',
     dojo: 'house',
+    ferroviarios: 'house',
     natureza: 'trees',
     praia: 'umbrella',
     vulcao: 'flame',

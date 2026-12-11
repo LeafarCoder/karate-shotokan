@@ -33,7 +33,7 @@ const STEPS = [
   {
     target: '[data-tray="environmentTray"]',
     title: 'Escolhe onde praticar',
-    copy: 'Escolhe onde queres treinar: dojo, natureza, praia, vulcão, santuário nevado ou um cenário vazio.',
+    copy: 'Escolhe onde queres treinar: dojo, Dojo Barreiro, natureza, praia, vulcão ou santuário nevado.',
   },
   {
     target: '[data-tray="settingsTray"]',

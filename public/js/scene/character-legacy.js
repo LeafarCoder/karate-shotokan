@@ -2,14 +2,15 @@ import { palmFrame } from '../core/poses.js';
 import { pelvicVector } from '../core/pelvis-frame.js';
 import { D2R, add, sub, mul, cross, len, nrm, ortho, anyPerp, rotate, rotY } from '../core/math.js';
 
-export function createCharacter({ THREE, scene, M, MAT }) {
+export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
   const fig = new THREE.Group();
   scene.add(fig);
+  const background = detail === 'background';
   const G = {
-    cyl: new THREE.CylinderGeometry(0.82, 1, 1, 18),
-    cylS: new THREE.CylinderGeometry(1, 1, 1, 24),
-    chest: new THREE.CylinderGeometry(1, 0.8, 1, 24),
-    sph: new THREE.SphereGeometry(1, 22, 16),
+    cyl: new THREE.CylinderGeometry(0.82, 1, 1, background ? 10 : 18),
+    cylS: new THREE.CylinderGeometry(1, 1, 1, background ? 12 : 24),
+    chest: new THREE.CylinderGeometry(1, 0.8, 1, background ? 12 : 24),
+    sph: new THREE.SphereGeometry(1, background ? 12 : 22, background ? 8 : 16),
     box: new THREE.BoxGeometry(1, 1, 1),
   };
   function mk(geo, mat) {
@@ -100,12 +101,13 @@ export function createCharacter({ THREE, scene, M, MAT }) {
   };
 
   function drawHand(box, nub, h) {
+    const wrist = h.palmDrop ? add(h.w, [0, -h.palmDrop, 0]) : h.w;
     const z = h.f,
       x = h.t,
       y = cross(z, x);
     if (h.open) {
-      setM(box, add(h.w, mul(z, 0.085)), x, y, z, 0.085, 0.028, 0.19);
-      ball(nub, add(add(h.w, mul(z, 0.05)), mul(x, 0.035)), 0.014);
+      setM(box, add(wrist, mul(z, 0.085)), x, y, z, 0.085, 0.028, 0.19);
+      ball(nub, add(add(wrist, mul(z, 0.05)), mul(x, 0.035)), 0.014);
     } else {
       // The folded knuckles sit off the wrist axis when the fist rests against the other sleeve.
       const grip = add(h.w, mul(x, h.gripInset || 0));
@@ -117,7 +119,7 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     const z = f.d,
       y = f.u,
       x = cross(y, z);
-    const sole = add(f.p, mul(y, -0.045));
+    const sole = add(add(f.p, mul(y, -0.045)), [0, -(f.soleDrop || 0), 0]);
     const hinge = add(sole, mul(z, 0.13));
     const bend = -(f.toeLift ?? 0) * D2R;
     const toe = rotate(z, x, bend);
@@ -129,18 +131,65 @@ export function createCharacter({ THREE, scene, M, MAT }) {
     const fwdP = pelvicVector([0, 0, 1], j.yaw, j.pelvicTilt),
       fwdT = rotY([0, 0, 1], j.T);
     const p = j.pel,
-      top = add(add(p, [0, 0.27, 0]), mul(j.lean, 0.45));
-    seg(P3.abd, add(p, [0, -0.05, 0]), top, 0.155, fwdP, 0.105);
-    seg(P3.chest, add(top, [0, -0.03, 0]), add(j.S, [0, 0.05, 0]), 0.19, fwdT, 0.115);
+      torsoUp = j.torsoUp || [0, 1, 0],
+      torsoFront = j.torsoFront || (j.torsoUp ? nrm(ortho(fwdT, torsoUp)) : fwdT),
+      torsoBase = add(p, [0, 0.032 * (j.floorStretch || 0), 0]),
+      top = j.torsoUp
+        ? add(torsoBase, mul(torsoUp, 0.27))
+        : add(add(p, [0, 0.27, 0]), mul(j.lean, 0.45));
+    seg(
+      P3.abd,
+      add(torsoBase, mul(torsoUp, -0.05)),
+      top,
+      0.155,
+      j.torsoUp ? torsoFront : fwdP,
+      0.105,
+    );
+    seg(
+      P3.chest,
+      add(top, mul(torsoUp, -0.03)),
+      add(j.S, mul(torsoUp, 0.05)),
+      0.19,
+      torsoFront,
+      0.115,
+    );
     const pelvisUp = pelvicVector([0, 1, 0], j.yaw, j.pelvicTilt);
-    seg(P3.pelv, add(p, mul(pelvisUp, -0.1)), add(p, mul(pelvisUp, 0.06)), 0.17, fwdP, 0.115);
-    const bc = add(add(p, [0, 0.11, 0]), mul(j.lean, 0.2));
+    const floorStretch = j.floorStretch || 0;
+    seg(
+      P3.pelv,
+      add(p, mul(pelvisUp, -0.1 + 0.015 * floorStretch)),
+      add(p, mul(pelvisUp, 0.06)),
+      0.17,
+      fwdP,
+      0.115,
+    );
+    const bc = add(
+      add(p, [0, 0.11 - 0.035 * floorStretch, 0]),
+      mul(j.lean, 0.2 * (1 - floorStretch)),
+    );
     seg(P3.belt, add(bc, [0, -0.028, 0]), add(bc, [0, 0.028, 0]), 0.166, fwdP, 0.12);
     const kn = add(bc, mul(fwdP, 0.12)),
       [bx, by, bz] = basisY([0, 1, 0], fwdP);
     setM(P3.knot, kn, bx, by, bz, 0.075, 0.05, 0.03);
-    setM(P3.tailA, add(add(kn, [0, -0.1, 0]), mul(bx, 0.025)), bx, by, bz, 0.035, 0.16, 0.012);
-    setM(P3.tailB, add(add(kn, [0, -0.1, 0]), mul(bx, -0.03)), bx, by, bz, 0.035, 0.15, 0.012);
+    const tailBasis = floorStretch
+      ? basisY([0, 1 - floorStretch, -floorStretch], [0, 1, 0])
+      : [bx, by, bz];
+    setM(
+      P3.tailA,
+      add(add(kn, mul(tailBasis[1], -0.1)), mul(bx, 0.025)),
+      ...tailBasis,
+      0.035,
+      0.16,
+      0.012,
+    );
+    setM(
+      P3.tailB,
+      add(add(kn, mul(tailBasis[1], -0.1)), mul(bx, -0.03)),
+      ...tailBasis,
+      0.035,
+      0.15,
+      0.012,
+    );
     const pitch = ((j.bow || 0) * Math.PI) / 180;
     const tiltHead = (vector) => {
       if (!pitch) return vector;

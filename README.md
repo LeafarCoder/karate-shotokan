@@ -41,7 +41,7 @@ public/
       character-mpfb.js     Retarget poses to the imported MPFB skeleton
       mpfb-arm-fit.js       Fit arms around the imported clothed torso
       mpfb-hands.js         Open hands and calibrated karate fist
-      environments.js       Empty stage, dojo, nature, beach, volcano, and snowy sanctuary
+      environments.js       Dojo, Ferroviários, nature, beach, volcano, and snowy sanctuary
 tools/
   serve.mjs                 Local development server
   check-syntax.mjs          JavaScript syntax validation

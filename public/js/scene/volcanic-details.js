@@ -1,5 +1,8 @@
-// A river skirts the kata shoulder before spilling over the mountain's front.
+import { lavaChannelGeometry } from './volcanic-lava.js';
+
+// The source overlaps the pool so its edge disappears into the same molten field.
 export const LAVA_RIVER = [
+  [-4.1, 0.035, -3.8],
   [-4.3, 0.05, -3.4],
   [-5.1, 0.03, -0.5],
   [-4.6, 0.01, 2.8],
@@ -38,49 +41,18 @@ export function riverBankHeight(x, z, original) {
   );
 }
 
-export function createVolcanicDetails({
-  THREE,
-  envGroup,
-  std,
-  addM,
-  random,
-  heightAt,
-  lavaMaterial,
-}) {
+export function createVolcanicDetails({ THREE, envGroup, std, addM, random, heightAt, lava }) {
   const curve = new THREE.CatmullRomCurve3(
     LAVA_RIVER.map((p) => new THREE.Vector3(...p)),
     false,
     'centripetal',
   );
   function ribbon(width, material, lift) {
-    const positions = [],
-      uvs = [],
-      indices = [];
-    for (let i = 0; i <= 180; i++) {
-      const p = curve.getPoint(i / 180),
-        tangent = curve.getTangent(i / 180);
-      const normal = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
-      for (const side of [-1, 1]) {
-        positions.push(p.x + normal.x * width * side, p.y + lift, p.z + normal.z * width * side);
-        uvs.push((side + 1) / 2, i / 18);
-      }
-      if (i < 180) {
-        const a = i * 2;
-        indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-      }
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    geometry.setIndex(indices);
-    geometry.computeVertexNormals();
-    return addM(geometry, material, 0, 0, 0, { cast: false });
+    return addM(lavaChannelGeometry(THREE, curve, width, lift), material, 0, 0, 0, { cast: false });
   }
-  const rock = std({ color: 0x211d27, roughness: 1, flatShading: true, side: THREE.DoubleSide });
+  const rock = std({ color: 0x252321, roughness: 1, flatShading: true, side: THREE.DoubleSide });
   ribbon(0.65, rock, -0.06).name = 'lava-river-bed';
-  const riverMaterial = lavaMaterial(THREE);
-  riverMaterial.side = THREE.DoubleSide;
-  const river = ribbon(0.38, riverMaterial, 0.02);
+  const river = ribbon(0.38, lava, 0.015);
   river.name = 'lava-stream';
   river.userData.nearbyRiver = true;
 
@@ -89,7 +61,7 @@ export function createVolcanicDetails({
   stones.name = 'volcanic-scree';
   const columns = new THREE.InstancedMesh(
     new THREE.CylinderGeometry(0.22, 0.3, 1, 6),
-    std({ color: 0x453b46, roughness: 1, flatShading: true }),
+    std({ color: 0x49453e, roughness: 1, flatShading: true }),
     56,
   );
   columns.name = 'basalt-columns';
@@ -136,6 +108,27 @@ export function createVolcanicDetails({
   }
   envGroup.add(columns);
 
+  // Broken clinker gathers on the crater lip, with the outlets and kata shoulder clear.
+  const clinker = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), rock, 180);
+  clinker.name = 'volcanic-crater-clinker';
+  let clinkerCount = 0;
+  for (let i = 0; i < 400 && clinkerCount < clinker.count; i++) {
+    const angle = random() * Math.PI * 2,
+      radius = 4.5 + random() * 1.5;
+    const x = -2.8 + Math.cos(angle) * radius,
+      z = -7.2 + Math.sin(angle) * radius;
+    const y = heightAt(x, z);
+    if (y < 0.12 || (Math.abs(x) < 3.5 && z > -4)) continue;
+    const size = 0.07 + random() * 0.23;
+    dummy.position.set(x, y + size * 0.2, z);
+    dummy.rotation.set(random(), angle, random());
+    dummy.scale.set(size * (1 + random()), size * 0.7, size);
+    dummy.updateMatrix();
+    clinker.setMatrixAt(clinkerCount++, dummy.matrix);
+  }
+  clinker.count = clinkerCount;
+  envGroup.add(clinker);
+
   const hot = new THREE.MeshBasicMaterial({ color: 0xf46d26 });
   for (let i = 0; i < 16; i++) {
     const angle = random() * Math.PI * 2,
@@ -159,5 +152,4 @@ export function createVolcanicDetails({
     );
     mesh.name = 'volcanic-fissure';
   }
-  return { riverMaterial };
 }

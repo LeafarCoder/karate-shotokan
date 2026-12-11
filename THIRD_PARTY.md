@@ -2,7 +2,7 @@
 
 ## Dojo portrait
 
-`public/images/dojo/founder.png` is the photograph supplied by the user for the dojo founder display, preserved without alteration. No additional license information was supplied with the image.
+`public/images/dojo/founder.png` is the photograph supplied by the user for the dojo founder display, preserved without alteration. The Ferroviários scene reuses the same photograph in a smaller framed display between two windows, with its own nameplate. No additional license information was supplied with the image.
 
 The nameplate beneath the photograph is rendered separately as “Gichin Funakoshi”; see the [Japan Karate Association biography](https://www.jka.or.jp/en/about-jka/supreme-master-funakoshi-gichin/).
 
@@ -120,3 +120,20 @@ Kokoro-82M Japanese voices documented above. `tools/prepare-kata-announcements.p
 uses an emphatic sentence ending, a firmer speaking pace, restrained presence EQ
 and compression. Ordinary vocabulary recordings remain separate. These are
 synthesised spoken declarations, not recordings of an instructor or kiai.
+
+## Ferroviários do Barreiro crest
+
+`public/images/ferroviarios/club-crest.png` is the unmodified 512 × 512 transparent club crest from the [official Grupo Desportivo dos Ferroviários do Barreiro website](https://ferroviariosdobarreiro.pt/), downloaded on 11 December 2026 at the user's request to reproduce the emblem above the dojo stage.
+
+- Original image: <https://ferroviariosdobarreiro.pt/wp-content/uploads/2024/07/cropped-cropped-logo-gdfb.png>
+- Copyright/trademark belongs to the club; no open licence is stated. Included as an identifying emblem for this reconstruction, without implying endorsement.
+
+## Ferroviários do Barreiro karate chart
+
+`public/images/ferroviarios/karate-chart.png` is the user's supplied photo of the framed karate technique chart near the entrance. It is preserved unchanged, including the original frame and cracked glass; the scene displays it at its original aspect ratio. No additional licence information was supplied.
+
+## Ferroviários do Barreiro sports mural reconstruction
+
+`public/images/ferroviarios/sports-mural.png` is an AI-generated reconstruction from the user-supplied entrance-wall photograph, made with the built-in Imagegen tool. It depicts the visible fisherman, butterfly swimmer, footballer, striped tiger motif and runner in the original order; portions occluded by people are inferred. It is not an archival reproduction. The original mural remains the work of its respective artist(s), whose names and licence were not supplied.
+
+The exact generation prompt and source reference are embedded as PNG metadata and preserved in `public/images/ferroviarios/sports-mural.png.json`. The bitmap has a transparent background so the hall's wall colours remain visible through the artwork.

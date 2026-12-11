@@ -1,11 +1,17 @@
+import {
+  keepOrbitAboveFloor,
+  keepOrbitInsideRoom,
+  FERROVIARIOS_CAMERA_BOUNDS,
+} from './camera-orbit.js';
 import { D2R, add, lerp } from '../core/math.js';
 import { ease } from '../core/animation.js';
 import { KATA } from '../core/kata.js';
 
 import { createCharacter } from './character.js';
 import { createEnvironments } from './environments.js';
+import { initTopicPicker } from './topic-picker.js';
 
-export function createScene({ THREE, state, getRoles }) {
+export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }) {
   const $ = (id) => document.getElementById(id);
   /* ================= three.js scene ================= */
   const stage = $('stage');
@@ -226,8 +232,11 @@ export function createScene({ THREE, state, getRoles }) {
       focus.y + Math.sin(e) * cam.dist,
       focus.z + Math.cos(a) * Math.cos(e) * cam.dist,
     );
+    if (state.env === 'ferroviarios')
+      keepOrbitInsideRoom(camera.position, focus, FERROVIARIOS_CAMERA_BOUNDS);
+    keepOrbitAboveFloor(camera.position, focus);
     camera.lookAt(focus);
-    const indoor = state.env === 'dojo';
+    const indoor = state.env === 'dojo' || state.env === 'ferroviarios';
     sun.position.set(
       (indoor ? 0 : cam.tx) + envLight.sx,
       envLight.sy,
@@ -324,7 +333,7 @@ export function createScene({ THREE, state, getRoles }) {
       return;
     }
     cam.az -= dx * 0.45;
-    cam.el = Math.min(85, Math.max(-4, cam.el + dy * 0.3));
+    cam.el = Math.min(85, Math.max(-30, cam.el + dy * 0.3));
     syncRot();
   });
   const endPtr = (e) => {
@@ -333,6 +342,14 @@ export function createScene({ THREE, state, getRoles }) {
   cvs.addEventListener('pointerup', endPtr);
   cvs.addEventListener('pointercancel', endPtr);
   cvs.addEventListener('lostpointercapture', endPtr);
+  initTopicPicker({
+    THREE,
+    canvas: cvs,
+    scene,
+    camera,
+    enabled: () => state.env === 'dojo' || state.env === 'ferroviarios',
+    onSelect: onSelectTopic,
+  });
   cvs.addEventListener(
     'wheel',
     (e) => {

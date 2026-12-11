@@ -1,4 +1,7 @@
 import { createVolcanicDetails, riverBankHeight } from './volcanic-details.js';
+import { createLavaMaterial, lavaChannelGeometry } from './volcanic-lava.js';
+import { createVolcanicLandscape, volcanicNoise } from './volcanic-landscape.js';
+import { volcanicRockMaterial } from './volcanic-rock.js';
 
 export const VOLCANIC_CRATER = { x: -2.8, z: -7.2, radius: 4.1, level: 0.05 };
 const CRATER = VOLCANIC_CRATER;
@@ -25,10 +28,13 @@ export function summitHeight(x, z) {
   height +=
     Math.min(1, Math.max(0, slope) / 3) *
     (0.32 * Math.sin(angle * 9 + radius * 0.4) + 0.18 * Math.cos(angle * 17));
+  const rim = Math.exp(-((slope / 1.8) ** 2));
+  height += rim * (0.22 * Math.sin(angle * 11) + 0.12 * Math.sin(angle * 23 + 1));
+  height += Math.min(1, Math.max(0, slope) / 2) * (volcanicNoise(x * 1.6, z * 1.6) - 0.5) * 0.18;
   // Breaches in the rim let the pool drain down real, steep mountainsides.
   for (const [outlet] of OUTLETS) {
     const difference = Math.atan2(Math.sin(angle - outlet), Math.cos(angle - outlet));
-    const channel = Math.exp(-((difference / 0.08) ** 2));
+    const channel = 1 - smooth((Math.abs(difference) - 0.055) / 0.07);
     const bed = CRATER.level - (radius - CRATER.radius) * 0.36;
     height += (Math.min(height, bed) - height) * channel;
   }
@@ -37,34 +43,16 @@ export function summitHeight(x, z) {
   return riverBankHeight(x, z, -0.025 + shoulder * (height + 0.025));
 }
 
-function lavaMaterial(THREE, stretch = 1) {
-  return new THREE.ShaderMaterial({
-    uniforms: { time: { value: 0 }, stretch: { value: stretch } },
-    vertexShader: `varying vec2 vUv;
-      void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `varying vec2 vUv; uniform float time; uniform float stretch;
-      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
-      void main(){vec2 p=vUv*vec2(10.*stretch,10.);p.y-=time*.22;
-        float n=noise(p+noise(p*.7+time*.07)*2.)*.65+noise(p*2.7-time*.09)*.35;
-        float crack=1.-smoothstep(.035,.12,abs(n-.48));
-        vec3 base=mix(vec3(.12,.018,.012),vec3(.75,.085,.008),smoothstep(.24,.62,n));
-        vec3 hot=mix(vec3(1.,.28,.018),vec3(1.,.77,.19),noise(p*.6+time*.1));
-        gl_FragColor=vec4(mix(base,hot,crack*.96),1.);}`,
-  });
-}
-
 export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex }) {
   const random = rng(731);
-  const basalt = std({ color: 0x38333e, roughness: 1, flatShading: true });
+  const basalt = std({ color: 0x343130, roughness: 1, flatShading: true });
   // One continuous mountain, with an actual open crater rather than a broad flat floor.
   const vertices = [],
     colors = [],
     uvs = [],
     indices = [],
-    sectors = 160,
-    rings = 108;
+    sectors = 256,
+    rings = 128;
   for (let ring = 0; ring <= rings; ring++) {
     const radius =
       ring === 0 ? CRATER.radius : CRATER.radius + 0.5 + ((ring - 1) / (rings - 1)) ** 1.8 * 67;
@@ -75,8 +63,10 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
       const y = ring === 0 ? CRATER.level - 0.1 : summitHeight(x, z);
       vertices.push(x, y, z);
       uvs.push(x / 120 + 0.5, z / 120 + 0.5);
-      const color = new THREE.Color(ring < 2 ? 0x44333b : 0x514b5b);
-      color.multiplyScalar(0.88 + 0.15 * Math.sin(angle * 13 + radius * 0.6));
+      const mineral = volcanicNoise(x * 0.35, z * 0.35);
+      const color = new THREE.Color(ring < 2 ? 0x3c302b : 0x45413c);
+      color.lerp(new THREE.Color(0x736b60), mineral * 0.32);
+      color.multiplyScalar(0.83 + 0.17 * volcanicNoise(x * 2.8, z * 2.8));
       colors.push(color.r, color.g, color.b);
       if (ring < rings && i < sectors) {
         const a = ring * (sectors + 1) + i,
@@ -93,11 +83,11 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
   ground.computeVertexNormals();
   addM(
     ground,
-    std({
+    volcanicRockMaterial(THREE, std, {
       vertexColors: true,
       roughness: 1,
       side: THREE.DoubleSide,
-      map: noiseTex('#aaa5af', ['#b2adb7', '#9c98a4', '#a6a1ac'], 1600, 2, [16, 16], 44),
+      map: noiseTex('#aaa7a0', ['#b5b1a7', '#8d8a82', '#9e9a92'], 3600, 1, [80, 80], 44),
     }),
     0,
     0,
@@ -105,7 +95,7 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
     { cast: false, recv: true },
   ).name = 'volcanic-mountain';
 
-  const lava = lavaMaterial(THREE);
+  const lava = createLavaMaterial(THREE, CRATER);
   addM(new THREE.CircleGeometry(CRATER.radius + 0.1, 80), lava, CRATER.x, CRATER.level, CRATER.z, {
     rx: -Math.PI / 2,
     cast: false,
@@ -114,22 +104,23 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
   light.position.set(CRATER.x, CRATER.level + 0.35, CRATER.z);
   envGroup.add(light);
 
-  const streamMaterials = [];
   for (const [angle, length, width] of OUTLETS) {
     const points = [];
-    for (let i = 0; i <= 20; i++) {
-      const distance = CRATER.radius + (i / 20) * length;
-      const bend = angle + Math.sin(i * 0.6) * 0.025;
+    for (let i = 0; i <= 160; i++) {
+      const distance = CRATER.radius - 0.24 + (i / 160) * length;
+      const bend = angle + Math.sin((i / 8) * 0.6) * 0.018 * smooth(i / 16);
       const x = CRATER.x + Math.cos(bend) * distance;
       const z = CRATER.z + Math.sin(bend) * distance;
       points.push(
-        new THREE.Vector3(x, i === 0 ? CRATER.level + 0.03 : summitHeight(x, z) + 0.07, z),
+        new THREE.Vector3(
+          x,
+          distance < CRATER.radius ? CRATER.level : summitHeight(x, z) + 0.055,
+          z,
+        ),
       );
     }
     const curve = new THREE.CatmullRomCurve3(points);
-    const material = lavaMaterial(THREE, 5);
-    streamMaterials.push(material);
-    addM(new THREE.TubeGeometry(curve, 90, width, 6, false), material, 0, 0, 0, {
+    addM(lavaChannelGeometry(THREE, curve, width), lava, 0, 0, 0, {
       cast: false,
     }).name = 'lava-stream';
   }
@@ -185,7 +176,7 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
     const sprite = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: smokeTexture,
-        color: 0x75616b,
+        color: 0x77716b,
         transparent: true,
         opacity: 0.3,
         depthWrite: false,
@@ -195,53 +186,35 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
     envGroup.add(sprite);
     smoke.push(sprite);
   }
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 28; i++) {
     const a = random() * Math.PI * 2,
       distance = 6.5 + random() * 28;
     const x = Math.cos(a) * distance,
       z = Math.sin(a) * distance;
     if (Math.hypot(x - CRATER.x, z - CRATER.z) < CRATER.radius + 0.8) continue;
     addM(
-      new THREE.DodecahedronGeometry(0.35 + random() * 1.4, 0),
+      new THREE.DodecahedronGeometry(0.2 + random() * 0.65, 1),
       basalt,
       x,
       summitHeight(x, z) + 0.15,
       z,
-      { s: [1.4, 0.6 + random(), 1], ry: a, cast: false },
+      { s: [1.4, 0.45 + random() * 0.45, 1], ry: a, cast: false },
     );
   }
-  const { riverMaterial } = createVolcanicDetails({
+  createVolcanicDetails({
     THREE,
     envGroup,
     std,
     addM,
     random,
     heightAt: summitHeight,
-    lavaMaterial,
+    lava,
   });
-  streamMaterials.push(riverMaterial);
-  // Distant peaks meet the lower landscape; their bases no longer float at eye level.
-  for (let i = 0; i < 15; i++) {
-    const angle = i * 2.4,
-      distance = 80 + random() * 45;
-    const height = 65 + random() * 40;
-    const peak = addM(
-      new THREE.ConeGeometry(18 + random() * 22, height, 9),
-      std({ color: i % 2 ? 0x292735 : 0x383040, flatShading: true }),
-      Math.cos(angle) * distance,
-      -65 + height / 2,
-      Math.sin(angle) * distance,
-      { ry: angle, cast: false },
-    );
-    peak.name = 'volcanic-distant-peak';
-  }
+  createVolcanicLandscape({ THREE, addM, std });
   let time = 0;
   const update = (dt) => {
     time += dt;
     lava.uniforms.time.value = time;
-    streamMaterials.forEach((material) => {
-      material.uniforms.time.value = time;
-    });
     light.intensity = 1.6 + Math.sin(time * 1.4) * 0.12;
     bubbles.forEach(({ mesh, phase, period, radius }) => {
       const u = ((time + phase) % period) / period;

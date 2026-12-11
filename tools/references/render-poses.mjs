@@ -13,6 +13,7 @@ const arg = (key) => {
   return i < 0 ? undefined : process.argv[i + 1];
 };
 const only = arg('--only');
+const selectedViews = (arg('--views') || '').split(',').filter(Boolean);
 const angles = (arg('--angles') || '15,90').split(',').map(Number);
 const sceneReview = process.argv.includes('--scenes');
 const postureReview = process.argv.includes('--postures');
@@ -144,15 +145,64 @@ try {
   if (!ready) throw new Error('Review scene failed to load');
   const catalog = await evaluate('window.catalog');
   if (sceneReview) {
-    for (const kind of ['dojo', 'natureza', 'praia', 'vulcao', 'neve']) {
+    for (const kind of ['dojo', 'ferroviarios', 'natureza', 'praia', 'vulcao', 'neve']) {
       if (only && only !== kind) continue;
       for (const view of kind === 'natureza'
         ? ['practice', 'landscape', 'river', 'river-reverse']
-        : kind === 'praia'
-          ? ['practice', 'landscape', 'beacon', 'beacon-quarter']
-          : ['practice', 'landscape']) {
+        : kind === 'dojo'
+          ? [
+              'practice',
+              'landscape',
+              'equipment',
+              'garden-entry',
+              'garden',
+              'garden-depth',
+              'floor',
+              'students',
+              'students-later',
+              'mat-corner',
+              'partners',
+              'partners-later',
+            ]
+          : kind === 'ferroviarios'
+            ? [
+                'practice',
+                'floor',
+                'landscape',
+                'stage-crest',
+                'stage-crest-low',
+                'entrance',
+                'entrance-corner',
+                'entrance-wall',
+                'waiting-seats',
+                'mural',
+                'windows',
+                'founder',
+                'side-exit',
+                'equipment',
+                'kicking-planks',
+                'stage-storage',
+                'ceiling',
+                'overhead',
+                'zoom-ladders',
+                'zoom-windows',
+              ]
+            : kind === 'praia'
+              ? ['practice', 'landscape', 'beacon', 'beacon-quarter']
+              : kind === 'vulcao'
+                ? [
+                    'practice',
+                    'landscape',
+                    'lava-join',
+                    'lava-join-later',
+                    'reverse',
+                    'low',
+                    'mobile',
+                  ]
+                : ['practice', 'landscape']) {
+        if (selectedViews.length && !selectedViews.includes(view)) continue;
         const r = await evaluate(
-          `window.captureEnvironment('${kind}','${view}',${view === 'beacon-quarter' ? 7.5 : 0})`,
+          `window.captureEnvironment('${kind}','${view}',${view === 'beacon-quarter' ? 7.5 : view === 'partners-later' ? 2.1 : view.endsWith('-later') ? 1.3 : 0})`,
         );
         await writeFile(resolve(output, `${kind}-${view}.jpg`), Buffer.from(r.image, 'base64'));
         await writeFile(
@@ -295,5 +345,5 @@ try {
   ws?.close();
   browser.kill('SIGTERM');
   server.close();
-  await rm(profile, { recursive: true, force: true });
+  await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }

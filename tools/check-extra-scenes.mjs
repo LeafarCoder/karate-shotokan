@@ -58,7 +58,8 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
   const update = factory(options);
   const group = options.envGroup;
   if (factory === createVolcanicSummit) {
-    assert.ok(group.getObjectByName('lava-pool'));
+    const pool = group.getObjectByName('lava-pool');
+    assert.ok(pool);
     assert.equal(group.children.filter((mesh) => mesh.name === 'lava-stream').length, 5);
     assert.ok(
       group.children
@@ -76,6 +77,24 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
       'a lava stream descends beside the left side of the training area',
     );
     for (const stream of group.children.filter((mesh) => mesh.name === 'lava-stream')) {
+      assert.equal(
+        stream.material,
+        pool.material,
+        'pool and streams share one lava field and clock',
+      );
+      assert.notEqual(stream.geometry.type, 'TubeGeometry', 'lava lies in open rock channels');
+      const source = stream.geometry.attributes.position;
+      for (let i = 0; i < 3; i++) {
+        assert.ok(
+          Math.hypot(source.getX(i) - VOLCANIC_CRATER.x, source.getZ(i) - VOLCANIC_CRATER.z) <
+            VOLCANIC_CRATER.radius,
+          'each stream overlaps the pool instead of exposing an end cap',
+        );
+        assert.ok(
+          Math.abs(source.getY(i) - VOLCANIC_CRATER.level) < 0.025,
+          'each outlet meets the lava level',
+        );
+      }
       stream.geometry.computeBoundingBox();
       assert.ok(stream.geometry.boundingBox.min.y < -6, 'lava follows the mountain downhill');
       const points = stream.geometry.attributes.position;
@@ -114,6 +133,21 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
     }
     assert.ok(group.children.some((mesh) => mesh.name === 'volcanic-fissure'));
     assert.equal(group.children.filter((mesh) => mesh.name === 'lava-bubble').length, 12);
+    assert.ok(pool.material.fog, 'distant lava recedes into the surrounding ash haze');
+    const ridges = group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge');
+    assert.equal(ridges.length, 3, 'three continuous layers surround the volcanic summit');
+    for (const ridge of ridges) {
+      assert.ok(ridge.geometry.attributes.position.count > 7000);
+      const bounds = new THREE.Box3().setFromObject(ridge);
+      assert.ok(
+        bounds.min.x < -35 && bounds.max.x > 35 && bounds.min.z < -35 && bounds.max.z > 35,
+        'caldera ridges continue around all camera directions',
+      );
+    }
+    assert.ok(
+      !group.children.some((mesh) => mesh.geometry?.type === 'ConeGeometry'),
+      'isolated triangular peaks no longer surround the summit',
+    );
     const particles = group.getObjectByName('lava-splashes');
     const before = Array.from(particles.instanceMatrix.array);
     update(0.7);

@@ -1,5 +1,13 @@
 // A few close-reading details at the edges, with an open centre for training.
-export function createSceneAccents({ THREE, envGroup, std, addM, kind, heightAt = () => 0 }) {
+export function createSceneAccents({
+  THREE,
+  envGroup,
+  std,
+  addM,
+  kind,
+  surfaces = null,
+  heightAt = () => 0,
+}) {
   const dummy = new THREE.Object3D();
   function batch(name, geometry, material, items) {
     const mesh = new THREE.InstancedMesh(geometry, material, items.length);
@@ -18,7 +26,7 @@ export function createSceneAccents({ THREE, envGroup, std, addM, kind, heightAt 
     return mesh;
   }
   if (kind === 'dojo') {
-    const wood = std({ color: 0x684d35, roughness: 0.95 });
+    const wood = surfaces?.wood || std({ color: 0x684d35, roughness: 0.95 });
     // A compact bench against the side wall, with a folded training towel.
     const pieces = [
       { p: [8.25, 0.48, 2.4], s: [0.55, 0.1, 1.9] },
@@ -26,7 +34,7 @@ export function createSceneAccents({ THREE, envGroup, std, addM, kind, heightAt 
       { p: [8.25, 0.22, 2.4], s: [0.12, 0.1, 1.5] },
     ];
     batch('dojo-side-bench', new THREE.BoxGeometry(1, 1, 1), wood, pieces);
-    const fabric = std({ color: 0xd9d3c3, roughness: 1 });
+    const fabric = surfaces?.cloth || std({ color: 0xd9d3c3, roughness: 1 });
     batch('dojo-folded-towel', new THREE.BoxGeometry(1, 1, 1), fabric, [
       { p: [8.25, 0.563, 2.96], s: [0.36, 0.065, 0.37] },
       { p: [8.25, 0.603, 2.96], s: [0.33, 0.025, 0.35] },

@@ -3,7 +3,6 @@ import { startVolcanicTexture } from './volcanic-audio.js';
 // Each layer filters stereo noise into a different frequency band. Independent
 // swells keep the larger sounds moving without replaying a fixed recording.
 const environments = {
-  vazio: { layers: [[360, 0.075, 19]] },
   dojo: {
     layers: [
       [520, 0.13, 16],
