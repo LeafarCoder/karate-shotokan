@@ -10,6 +10,7 @@ import { renderVideoLinks } from './data/videos.js';
 import { initKataReferences } from './kata-references.js';
 import { initSceneControls, paintPlayButton } from './scene-controls.js';
 import { initDojoPanel } from './dojo-panel.js';
+import { initKataDetail } from './kata-detail.js';
 import { add } from './core/math.js';
 import { mirror } from './core/poses.js';
 import { solve, strikePoint } from './core/kinematics.js';
@@ -37,7 +38,13 @@ const $ = (id) => document.getElementById(id);
 const stageCallout = createStageCallout($('kiaiFx'));
 const closePanelTooltip = initPanelTooltips($('detailPanel'), (kana) => speak(kana));
 const dojoPanel = initDojoPanel({ closeTooltip: closePanelTooltip });
-initPanelTooltips($('settingsTray'));
+const kataDetail = initKataDetail({
+  closeTooltip: closePanelTooltip,
+  onClose: () => {
+    $('kataMovements').hidden = state.mode !== 'kata';
+    paintKataSelection();
+  },
+});
 const kataReferences = initKataReferences({
   getContext: () => ({
     kataId: selectedKata.id,
@@ -146,7 +153,10 @@ const {
   THREE: window.THREE,
   state,
   getRoles: () => ({ strike: STRIKE, hikite: HIKITE }),
-  onSelectTopic: (id) => dojoPanel.show(id),
+  onSelectTopic: (id) => {
+    kataDetail.close();
+    dojoPanel.show(id);
+  },
 });
 
 /* ================= loop ================= */
@@ -205,7 +215,11 @@ function renderFrame(dt) {
   ph.classList.toggle('kime', r.kime && !r.moving);
   $('phaseTxt').textContent =
     state.mode === 'kata' ? KATA_INFO[kStep].num + ' · ' + r.label : r.label;
-  drawTarget(state.mode === 'kihon' && state.showTarget ? TARGET : null, pulse, reduce);
+  drawTarget(
+    state.mode === 'kihon' && !kataDetail.selectedId && state.showTarget ? TARGET : null,
+    pulse,
+    reduce,
+  );
   render();
 }
 
@@ -301,6 +315,7 @@ function renderAll() {
   renderInfo();
 }
 function select(id) {
+  kataDetail.close();
   dojoPanel.close();
   const t = TECHS.find((x) => x.id === id);
   state.id = id;
@@ -543,6 +558,7 @@ document.querySelectorAll('[data-speed]').forEach((button) => {
   button.onclick = () => setPlaybackSpeed(Number(button.dataset.speed));
 });
 $('playBtn').onclick = () => {
+  kataDetail.close();
   if (state.mode === 'kata') return kPlay();
   state.playing = !state.playing;
   paintPlayButton(state.playing);
@@ -650,6 +666,7 @@ function updateKataNavigation() {
   $('kNext').disabled = time >= KATA.steps.at(-1).tA - 1e-5;
 }
 function kNext() {
+  kataDetail.close();
   dojoPanel.close();
   const destination = kataPlayback.step(1);
   state.playing = false;
@@ -658,6 +675,7 @@ function kNext() {
   if (destination !== 0 || clock >= KATA.opening.end) cueKataStep(destination);
 }
 function kPrev() {
+  kataDetail.close();
   dojoPanel.close();
   const destination = kataPlayback.step(-1);
   state.playing = false;
@@ -691,6 +709,7 @@ function renderKataList() {
     .forEach(
       (b) =>
         (b.onclick = () => {
+          kataDetail.close();
           dojoPanel.close();
           kataPlayback.seek(+b.dataset.k);
           clock = kataPlayback.playback.time;
@@ -704,6 +723,7 @@ function renderKataList() {
     );
 }
 function setMode(m) {
+  kataDetail.close();
   dojoPanel.close();
   stageCallout.clear();
   state.mode = m;
@@ -794,8 +814,9 @@ document.addEventListener('keydown', (event) => {
   });
 });
 function paintKataSelection() {
+  const selectedId = kataDetail.selectedId || (state.mode === 'kata' ? selectedKata.id : null);
   document.querySelectorAll('[data-kata]').forEach((button) => {
-    const active = state.mode === 'kata' && button.dataset.kata === selectedKata.id;
+    const active = button.dataset.kata === selectedId;
     button.setAttribute('aria-pressed', String(active));
   });
 }
@@ -803,13 +824,22 @@ function renderKataCatalog() {
   renderKataFlyout($('kataCatalog'), $('kataSubmenu'), {
     animatedKata: KATA_CATALOG,
     selectedId: state.mode === 'kata' ? selectedKata.id : undefined,
-    getSelectedId: () => (state.mode === 'kata' ? selectedKata.id : undefined),
+    getSelectedId: () =>
+      kataDetail.selectedId || (state.mode === 'kata' ? selectedKata.id : undefined),
     onSelectAnimated: (kata) => selectKata(kata.id, true),
-    onOpenReference: () => {
+    onOpenReference: (kata) => {
       kataPlayback.pause();
       state.playing = false;
       pronunciation.cancel();
       updKPlay();
+      dojoPanel.close();
+      stageCallout.clear();
+      $('kataMovements').hidden = true;
+      document.querySelector('[data-tray="kataTray"]').setAttribute('aria-expanded', 'false');
+      $('kataTray').hidden = true;
+      $('kataSubmenu').dispatchEvent(new Event('close'));
+      kataDetail.show(kata);
+      paintKataSelection();
     },
   });
   paintKataSelection();

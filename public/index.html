@@ -211,138 +211,6 @@
             </div>
           </div>
           <div class="playback-dock">
-            <div class="dock-pair">
-              <div class="tool-group">
-                <button
-                  class="tool-button"
-                  data-tray="cameraTray"
-                  data-icon="camera"
-                  aria-label="Posicionar câmara"
-                  title="Câmara"
-                  aria-expanded="false"
-                  aria-controls="cameraTray"
-                ></button>
-                <div class="tool-tray" id="cameraTray" hidden>
-                  <h2>Câmara</h2>
-                  <div class="views" role="group" aria-label="Vistas">
-                    <button class="vbtn" data-az="0" data-el="10">Frente</button>
-                    <button class="vbtn" data-az="90" data-el="10">Esquerda</button>
-                    <button class="vbtn" data-az="180" data-el="10">Costas</button>
-                    <button class="vbtn" data-az="270" data-el="10">Direita</button>
-                    <button class="vbtn" data-az="20" data-el="78">De cima</button>
-                    <button class="vbtn" id="autoRot" aria-pressed="false">Rodar sozinho</button>
-                  </div>
-                  <div class="row orbit-speed">
-                    <label for="orbitSpeed">Velocidade da órbita</label>
-                    <input type="range" id="orbitSpeed" min="0.25" max="3" step="0.05" value="1" />
-                    <output id="orbitSpeedOut" for="orbitSpeed">1×</output>
-                  </div>
-                  <p>
-                    Arrasta a cena para rodar a vista.<span class="touch-gesture">
-                      Usa dois dedos para deslocar ou fazer zoom.</span
-                    >
-                  </p>
-                </div>
-              </div>
-              <div class="tool-group">
-                <button
-                  class="tool-button"
-                  data-tray="settingsTray"
-                  data-icon="settings"
-                  aria-label="Abrir definições"
-                  title="Definições"
-                  aria-expanded="false"
-                  aria-controls="settingsTray"
-                ></button>
-                <div class="tool-tray settings-tray" id="settingsTray" hidden>
-                  <h2>Definições</h2>
-                  <fieldset class="name-settings">
-                    <legend>
-                      Nomes das técnicas
-                      <button
-                        type="button"
-                        class="setting-help"
-                        data-hint="Escolhe o que aparece no nome e é pronunciado."
-                        data-icon="circle-question-mark"
-                        aria-label="Sobre os nomes das técnicas"
-                        aria-expanded="false"
-                      ></button>
-                    </legend>
-                    <div class="sound-option compact-toggle name-option">
-                      <label for="includeSide">Incluir o lado</label>
-                      <button
-                        type="button"
-                        class="setting-help"
-                        data-hint="Hidari (esquerda) ou Migi (direita)."
-                        data-icon="circle-question-mark"
-                        aria-label="Sobre incluir o lado"
-                        aria-expanded="false"
-                      ></button>
-                      <input type="checkbox" id="includeSide" role="switch" />
-                    </div>
-                    <div class="sound-option compact-toggle name-option">
-                      <label for="includeHeight">Incluir a altura</label>
-                      <button
-                        type="button"
-                        class="setting-help"
-                        data-hint="Jōdan (alta), Chūdan (média) ou Gedan (baixa)."
-                        data-icon="circle-question-mark"
-                        aria-label="Sobre incluir a altura"
-                        aria-expanded="false"
-                      ></button>
-                      <input type="checkbox" id="includeHeight" role="switch" />
-                    </div>
-                    <output id="namePreview" aria-live="polite"></output>
-                  </fieldset>
-                  <div id="localModels" hidden>
-                    <h2 id="characterLabel">Modelo</h2>
-                    <div
-                      class="seg"
-                      id="characterSeg"
-                      role="group"
-                      aria-labelledby="characterLabel"
-                    >
-                      <button data-character="karate" aria-pressed="false">
-                        <svg data-lucide="user-round" aria-hidden="true"></svg
-                        ><span>Karate <small>Protótipo</small></span>
-                      </button>
-                      <button data-character="mpfb" aria-pressed="false">
-                        <svg data-lucide="user-round" aria-hidden="true"></svg><span>Humano</span>
-                      </button>
-                      <button data-character="kento" aria-pressed="false">
-                        <svg data-lucide="user-round" aria-hidden="true"></svg
-                        ><span>Kento <small>Teste</small></span>
-                      </button>
-                      <button data-character="legacy" aria-pressed="true">
-                        <svg data-lucide="person-standing" aria-hidden="true"></svg
-                        ><span>Figura</span>
-                      </button>
-                    </div>
-                    <p
-                      id="characterStatus"
-                      class="character-status"
-                      role="status"
-                      aria-live="polite"
-                    ></p>
-                    <p id="kentoCredits" class="character-status" hidden>
-                      <a
-                        href="https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >Kento Push up</a
-                      >
-                      por Bazsi1986 ·
-                      <a
-                        href="https://creativecommons.org/licenses/by/4.0/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >CC BY 4.0</a
-                      >. Rig e pose base adaptados para esta app.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
             <div class="animation-controls" role="group" aria-label="Reprodução da animação">
               <button
                 class="icon-action kata-only"
@@ -400,6 +268,38 @@
               </div>
             </div>
             <div class="dock-pair">
+              <div class="tool-group">
+                <button
+                  class="tool-button"
+                  data-tray="cameraTray"
+                  data-icon="camera"
+                  aria-label="Posicionar câmara"
+                  title="Câmara"
+                  aria-expanded="false"
+                  aria-controls="cameraTray"
+                ></button>
+                <div class="tool-tray" id="cameraTray" hidden>
+                  <h2>Câmara</h2>
+                  <div class="views" role="group" aria-label="Vistas">
+                    <button class="vbtn" data-az="0" data-el="10">Frente</button>
+                    <button class="vbtn" data-az="90" data-el="10">Esquerda</button>
+                    <button class="vbtn" data-az="180" data-el="10">Costas</button>
+                    <button class="vbtn" data-az="270" data-el="10">Direita</button>
+                    <button class="vbtn" data-az="20" data-el="78">De cima</button>
+                    <button class="vbtn" id="autoRot" aria-pressed="false">Rodar sozinho</button>
+                  </div>
+                  <div class="row orbit-speed">
+                    <label for="orbitSpeed">Velocidade da órbita</label>
+                    <input type="range" id="orbitSpeed" min="0.25" max="3" step="0.05" value="1" />
+                    <output id="orbitSpeedOut" for="orbitSpeed">1×</output>
+                  </div>
+                  <p>
+                    Arrasta a cena para rodar a vista.<span class="touch-gesture">
+                      Usa dois dedos para deslocar ou fazer zoom.</span
+                    >
+                  </p>
+                </div>
+              </div>
               <div class="tool-group">
                 <button
                   class="tool-button"
@@ -555,6 +455,102 @@
       ></button>
       <div class="panel-clip">
         <aside class="panel" id="detailPanel" aria-label="Explicação da técnica">
+          <div class="tool-group panel-settings">
+            <button
+              class="settings-trigger"
+              data-tray="settingsTray"
+              data-icon="settings"
+              aria-label="Abrir definições"
+              title="Definições"
+              aria-expanded="false"
+              aria-controls="settingsTray"
+            ></button>
+            <div class="tool-tray settings-tray" id="settingsTray" hidden>
+              <h2>Definições</h2>
+              <label class="sound-option compact-toggle target-toggle kihon-only" for="showTarget">
+                <span>Mostrar alvo vermelho</span>
+                <input type="checkbox" id="showTarget" role="switch" checked />
+              </label>
+              <fieldset class="name-settings">
+                <legend>
+                  Nomes das técnicas
+                  <button
+                    type="button"
+                    class="setting-help"
+                    data-hint="Escolhe o que aparece no nome e é pronunciado."
+                    data-icon="circle-question-mark"
+                    aria-label="Sobre os nomes das técnicas"
+                    aria-expanded="false"
+                  ></button>
+                </legend>
+                <div class="sound-option compact-toggle name-option">
+                  <label for="includeSide">Incluir o lado</label>
+                  <button
+                    type="button"
+                    class="setting-help"
+                    data-hint="Hidari (esquerda) ou Migi (direita)."
+                    data-icon="circle-question-mark"
+                    aria-label="Sobre incluir o lado"
+                    aria-expanded="false"
+                  ></button>
+                  <input type="checkbox" id="includeSide" role="switch" />
+                </div>
+                <div class="sound-option compact-toggle name-option">
+                  <label for="includeHeight">Incluir a altura</label>
+                  <button
+                    type="button"
+                    class="setting-help"
+                    data-hint="Jōdan (alta), Chūdan (média) ou Gedan (baixa)."
+                    data-icon="circle-question-mark"
+                    aria-label="Sobre incluir a altura"
+                    aria-expanded="false"
+                  ></button>
+                  <input type="checkbox" id="includeHeight" role="switch" />
+                </div>
+                <output id="namePreview" aria-live="polite"></output>
+              </fieldset>
+              <div id="localModels" hidden>
+                <h2 id="characterLabel">Modelo</h2>
+                <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
+                  <button data-character="karate" aria-pressed="false">
+                    <svg data-lucide="user-round" aria-hidden="true"></svg
+                    ><span>Karate <small>Protótipo</small></span>
+                  </button>
+                  <button data-character="mpfb" aria-pressed="false">
+                    <svg data-lucide="user-round" aria-hidden="true"></svg><span>Humano</span>
+                  </button>
+                  <button data-character="kento" aria-pressed="false">
+                    <svg data-lucide="user-round" aria-hidden="true"></svg
+                    ><span>Kento <small>Teste</small></span>
+                  </button>
+                  <button data-character="legacy" aria-pressed="true">
+                    <svg data-lucide="person-standing" aria-hidden="true"></svg><span>Figura</span>
+                  </button>
+                </div>
+                <p
+                  id="characterStatus"
+                  class="character-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+                <p id="kentoCredits" class="character-status" hidden>
+                  <a
+                    href="https://sketchfab.com/3d-models/kento-push-up-40461cd5285c47f5b1441c8d6c17fc33"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Kento Push up</a
+                  >
+                  por Bazsi1986 ·
+                  <a
+                    href="https://creativecommons.org/licenses/by/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >CC BY 4.0</a
+                  >. Rig e pose base adaptados para esta app.
+                </p>
+              </div>
+            </div>
+          </div>
           <section class="sec info dojo-detail" id="dojoDetail" aria-labelledby="dojoTitle" hidden>
             <button type="button" class="dojo-back" id="dojoBack">
               <svg data-lucide="arrow-left" aria-hidden="true"></svg>
@@ -572,6 +568,26 @@
             <ul class="dojo-principles" id="dojoPrinciples"></ul>
             <h3>Fontes</h3>
             <div class="dojo-sources" id="dojoSources"></div>
+          </section>
+          <section
+            class="sec info kata-detail"
+            id="kataDetail"
+            aria-labelledby="kataDetailTitle"
+            hidden
+          >
+            <button type="button" class="dojo-back" id="kataDetailBack">
+              <svg data-lucide="arrow-left" aria-hidden="true"></svg>
+              <span>Voltar ao treino</span>
+            </button>
+            <h2 id="kataDetailTitle" tabindex="-1"></h2>
+            <div class="kanji" id="kataDetailJapanese" lang="ja"></div>
+            <p class="dojo-reading" id="kataDetailReading"></p>
+            <p>
+              Estuda este kata através da demonstração em vídeo. Ainda não existe uma animação 3D
+              deste kata na Embusen.
+            </p>
+            <h3>Ver demonstrações</h3>
+            <div class="video-links" id="kataDetailVideos"></div>
           </section>
           <div class="sec info kihon-only" id="info">
             <div class="head">
@@ -592,10 +608,6 @@
                 <div class="kanji" id="kj"></div>
               </div>
             </div>
-            <label class="sound-option compact-toggle target-toggle" for="showTarget">
-              <span>Mostrar alvo vermelho</span>
-              <input type="checkbox" id="showTarget" role="switch" checked />
-            </label>
             <div class="vhint hidden" id="vhint" role="status" aria-live="polite"></div>
             <div id="details">
               <p id="ds"></p>

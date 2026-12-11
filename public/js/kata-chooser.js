@@ -55,14 +55,16 @@ function createKataChoice(
   { selectedId, onSelectAnimated, onSelectStudy, onOpenReference },
 ) {
   const animation = animations.get(kata.id);
-  const isButton = Boolean(onSelectStudy || animation);
+  const isButton = Boolean(onSelectStudy || animation || onOpenReference);
   const choice = document.createElement(isButton ? 'button' : 'a');
   choice.className = 'kata-choice';
   if (isButton) {
     choice.type = 'button';
     choice.dataset.kata = kata.id;
     choice.setAttribute('aria-pressed', String(kata.id === selectedId));
-    choice.addEventListener('click', () => (onSelectStudy || onSelectAnimated)?.(kata));
+    choice.addEventListener('click', () =>
+      (onSelectStudy || (animation ? onSelectAnimated : onOpenReference))?.(kata),
+    );
   } else {
     choice.href = kataStudyHref(kata.id);
     choice.target = '_blank';

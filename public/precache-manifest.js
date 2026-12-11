@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '62521156220cdef6',
+  revision: '13b81efb769185fd',
   files: [
     './css/kata-chooser.css',
     './css/library.css',
@@ -63,6 +63,7 @@ self.__PRECACHE = {
     './js/kata-audio-cues.js',
     './js/kata-audio.js',
     './js/kata-chooser.js',
+    './js/kata-detail.js',
     './js/kata-references.js',
     './js/menu-keys.js',
     './js/mobile-view.js',

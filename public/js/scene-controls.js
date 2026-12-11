@@ -55,6 +55,7 @@ export function initSceneControls() {
     panelToggle.setAttribute('aria-expanded', String(!closing));
     panelToggle.title = closing ? 'Mostrar explicação' : 'Recolher explicação';
     panelToggle.setAttribute('aria-label', panelToggle.title);
+    if (closing) closeTrays();
   });
   panelToggle.addEventListener('keydown', (event) => {
     if (event.key === ' ') event.stopPropagation();
@@ -69,11 +70,22 @@ export function initSceneControls() {
   }
   triggers.forEach((b) =>
     b.addEventListener('click', () => {
-      const open = b.getAttribute('aria-expanded') === 'true';
+      const panelSettings = b.closest('.panel-settings');
+      const open = b.getAttribute('aria-expanded') === 'true' && (!panelSettings || !panel.inert);
+      if (panelSettings) {
+        if (panel.matches('.show-dojo-detail, .show-kata-detail')) return;
+        if (panel.inert) panelToggle.click();
+      }
       closeTrays();
       if (!open) {
         b.setAttribute('aria-expanded', 'true');
-        document.getElementById(b.dataset.tray).hidden = false;
+        const tray = document.getElementById(b.dataset.tray);
+        tray.hidden = false;
+        if (b.closest('.panel-settings')) {
+          requestAnimationFrame(() =>
+            tray.scrollIntoView({ block: 'nearest', behavior: 'instant' }),
+          );
+        }
       }
     }),
   );

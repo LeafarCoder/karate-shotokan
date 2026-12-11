@@ -193,10 +193,11 @@ reuse boundaries and recommended animation-review work. Run
 `npm test`. Rebuild the shell with `node tools/build-pwa.mjs` after editing it.
 
 The **Kata** chooser groups the collection by family and labels each entry
-**Animação 3D** or **Referências**. Reference-only selections open their study page
-in another tab and pause the current demonstration. Links from the library back
-to an animated Heian select that specific kata. No additional 3D choreography is
-claimed for reference-only kata.
+**Animação 3D** or **Referências**. Reference-only selections pause the current
+demonstration and open their Japanese name, reading guide and demonstration links
+in the right panel. Returning to training preserves the selected animation and
+movement. The chooser does not send visitors to the separate study library.
+No additional 3D choreography is claimed for reference-only kata.
 
 The five Colorado Karate Club Heian videos now supply 148 additional snapshots
 (117 main count anchors and 31 phase samples). Choose **Colorado Karate Club** in

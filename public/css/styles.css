@@ -289,6 +289,7 @@ input:focus-visible {
 }
 /* ---------- panel ---------- */
 .panel {
+  position: relative;
   background: var(--surface);
   border-left: 1px solid var(--line);
   display: flex;
@@ -1115,6 +1116,53 @@ body[data-env] .tategaki {
 .settings-tray {
   width: 290px;
 }
+.panel-settings {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  right: 18px;
+}
+.settings-trigger {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+}
+.settings-trigger svg {
+  width: 20px;
+  height: 20px;
+}
+.settings-trigger:hover,
+.settings-trigger[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--chip);
+}
+.panel-settings .settings-tray {
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  max-height: min(440px, 60svh);
+}
+.info .head,
+.katahead :is(.kk, .pronunciation-heading) {
+  padding-right: 44px;
+}
+#nameBox,
+.katahead > div {
+  min-width: 0;
+  width: 100%;
+}
+.show-dojo-detail > .panel-settings,
+.show-kata-detail > .panel-settings {
+  display: none;
+}
 .name-settings {
   padding: 0;
   margin: 0;
@@ -1136,10 +1184,17 @@ body[data-env] .tategaki {
   margin-left: auto;
 }
 .sound-option.target-toggle {
-  margin: 4px 0 12px;
-  color: var(--muted);
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
 }
 @media (pointer: coarse) {
+  .settings-trigger {
+    width: 44px;
+    height: 44px;
+  }
   .name-settings .name-option,
   .sound-option.target-toggle {
     min-height: 44px;
@@ -1391,13 +1446,17 @@ body[data-env] .tategaki {
   background: var(--line);
 }
 .dojo-detail[hidden],
-.show-dojo-detail > :is(.kihon-only, .kata-only) {
+.kata-detail[hidden],
+.show-dojo-detail > :is(.kihon-only, .kata-only),
+.show-kata-detail > :is(.kihon-only, .kata-only) {
   display: none;
 }
-.dojo-detail h2 {
+.dojo-detail h2,
+.kata-detail h2 {
   margin-top: 20px;
 }
-#dojoTitle:focus {
+#dojoTitle:focus,
+#kataDetailTitle:focus {
   outline: none;
 }
 .dojo-detail .kanji {
@@ -2153,6 +2212,9 @@ body.tour-active {
 .tour-active .panel:not(.tour-menu) {
   opacity: 0.6;
 }
+.tour-active .panel:has(.tour-target) {
+  opacity: 1;
+}
 .tour-target {
   outline: 2px solid var(--tour-yellow);
   outline-offset: 0;
@@ -2412,9 +2474,6 @@ body.tour-active {
     grid-row: 5;
     align-self: end;
     pointer-events: auto;
-  }
-  .dock-pair:first-child {
-    grid-column: 2;
   }
   .animation-controls {
     grid-column: 3;
