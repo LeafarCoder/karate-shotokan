@@ -84,7 +84,43 @@ export function initWalkthrough() {
   let index = 0,
     active = false,
     previousFocus,
-    frame;
+    frame,
+    cameraDemoTimer;
+  let cameraDemoDismissed = false;
+  const cameraButton = document.querySelector('[data-tray="cameraTray"]');
+  const cameraMenu = document.getElementById('cameraTray');
+
+  function stopCameraDemo() {
+    clearInterval(cameraDemoTimer);
+    cameraDemoTimer = null;
+  }
+  function startCameraDemo() {
+    if (cameraDemoDismissed) return;
+    const speed = document.getElementById('orbitSpeed');
+    speed.value = '0.8';
+    speed.dispatchEvent(new Event('input', { bubbles: true }));
+    const orbit = document.getElementById('autoRot');
+    if (orbit.getAttribute('aria-pressed') !== 'true') orbit.click();
+    const views = ['0', '90', '180', '270'].map((az) =>
+      cameraMenu.querySelector(`[data-az="${az}"]`),
+    );
+    let view = 0;
+    cameraDemoTimer = setInterval(() => {
+      views[view].click();
+      view = (view + 1) % views.length;
+    }, 2000);
+  }
+  function takeOverCamera(event) {
+    // Preset clicks from the demonstration must not count as user input.
+    if (!cameraDemoTimer || !event.isTrusted) return;
+    cameraDemoDismissed = true;
+    stopCameraDemo();
+  }
+  for (const element of [cameraButton, cameraMenu, document.querySelector('#stage canvas')]) {
+    for (const type of ['pointerdown', 'click', 'input', 'keydown', 'wheel']) {
+      element?.addEventListener(type, takeOverCamera, { capture: true, passive: true });
+    }
+  }
 
   function anchorBounds() {
     // A movement list can remain mounted when switching back to kihon.
@@ -118,10 +154,11 @@ export function initWalkthrough() {
       gap = 16;
     card.style.maxWidth = `${Math.max(0, width - 2 * margin)}px`;
     card.style.maxHeight = `${Math.max(0, height - 2 * margin)}px`;
-    const kataMenuOpen = allowedElements.some(
-      (el) => (el.id === 'kataTray' || el.id === 'kataMovements') && el.getClientRects().length,
+    const demonstrationMenuOpen = allowedElements.some(
+      (el) =>
+        ['kataTray', 'kataMovements', 'cameraTray'].includes(el.id) && el.getClientRects().length,
     );
-    if (bounds && kataMenuOpen) {
+    if (bounds && demonstrationMenuOpen) {
       const beside = Math.max(offsetX + width - bounds.right, bounds.left - offsetX) - margin - gap;
       // Use a narrower readable column on tablets. On a phone reserve a
       // separate area above or below the menu and let long guide text scroll.
@@ -196,9 +233,13 @@ export function initWalkthrough() {
     lockSiblings(document.body);
   }
   function blockOutsideControls(event) {
-    // On phones this is a button tour: opening a panel hides the scene and
-    // crowds the guide. The real controls are available again on exit.
-    if (active && compact.matches && event.target.closest('[data-tray], #panelToggle')) {
+    // On phones only the camera demonstration opens its menu during the tour.
+    if (
+      active &&
+      compact.matches &&
+      event.target.closest('[data-tray], #panelToggle') &&
+      !cameraButton.contains(event.target)
+    ) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
@@ -227,10 +268,12 @@ export function initWalkthrough() {
     });
   }
   function showStep() {
+    stopCameraDemo();
     unlockControls();
     clearHighlights();
     closeTrays();
     const stepTarget = document.querySelector(STEPS[index].target);
+    const cameraStep = stepTarget === cameraButton;
     if (compact.matches) {
       const panelToggle = document.getElementById('panelToggle');
       if (panelToggle.getAttribute('aria-expanded') === 'true') {
@@ -240,6 +283,7 @@ export function initWalkthrough() {
         panelToggle.setAttribute('aria-label', 'Mostrar explicação');
         panelToggle.title = 'Mostrar explicação';
       }
+      if (cameraStep) stepTarget.click();
     } else {
       if (stepTarget?.dataset.tray) stepTarget.click();
       if (
@@ -250,13 +294,14 @@ export function initWalkthrough() {
       }
     }
     stepTarget?.classList.add('tour-target');
-    const menu = compact.matches
-      ? null
-      : stepTarget?.dataset.tray
-        ? document.getElementById(stepTarget.dataset.tray)
-        : stepTarget?.id === 'panelToggle'
-          ? document.getElementById('detailPanel')
-          : null;
+    const menu =
+      compact.matches && !cameraStep
+        ? null
+        : stepTarget?.dataset.tray
+          ? document.getElementById(stepTarget.dataset.tray)
+          : stepTarget?.id === 'panelToggle'
+            ? document.getElementById('detailPanel')
+            : null;
     menu?.classList.add('tour-menu');
     const movements =
       !compact.matches && stepTarget?.dataset.tray === 'kataTray'
@@ -264,6 +309,7 @@ export function initWalkthrough() {
         : null;
     movements?.classList.add('tour-menu');
     lockControls(stepTarget, menu, movements);
+    if (cameraStep) startCameraDemo();
     title.textContent = STEPS[index].title;
     const step = STEPS[index];
     copy.textContent =
@@ -283,6 +329,7 @@ export function initWalkthrough() {
     if (active) return;
     previousFocus = document.activeElement;
     index = 0;
+    cameraDemoDismissed = false;
     active = true;
     document.body.classList.add('tour-active');
     card.hidden = false;
@@ -300,6 +347,7 @@ export function initWalkthrough() {
   }
   function close() {
     if (!active) return;
+    stopCameraDemo();
     active = false;
     unlockControls();
     card.hidden = true;
