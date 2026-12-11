@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '9565f5707b11ae1a',
+  revision: '18c3ea6892b42788',
   files: [
     './css/styles.css',
     './icons/app-180.png',
