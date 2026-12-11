@@ -3038,36 +3038,3 @@ body.tour-active {
     height: 40px;
   }
 }
-
-.enable-sound {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  bottom: 112px;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--surface);
-  font-weight: 700;
-}
-.enable-sound[hidden] {
-  display: none;
-}
-.enable-sound:hover {
-  background: var(--chip);
-}
-.enable-sound svg {
-  width: 18px;
-  height: 18px;
-}
-@media (max-width: 600px) {
-  .enable-sound {
-    bottom: 168px;
-  }
-}

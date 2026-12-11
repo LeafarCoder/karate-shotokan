@@ -88,7 +88,7 @@ The continuous floor atlas retains strong longitudinal grain, small pores, occas
 
 ## Startup sound and background practice
 
-Audio is attempted automatically. If the browser rejects first-visit autoplay, **Ativar som** appears on the stage; a trusted click or key activation can unlock sound without focusing the canvas. The app does not force pointer or keyboard focus. Browsers can still require this initial interaction.
+Audio is attempted automatically, without an activation button. If the browser rejects first-visit autoplay, the next trusted click or keypress anywhere on the page unlocks sound without focusing the canvas. The app does not force pointer or keyboard focus. Browsers can still require this initial interaction.
 
 Kata time advances independently of rendering. A hidden tab updates playback from elapsed time without drawing the 3D scene, while the full remaining voice/count/kiai soundtrack is scheduled on the Web Audio clock. Returning to the tab displays the current movement. Pause cancels queued audio immediately; mute, volume, speed, voice and movement changes update the audio schedule. Ambient sound is no longer stopped by a tab visibility change, and follows the playback pause state. Manual pronunciation remains available while paused.
 

@@ -130,7 +130,7 @@ export function createPronunciationAudio({
       if (error?.name === 'NotAllowedError') onAutoplayBlocked();
       onStatus(
         error?.name === 'NotAllowedError'
-          ? 'Toca em «Ativar som» para ouvir o treino.'
+          ? ''
           : 'Não foi possível carregar o áudio. Verifica a ligação e tenta novamente.',
       );
     };

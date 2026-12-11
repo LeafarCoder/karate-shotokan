@@ -377,7 +377,6 @@ function unlockSound(event) {
   if (event && !event.isTrusted) return;
   soundUnlocked = true;
   soundBlocked = false;
-  $('enableSound').hidden = true;
   for (const id of ['vhint', 'kataVoiceHint']) {
     $(id).textContent = '';
     $(id).classList.add('hidden');
@@ -387,7 +386,6 @@ function unlockSound(event) {
 }
 document.addEventListener('click', unlockSound, true);
 document.addEventListener('keydown', unlockSound, true);
-$('enableSound').onclick = unlockSound;
 
 let talkingEls = [];
 const pronunciation = createPronunciationAudio({
@@ -401,7 +399,6 @@ const pronunciation = createPronunciationAudio({
   onAutoplayBlocked: () => {
     soundBlocked = true;
     soundUnlocked = false;
-    $('enableSound').hidden = false;
   },
   onPlaybackStarted: () => unlockSound(),
   onSpeaking: (talking) =>
@@ -411,11 +408,6 @@ const kataAudio = createKataAudio({
   onSchedule: () => pronunciation.cancel(),
 });
 function syncKataAudio() {
-  const enabled =
-    state.mode === 'kata'
-      ? countSwitch.checked || kiaiSwitch.checked
-      : voiceSwitch.checked || ambienceSwitch.checked;
-  if (!enabled) $('enableSound').hidden = true;
   if (state.mode !== 'kata') {
     kataAudio.cancel();
     return;

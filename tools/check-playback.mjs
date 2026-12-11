@@ -191,7 +191,8 @@ for (const frame of KATA.frames.filter((frame) => frame.kiai)) {
 const media = [],
   messages = [],
   speaking = [];
-let rejectPlayback = false;
+let rejectPlayback = false,
+  autoplayBlocked = 0;
 const host = {
   Audio: class {
     constructor() {
@@ -216,6 +217,7 @@ const audio = createPronunciationAudio({
   host,
   onStatus: (message) => messages.push(message),
   onSpeaking: (value) => speaking.push(value),
+  onAutoplayBlocked: () => autoplayBlocked++,
 });
 audio.speak('ひだり げだんばらい');
 assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/);
@@ -289,7 +291,8 @@ assert.equal(media[1].paused, false, 'dropping a late count preserves kiai');
 rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));
-assert.match(messages.at(-1), /Ativar som/);
+assert.equal(autoplayBlocked, 1, 'detect browser autoplay rejection for page-wide activation');
+assert.equal(messages.at(-1), '', 'autoplay rejection does not ask for a sound activation button');
 assert.equal(media[1].paused, false, 'a count playback failure preserves kiai');
 rejectPlayback = false;
 audio.cancelKiai();
