@@ -2404,6 +2404,10 @@ body.tour-active {
 
 /* Place the controls against the stage edges so the middle stays available for gestures. */
 @media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+  .kata-movements,
+  .kata-options-tray {
+    display: none;
+  }
   .stage {
     --edge-left: max(12px, env(safe-area-inset-left));
     --edge-right: max(12px, env(safe-area-inset-right));

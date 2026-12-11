@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: 'f95e1f151866336c',
+  revision: '7819dee850ab3410',
   files: [
     './css/kata-chooser.css',
     './css/library.css',
