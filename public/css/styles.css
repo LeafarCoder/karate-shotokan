@@ -1116,21 +1116,34 @@ body[data-env] .tategaki {
   width: 290px;
 }
 .name-settings {
-  padding: 0 0 18px;
-  margin: 0 0 18px;
+  padding: 0;
+  margin: 0;
   border: 0;
-  border-bottom: 1px solid var(--line);
 }
 .name-settings legend {
+  margin-bottom: 4px;
   font-size: 14px;
   font-weight: 700;
 }
 .name-settings .name-option {
   justify-content: flex-start;
+  width: 100%;
+  min-height: 38px;
   gap: 4px;
+  margin: 0;
 }
-.name-option input {
+.name-settings .name-option input[role='switch'] {
   margin-left: auto;
+}
+.sound-option.target-toggle {
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+@media (pointer: coarse) {
+  .name-settings .name-option,
+  .sound-option.target-toggle {
+    min-height: 44px;
+  }
 }
 .setting-help {
   display: inline-grid;
@@ -1154,9 +1167,10 @@ body[data-env] .tategaki {
 }
 #namePreview {
   display: block;
-  margin-top: 12px;
+  margin-top: 4px;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.4;
 }
 #characterSeg button {
   display: flex;

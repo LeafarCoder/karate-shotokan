@@ -205,7 +205,7 @@ function renderFrame(dt) {
   ph.classList.toggle('kime', r.kime && !r.moving);
   $('phaseTxt').textContent =
     state.mode === 'kata' ? KATA_INFO[kStep].num + ' · ' + r.label : r.label;
-  drawTarget(state.showTarget ? TARGET : null, pulse, reduce);
+  drawTarget(state.mode === 'kihon' && state.showTarget ? TARGET : null, pulse, reduce);
   render();
 }
 

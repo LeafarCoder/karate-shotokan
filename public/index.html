@@ -256,10 +256,6 @@
                 ></button>
                 <div class="tool-tray settings-tray" id="settingsTray" hidden>
                   <h2>Definições</h2>
-                  <label class="sound-option" for="showTarget">
-                    <span>Mostrar alvo <small>Bola vermelha</small></span>
-                    <input type="checkbox" id="showTarget" role="switch" checked />
-                  </label>
                   <fieldset class="name-settings">
                     <legend>
                       Nomes das técnicas
@@ -272,7 +268,7 @@
                         aria-expanded="false"
                       ></button>
                     </legend>
-                    <div class="sound-option name-option">
+                    <div class="sound-option compact-toggle name-option">
                       <label for="includeSide">Incluir o lado</label>
                       <button
                         type="button"
@@ -284,7 +280,7 @@
                       ></button>
                       <input type="checkbox" id="includeSide" role="switch" />
                     </div>
-                    <div class="sound-option name-option">
+                    <div class="sound-option compact-toggle name-option">
                       <label for="includeHeight">Incluir a altura</label>
                       <button
                         type="button"
@@ -596,6 +592,10 @@
                 <div class="kanji" id="kj"></div>
               </div>
             </div>
+            <label class="sound-option compact-toggle target-toggle" for="showTarget">
+              <span>Mostrar alvo vermelho</span>
+              <input type="checkbox" id="showTarget" role="switch" checked />
+            </label>
             <div class="vhint hidden" id="vhint" role="status" aria-live="polite"></div>
             <div id="details">
               <p id="ds"></p>
