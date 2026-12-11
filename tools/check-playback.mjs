@@ -289,7 +289,7 @@ assert.equal(media[1].paused, false, 'dropping a late count preserves kiai');
 rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));
-assert.match(messages.at(-1), /Brave.*Som/);
+assert.match(messages.at(-1), /Ativar som/);
 assert.equal(media[1].paused, false, 'a count playback failure preserves kiai');
 rejectPlayback = false;
 audio.cancelKiai();
@@ -331,5 +331,5 @@ audio.cancel();
 assert.equal(media[firstPrepared].paused, true, 'navigation stops speech');
 assert.equal(media[1].paused, true, 'navigation also stops kiai');
 console.log(
-  'Playback checks passed: animated navigation, continuous playback, MP3 pronunciation, Brave permission errors, and kiai impact timing.',
+  'Playback checks passed: animated navigation, continuous playback, MP3 pronunciation, autoplay activation, and kiai impact timing.',
 );

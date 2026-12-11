@@ -1,3 +1,5 @@
+import { createPlaybackDriver } from './playback-driver.js';
+import { createKataAudio } from './kata-audio.js';
 import { kihonName, kataName } from './technique-names.js';
 import { constrainJoints } from './core/joint-limits.js';
 import { initWalkthrough } from './walkthrough.js';
@@ -148,13 +150,10 @@ const {
 });
 
 /* ================= loop ================= */
-let last = performance.now(),
-  lastIdx = -1,
+let lastIdx = -1,
   pulse = 0;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
-  last = now;
+function advancePlayback(dt) {
   const previousClock = clock;
   if (state.mode === 'kata') {
     const wasPlaying = state.playing;
@@ -163,6 +162,21 @@ function loop(now) {
     if (wasPlaying !== state.playing) updKPlay();
     updateKataNavigation();
   } else if (state.playing) clock += dt * state.speed;
+  syncAmbience();
+  syncKataAudio();
+  if (state.mode !== 'kata') return;
+  const k = kAt(clock);
+  if (k !== kStep) {
+    kStep = k;
+    onStep();
+    if (state.playing && k > 0) cueKataStep(k, true);
+  }
+  if (state.playing && crossedKiai(KATA.frames, previousClock, clock)) showKiai();
+  for (const cue of openingCuesBetween(KATA.opening, previousClock, clock)) {
+    if (state.playing) sayOpeningCue(cue);
+  }
+}
+function renderFrame(dt) {
   updateCamera(dt);
   const r = evalSeq(FR, clock);
   const solved = solve(r.pose);
@@ -175,24 +189,12 @@ function loop(now) {
   cam.tx += (fx - cam.tx) * fk;
   cam.tz += (fz - cam.tz) * fk;
   if (state.mode === 'kata') {
-    const k = kAt(clock);
-    if (k !== kStep) {
-      kStep = k;
-      onStep();
-      if (state.playing && k > 0) cueKataStep(k, true);
-    }
     const referenceStep = KATA.steps[kStep];
     kataReferences.tick(
       referenceStep
         ? (clock - referenceStep.tB) / Math.max(0.001, referenceStep.tA - referenceStep.tB)
         : 0,
     );
-    // The frame index changes at the START of a strike, before its kime.
-    // Trigger once when forward playback crosses the actual impact timestamp.
-    if (crossedKiai(KATA.frames, previousClock, clock)) showKiai();
-    for (const cue of openingCuesBetween(KATA.opening, previousClock, clock)) {
-      sayOpeningCue(cue);
-    }
   }
   if (r.idx !== lastIdx) {
     lastIdx = r.idx;
@@ -205,7 +207,6 @@ function loop(now) {
     state.mode === 'kata' ? KATA_INFO[kStep].num + ' · ' + r.label : r.label;
   drawTarget(state.showTarget ? TARGET : null, pulse, reduce);
   render();
-  requestAnimationFrame(loop);
 }
 
 /* ================= UI ================= */
@@ -324,9 +325,10 @@ const voiceSwitch = $('techniqueVoice');
 const countSwitch = $('kataCount');
 const kiaiSwitch = $('kiaiSound');
 let soundUnlocked = false;
+let soundBlocked = false;
 let automaticSpeech = false;
 function syncAmbience() {
-  ambience.update(state.env, ambienceSwitch.checked && soundUnlocked);
+  ambience.update(state.env, ambienceSwitch.checked && soundUnlocked && state.playing);
 }
 function selectEnvironment(name) {
   dojoPanel.close();
@@ -353,6 +355,7 @@ for (const [control, initial] of [
     else if (control === kiaiSwitch) {
       if (!control.checked) pronunciation.cancelKiai();
     } else if (!control.checked && automaticSpeech) pronunciation.cancelVoice();
+    syncKataAudio();
   });
 }
 // Both menus control the same persisted audio channels, including keyboard changes.
@@ -370,15 +373,21 @@ for (const [id, control] of [
     control.dispatchEvent(new Event('change', { bubbles: true }));
   });
 }
-function unlockSound() {
+function unlockSound(event) {
+  if (event && !event.isTrusted) return;
   soundUnlocked = true;
+  soundBlocked = false;
+  $('enableSound').hidden = true;
+  for (const id of ['vhint', 'kataVoiceHint']) {
+    $(id).textContent = '';
+    $(id).classList.add('hidden');
+  }
+  kataAudio.unlock(true);
   syncAmbience();
-  document.removeEventListener('click', unlockSound, true);
-  document.removeEventListener('keydown', unlockSound, true);
 }
 document.addEventListener('click', unlockSound, true);
 document.addEventListener('keydown', unlockSound, true);
-document.addEventListener('visibilitychange', syncAmbience);
+$('enableSound').onclick = unlockSound;
 
 let talkingEls = [];
 const pronunciation = createPronunciationAudio({
@@ -389,9 +398,41 @@ const pronunciation = createPronunciationAudio({
       hint.classList.toggle('hidden', !message);
     }
   },
+  onAutoplayBlocked: () => {
+    soundBlocked = true;
+    soundUnlocked = false;
+    $('enableSound').hidden = false;
+  },
+  onPlaybackStarted: () => unlockSound(),
   onSpeaking: (talking) =>
     talkingEls.forEach((element) => element.classList.toggle('talking', talking)),
 });
+const kataAudio = createKataAudio({
+  onSchedule: () => pronunciation.cancel(),
+});
+function syncKataAudio() {
+  const enabled =
+    state.mode === 'kata'
+      ? countSwitch.checked || kiaiSwitch.checked
+      : voiceSwitch.checked || ambienceSwitch.checked;
+  if (!enabled) $('enableSound').hidden = true;
+  if (state.mode !== 'kata') {
+    kataAudio.cancel();
+    return;
+  }
+  kataAudio.update({
+    kata: selectedKata,
+    voice: pronunciationVoice,
+    position: clock,
+    speed: state.speed,
+    playing: state.playing,
+    enabled: soundUnlocked && !soundBlocked,
+    count: countSwitch.checked,
+    kiai: kiaiSwitch.checked,
+    voiceVolume: Number($('voiceLevel').value) / 100,
+    kiaiVolume: Number($('kiaiLevel').value) / 100,
+  });
+}
 let pronunciationVoice = 'female';
 try {
   if (localStorage.getItem('kihon3d.pronunciationVoice') === 'male') pronunciationVoice = 'male';
@@ -409,6 +450,7 @@ document.querySelectorAll('#pronunciationVoice button').forEach((button) => {
   button.onclick = () => {
     pronunciationVoice = button.dataset.voice;
     applyPronunciationVoice();
+    syncKataAudio();
     try {
       localStorage.setItem('kihon3d.pronunciationVoice', pronunciationVoice);
     } catch {}
@@ -433,6 +475,7 @@ for (const [id, applyVolume] of [
     output.value = slider.value + '%';
     slider.setAttribute('aria-valuetext', output.value);
     applyVolume(slider.valueAsNumber / 100);
+    syncKataAudio();
   }
   updateLevel();
   slider.addEventListener('input', updateLevel);
@@ -451,7 +494,12 @@ function speak(
   announcement = false,
 ) {
   const enabled = state.mode === 'kata' ? countSwitch.checked : voiceSwitch.checked;
-  if (automatic && (!enabled || !soundUnlocked || document.hidden)) return;
+  if (automatic && (!enabled || soundBlocked)) return;
+  if (automatic && state.mode === 'kata' && kataAudio.active) {
+    pronunciation.cancelVoice();
+    return;
+  }
+  if (!automatic) kataAudio.interruptVoice();
   automaticSpeech = automatic;
   pronunciation.cancelVoice();
   talkingEls = elements.filter(Boolean);
@@ -488,6 +536,7 @@ document.querySelectorAll('#sideSeg button').forEach(
 );
 function setPlaybackSpeed(value) {
   state.speed = value;
+  syncKataAudio();
   pronunciation.fitCue();
   $('spd').value = value;
   const label = value.toLocaleString('pt-PT', { maximumFractionDigits: 2 }) + '×';
@@ -594,12 +643,14 @@ function onStep() {
 }
 function showKiai() {
   stageCallout.kiai();
-  if (kiaiSwitch.checked) {
+  if (kiaiSwitch.checked && !soundBlocked && !kataAudio.active) {
     pronunciation.playKiai();
   }
 }
 function updKPlay() {
   paintPlayButton(state.playing);
+  if (!state.playing) kataAudio.cancel();
+  syncAmbience();
 }
 function updateKataNavigation() {
   const time = kataPlayback.playback.target ?? clock;
@@ -671,6 +722,7 @@ function setMode(m) {
     .querySelectorAll('[data-mode-trigger]')
     .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeTrigger === m)));
   pronunciation.cancel();
+  kataAudio.cancel();
   kataPlayback.restart();
   if (m === 'kata') {
     FR = KATA.frames;
@@ -844,6 +896,6 @@ if (state.mode === 'kata') kataPlayback.play();
 state.playing = true;
 updKPlay();
 syncRot();
-requestAnimationFrame(loop);
+createPlaybackDriver({ tick: advancePlayback, render: renderFrame }).start();
 
 initWalkthrough();

@@ -248,7 +248,7 @@ export function createAmbience() {
     if (master) master.gain.setTargetAtTime(volume, ctx.currentTime, 0.015);
   }
   function update(environment, enabled) {
-    const wanted = enabled && !document.hidden ? environment : null;
+    const wanted = enabled ? environment : null;
     if (wanted !== current) {
       stop?.();
       stop = null;

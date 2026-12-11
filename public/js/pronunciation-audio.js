@@ -4,7 +4,13 @@ import { announcementClips } from './announcement-clips.js';
 export const pronunciationKey = (text) => text.replace(/[\s、,。！!]/gu, '');
 
 // Ordinary same-origin MP3 playback works without Brave's system TTS voices.
-export function createPronunciationAudio({ host = window, onStatus, onSpeaking }) {
+export function createPronunciationAudio({
+  host = window,
+  onStatus,
+  onSpeaking,
+  onAutoplayBlocked = () => {},
+  onPlaybackStarted = () => {},
+}) {
   const defaultAudio = host.Audio ? new host.Audio() : null;
   const channels = {
     voice: { audio: defaultAudio, active: null },
@@ -121,9 +127,10 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
     const fail = (error) => {
       if (player.active !== request) return;
       cancelChannel(channel);
+      if (error?.name === 'NotAllowedError') onAutoplayBlocked();
       onStatus(
         error?.name === 'NotAllowedError'
-          ? 'O Brave bloqueou o áudio. Nas definições deste site, permite Som e volta a tocar no altifalante.'
+          ? 'Toca em «Ativar som» para ouvir o treino.'
           : 'Não foi possível carregar o áudio. Verifica a ligação e tenta novamente.',
       );
     };
@@ -134,6 +141,7 @@ export function createPronunciationAudio({ host = window, onStatus, onSpeaking }
       if (player.active === request && channel === 'voice') fitCue();
       if (player.active !== request) return;
       onStatus('');
+      onPlaybackStarted();
       if (channel === 'voice') onSpeaking(true);
       else {
         kiaiPlaying = true;

@@ -85,3 +85,11 @@ The black-belt woman and her mat now occupy the diagonally opposite corner at (5
 The eight additional students use the existing figure renderer with lower background geometry detail (29,536 triangles in total). Their simple standing drills keep the soles level through the steps. Animation pauses in hidden tabs and for wholly offscreen groups; reduced motion uses static guards. `node tools/check-dojo-group.mjs` verifies one minute of matching paired timing, individual offsets, non-contact attack/guard distance, fixed limb lengths, full wall/floor/kata clearance, the geometry budget and pause behaviour. Fixed-camera previews include `students`, `students-later`, `partners`, `partners-later` and `mat-corner`.
 
 The continuous floor atlas retains strong longitudinal grain, small pores, occasional elongated knots, visible staggered joints and board-tone variation. Colour and relief use the same per-board layout, without square repetition boundaries.
+
+## Startup sound and background practice
+
+Audio is attempted automatically. If the browser rejects first-visit autoplay, **Ativar som** appears on the stage; a trusted click or key activation can unlock sound without focusing the canvas. The app does not force pointer or keyboard focus. Browsers can still require this initial interaction.
+
+Kata time advances independently of rendering. A hidden tab updates playback from elapsed time without drawing the 3D scene, while the full remaining voice/count/kiai soundtrack is scheduled on the Web Audio clock. Returning to the tab displays the current movement. Pause cancels queued audio immediately; mute, volume, speed, voice and movement changes update the audio schedule. Ambient sound is no longer stopped by a tab visibility change, and follows the playback pause state. Manual pronunciation remains available while paused.
+
+`node tools/check-background-audio.mjs` verifies hidden-tab time, rendering suspension, complete audio scheduling, speed/voice changes, cancellation and autoplay gating. Browser checks cover blocked and permitted autoplay, another tab taking focus, continued audio/count progress, and pause/mute.
