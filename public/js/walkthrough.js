@@ -36,11 +36,6 @@ const STEPS = [
     copy: 'Escolhe onde queres treinar: dojo, Dojo Barreiro, natureza, praia, vulcão ou santuário nevado.',
   },
   {
-    target: '[data-tray="settingsTray"]',
-    title: 'Ajusta as definições',
-    copy: 'A roda dentada no painel ajusta os nomes das técnicas: podes incluir o lado e a altura. No treino de técnicas individuais, também permite mostrar ou ocultar o alvo vermelho.',
-  },
-  {
     target: '#panelToggle',
     title: 'Aprende para além do movimento',
     copy: 'Este painel explica a técnica, os pontos-chave e o vocabulário japonês. Também tem vídeos de demonstração. Para rever este guia, toca no botão com o ponto de interrogação.',
@@ -238,7 +233,6 @@ export function initWalkthrough() {
       active &&
       compact.matches &&
       event.target.closest('[data-tray], #panelToggle') &&
-      !event.target.closest('.panel-settings') &&
       !cameraButton.contains(event.target)
     ) {
       event.preventDefault();
@@ -275,24 +269,17 @@ export function initWalkthrough() {
     closeTrays();
     const stepTarget = document.querySelector(STEPS[index].target);
     const cameraStep = stepTarget === cameraButton;
-    const panelStep = Boolean(stepTarget?.closest('.panel-settings'));
-    const panelToggle = document.getElementById('panelToggle');
-    if (panelStep) {
-      document.getElementById('dojoBack').click();
-      document.getElementById('kataDetailBack').click();
-    }
     if (compact.matches) {
-      // Panel settings now live with the explanation, including on phones.
-      document.getElementById('detailPanel').inert = !panelStep;
-      panelToggle.setAttribute('aria-expanded', String(panelStep));
-      panelToggle.setAttribute(
-        'aria-label',
-        panelStep ? 'Recolher explicação' : 'Mostrar explicação',
-      );
-      panelToggle.title = panelToggle.getAttribute('aria-label');
-      if (cameraStep || panelStep) stepTarget.click();
+      const panelToggle = document.getElementById('panelToggle');
+      if (panelToggle.getAttribute('aria-expanded') === 'true') {
+        // Keep the collapsed panel and its accessibility state in sync.
+        document.getElementById('detailPanel').inert = true;
+        panelToggle.setAttribute('aria-expanded', 'false');
+        panelToggle.setAttribute('aria-label', 'Mostrar explicação');
+        panelToggle.title = 'Mostrar explicação';
+      }
+      if (cameraStep) stepTarget.click();
     } else {
-      if (panelStep && panelToggle.getAttribute('aria-expanded') === 'false') panelToggle.click();
       if (stepTarget?.dataset.tray) stepTarget.click();
       if (
         stepTarget?.id === 'panelToggle' &&
@@ -303,7 +290,7 @@ export function initWalkthrough() {
     }
     stepTarget?.classList.add('tour-target');
     const menu =
-      compact.matches && !cameraStep && !panelStep
+      compact.matches && !cameraStep
         ? null
         : stepTarget?.dataset.tray
           ? document.getElementById(stepTarget.dataset.tray)
