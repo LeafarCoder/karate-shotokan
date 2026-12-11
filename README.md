@@ -218,3 +218,7 @@ lowers in volume while kiai sounds. Space resumes playback from a selected
 movement; Enter selects the focused movement. Regenerate
 announcements with `tools/prepare-kata-announcements.py` in the same Kokoro
 model environment as the other speech assets.
+
+After regenerating the female study clips, run `node tools/prepare-opening-yoi.mjs`.
+It trims silence and uses pitch-preserving tempo adjustment so the opening yōi
+fits before the first count without raising the female voice's pitch.
