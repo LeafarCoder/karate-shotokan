@@ -13,6 +13,7 @@ for (const icon of manifest.icons) {
 const context = { self: {} };
 vm.runInNewContext(await readFile(new URL('precache-manifest.js', root), 'utf8'), context);
 const hash = createHash('sha256');
+hash.update(await readFile(new URL('sw.js', root)));
 for (const file of context.self.__PRECACHE.files) {
   hash.update(file.slice(2));
   hash.update(await readFile(new URL(file, root)));
@@ -22,61 +23,210 @@ assert.equal(
   hash.digest('hex').slice(0, 16),
   'run npm run pwa:build after changing shell files',
 );
-const handlers = {},
-  storage = new Map();
+const workerSource = await readFile(new URL('sw.js', root), 'utf8');
 const scope = 'https://example.test/karate/';
-const cache = {
-  addAll: async (files) => {
-    for (const file of files) storage.set(new URL(file, scope).href, new Response(file));
-  },
-  match: async (request) =>
-    storage.get(typeof request === 'string' ? request : request.url)?.clone(),
-};
-const self = {
-  __PRECACHE: context.self.__PRECACHE,
-  registration: { scope },
-  location: { origin: 'https://example.test' },
-  clients: { claim: async () => {} },
-  addEventListener: (name, fn) => (handlers[name] = fn),
-};
-vm.runInNewContext(await readFile(new URL('sw.js', root), 'utf8'), {
-  self,
-  importScripts: () => {},
-  caches: { open: async () => cache, keys: async () => [], delete: async () => {} },
-  URL,
-  fetch: () => {
-    throw new Error('offline');
-  },
-});
-let pending;
-handlers.install({ waitUntil: (p) => (pending = p) });
-await pending;
-let response;
-handlers.fetch({
-  request: { url: scope, method: 'GET', mode: 'navigate' },
-  respondWith: (p) => (response = p),
-});
-assert.equal(await (await response).text(), './index.html');
-for (const path of ['library.html', 'library.html?source=app', 'index.html?source=library']) {
-  response = undefined;
-  handlers.fetch({
-    request: { url: scope + path, method: 'GET', mode: 'navigate' },
-    respondWith: (p) => (response = p),
+const storage = new Map([
+  ['kihon-shell-old', new Map()],
+  ['other-app', new Map()],
+]);
+function worker(revision) {
+  const handlers = {};
+  const state = { skipped: false, claimed: false, failInstall: false, failStorage: false };
+  const self = {
+    __PRECACHE: { ...context.self.__PRECACHE, revision },
+    registration: { scope },
+    location: { origin: 'https://example.test' },
+    skipWaiting: async () => {
+      assert.equal(storage.get(`kihon-shell-${revision}`).size, self.__PRECACHE.files.length);
+      state.skipped = true;
+    },
+    clients: { claim: async () => (state.claimed = true) },
+    addEventListener: (name, fn) => (handlers[name] = fn),
+  };
+  vm.runInNewContext(workerSource, {
+    self,
+    importScripts: () => {},
+    caches: {
+      open: async (key) => {
+        if (state.failStorage) throw new Error('storage unavailable');
+        if (!storage.has(key)) storage.set(key, new Map());
+        const entries = storage.get(key);
+        return {
+          addAll: async (requests) => {
+            if (state.failInstall) throw new Error('download failed');
+            for (const request of requests) {
+              assert.equal(request.cache, 'reload', 'precache bypasses stale HTTP entries');
+              entries.set(
+                request.url,
+                new Response(request.url, {
+                  headers: {
+                    'Content-Type': request.url.endsWith('.html') ? 'text/html' : 'text/javascript',
+                  },
+                }),
+              );
+            }
+          },
+          match: async (url) => {
+            const stored = entries.get(url);
+            if (!stored) return;
+            const response = stored.clone();
+            // Cache Storage preserves the followed-redirect flag from Pages' HTML responses.
+            Object.defineProperty(response, 'redirected', { value: url.endsWith('.html') });
+            return response;
+          },
+        };
+      },
+      keys: async () => [...storage.keys()],
+      delete: async (key) => storage.delete(key),
+    },
+    URL,
+    Request,
+    Response,
+    fetch: async (request) => {
+      if (!state.online) throw new Error('offline');
+      return new Response(`network: ${request.url}`);
+    },
   });
-  assert.equal(
-    await (await response).text(),
-    './' + path.split('?')[0],
-    'offline navigation preserves the requested page',
-  );
+  function lifecycle(name) {
+    let pending;
+    handlers[name]({ waitUntil: (promise) => (pending = promise) });
+    return pending;
+  }
+  function request(path, options = {}) {
+    let pending;
+    handlers.fetch({
+      request: { url: new URL(path, scope).href, method: 'GET', mode: 'navigate', ...options },
+      respondWith: (promise) => (pending = promise),
+    });
+    return pending;
+  }
+  return { state, lifecycle, request };
 }
-response = undefined;
-handlers.fetch({
-  request: { url: scope + 'models/mpfb-human.glb', method: 'GET', mode: 'cors' },
-  respondWith: (p) => (response = p),
-});
-assert.equal(response, undefined, 'large assets are not precached');
-handlers.fetch({
-  request: { url: scope + 'index.html', method: 'POST' },
-  respondWith: () => assert.fail('must ignore writes'),
-});
-console.log('Install manifest, icon dimensions, cache revision and offline shell checks passed');
+
+const current = worker(context.self.__PRECACHE.revision);
+await current.lifecycle('install');
+assert.equal(current.state.skipped, true, 'a completely cached update activates immediately');
+assert.ok(storage.has('kihon-shell-old'), 'installation leaves the active cache intact');
+await current.lifecycle('activate');
+assert.equal(current.state.claimed, true);
+assert.equal(storage.has('kihon-shell-old'), false);
+assert.ok(storage.has('other-app'), 'cleanup preserves unrelated caches');
+for (const [path, page] of [
+  ['', 'index.html'],
+  ['?source=home', 'index.html'],
+  ['index.html?source=library', 'index.html'],
+  ['library.html', 'library.html'],
+  ['library.html?source=app', 'library.html'],
+  ['library?kata=heian-shodan', 'library.html'],
+]) {
+  const response = await current.request(path);
+  assert.equal(await response.text(), scope + page, 'offline navigation preserves the page');
+  assert.equal(response.redirected, false, 'cached HTML is valid for manual-redirect navigation');
+  assert.equal(response.headers.get('Content-Type'), 'text/html');
+}
+const asset = await current.request('js/app.js', { mode: 'cors' });
+assert.equal(await asset.text(), scope + 'js/app.js');
+for (const [path, options] of [
+  ['models/mpfb-human.glb', { mode: 'cors' }],
+  ['missing/', {}],
+  ['/outside/', {}],
+  ['https://other.test/', {}],
+  ['index.html', { method: 'POST' }],
+])
+  assert.equal(current.request(path, options), undefined, 'unhandled requests use the browser');
+
+const failed = worker('failed');
+failed.state.failInstall = true;
+await assert.rejects(failed.lifecycle('install'), /download failed/);
+assert.equal(failed.state.skipped, false, 'an incomplete shell never replaces the working worker');
+assert.ok(storage.has(`kihon-shell-${context.self.__PRECACHE.revision}`));
+
+current.state.online = true;
+storage.get(`kihon-shell-${context.self.__PRECACHE.revision}`).delete(scope + 'index.html');
+assert.equal(
+  await (await current.request('')).text(),
+  `network: ${scope}`,
+  'evicted HTML uses network',
+);
+current.state.failStorage = true;
+assert.equal(
+  await (await current.request('')).text(),
+  `network: ${scope}`,
+  'storage failure uses network',
+);
+
+const pwaSource = await readFile(new URL('js/pwa.js', root), 'utf8');
+async function page(initiallyControlled, secure = true) {
+  const events = {},
+    windowEvents = {},
+    documentEvents = {};
+  const state = { reloads: 0, checks: 0, registrations: 0, warnings: 0 };
+  const document = {
+    visibilityState: 'visible',
+    addEventListener: (name, handler) => (documentEvents[name] = handler),
+  };
+  const serviceWorker = {
+    controller: initiallyControlled ? {} : null,
+    addEventListener: (name, handler) => (events[name] = handler),
+    register: async (url, options) => {
+      state.registrations++;
+      assert.equal(url, './sw.js', 'the worker URL stays stable for existing installations');
+      assert.equal(options.updateViaCache, 'none');
+      return {
+        update: async () => {
+          state.checks++;
+          if (state.offline) throw new Error('offline');
+        },
+      };
+    },
+  };
+  vm.runInNewContext(pwaSource, {
+    navigator: { serviceWorker },
+    window: {
+      isSecureContext: secure,
+      location: { reload: () => state.reloads++ },
+      addEventListener: (name, handler) => (windowEvents[name] = handler),
+    },
+    document,
+    console: { warn: () => state.warnings++ },
+  });
+  await new Promise((resolve) => setImmediate(resolve));
+  return { state, events, windowEvents, documentEvents, document };
+}
+const returning = await page(true);
+assert.equal(returning.state.checks, 1);
+returning.events.controllerchange();
+returning.events.controllerchange();
+assert.equal(returning.state.reloads, 1, 'an update reloads an existing session exactly once');
+returning.document.visibilityState = 'hidden';
+returning.documentEvents.visibilitychange();
+assert.equal(returning.state.checks, 1, 'backgrounding does not check for updates');
+returning.document.visibilityState = 'visible';
+returning.documentEvents.visibilitychange();
+returning.windowEvents.pageshow();
+returning.windowEvents.online();
+assert.equal(
+  returning.state.checks,
+  4,
+  'resume, restored pages and reconnection check for updates',
+);
+returning.state.offline = true;
+returning.windowEvents.online();
+await new Promise((resolve) => setImmediate(resolve));
+assert.equal(returning.state.warnings, 1, 'offline update failures are caught');
+const firstVisit = await page(false);
+firstVisit.events.controllerchange();
+assert.equal(firstVisit.state.reloads, 0, 'first installation does not reload');
+firstVisit.events.controllerchange();
+assert.equal(
+  firstVisit.state.reloads,
+  1,
+  'a later update reloads even on a long-lived first visit',
+);
+assert.equal((await page(true, false)).state.registrations, 0);
+for (const file of ['index.html', 'library.html']) {
+  assert.match(await readFile(new URL(file, root), 'utf8'), /src="\.\/js\/pwa\.js"/);
+}
+console.log(
+  'PWA manifest, atomic updates, redirected/offline navigation and automatic reload checks passed',
+);

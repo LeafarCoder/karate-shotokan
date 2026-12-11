@@ -1,8 +1,24 @@
-/* The shell updates atomically on the next visit, without interrupting a kata. */
+/* Prepare the entire shell before activating an update and reloading open pages. */
 importScripts('./precache-manifest.js');
 const shell = `kihon-shell-${self.__PRECACHE.revision}`;
+const shellUrls = new Set(
+  self.__PRECACHE.files.map((file) => new URL(file, self.registration.scope).href),
+);
+const pages = new Map();
+for (const href of shellUrls) {
+  if (!href.endsWith('.html')) continue;
+  pages.set(href, href);
+  // Pages redirects index.html to / and other HTML pages to extensionless URLs.
+  pages.set(href.replace(/(?:index)?\.html$/, ''), href);
+}
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(shell).then((cache) => cache.addAll(self.__PRECACHE.files)));
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(shell);
+      await cache.addAll([...shellUrls].map((url) => new Request(url, { cache: 'reload' })));
+      await self.skipWaiting();
+    })(),
+  );
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -18,25 +34,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   // Large models and audio remain network resources rather than filling phone storage.
-  if (
-    !self.__PRECACHE.files.some(
-      (file) => new URL(file, self.registration.scope).href === url.href,
-    ) &&
-    request.mode !== 'navigate'
-  )
-    return;
+  const navigation = request.mode === 'navigate';
+  const cacheKey = navigation ? pages.get(url.origin + url.pathname) : url.href;
+  if (navigation ? !cacheKey : !shellUrls.has(cacheKey)) return;
   event.respondWith(
     (async () => {
-      const cache = await caches.open(shell);
-      const navigationUrl = new URL(url);
-      navigationUrl.search = '';
-      navigationUrl.hash = '';
-      const requestedPath = url.pathname.endsWith('/')
-        ? new URL('./index.html', self.registration.scope).href
-        : navigationUrl.href;
-      return (
-        (await cache.match(request.mode === 'navigate' ? requestedPath : request)) || fetch(request)
-      );
+      let response;
+      try {
+        response = await (await caches.open(shell)).match(cacheKey);
+      } catch {
+        // A storage failure must not prevent an online launch.
+      }
+      response ||= await fetch(request);
+      // A cached, followed redirect is invalid for a navigation's manual redirect
+      // mode (notably on iOS). Return the HTML without its redirect history.
+      return navigation && response.redirected
+        ? new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: response.headers,
+          })
+        : response;
     })(),
   );
 });

@@ -21,6 +21,8 @@ const files = [
   'vendor/three/GLTFLoader.js',
 ].sort();
 const hash = createHash('sha256');
+// Worker-only changes need a separate cache too, so installation stays atomic.
+hash.update(await readFile(new URL('sw.js', root)));
 for (const file of files) {
   hash.update(file);
   hash.update(await readFile(new URL(file, root)));

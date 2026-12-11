@@ -147,8 +147,11 @@ com **Abrir como aplicação** ativo. O ícone abre a app sem a barra do navegad
 
 A interface e a figura simples ficam disponíveis sem ligação após a primeira
 visita e a conclusão da cache. O modelo humano, gravações de voz, fontes externas
-e vídeos continuam a precisar de internet. A nova versão da cache entra na visita
-seguinte, depois de fechar as janelas da versão anterior.
+e vídeos continuam a precisar de internet. Ao abrir ou regressar à app com ligação,
+é procurada uma atualização. A nova versão só entra depois de todos os ficheiros
+da interface estarem em cache; a app recarrega automaticamente uma vez, mantendo
+as preferências guardadas. Não é necessário limpar a cache. Uma atualização pode
+reiniciar o exercício em curso.
 
 Depois de alterar os ficheiros públicos, executa `npm run pwa:build` para atualizar
 os ícones e a lista versionada de ficheiros. `npm test` verifica essa lista.
