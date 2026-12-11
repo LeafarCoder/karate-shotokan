@@ -42,7 +42,7 @@ const STEPS = [
   },
 ];
 
-export function initWalkthrough() {
+export function initWalkthrough({ onStart = () => {}, onEnd = () => {} } = {}) {
   const help = document.getElementById('tourHelp');
   const compact = window.matchMedia(MOBILE_VIEW);
   const card = document.createElement('section');
@@ -326,6 +326,7 @@ export function initWalkthrough() {
     index = 0;
     cameraDemoDismissed = false;
     active = true;
+    onStart();
     document.body.classList.add('tour-active');
     card.hidden = false;
     help.setAttribute('aria-expanded', 'true');
@@ -368,6 +369,7 @@ export function initWalkthrough() {
         ? previousFocus
         : help;
     focusTarget.focus({ preventScroll: true });
+    onEnd();
   }
   function advance() {
     if (index === STEPS.length - 1) close();
@@ -416,5 +418,5 @@ export function initWalkthrough() {
   try {
     seen = localStorage.getItem(STORAGE_KEY) === 'seen';
   } catch {}
-  if (!seen) requestAnimationFrame(open);
+  if (!seen) open();
 }

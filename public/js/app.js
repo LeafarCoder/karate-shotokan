@@ -67,6 +67,7 @@ const state = {
   orbitSpeed: 1,
   showTarget: true,
 };
+let guideActive = false;
 try {
   state.showTarget = localStorage.getItem('kihon3d.showTarget') !== 'false';
 } catch {}
@@ -329,8 +330,8 @@ function select(id) {
     build();
     renderAll();
   }
-  state.playing = true;
-  paintPlayButton(true);
+  state.playing = !guideActive;
+  paintPlayButton(state.playing);
   sayCurrent(true);
 }
 /* ---- pronunciation ---- */
@@ -501,7 +502,7 @@ function speak(
   announcement = false,
 ) {
   const enabled = state.mode === 'kata' ? countSwitch.checked : voiceSwitch.checked;
-  if (automatic && (!enabled || soundBlocked)) return;
+  if (automatic && (!enabled || soundBlocked || guideActive)) return;
   if (automatic && state.mode === 'kata' && kataAudio.active) {
     pronunciation.cancelVoice();
     return;
@@ -558,6 +559,7 @@ document.querySelectorAll('[data-speed]').forEach((button) => {
   button.onclick = () => setPlaybackSpeed(Number(button.dataset.speed));
 });
 $('playBtn').onclick = () => {
+  if (guideActive) return;
   kataDetail.close();
   if (state.mode === 'kata') return kPlay();
   state.playing = !state.playing;
@@ -684,6 +686,7 @@ function kPrev() {
   if (destination !== 0 || clock >= KATA.opening.end) cueKataStep(destination);
 }
 function kPlay() {
+  if (guideActive) return;
   if (kataPlayback.playback.playing) {
     kataPlayback.pause();
     pronunciation.cancel();
@@ -918,6 +921,27 @@ if (state.mode === 'kata') kataPlayback.play();
 state.playing = true;
 updKPlay();
 syncRot();
+let resumeAfterGuide = false;
+initWalkthrough({
+  onStart: () => {
+    resumeAfterGuide = state.playing;
+    guideActive = true;
+    $('playBtn').disabled = true;
+    kataPlayback.pause();
+    state.playing = false;
+    pronunciation.cancel();
+    updKPlay();
+  },
+  onEnd: () => {
+    guideActive = false;
+    $('playBtn').disabled = false;
+    if (resumeAfterGuide) {
+      if (state.mode === 'kata') kataPlayback.play();
+      state.playing = true;
+      updKPlay();
+      syncKataAudio();
+    }
+  },
+});
+// Apply the first-visit guide's pause before rendering advances the playback clock.
 createPlaybackDriver({ tick: advancePlayback, render: renderFrame }).start();
-
-initWalkthrough();

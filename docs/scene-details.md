@@ -90,6 +90,8 @@ The continuous floor atlas retains strong longitudinal grain, small pores, occas
 
 Audio is attempted automatically, without an activation button. If the browser rejects first-visit autoplay, the next trusted click or keypress anywhere on the page unlocks sound without focusing the canvas. The app does not force pointer or keyboard focus. Browsers can still require this initial interaction.
 
+On a first visit, kata playback and its audio wait at the start while the guide is open. Skipping, closing or completing the guide starts the kata. Reopening the guide pauses practice and restores its previous playing or paused state when the guide closes. Returning visitors who have already seen the guide keep automatic startup.
+
 Kata time advances independently of rendering. A hidden tab updates playback from elapsed time without drawing the 3D scene, while the full remaining voice/count/kiai soundtrack is scheduled on the Web Audio clock. Returning to the tab displays the current movement. Pause cancels queued audio immediately; mute, volume, speed, voice and movement changes update the audio schedule. Ambient sound is no longer stopped by a tab visibility change, and follows the playback pause state. Manual pronunciation remains available while paused.
 
 `node tools/check-background-audio.mjs` verifies hidden-tab time, rendering suspension, complete audio scheduling, speed/voice changes, cancellation and autoplay gating. Browser checks cover blocked and permitted autoplay, another tab taking focus, continued audio/count progress, and pause/mute.
