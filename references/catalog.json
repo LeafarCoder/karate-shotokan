@@ -80,6 +80,26 @@
           "lineage": "Shotokan demonstration / tutorial",
           "coverage": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
           "analysis": "analysis/D-motion.json"
+        },
+        "KD": {
+          "id": "oqhVPnPTHUQ",
+          "label": "Heian Shodan",
+          "title": "Heian Shodan",
+          "channel": "Colorado Karate Club",
+          "url": "https://www.youtube.com/watch?v=oqhVPnPTHUQ",
+          "duration": 233,
+          "width": 1280,
+          "height": 720,
+          "fps": 29.97002997002997,
+          "view": "Three-quarter teaching-speed demonstration followed by reverse-angle and full-speed repetitions. Selected frames use the first complete view; source orientation is preserved.",
+          "coverage": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+          "discoveredOn": "https://karate.dev/kata",
+          "reviewedAt": "2026-12-11",
+          "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+          "analysisRange": [12, 86],
+          "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+          "license": "No explicit open licence in retrieved YouTube metadata.",
+          "localSourceSha256": "3efb31da6620faebc59501db1ffb4470fd517fbf0d1d317377981c80cc63f34a"
         }
       },
       "movements": [
@@ -182,6 +202,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-01-D-720-reference"
+            },
+            {
+              "movement": 1,
+              "source": "KD",
+              "phase": "reference",
+              "time": 15.015,
+              "frame": 450,
+              "file": "frames/01-KD-000450-reference.jpg",
+              "preview": "previews/01-KD-000450-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-01-KD-450-reference"
             }
           ]
         },
@@ -284,6 +318,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-02-D-900-reference"
+            },
+            {
+              "movement": 2,
+              "source": "KD",
+              "phase": "reference",
+              "time": 18.985633,
+              "frame": 569,
+              "file": "frames/02-KD-000569-reference.jpg",
+              "preview": "previews/02-KD-000569-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-02-KD-569-reference"
             }
           ]
         },
@@ -344,6 +392,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-03-D-1170-reference"
+            },
+            {
+              "movement": 3,
+              "source": "KD",
+              "phase": "reference",
+              "time": 23.990633,
+              "frame": 719,
+              "file": "frames/03-KD-000719-reference.jpg",
+              "preview": "previews/03-KD-000719-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-03-KD-719-reference"
             }
           ]
         },
@@ -446,6 +508,36 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-04-D-1350-reference"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "preparation",
+              "time": 25.892533,
+              "frame": 776,
+              "file": "frames/04-KD-000776-preparation.jpg",
+              "preview": "previews/04-KD-000776-preparation.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The short rising/chambering action precedes the hammer-fist finish. The view foreshortens the fist; compare the source-specific arm path with the other videos."
+              ],
+              "review": "manually located phase",
+              "id": "heian-shodan-04-KD-776-preparation"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "reference",
+              "time": 26.793433,
+              "frame": 803,
+              "file": "frames/04-KD-000803-reference.jpg",
+              "preview": "previews/04-KD-000803-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The short rising/chambering action precedes the hammer-fist finish. The view foreshortens the fist; compare the source-specific arm path with the other videos."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-04-KD-803-reference"
             }
           ]
         },
@@ -506,6 +598,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-05-D-1560-reference"
+            },
+            {
+              "movement": 5,
+              "source": "KD",
+              "phase": "reference",
+              "time": 29.996633,
+              "frame": 899,
+              "file": "frames/05-KD-000899-reference.jpg",
+              "preview": "previews/05-KD-000899-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-05-KD-899-reference"
             }
           ]
         },
@@ -608,6 +714,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-06-D-1800-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "reference",
+              "time": 34.000633,
+              "frame": 1019,
+              "file": "frames/06-KD-001019-reference.jpg",
+              "preview": "previews/06-KD-001019-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-06-KD-1019-reference"
             }
           ]
         },
@@ -710,6 +830,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-07-D-2010-reference"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "reference",
+              "time": 37.003633,
+              "frame": 1109,
+              "file": "frames/07-KD-001109-reference.jpg",
+              "preview": "previews/07-KD-001109-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-07-KD-1109-reference"
             }
           ]
         },
@@ -812,6 +946,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-08-D-2250-reference"
+            },
+            {
+              "movement": 8,
+              "source": "KD",
+              "phase": "reference",
+              "time": 40.507133,
+              "frame": 1214,
+              "file": "frames/08-KD-001214-reference.jpg",
+              "preview": "previews/08-KD-001214-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-08-KD-1214-reference"
             }
           ]
         },
@@ -914,6 +1062,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-09-D-2460-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "reference",
+              "time": 43.009633,
+              "frame": 1289,
+              "file": "frames/09-KD-001289-reference.jpg",
+              "preview": "previews/09-KD-001289-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-09-KD-1289-reference"
             }
           ]
         },
@@ -1016,6 +1178,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-10-D-2700-reference"
+            },
+            {
+              "movement": 10,
+              "source": "KD",
+              "phase": "reference",
+              "time": 48.014633,
+              "frame": 1439,
+              "file": "frames/10-KD-001439-reference.jpg",
+              "preview": "previews/10-KD-001439-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-10-KD-1439-reference"
             }
           ]
         },
@@ -1118,6 +1294,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-11-D-2910-reference"
+            },
+            {
+              "movement": 11,
+              "source": "KD",
+              "phase": "reference",
+              "time": 50.984267,
+              "frame": 1528,
+              "file": "frames/11-KD-001528-reference.jpg",
+              "preview": "previews/11-KD-001528-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-11-KD-1528-reference"
             }
           ]
         },
@@ -1220,6 +1410,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-12-D-3120-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "reference",
+              "time": 53.987267,
+              "frame": 1618,
+              "file": "frames/12-KD-001618-reference.jpg",
+              "preview": "previews/12-KD-001618-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-12-KD-1618-reference"
             }
           ]
         },
@@ -1322,6 +1526,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-13-D-3330-reference"
+            },
+            {
+              "movement": 13,
+              "source": "KD",
+              "phase": "reference",
+              "time": 56.990267,
+              "frame": 1708,
+              "file": "frames/13-KD-001708-reference.jpg",
+              "preview": "previews/13-KD-001708-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-13-KD-1708-reference"
             }
           ]
         },
@@ -1424,6 +1642,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-14-D-3540-reference"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "reference",
+              "time": 59.993267,
+              "frame": 1798,
+              "file": "frames/14-KD-001798-reference.jpg",
+              "preview": "previews/14-KD-001798-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-14-KD-1798-reference"
             }
           ]
         },
@@ -1526,6 +1758,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-15-D-3720-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "reference",
+              "time": 62.996267,
+              "frame": 1888,
+              "file": "frames/15-KD-001888-reference.jpg",
+              "preview": "previews/15-KD-001888-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-15-KD-1888-reference"
             }
           ]
         },
@@ -1628,6 +1874,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-16-D-3930-reference"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "reference",
+              "time": 65.498767,
+              "frame": 1963,
+              "file": "frames/16-KD-001963-reference.jpg",
+              "preview": "previews/16-KD-001963-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-16-KD-1963-reference"
             }
           ]
         },
@@ -1730,6 +1990,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-17-D-4110-reference"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "reference",
+              "time": 68.001267,
+              "frame": 2038,
+              "file": "frames/17-KD-002038-reference.jpg",
+              "preview": "previews/17-KD-002038-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-17-KD-2038-reference"
             }
           ]
         },
@@ -1832,6 +2106,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-18-D-4320-reference"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "reference",
+              "time": 72.005267,
+              "frame": 2158,
+              "file": "frames/18-KD-002158-reference.jpg",
+              "preview": "previews/18-KD-002158-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-18-KD-2158-reference"
             }
           ]
         },
@@ -1934,6 +2222,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-19-D-4530-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "reference",
+              "time": 76.209467,
+              "frame": 2284,
+              "file": "frames/19-KD-002284-reference.jpg",
+              "preview": "previews/19-KD-002284-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-19-KD-2284-reference"
             }
           ]
         },
@@ -2036,6 +2338,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-20-D-4770-reference"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "reference",
+              "time": 80.013267,
+              "frame": 2398,
+              "file": "frames/20-KD-002398-reference.jpg",
+              "preview": "previews/20-KD-002398-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-20-KD-2398-reference"
             }
           ]
         },
@@ -2138,6 +2454,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-shodan-21-D-4980-reference"
+            },
+            {
+              "movement": 21,
+              "source": "KD",
+              "phase": "reference",
+              "time": 83.9839,
+              "frame": 2517,
+              "file": "frames/21-KD-002517-reference.jpg",
+              "preview": "previews/21-KD-002517-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-shodan-21-KD-2517-reference"
             }
           ]
         }
@@ -2237,6 +2567,29 @@
             1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
             25, 26
           ]
+        },
+        "KD": {
+          "id": "c8rva21Qda0",
+          "label": "Heian Nidan",
+          "title": "Heian Nidan",
+          "channel": "Colorado Karate Club",
+          "url": "https://www.youtube.com/watch?v=c8rva21Qda0",
+          "duration": 363,
+          "width": 1280,
+          "height": 720,
+          "fps": 29.97002997002997,
+          "view": "First complete teaching-speed view, with rear and oblique directions as the performer turns. The later reverse-angle and annotated details were surveyed but are not mixed into this movement sequence.",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+            25, 26
+          ],
+          "discoveredOn": "https://karate.dev/kata",
+          "reviewedAt": "2026-12-11",
+          "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+          "analysisRange": [11, 77.5],
+          "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+          "license": "No explicit open licence in retrieved YouTube metadata.",
+          "localSourceSha256": "f1b2e0878bb13591b0e83e342340b7d3847085eb825564cf786f24a507a189f2"
         }
       },
       "movements": [
@@ -2299,6 +2652,20 @@
               "flags": [],
               "preview": "previews/01-E-reference-00319.jpg",
               "id": "heian-nidan-01-E-319-reference"
+            },
+            {
+              "movement": 1,
+              "source": "KD",
+              "phase": "reference",
+              "time": 14.014,
+              "frame": 420,
+              "file": "frames/01-KD-000420-reference.jpg",
+              "preview": "previews/01-KD-000420-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-01-KD-420-reference"
             }
           ]
         },
@@ -2394,6 +2761,20 @@
               "flags": [],
               "preview": "previews/02-E-reference-00335.jpg",
               "id": "heian-nidan-02-E-335-reference"
+            },
+            {
+              "movement": 2,
+              "source": "KD",
+              "phase": "reference",
+              "time": 15.5155,
+              "frame": 465,
+              "file": "frames/02-KD-000465-reference.jpg",
+              "preview": "previews/02-KD-000465-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-02-KD-465-reference"
             }
           ]
         },
@@ -2456,6 +2837,20 @@
               "flags": [],
               "preview": "previews/03-E-reference-00343.jpg",
               "id": "heian-nidan-03-E-343-reference"
+            },
+            {
+              "movement": 3,
+              "source": "KD",
+              "phase": "reference",
+              "time": 16.983633,
+              "frame": 509,
+              "file": "frames/03-KD-000509-reference.jpg",
+              "preview": "previews/03-KD-000509-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-03-KD-509-reference"
             }
           ]
         },
@@ -2518,6 +2913,20 @@
               "flags": [],
               "preview": "previews/04-E-reference-00370.jpg",
               "id": "heian-nidan-04-E-370-reference"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "reference",
+              "time": 19.986633,
+              "frame": 599,
+              "file": "frames/04-KD-000599-reference.jpg",
+              "preview": "previews/04-KD-000599-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-04-KD-599-reference"
             }
           ]
         },
@@ -2613,6 +3022,20 @@
               "flags": [],
               "preview": "previews/05-E-reference-00385.jpg",
               "id": "heian-nidan-05-E-385-reference"
+            },
+            {
+              "movement": 5,
+              "source": "KD",
+              "phase": "reference",
+              "time": 21.287933,
+              "frame": 638,
+              "file": "frames/05-KD-000638-reference.jpg",
+              "preview": "previews/05-KD-000638-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-05-KD-638-reference"
             }
           ]
         },
@@ -2675,6 +3098,20 @@
               "flags": [],
               "preview": "previews/06-E-reference-00396.jpg",
               "id": "heian-nidan-06-E-396-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "reference",
+              "time": 22.989633,
+              "frame": 689,
+              "file": "frames/06-KD-000689-reference.jpg",
+              "preview": "previews/06-KD-000689-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-06-KD-689-reference"
             }
           ]
         },
@@ -2909,6 +3346,51 @@
               ],
               "preview": "previews/07-E-retraction-00446.jpg",
               "id": "heian-nidan-07-E-446-retraction"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 25.759067,
+              "frame": 772,
+              "file": "frames/07-KD-000772-chamber.jpg",
+              "preview": "previews/07-KD-000772-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Kick and backfist occur together. The performer is seen from the rear/oblique angle; the supporting foot turns away from the kick, and the kicking leg visibly recoils before landing."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-07-KD-772-chamber"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "reference",
+              "time": 26.092733,
+              "frame": 782,
+              "file": "frames/07-KD-000782-reference.jpg",
+              "preview": "previews/07-KD-000782-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Kick and backfist occur together. The performer is seen from the rear/oblique angle; the supporting foot turns away from the kick, and the kicking leg visibly recoils before landing."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-07-KD-782-reference"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 26.393033,
+              "frame": 791,
+              "file": "frames/07-KD-000791-retraction.jpg",
+              "preview": "previews/07-KD-000791-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Kick and backfist occur together. The performer is seen from the rear/oblique angle; the supporting foot turns away from the kick, and the kicking leg visibly recoils before landing."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-07-KD-791-retraction"
             }
           ]
         },
@@ -2982,6 +3464,20 @@
               "flags": [],
               "preview": "previews/08-E-reference-00456.jpg",
               "id": "heian-nidan-08-E-456-reference"
+            },
+            {
+              "movement": 8,
+              "source": "KD",
+              "phase": "reference",
+              "time": 27.494133,
+              "frame": 824,
+              "file": "frames/08-KD-000824-reference.jpg",
+              "preview": "previews/08-KD-000824-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-08-KD-824-reference"
             }
           ]
         },
@@ -3044,6 +3540,20 @@
               "flags": [],
               "preview": "previews/09-E-reference-00480.jpg",
               "id": "heian-nidan-09-E-480-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "reference",
+              "time": 29.996633,
+              "frame": 899,
+              "file": "frames/09-KD-000899-reference.jpg",
+              "preview": "previews/09-KD-000899-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-09-KD-899-reference"
             }
           ]
         },
@@ -3106,6 +3616,20 @@
               "flags": [],
               "preview": "previews/10-E-reference-00506.jpg",
               "id": "heian-nidan-10-E-506-reference"
+            },
+            {
+              "movement": 10,
+              "source": "KD",
+              "phase": "reference",
+              "time": 31.998633,
+              "frame": 959,
+              "file": "frames/10-KD-000959-reference.jpg",
+              "preview": "previews/10-KD-000959-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-10-KD-959-reference"
             }
           ]
         },
@@ -3168,6 +3692,20 @@
               "flags": [],
               "preview": "previews/11-E-reference-00530.jpg",
               "id": "heian-nidan-11-E-530-reference"
+            },
+            {
+              "movement": 11,
+              "source": "KD",
+              "phase": "reference",
+              "time": 35.001633,
+              "frame": 1049,
+              "file": "frames/11-KD-001049-reference.jpg",
+              "preview": "previews/11-KD-001049-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-11-KD-1049-reference"
             }
           ]
         },
@@ -3241,6 +3779,20 @@
               "flags": [],
               "preview": "previews/12-E-reference-00559.jpg",
               "id": "heian-nidan-12-E-559-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "reference",
+              "time": 39.005633,
+              "frame": 1169,
+              "file": "frames/12-KD-001169-reference.jpg",
+              "preview": "previews/12-KD-001169-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-12-KD-1169-reference"
             }
           ]
         },
@@ -3305,6 +3857,20 @@
               "flags": [],
               "preview": "previews/13-E-reference-00586.jpg",
               "id": "heian-nidan-13-E-586-reference"
+            },
+            {
+              "movement": 13,
+              "source": "KD",
+              "phase": "reference",
+              "time": 41.007633,
+              "frame": 1229,
+              "file": "frames/13-KD-001229-reference.jpg",
+              "preview": "previews/13-KD-001229-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-13-KD-1229-reference"
             }
           ]
         },
@@ -3380,6 +3946,20 @@
               "flags": [],
               "preview": "previews/14-E-reference-00614.jpg",
               "id": "heian-nidan-14-E-614-reference"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "reference",
+              "time": 43.009633,
+              "frame": 1289,
+              "file": "frames/14-KD-001289-reference.jpg",
+              "preview": "previews/14-KD-001289-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-14-KD-1289-reference"
             }
           ]
         },
@@ -3444,6 +4024,20 @@
               "flags": [],
               "preview": "previews/15-E-reference-00636.jpg",
               "id": "heian-nidan-15-E-636-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "reference",
+              "time": 45.011633,
+              "frame": 1349,
+              "file": "frames/15-KD-001349-reference.jpg",
+              "preview": "previews/15-KD-001349-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-15-KD-1349-reference"
             }
           ]
         },
@@ -3495,6 +4089,20 @@
               "flags": [],
               "preview": "previews/16-E-reference-00665.jpg",
               "id": "heian-nidan-16-E-665-reference"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "reference",
+              "time": 50.016633,
+              "frame": 1499,
+              "file": "frames/16-KD-001499-reference.jpg",
+              "preview": "previews/16-KD-001499-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-16-KD-1499-reference"
             }
           ]
         },
@@ -3593,6 +4201,51 @@
               ],
               "preview": "previews/17-E-kick sequence-00702.jpg",
               "id": "heian-nidan-17-E-702-kick-sequence"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 53.5535,
+              "frame": 1605,
+              "file": "frames/17-KD-001605-chamber.jpg",
+              "preview": "previews/17-KD-001605-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view foreshortens the front kick; use the chamber and recoil to identify its phase rather than measuring a joint angle."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-17-KD-1605-chamber"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "reference",
+              "time": 53.820433,
+              "frame": 1613,
+              "file": "frames/17-KD-001613-reference.jpg",
+              "preview": "previews/17-KD-001613-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view foreshortens the front kick; use the chamber and recoil to identify its phase rather than measuring a joint angle."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-17-KD-1613-reference"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 54.1541,
+              "frame": 1623,
+              "file": "frames/17-KD-001623-retraction.jpg",
+              "preview": "previews/17-KD-001623-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view foreshortens the front kick; use the chamber and recoil to identify its phase rather than measuring a joint angle."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-17-KD-1623-retraction"
             }
           ]
         },
@@ -3644,6 +4297,20 @@
               "flags": [],
               "preview": "previews/18-E-reference-00720.jpg",
               "id": "heian-nidan-18-E-720-reference"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "reference",
+              "time": 55.188467,
+              "frame": 1654,
+              "file": "frames/18-KD-001654-reference.jpg",
+              "preview": "previews/18-KD-001654-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-18-KD-1654-reference"
             }
           ]
         },
@@ -3695,6 +4362,20 @@
               "flags": [],
               "preview": "previews/19-E-reference-00739.jpg",
               "id": "heian-nidan-19-E-739-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "reference",
+              "time": 56.990267,
+              "frame": 1708,
+              "file": "frames/19-KD-001708-reference.jpg",
+              "preview": "previews/19-KD-001708-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-19-KD-1708-reference"
             }
           ]
         },
@@ -3793,6 +4474,51 @@
               ],
               "preview": "previews/20-E-kick sequence-00754.jpg",
               "id": "heian-nidan-20-E-754-kick-sequence"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 57.7577,
+              "frame": 1731,
+              "file": "frames/20-KD-001731-chamber.jpg",
+              "preview": "previews/20-KD-001731-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The second front kick is shown from a different oblique direction; preserve the performer's side."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-20-KD-1731-chamber"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "reference",
+              "time": 57.891167,
+              "frame": 1735,
+              "file": "frames/20-KD-001735-reference.jpg",
+              "preview": "previews/20-KD-001735-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The second front kick is shown from a different oblique direction; preserve the performer's side."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-20-KD-1735-reference"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 58.391667,
+              "frame": 1750,
+              "file": "frames/20-KD-001750-retraction.jpg",
+              "preview": "previews/20-KD-001750-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The second front kick is shown from a different oblique direction; preserve the performer's side."
+              ],
+              "review": "manually located phase",
+              "id": "heian-nidan-20-KD-1750-retraction"
             }
           ]
         },
@@ -3844,6 +4570,20 @@
               "flags": [],
               "preview": "previews/21-E-reference-00768.jpg",
               "id": "heian-nidan-21-E-768-reference"
+            },
+            {
+              "movement": 21,
+              "source": "KD",
+              "phase": "reference",
+              "time": 59.993267,
+              "frame": 1798,
+              "file": "frames/21-KD-001798-reference.jpg",
+              "preview": "previews/21-KD-001798-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-21-KD-1798-reference"
             }
           ]
         },
@@ -3895,6 +4635,20 @@
               "flags": [],
               "preview": "previews/22-E-reference-00785.jpg",
               "id": "heian-nidan-22-E-785-reference"
+            },
+            {
+              "movement": 22,
+              "source": "KD",
+              "phase": "reference",
+              "time": 62.495767,
+              "frame": 1873,
+              "file": "frames/22-KD-001873-reference.jpg",
+              "preview": "previews/22-KD-001873-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-22-KD-1873-reference"
             }
           ]
         },
@@ -3957,6 +4711,20 @@
               "flags": [],
               "preview": "previews/23-E-reference-00830.jpg",
               "id": "heian-nidan-23-E-830-reference"
+            },
+            {
+              "movement": 23,
+              "source": "KD",
+              "phase": "reference",
+              "time": 65.999267,
+              "frame": 1978,
+              "file": "frames/23-KD-001978-reference.jpg",
+              "preview": "previews/23-KD-001978-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-23-KD-1978-reference"
             }
           ]
         },
@@ -4008,6 +4776,20 @@
               "flags": [],
               "preview": "previews/24-E-reference-00854.jpg",
               "id": "heian-nidan-24-E-854-reference"
+            },
+            {
+              "movement": 24,
+              "source": "KD",
+              "phase": "reference",
+              "time": 68.001267,
+              "frame": 2038,
+              "file": "frames/24-KD-002038-reference.jpg",
+              "preview": "previews/24-KD-002038-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-24-KD-2038-reference"
             }
           ]
         },
@@ -4070,6 +4852,20 @@
               "flags": [],
               "preview": "previews/25-E-reference-00905.jpg",
               "id": "heian-nidan-25-E-905-reference"
+            },
+            {
+              "movement": 25,
+              "source": "KD",
+              "phase": "reference",
+              "time": 72.005267,
+              "frame": 2158,
+              "file": "frames/25-KD-002158-reference.jpg",
+              "preview": "previews/25-KD-002158-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-25-KD-2158-reference"
             }
           ]
         },
@@ -4121,6 +4917,20 @@
               "flags": [],
               "preview": "previews/26-E-reference-00924.jpg",
               "id": "heian-nidan-26-E-924-reference"
+            },
+            {
+              "movement": 26,
+              "source": "KD",
+              "phase": "reference",
+              "time": 75.008267,
+              "frame": 2248,
+              "file": "frames/26-KD-002248-reference.jpg",
+              "preview": "previews/26-KD-002248-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-nidan-26-KD-2248-reference"
             }
           ]
         }
@@ -4205,6 +5015,26 @@
           "lineage": "Shotokan demonstration / tutorial",
           "coverage": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
           "analysis": "analysis/D-motion.json"
+        },
+        "KD": {
+          "id": "6f3gfs206zI",
+          "label": "Heian Sandan Detailed Review",
+          "title": "Heian Sandan Detailed Review",
+          "channel": "Colorado Karate Club",
+          "url": "https://www.youtube.com/watch?v=6f3gfs206zI",
+          "duration": 321,
+          "width": 640,
+          "height": 480,
+          "fps": 29.97002997002997,
+          "view": "First complete half-speed view of a letterboxed historical recording, followed by annotated details and further angles. Some hand actions are small or hidden in rear views; no hidden joint angles are inferred.",
+          "coverage": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+          "discoveredOn": "https://karate.dev/kata",
+          "reviewedAt": "2026-12-11",
+          "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+          "analysisRange": [10.5, 60.5],
+          "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+          "license": "No explicit open licence in retrieved YouTube metadata.",
+          "localSourceSha256": "92984d86c6af21c7ec51b1324f030a113bcb210c2b75f1bed49e852fc03afbd1"
         }
       },
       "movements": [
@@ -4265,6 +5095,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-01-D-810-reference"
+            },
+            {
+              "movement": 1,
+              "source": "KD",
+              "phase": "reference",
+              "time": 12.012,
+              "frame": 360,
+              "file": "frames/01-KD-000360-reference.jpg",
+              "preview": "previews/01-KD-000360-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-01-KD-360-reference"
             }
           ]
         },
@@ -4326,6 +5170,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-02-D-927-reference"
+            },
+            {
+              "movement": 2,
+              "source": "KD",
+              "phase": "reference",
+              "time": 13.4134,
+              "frame": 402,
+              "file": "frames/02-KD-000402-reference.jpg",
+              "preview": "previews/02-KD-000402-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-02-KD-402-reference"
             }
           ]
         },
@@ -4386,6 +5244,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-03-D-1140-reference"
+            },
+            {
+              "movement": 3,
+              "source": "KD",
+              "phase": "reference",
+              "time": 14.6146,
+              "frame": 438,
+              "file": "frames/03-KD-000438-reference.jpg",
+              "preview": "previews/03-KD-000438-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-03-KD-438-reference"
             }
           ]
         },
@@ -4446,6 +5318,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-04-D-1410-reference"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "reference",
+              "time": 16.6166,
+              "frame": 498,
+              "file": "frames/04-KD-000498-reference.jpg",
+              "preview": "previews/04-KD-000498-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-04-KD-498-reference"
             }
           ]
         },
@@ -4507,6 +5393,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-05-D-1506-reference"
+            },
+            {
+              "movement": 5,
+              "source": "KD",
+              "phase": "reference",
+              "time": 18.184833,
+              "frame": 545,
+              "file": "frames/05-KD-000545-reference.jpg",
+              "preview": "previews/05-KD-000545-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-05-KD-545-reference"
             }
           ]
         },
@@ -4567,6 +5467,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-06-D-1710-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "reference",
+              "time": 18.985633,
+              "frame": 569,
+              "file": "frames/06-KD-000569-reference.jpg",
+              "preview": "previews/06-KD-000569-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-06-KD-569-reference"
             }
           ]
         },
@@ -4669,6 +5583,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-07-D-1950-reference"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "reference",
+              "time": 20.987633,
+              "frame": 629,
+              "file": "frames/07-KD-000629-reference.jpg",
+              "preview": "previews/07-KD-000629-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-07-KD-629-reference"
             }
           ]
         },
@@ -4771,6 +5699,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-08-D-2190-reference"
+            },
+            {
+              "movement": 8,
+              "source": "KD",
+              "phase": "reference",
+              "time": 23.790433,
+              "frame": 713,
+              "file": "frames/08-KD-000713-reference.jpg",
+              "preview": "previews/08-KD-000713-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-08-KD-713-reference"
             }
           ]
         },
@@ -4873,6 +5815,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-09-D-2430-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "reference",
+              "time": 26.993633,
+              "frame": 809,
+              "file": "frames/09-KD-000809-reference.jpg",
+              "preview": "previews/09-KD-000809-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-09-KD-809-reference"
             }
           ]
         },
@@ -4975,6 +5931,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-10-D-2670-reference"
+            },
+            {
+              "movement": 10,
+              "source": "KD",
+              "phase": "reference",
+              "time": 29.996633,
+              "frame": 899,
+              "file": "frames/10-KD-000899-reference.jpg",
+              "preview": "previews/10-KD-000899-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-10-KD-899-reference"
             }
           ]
         },
@@ -5077,6 +6047,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-11-D-2970-reference"
+            },
+            {
+              "movement": 11,
+              "source": "KD",
+              "phase": "reference",
+              "time": 34.000633,
+              "frame": 1019,
+              "file": "frames/11-KD-001019-reference.jpg",
+              "preview": "previews/11-KD-001019-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-11-KD-1019-reference"
             }
           ]
         },
@@ -5208,6 +6192,36 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-12-D-3108-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "raised knee",
+              "time": 35.802433,
+              "frame": 1073,
+              "file": "frames/12-KD-001073-raised-knee.jpg",
+              "preview": "previews/12-KD-001073-raised-knee.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Raised leg, stamping descent and elbow defence share this app count. The tutorial later discusses a snapping action at the top; inspect the sequence before equating it with a stationary knee lift."
+              ],
+              "review": "manually located phase",
+              "id": "heian-sandan-12-KD-1073-raised-knee"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "reference",
+              "time": 36.603233,
+              "frame": 1097,
+              "file": "frames/12-KD-001097-reference.jpg",
+              "preview": "previews/12-KD-001097-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Raised leg, stamping descent and elbow defence share this app count. The tutorial later discusses a snapping action at the top; inspect the sequence before equating it with a stationary knee lift."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-12-KD-1097-reference"
             }
           ]
         },
@@ -5324,6 +6338,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-13-D-3240-reference"
+            },
+            {
+              "movement": 13,
+              "source": "KD",
+              "phase": "reference",
+              "time": 37.604233,
+              "frame": 1127,
+              "file": "frames/13-KD-001127-reference.jpg",
+              "preview": "previews/13-KD-001127-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Brief backfist is partially hidden in the rear view; compare the other sources for the hand trajectory."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-13-KD-1127-reference"
             }
           ]
         },
@@ -5455,6 +6484,34 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-14-D-3444-reference"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "raised knee",
+              "time": 39.606233,
+              "frame": 1187,
+              "file": "frames/14-KD-001187-raised-knee.jpg",
+              "preview": "previews/14-KD-001187-raised-knee.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-sandan-14-KD-1187-raised-knee"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "reference",
+              "time": 40.707333,
+              "frame": 1220,
+              "file": "frames/14-KD-001220-reference.jpg",
+              "preview": "previews/14-KD-001220-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-14-KD-1220-reference"
             }
           ]
         },
@@ -5571,6 +6628,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-15-D-3600-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "reference",
+              "time": 41.608233,
+              "frame": 1247,
+              "file": "frames/15-KD-001247-reference.jpg",
+              "preview": "previews/15-KD-001247-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-15-KD-1247-reference"
             }
           ]
         },
@@ -5702,6 +6773,36 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-16-D-3825-reference"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "raised knee",
+              "time": 43.510133,
+              "frame": 1304,
+              "file": "frames/16-KD-001304-raised-knee.jpg",
+              "preview": "previews/16-KD-001304-raised-knee.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view partially hides the arm; the raised leg and landing remain visible."
+              ],
+              "review": "manually located phase",
+              "id": "heian-sandan-16-KD-1304-raised-knee"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "reference",
+              "time": 44.511133,
+              "frame": 1334,
+              "file": "frames/16-KD-001334-reference.jpg",
+              "preview": "previews/16-KD-001334-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view partially hides the arm; the raised leg and landing remain visible."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-16-KD-1334-reference"
             }
           ]
         },
@@ -5818,6 +6919,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-17-D-4050-reference"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "reference",
+              "time": 45.612233,
+              "frame": 1367,
+              "file": "frames/17-KD-001367-reference.jpg",
+              "preview": "previews/17-KD-001367-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view limits hand-shape detail; use the other source angles for anatomy."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-17-KD-1367-reference"
             }
           ]
         },
@@ -5920,6 +7036,34 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-18-D-4500-reference"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "preparation",
+              "time": 48.615233,
+              "frame": 1457,
+              "file": "frames/18-KD-001457-preparation.jpg",
+              "preview": "previews/18-KD-001457-preparation.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-sandan-18-KD-1457-preparation"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "reference",
+              "time": 50.583867,
+              "frame": 1516,
+              "file": "frames/18-KD-001516-reference.jpg",
+              "preview": "previews/18-KD-001516-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-18-KD-1516-reference"
             }
           ]
         },
@@ -6023,6 +7167,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-19-D-4623-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "reference",
+              "time": 54.587867,
+              "frame": 1636,
+              "file": "frames/19-KD-001636-reference.jpg",
+              "preview": "previews/19-KD-001636-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-19-KD-1636-reference"
             }
           ]
         },
@@ -6125,6 +7283,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-sandan-20-D-4860-reference"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "reference",
+              "time": 57.991267,
+              "frame": 1738,
+              "file": "frames/20-KD-001738-reference.jpg",
+              "preview": "previews/20-KD-001738-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-sandan-20-KD-1738-reference"
             }
           ]
         }
@@ -6221,6 +7393,29 @@
             25, 26, 27
           ],
           "analysis": "analysis/D-motion.json"
+        },
+        "KD": {
+          "id": "qosspLJ8fW4",
+          "label": "Heian Yondan Detailed Review",
+          "title": "Heian Yondan Detailed Review",
+          "channel": "Colorado Karate Club",
+          "url": "https://www.youtube.com/watch?v=qosspLJ8fW4",
+          "duration": 412,
+          "width": 640,
+          "height": 480,
+          "fps": 29.97002997002997,
+          "view": "Complete demonstration after the opening detailed review, in a fixed oblique view. Hands and front kicks can be foreshortened during the rear-facing middle section. Letterbox bars are removed only in previews; full source frames remain available.",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+            25, 26, 27
+          ],
+          "discoveredOn": "https://karate.dev/kata",
+          "reviewedAt": "2026-12-11",
+          "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+          "analysisRange": [194, 240.2],
+          "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+          "license": "No explicit open licence in retrieved YouTube metadata.",
+          "localSourceSha256": "2503c0b1f1e5a70c2ef81cb5b99f636f17bf55bf2710e4128337bd7ae1d39420"
         }
       },
       "movements": [
@@ -6281,6 +7476,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-01-D-504-reference"
+            },
+            {
+              "movement": 1,
+              "source": "KD",
+              "phase": "reference",
+              "time": 197.698,
+              "frame": 5925,
+              "file": "frames/01-KD-005925-reference.jpg",
+              "preview": "previews/01-KD-005925-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-01-KD-5925-reference"
             }
           ]
         },
@@ -6383,6 +7592,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-02-D-840-reference"
+            },
+            {
+              "movement": 2,
+              "source": "KD",
+              "phase": "reference",
+              "time": 201.602,
+              "frame": 6042,
+              "file": "frames/02-KD-006042-reference.jpg",
+              "preview": "previews/02-KD-006042-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-02-KD-6042-reference"
             }
           ]
         },
@@ -6459,6 +7682,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-03-D-1056-reference"
+            },
+            {
+              "movement": 3,
+              "source": "KD",
+              "phase": "reference",
+              "time": 204.604,
+              "frame": 6132,
+              "file": "frames/03-KD-006132-reference.jpg",
+              "preview": "previews/03-KD-006132-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-03-KD-6132-reference"
             }
           ]
         },
@@ -6535,6 +7772,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-04-D-1272-reference"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "reference",
+              "time": 206.106,
+              "frame": 6177,
+              "file": "frames/04-KD-006177-reference.jpg",
+              "preview": "previews/04-KD-006177-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-04-KD-6177-reference"
             }
           ]
         },
@@ -6653,6 +7904,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-05-D-1440-reference"
+            },
+            {
+              "movement": 5,
+              "source": "KD",
+              "phase": "reference",
+              "time": 207.006,
+              "frame": 6204,
+              "file": "frames/05-KD-006204-reference.jpg",
+              "preview": "previews/05-KD-006204-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The app's 27-count convention assigns a separate count to the closed preparation before the kick; match this action rather than copying the video's spoken count."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-05-KD-6204-reference"
             }
           ]
         },
@@ -6831,6 +8097,48 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-06-D-1560-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 207.307,
+              "frame": 6213,
+              "file": "frames/06-KD-006213-chamber.jpg",
+              "preview": "previews/06-KD-006213-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-06-KD-6213-chamber"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "reference",
+              "time": 207.64,
+              "frame": 6223,
+              "file": "frames/06-KD-006223-reference.jpg",
+              "preview": "previews/06-KD-006223-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-06-KD-6223-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 207.941,
+              "frame": 6232,
+              "file": "frames/06-KD-006232-retraction.jpg",
+              "preview": "previews/06-KD-006232-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-06-KD-6232-retraction"
             }
           ]
         },
@@ -6933,6 +8241,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-07-D-1800-reference"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "reference",
+              "time": 209.009,
+              "frame": 6264,
+              "file": "frames/07-KD-006264-reference.jpg",
+              "preview": "previews/07-KD-006264-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-07-KD-6264-reference"
             }
           ]
         },
@@ -7035,6 +8357,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-08-D-1968-reference"
+            },
+            {
+              "movement": 8,
+              "source": "KD",
+              "phase": "reference",
+              "time": 210.01,
+              "frame": 6294,
+              "file": "frames/08-KD-006294-reference.jpg",
+              "preview": "previews/08-KD-006294-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Separate closed preparation under the app's 27-count convention; this is not a second kick."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-08-KD-6294-reference"
             }
           ]
         },
@@ -7213,6 +8550,48 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-09-D-2112-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 210.143,
+              "frame": 6298,
+              "file": "frames/09-KD-006298-chamber.jpg",
+              "preview": "previews/09-KD-006298-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-09-KD-6298-chamber"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "reference",
+              "time": 210.31,
+              "frame": 6303,
+              "file": "frames/09-KD-006303-reference.jpg",
+              "preview": "previews/09-KD-006303-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-09-KD-6303-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 210.644,
+              "frame": 6313,
+              "file": "frames/09-KD-006313-retraction.jpg",
+              "preview": "previews/09-KD-006313-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-09-KD-6313-retraction"
             }
           ]
         },
@@ -7315,6 +8694,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-10-D-2328-reference"
+            },
+            {
+              "movement": 10,
+              "source": "KD",
+              "phase": "reference",
+              "time": 211.611,
+              "frame": 6342,
+              "file": "frames/10-KD-006342-reference.jpg",
+              "preview": "previews/10-KD-006342-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-10-KD-6342-reference"
             }
           ]
         },
@@ -7375,6 +8768,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-11-D-2664-reference"
+            },
+            {
+              "movement": 11,
+              "source": "KD",
+              "phase": "reference",
+              "time": 214.214,
+              "frame": 6420,
+              "file": "frames/11-KD-006420-reference.jpg",
+              "preview": "previews/11-KD-006420-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-11-KD-6420-reference"
             }
           ]
         },
@@ -7553,6 +8960,48 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-12-D-2880-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 214.915,
+              "frame": 6441,
+              "file": "frames/12-KD-006441-chamber.jpg",
+              "preview": "previews/12-KD-006441-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-12-KD-6441-chamber"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "reference",
+              "time": 215.115,
+              "frame": 6447,
+              "file": "frames/12-KD-006447-reference.jpg",
+              "preview": "previews/12-KD-006447-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-12-KD-6447-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 215.416,
+              "frame": 6456,
+              "file": "frames/12-KD-006456-retraction.jpg",
+              "preview": "previews/12-KD-006456-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-12-KD-6456-retraction"
             }
           ]
         },
@@ -7655,6 +9104,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-13-D-3072-reference"
+            },
+            {
+              "movement": 13,
+              "source": "KD",
+              "phase": "reference",
+              "time": 217.184,
+              "frame": 6509,
+              "file": "frames/13-KD-006509-reference.jpg",
+              "preview": "previews/13-KD-006509-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-13-KD-6509-reference"
             }
           ]
         },
@@ -7757,6 +9220,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-14-D-3312-reference"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "reference",
+              "time": 220.487,
+              "frame": 6608,
+              "file": "frames/14-KD-006608-reference.jpg",
+              "preview": "previews/14-KD-006608-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-14-KD-6608-reference"
             }
           ]
         },
@@ -7867,6 +9344,51 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-15-D-3456-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 221.588,
+              "frame": 6641,
+              "file": "frames/15-KD-006641-chamber.jpg",
+              "preview": "previews/15-KD-006641-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear-facing front kick; motion blur and foreshortening limit measurement."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-15-KD-6641-chamber"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "reference",
+              "time": 221.888,
+              "frame": 6650,
+              "file": "frames/15-KD-006650-reference.jpg",
+              "preview": "previews/15-KD-006650-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear-facing front kick; motion blur and foreshortening limit measurement."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-15-KD-6650-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 222.155,
+              "frame": 6658,
+              "file": "frames/15-KD-006658-retraction.jpg",
+              "preview": "previews/15-KD-006658-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear-facing front kick; motion blur and foreshortening limit measurement."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-15-KD-6658-retraction"
             }
           ]
         },
@@ -7969,6 +9491,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-16-D-3524-reference"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "reference",
+              "time": 222.589,
+              "frame": 6671,
+              "file": "frames/16-KD-006671-reference.jpg",
+              "preview": "previews/16-KD-006671-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-16-KD-6671-reference"
             }
           ]
         },
@@ -8029,6 +9565,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-17-D-3600-reference"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "reference",
+              "time": 224.09,
+              "frame": 6716,
+              "file": "frames/17-KD-006716-reference.jpg",
+              "preview": "previews/17-KD-006716-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Rear view partly obscures the reverse punching hand."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-17-KD-6716-reference"
             }
           ]
         },
@@ -8131,6 +9682,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-18-D-3936-reference"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "reference",
+              "time": 227.094,
+              "frame": 6806,
+              "file": "frames/18-KD-006806-reference.jpg",
+              "preview": "previews/18-KD-006806-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-18-KD-6806-reference"
             }
           ]
         },
@@ -8241,6 +9806,51 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-19-D-4056-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 228.495,
+              "frame": 6848,
+              "file": "frames/19-KD-006848-chamber.jpg",
+              "preview": "previews/19-KD-006848-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Oblique front kick: the leg retracts before the advancing punch."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-19-KD-6848-chamber"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "reference",
+              "time": 228.695,
+              "frame": 6854,
+              "file": "frames/19-KD-006854-reference.jpg",
+              "preview": "previews/19-KD-006854-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Oblique front kick: the leg retracts before the advancing punch."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-19-KD-6854-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 229.062,
+              "frame": 6865,
+              "file": "frames/19-KD-006865-retraction.jpg",
+              "preview": "previews/19-KD-006865-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Oblique front kick: the leg retracts before the advancing punch."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-19-KD-6865-retraction"
             }
           ]
         },
@@ -8343,6 +9953,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-20-D-4142-reference"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "reference",
+              "time": 229.797,
+              "frame": 6887,
+              "file": "frames/20-KD-006887-reference.jpg",
+              "preview": "previews/20-KD-006887-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-20-KD-6887-reference"
             }
           ]
         },
@@ -8445,6 +10069,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-21-D-4212-reference"
+            },
+            {
+              "movement": 21,
+              "source": "KD",
+              "phase": "reference",
+              "time": 230.497,
+              "frame": 6908,
+              "file": "frames/21-KD-006908-reference.jpg",
+              "preview": "previews/21-KD-006908-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-21-KD-6908-reference"
             }
           ]
         },
@@ -8547,6 +10185,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-22-D-4464-reference"
+            },
+            {
+              "movement": 22,
+              "source": "KD",
+              "phase": "reference",
+              "time": 231.899,
+              "frame": 6950,
+              "file": "frames/22-KD-006950-reference.jpg",
+              "preview": "previews/22-KD-006950-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-22-KD-6950-reference"
             }
           ]
         },
@@ -8649,6 +10301,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-23-D-4608-reference"
+            },
+            {
+              "movement": 23,
+              "source": "KD",
+              "phase": "reference",
+              "time": 233.5,
+              "frame": 6998,
+              "file": "frames/23-KD-006998-reference.jpg",
+              "preview": "previews/23-KD-006998-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-23-KD-6998-reference"
             }
           ]
         },
@@ -8751,6 +10417,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-24-D-4824-reference"
+            },
+            {
+              "movement": 24,
+              "source": "KD",
+              "phase": "reference",
+              "time": 234.901,
+              "frame": 7040,
+              "file": "frames/24-KD-007040-reference.jpg",
+              "preview": "previews/24-KD-007040-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-24-KD-7040-reference"
             }
           ]
         },
@@ -8853,6 +10533,51 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-25-D-4968-reference"
+            },
+            {
+              "movement": 25,
+              "source": "KD",
+              "phase": "preparation",
+              "time": 235.935,
+              "frame": 7071,
+              "file": "frames/25-KD-007071-preparation.jpg",
+              "preview": "previews/25-KD-007071-preparation.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The raised knee and arm pull are one counted action before the final two knife-hand defences."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-25-KD-7071-preparation"
+            },
+            {
+              "movement": 25,
+              "source": "KD",
+              "phase": "reference",
+              "time": 236.403,
+              "frame": 7085,
+              "file": "frames/25-KD-007085-reference.jpg",
+              "preview": "previews/25-KD-007085-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The raised knee and arm pull are one counted action before the final two knife-hand defences."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-25-KD-7085-reference"
+            },
+            {
+              "movement": 25,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 236.703,
+              "frame": 7094,
+              "file": "frames/25-KD-007094-retraction.jpg",
+              "preview": "previews/25-KD-007094-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The raised knee and arm pull are one counted action before the final two knife-hand defences."
+              ],
+              "review": "manually located phase",
+              "id": "heian-yondan-25-KD-7094-retraction"
             }
           ]
         },
@@ -8955,6 +10680,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-26-D-5184-reference"
+            },
+            {
+              "movement": 26,
+              "source": "KD",
+              "phase": "reference",
+              "time": 237.504,
+              "frame": 7118,
+              "file": "frames/26-KD-007118-reference.jpg",
+              "preview": "previews/26-KD-007118-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-26-KD-7118-reference"
             }
           ]
         },
@@ -9057,6 +10796,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-yondan-27-D-5400-reference"
+            },
+            {
+              "movement": 27,
+              "source": "KD",
+              "phase": "reference",
+              "time": 239.205,
+              "frame": 7169,
+              "file": "frames/27-KD-007169-reference.jpg",
+              "preview": "previews/27-KD-007169-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-yondan-27-KD-7169-reference"
             }
           ]
         }
@@ -9149,6 +10902,28 @@
             1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
           ],
           "analysis": "analysis/D-motion.json"
+        },
+        "KD": {
+          "id": "BPMrhvUStwA",
+          "label": "Heian Godan",
+          "title": "Heian Godan",
+          "channel": "Colorado Karate Club",
+          "url": "https://www.youtube.com/watch?v=BPMrhvUStwA",
+          "duration": 234,
+          "width": 854,
+          "height": 480,
+          "fps": 29.97002997002997,
+          "view": "First complete demonstration with a wide oblique view, then reverse-angle and further slower repetitions. Native image resolution and rear-facing actions limit hand detail; the jump's take-off, tucked flight and landing are visible.",
+          "coverage": [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+          ],
+          "discoveredOn": "https://karate.dev/kata",
+          "reviewedAt": "2026-12-11",
+          "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+          "analysisRange": [10.3, 52.3],
+          "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+          "license": "No explicit open licence in retrieved YouTube metadata.",
+          "localSourceSha256": "6ea425c1712d9d9838853274457b4e9169a8891e285946dffcb92deb1754cdfd"
         }
       },
       "movements": [
@@ -9209,6 +10984,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-01-D-720-reference"
+            },
+            {
+              "movement": 1,
+              "source": "KD",
+              "phase": "reference",
+              "time": 11.5115,
+              "frame": 345,
+              "file": "frames/01-KD-000345-reference.jpg",
+              "preview": "previews/01-KD-000345-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-01-KD-345-reference"
             }
           ]
         },
@@ -9311,6 +11100,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-02-D-900-reference"
+            },
+            {
+              "movement": 2,
+              "source": "KD",
+              "phase": "reference",
+              "time": 13.013,
+              "frame": 390,
+              "file": "frames/02-KD-000390-reference.jpg",
+              "preview": "previews/02-KD-000390-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-02-KD-390-reference"
             }
           ]
         },
@@ -9371,6 +11174,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-03-D-1110-reference"
+            },
+            {
+              "movement": 3,
+              "source": "KD",
+              "phase": "reference",
+              "time": 15.4154,
+              "frame": 462,
+              "file": "frames/03-KD-000462-reference.jpg",
+              "preview": "previews/03-KD-000462-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-03-KD-462-reference"
             }
           ]
         },
@@ -9489,6 +11306,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-04-D-1350-reference"
+            },
+            {
+              "movement": 4,
+              "source": "KD",
+              "phase": "reference",
+              "time": 16.883533,
+              "frame": 506,
+              "file": "frames/04-KD-000506-reference.jpg",
+              "preview": "previews/04-KD-000506-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-04-KD-506-reference"
             }
           ]
         },
@@ -9549,6 +11380,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-05-D-1530-reference"
+            },
+            {
+              "movement": 5,
+              "source": "KD",
+              "phase": "reference",
+              "time": 18.084733,
+              "frame": 542,
+              "file": "frames/05-KD-000542-reference.jpg",
+              "preview": "previews/05-KD-000542-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-05-KD-542-reference"
             }
           ]
         },
@@ -9651,6 +11496,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-06-D-1740-reference"
+            },
+            {
+              "movement": 6,
+              "source": "KD",
+              "phase": "reference",
+              "time": 20.186833,
+              "frame": 605,
+              "file": "frames/06-KD-000605-reference.jpg",
+              "preview": "previews/06-KD-000605-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-06-KD-605-reference"
             }
           ]
         },
@@ -9753,6 +11612,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-07-D-1950-reference"
+            },
+            {
+              "movement": 7,
+              "source": "KD",
+              "phase": "reference",
+              "time": 21.988633,
+              "frame": 659,
+              "file": "frames/07-KD-000659-reference.jpg",
+              "preview": "previews/07-KD-000659-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-07-KD-659-reference"
             }
           ]
         },
@@ -9855,6 +11728,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-08-D-2160-reference"
+            },
+            {
+              "movement": 8,
+              "source": "KD",
+              "phase": "reference",
+              "time": 23.890533,
+              "frame": 716,
+              "file": "frames/08-KD-000716-reference.jpg",
+              "preview": "previews/08-KD-000716-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-08-KD-716-reference"
             }
           ]
         },
@@ -9957,6 +11844,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-09-D-2340-reference"
+            },
+            {
+              "movement": 9,
+              "source": "KD",
+              "phase": "reference",
+              "time": 24.691333,
+              "frame": 740,
+              "file": "frames/09-KD-000740-reference.jpg",
+              "preview": "previews/09-KD-000740-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-09-KD-740-reference"
             }
           ]
         },
@@ -10059,6 +11960,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-10-D-2490-reference"
+            },
+            {
+              "movement": 10,
+              "source": "KD",
+              "phase": "reference",
+              "time": 25.892533,
+              "frame": 776,
+              "file": "frames/10-KD-000776-reference.jpg",
+              "preview": "previews/10-KD-000776-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-10-KD-776-reference"
             }
           ]
         },
@@ -10166,6 +12081,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-11-D-2640-reference"
+            },
+            {
+              "movement": 11,
+              "source": "KD",
+              "phase": "reference",
+              "time": 26.793433,
+              "frame": 803,
+              "file": "frames/11-KD-000803-reference.jpg",
+              "preview": "previews/11-KD-000803-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "This source shows a fist in the forward hand action. Other sources label or perform an open-hand tate-shuto action; retain this difference instead of inferring one universal hand shape."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-11-KD-803-reference"
             }
           ]
         },
@@ -10268,6 +12198,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-12-D-2850-reference"
+            },
+            {
+              "movement": 12,
+              "source": "KD",
+              "phase": "reference",
+              "time": 28.595233,
+              "frame": 857,
+              "file": "frames/12-KD-000857-reference.jpg",
+              "preview": "previews/12-KD-000857-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-12-KD-857-reference"
             }
           ]
         },
@@ -10370,6 +12314,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-13-D-3060-reference"
+            },
+            {
+              "movement": 13,
+              "source": "KD",
+              "phase": "reference",
+              "time": 31.698333,
+              "frame": 950,
+              "file": "frames/13-KD-000950-reference.jpg",
+              "preview": "previews/13-KD-000950-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-13-KD-950-reference"
             }
           ]
         },
@@ -10472,6 +12430,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-14-D-3300-reference"
+            },
+            {
+              "movement": 14,
+              "source": "KD",
+              "phase": "reference",
+              "time": 33.700333,
+              "frame": 1010,
+              "file": "frames/14-KD-001010-reference.jpg",
+              "preview": "previews/14-KD-001010-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-14-KD-1010-reference"
             }
           ]
         },
@@ -10532,6 +12504,48 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-15-D-3480-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "chamber",
+              "time": 34.801433,
+              "frame": 1043,
+              "file": "frames/15-KD-001043-chamber.jpg",
+              "preview": "previews/15-KD-001043-chamber.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-15-KD-1043-chamber"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "reference",
+              "time": 35.001633,
+              "frame": 1049,
+              "file": "frames/15-KD-001049-reference.jpg",
+              "preview": "previews/15-KD-001049-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-15-KD-1049-reference"
+            },
+            {
+              "movement": 15,
+              "source": "KD",
+              "phase": "retraction",
+              "time": 35.301933,
+              "frame": 1058,
+              "file": "frames/15-KD-001058-retraction.jpg",
+              "preview": "previews/15-KD-001058-retraction.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-15-KD-1058-retraction"
             }
           ]
         },
@@ -10634,6 +12648,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-16-D-3690-reference"
+            },
+            {
+              "movement": 16,
+              "source": "KD",
+              "phase": "reference",
+              "time": 36.102733,
+              "frame": 1082,
+              "file": "frames/16-KD-001082-reference.jpg",
+              "preview": "previews/16-KD-001082-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-16-KD-1082-reference"
             }
           ]
         },
@@ -10736,6 +12764,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-17-D-3900-reference"
+            },
+            {
+              "movement": 17,
+              "source": "KD",
+              "phase": "reference",
+              "time": 37.604233,
+              "frame": 1127,
+              "file": "frames/17-KD-001127-reference.jpg",
+              "preview": "previews/17-KD-001127-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-17-KD-1127-reference"
             }
           ]
         },
@@ -10838,6 +12880,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-18-D-4110-reference"
+            },
+            {
+              "movement": 18,
+              "source": "KD",
+              "phase": "reference",
+              "time": 39.105733,
+              "frame": 1172,
+              "file": "frames/18-KD-001172-reference.jpg",
+              "preview": "previews/18-KD-001172-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-18-KD-1172-reference"
             }
           ]
         },
@@ -11441,6 +13497,111 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-19-D-4320-reference"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "preparation",
+              "time": 39.506133,
+              "frame": 1184,
+              "file": "frames/19-KD-001184-preparation.jpg",
+              "preview": "previews/19-KD-001184-preparation.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1184-preparation"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "jump sequence",
+              "time": 39.706333,
+              "frame": 1190,
+              "file": "frames/19-KD-001190-jump-sequence.jpg",
+              "preview": "previews/19-KD-001190-jump-sequence.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1190-jump-sequence"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "jump sequence",
+              "time": 39.906533,
+              "frame": 1196,
+              "file": "frames/19-KD-001196-jump-sequence.jpg",
+              "preview": "previews/19-KD-001196-jump-sequence.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1196-jump-sequence"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "jump sequence",
+              "time": 40.006633,
+              "frame": 1199,
+              "file": "frames/19-KD-001199-jump-sequence.jpg",
+              "preview": "previews/19-KD-001199-jump-sequence.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1199-jump-sequence"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "jump sequence",
+              "time": 40.306933,
+              "frame": 1208,
+              "file": "frames/19-KD-001208-jump-sequence.jpg",
+              "preview": "previews/19-KD-001208-jump-sequence.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1208-jump-sequence"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "landing",
+              "time": 40.607233,
+              "frame": 1217,
+              "file": "frames/19-KD-001217-landing.jpg",
+              "preview": "previews/19-KD-001217-landing.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "manually located phase",
+              "id": "heian-godan-19-KD-1217-landing"
+            },
+            {
+              "movement": 19,
+              "source": "KD",
+              "phase": "reference",
+              "time": 40.907533,
+              "frame": 1226,
+              "file": "frames/19-KD-001226-reference.jpg",
+              "preview": "previews/19-KD-001226-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-19-KD-1226-reference"
             }
           ]
         },
@@ -11543,6 +13704,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-20-D-4530-reference"
+            },
+            {
+              "movement": 20,
+              "source": "KD",
+              "phase": "reference",
+              "time": 42.709333,
+              "frame": 1280,
+              "file": "frames/20-KD-001280-reference.jpg",
+              "preview": "previews/20-KD-001280-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-20-KD-1280-reference"
             }
           ]
         },
@@ -11645,6 +13820,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-21-D-4740-reference"
+            },
+            {
+              "movement": 21,
+              "source": "KD",
+              "phase": "reference",
+              "time": 43.610233,
+              "frame": 1307,
+              "file": "frames/21-KD-001307-reference.jpg",
+              "preview": "previews/21-KD-001307-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "Sweeping action precedes the held manji guard; inspect count21 and22 together."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-21-KD-1307-reference"
             }
           ]
         },
@@ -11747,6 +13937,20 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-22-D-5040-reference"
+            },
+            {
+              "movement": 22,
+              "source": "KD",
+              "phase": "reference",
+              "time": 45.412033,
+              "frame": 1361,
+              "file": "frames/22-KD-001361-reference.jpg",
+              "preview": "previews/22-KD-001361-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-22-KD-1361-reference"
             }
           ]
         },
@@ -11849,6 +14053,21 @@
               ],
               "review": "visually mapped",
               "id": "heian-godan-23-D-5850-reference"
+            },
+            {
+              "movement": 23,
+              "source": "KD",
+              "phase": "reference",
+              "time": 50.483767,
+              "frame": 1513,
+              "file": "frames/23-KD-001513-reference.jpg",
+              "preview": "previews/23-KD-001513-reference.jpg",
+              "flags": [
+                "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+                "The opposite sweep and held guard share this count; keep the performer's orientation."
+              ],
+              "review": "visually mapped",
+              "id": "heian-godan-23-KD-1513-reference"
             }
           ]
         }

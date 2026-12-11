@@ -12,6 +12,7 @@ async function walk(dir) {
 }
 const files = [
   'index.html',
+  'library.html',
   'manifest.webmanifest',
   ...(await walk('js/')),
   ...(await walk('css/')),

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Biblioteca · Embusen</title>
+    <meta
+      name="description"
+      content="Vocabulário japonês com explicações em português, prática de kihon e referências em vídeo dos cinco Heian."
+    />
+    <meta name="theme-color" content="#191e35" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/app-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/library.css" />
+    <link rel="stylesheet" href="./css/kata-chooser.css" />
+    <script type="module" src="./js/study-library.js"></script>
+  </head>
+  <body class="library-page">
+    <a class="skip-library" href="#content">Saltar para o conteúdo</a>
+    <header class="library-header">
+      <a class="library-brand" href="./index.html"
+        ><img src="./icons/app-192.png" width="36" height="36" alt="" />Embusen</a
+      >
+      <a href="./index.html">Voltar ao treino 3D</a>
+    </header>
+    <main id="content">
+      <div class="library-intro">
+        <h1>Biblioteca de treino</h1>
+        <p>As palavras que ouves no dojo. Os vídeos que ajudam a estudar o movimento.</p>
+      </div>
+      <nav class="library-nav" aria-label="Secções da biblioteca">
+        <a href="#termos">Termos japoneses</a><a href="#pratica">Prática</a><a href="#kata">Kata</a
+        ><a href="#dojo">No dojo</a>
+      </nav>
+      <noscript
+        ><p>
+          Ativa o JavaScript para pesquisar os termos e ver a seleção de vídeos. Podes também
+          consultar as <a href="https://karate.dev/terms">palavras japonesas</a> e a
+          <a href="https://karate.dev/practice">prática em karate.dev</a>.
+        </p></noscript
+      >
+      <section id="termos" aria-labelledby="termsTitle">
+        <h2 id="termsTitle">Termos japoneses</h2>
+        <p>
+          Pesquisa pelo nome, pela escrita japonesa ou pelo significado em português. As leituras
+          são aproximações para falantes de português.
+        </p>
+        <form class="library-filters" role="search" id="termSearch">
+          <div>
+            <label for="termQuery">Pesquisar termos</label
+            ><input
+              id="termQuery"
+              type="search"
+              placeholder="Ex.: defesa, mokuso, gyaku tsuki…"
+              autocomplete="off"
+            />
+          </div>
+          <div>
+            <label for="termCategory">Categoria</label
+            ><select id="termCategory">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+        </form>
+        <p class="library-status" id="termCount" role="status" aria-live="polite"></p>
+        <dl id="termResults" class="term-results"></dl>
+        <button id="moreTerms" type="button" class="library-more" hidden>
+          Mostrar mais termos
+        </button>
+        <p class="library-note">
+          Vocabulário selecionado a partir de <a href="https://karate.dev/terms">karate.dev</a>,
+          cruzado com referências <a href="https://sandiego.ska.org/shotokan-vocabulary/">SKA</a>,
+          <a href="https://www.skifworld.com/SKIF-Important-Points.php">SKIF</a> e
+          <a href="https://www.jka.or.jp/en/faq-en/">JKA</a>. Explicações em português da Embusen.
+        </p>
+      </section>
+      <section id="pratica" aria-labelledby="practiceTitle">
+        <h2 id="practiceTitle">Prática em vídeo</h2>
+        <p>
+          <span id="practiceCount"></span> referências de prática, selecionadas a partir de
+          <a href="https://karate.dev/practice">karate.dev</a> e de outras fontes Shotokan. Abrem no
+          YouTube num novo separador e precisam de ligação à internet.
+        </p>
+        <label for="practiceCategory">Tipo de prática</label>
+        <select id="practiceCategory">
+          <option value="">Todos os tipos</option>
+        </select>
+        <div id="practiceResults"></div>
+      </section>
+      <section id="kata" aria-labelledby="kataLibraryTitle">
+        <span id="heian"></span>
+        <h2 id="kataLibraryTitle">Kata por família</h2>
+        <p>
+          26 kata para estudar. Os cinco Heian têm animação 3D; os restantes têm referências em
+          vídeo. Escolhe uma família e depois um kata.
+        </p>
+        <div class="kata-study-layout">
+          <nav id="studyKataCatalog" class="kata-chooser" aria-label="Kata por família"></nav>
+          <article id="studyKataDetail" class="kata-study-detail" aria-labelledby="studyKataTitle">
+            <h3 id="studyKataTitle" tabindex="-1">Escolhe um kata</h3>
+            <div id="studyKataContent"></div>
+          </article>
+        </div>
+        <p class="library-note">
+          Referências selecionadas em <a href="https://karate.dev/kata">karate.dev</a>. Esta coleção
+          inclui Ji'in; os programas de kata variam entre associações. Os vídeos externos não estão
+          sincronizados com a animação.
+        </p>
+      </section>
+      <section id="dojo" aria-labelledby="dojoTitle">
+        <h2 id="dojoTitle">No dojo</h2>
+        <details open>
+          <summary>Comandos de abertura e encerramento</summary>
+          <p>Uma sequência de referência; a ordem e as saudações variam entre dojo.</p>
+          <ol class="dojo-sequence">
+            <li><b>Ki o tsuke / Seiretsu</b> — atenção e alinhamento.</li>
+            <li><b>Seiza</b> — sentar de joelhos.</li>
+            <li><b>Mokusō → Mokusō yame</b> — concentração em silêncio e fim da meditação.</li>
+            <li><b>Shōmen ni rei</b> — saudação à frente do dojo.</li>
+            <li>
+              <b>Sensei ni rei / Otagai ni rei</b> — saudação ao professor e entre praticantes.
+            </li>
+            <li><b>Kiritsu</b> — levantar.</li>
+          </ol>
+          <p>
+            Consulta a <a href="https://karate.dev/class">estrutura de aula em karate.dev</a> e as
+            <a href="https://www.skifworld.com/SKIF-Important-Points.php">orientações da SKIF</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Graduações e nomes dos Heian</summary>
+          <p>
+            Os kyū contam de forma descendente até ao 1.º kyū. Os dan contam de forma ascendente a
+            partir do 1.º dan. O grau de entrada, as cores dos cintos e os exames dependem da
+            organização.
+          </p>
+          <p>
+            Shodan, Nidan, Sandan, Yondan e Godan também nomeiam os cinco níveis da série Heian.
+            Praticar Heian Godan não atribui o 5.º dan.
+          </p>
+          <p>
+            Consulta o <a href="https://karate.dev/ranks">exemplo de progressão em karate.dev</a> e
+            as <a href="https://www.jka.or.jp/en/faq-en/">graduações da JKA</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Dōjō kun</summary>
+          <p>
+            Os cinco preceitos orientam a prática: aperfeiçoar o caráter, agir com sinceridade,
+            cultivar o esforço, respeitar os outros e controlar os impulsos violentos.
+          </p>
+          <p>
+            Lê o <a href="https://www.iskf.com/dojokun.html">Dōjō kun da ISKF</a>. A formulação e a
+            recitação podem variar no teu dojo.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="library-footer">
+      Referências consultadas em 11 de dezembro de 2026. Os vídeos pertencem aos respetivos autores.
+      <a href="./index.html">Regressar à demonstração 3D</a>
+    </footer>
+  </body>
+</html>

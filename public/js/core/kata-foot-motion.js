@@ -1,4 +1,33 @@
 import { cross, nrm, rotY } from './math.js';
+
+// Turn around the planted ankle in the body's rotating frame. A straight
+// world-space blend sends the stepping leg through the support leg on a half turn.
+export function pivotKataFeet(pose, from, to, t, support) {
+  const anchor = from[support].p.map((v, i) => v + (to[support].p[i] - v) * t);
+  const swing = support === 'L' ? 'R' : 'L';
+  for (const key of ['pel', 'L', 'R']) {
+    const a = key === 'pel' ? from.pel : from[key].p;
+    const b = key === 'pel' ? to.pel : to[key].p;
+    const localA = rotY(
+      a.slice(0, 3).map((v, i) => v - from[support].p[i]),
+      -from.pel[3],
+    );
+    const localB = rotY(
+      b.slice(0, 3).map((v, i) => v - to[support].p[i]),
+      -to.pel[3],
+    );
+    const offset = rotY(
+      localA.map((v, i) => v + (localB[i] - v) * t),
+      pose.pel[3],
+    );
+    const point = offset.map((v, i) => v + anchor[i]);
+    if (key === 'pel') pose.pel = [...point, pose.pel[3]];
+    else {
+      if (key === swing) point[1] += 0.08 * Math.sin(Math.PI * t);
+      pose[key].p = point;
+    }
+  }
+}
 export function kataBasisQuaternion(foot) {
   const z = nrm(foot.d),
     x = nrm(cross(foot.u, z)),

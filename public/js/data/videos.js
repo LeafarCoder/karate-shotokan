@@ -1,4 +1,5 @@
 import { createIcon } from '../icons.js';
+import { PRACTICE_VIDEOS, HEIAN_VIDEO_REFERENCES } from './practice-videos.js';
 
 // Direct video references, researched 2026-12-08. The academy's own technique
 // index identifies these demonstrations: https://mitglieder.kashun.de/technik-portal/
@@ -114,9 +115,20 @@ export const VIDEOS = {
   ],
 };
 
+for (const [key, reference] of Object.entries(HEIAN_VIDEO_REFERENCES)) {
+  (VIDEOS[key] ??= []).push(reference);
+}
+for (const reference of PRACTICE_VIDEOS) {
+  for (const key of reference.techniques) (VIDEOS[key] ??= []).push(reference);
+}
+
 export function renderVideoLinks(container, key) {
+  renderVideos(container, VIDEOS[key] || []);
+}
+
+export function renderVideos(container, videos) {
   container.replaceChildren();
-  for (const video of VIDEOS[key] || []) {
+  for (const video of videos) {
     const link = document.createElement('a');
     const url = new URL('https://www.youtube.com/watch');
     url.searchParams.set('v', video.id);

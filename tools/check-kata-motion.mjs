@@ -101,6 +101,26 @@ for (const [step, otherKata, otherStep] of [
     );
   }
 }
+// Sandan 19 pivots around the right ankle; its old straight-line blend crossed
+// the legs and an arm-path discontinuity inflated the count to sixteen seconds.
+{
+  const { model } = KATA_CATALOG.find((kata) => kata.id === 'heian-sandan');
+  const step = model.steps[19];
+  const anchor = model.frames[step.first - 1].p.R.p;
+  assert.ok(step.tA - step.tB < 2, 'Sandan 19 must retain the quick source rhythm');
+  for (let n = 0; n <= 240; n++) {
+    const pose = evalSeq(model.frames, step.tB + ((step.tA - step.tB) * n) / 240).pose;
+    const joints = solve(pose);
+    assert.ok(len(sub(pose.R.p, anchor)) < 1e-8, 'Sandan 19 keeps the support ankle planted');
+    const left = rotY(sub(joints.kneeL, joints.pel), -joints.yaw);
+    const right = rotY(sub(joints.kneeR, joints.pel), -joints.yaw);
+    assert.ok(left[0] - right[0] > 0.2, 'Sandan 19 knees must not cross during the pivot');
+    assert.ok(
+      len(sub(joints.footL.p, joints.footR.p)) > 0.65,
+      'stepping foot stays clear of support leg',
+    );
+  }
+}
 let samples = 0,
   worstIntrusion = 0,
   worstPalm = 0,

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { handleMenuKey } from '../public/js/menu-keys.js';
+import { handlePlaybackKey } from '../public/js/playback-keys.js';
 let focused,
   prevented,
   stopped,
@@ -67,6 +68,32 @@ press('ArrowDown');
 assert.equal(focused, items[3], 'up/down move past ranges');
 press(' ');
 assert.ok(stopped && !prevented, 'Space remains local native activation');
+const movement = {
+  tagName: 'BUTTON',
+  closest: (selector) => (selector === '#stepList' ? {} : null),
+};
+let resumed = false;
+const movementSpace = {
+  key: ' ',
+  code: 'Space',
+  target: movement,
+  preventDefault: () => {
+    prevented = true;
+  },
+  stopPropagation: () => {
+    stopped = true;
+  },
+};
+prevented = stopped = false;
+handleMenuKey(movementSpace, { items: [movement], active: movement });
+assert.ok(!stopped && !prevented, 'Space on a selected movement reaches playback');
+handlePlaybackKey(movementSpace, {
+  mode: 'kata',
+  toggle: () => {
+    resumed = true;
+  },
+});
+assert.ok(resumed && prevented, 'Space resumes and suppresses native step reselection');
 for (const override of [
   { ctrlKey: true },
   { metaKey: true },

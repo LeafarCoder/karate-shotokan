@@ -55,7 +55,6 @@ export const kataMotionTimes = {
     23: 0.299,
     27: 0.299,
     31: 0.299,
-    35: 16.11,
   },
   'heian-yondan': {
     8: 0.518,

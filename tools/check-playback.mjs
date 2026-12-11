@@ -5,6 +5,7 @@ import { KATA } from '../public/js/core/kata.js';
 import { createPronunciationAudio } from '../public/js/pronunciation-audio.js';
 import { pronunciationClips } from '../public/js/pronunciation-clips.js';
 import { pronunciationKey } from '../public/js/pronunciation-audio.js';
+import { GLOSS } from '../public/js/data/techniques.js';
 import {
   openingBowAngle,
   applyOpeningBow,
@@ -67,6 +68,9 @@ assert.equal(
 );
 
 const phrases = JSON.parse(readFileSync(new URL('./pronunciation-phrases.json', import.meta.url)));
+for (const [term, [, kana]] of Object.entries(GLOSS)) {
+  assert.ok(pronunciationClips[pronunciationKey(kana)], `glossary audio is bundled: ${term}`);
+}
 for (const phrase of phrases) {
   assert.equal(pronunciationClips[pronunciationKey(phrase.text)], phrase.file);
   for (const folder of ['', 'male/']) {
@@ -229,12 +233,21 @@ assert.equal(speaking.at(-1), false);
 audio.speak('ひだり げだんばらい', 0.5);
 assert.ok(media[0].playbackRate < 1, 'slow pronunciation keeps pitch');
 audio.playKiai();
-assert.match(media[0].src, /kiai-short\.mp3$/);
-assert.equal(media[0].volume, 0.2);
+assert.match(
+  media[1].src,
+  /audio\/ja\/kiai-short\.mp3$/,
+  'feminine voice keeps the original male kiai',
+);
+assert.equal(media[1].volume, 0.2);
+assert.equal(media[0].paused, false, 'kiai leaves the count playing');
+assert.equal(media[0].volume, 0.35 * 0.3, 'counting is quieter while kiai sounds');
 audio.setVoiceVolume(0);
-assert.equal(media[0].volume, 0.2);
+assert.equal(media[1].volume, 0.2);
 audio.speak('ようい');
 assert.equal(media[0].volume, 0, 'zero volume persists for the next pronunciation');
+assert.equal(media[1].paused, false, 'the next count cannot cut off the kiai');
+const staleKiaiEnd = media[1].onended;
+media[1].onended();
 audio.setVoiceVolume(0.7);
 audio.setVoice('male');
 assert.equal(media[0].paused, true, 'changing voice stops the previous pronunciation');
@@ -242,9 +255,11 @@ audio.speak('ようい');
 assert.match(media[0].src, /audio\/ja\/male\/[a-f0-9]+\.mp3$/);
 assert.equal(media[0].volume, 0.7, 'voice selection preserves the pronunciation volume');
 audio.playKiai();
-assert.match(media[0].src, /audio\/ja\/kiai-short\.mp3$/, 'the kiai has its own recording');
+assert.match(media[1].src, /audio\/ja\/kiai-short\.mp3$/, 'the kiai has its own recording');
+staleKiaiEnd();
+assert.equal(media[1].paused, false, 'an earlier kiai completion cannot stop the next shout');
 audio.setVoice('female');
-assert.equal(media[0].paused, false, 'voice selection does not interrupt a kiai');
+assert.equal(media[1].paused, false, 'voice selection does not interrupt a kiai');
 audio.speak('ようい');
 assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/);
 audio.setVoice('invalid');
@@ -253,20 +268,31 @@ assert.match(media[0].src, /audio\/ja\/[a-f0-9]+\.mp3$/, 'unknown voices fall ba
 audio.cancelKiai();
 assert.equal(media[0].paused, false, 'toggling kiai preserves speech');
 audio.playKiai();
+assert.match(
+  media[1].src,
+  /audio\/ja\/kiai-short\.mp3$/,
+  'changing speech voice keeps the original male kiai',
+);
 audio.cancelKiai();
-assert.equal(media[0].paused, true, 'switching off an active kiai silences it immediately');
+assert.equal(media[1].paused, true, 'switching off an active kiai silences it immediately');
+assert.equal(media[0].paused, false, 'switching off kiai leaves speech playing');
+assert.equal(media[0].volume, 0.7, 'speech returns to its selected volume');
 let timeLeft = 0.6;
 media[0].duration = 0.8;
 audio.speak('いち', 0.85, () => timeLeft);
 assert.ok(media[0].playbackRate > 1 && media[0].playbackRate < 2, 'fit count to movement');
+audio.playKiai();
 timeLeft = 0.1;
 audio.fitCue();
 assert.ok(media[0].paused, 'skip a late count instead of carrying it into the next move');
+assert.equal(media[1].paused, false, 'dropping a late count preserves kiai');
 rejectPlayback = true;
 audio.speak('ようい');
 await new Promise((resolve) => setImmediate(resolve));
 assert.match(messages.at(-1), /Brave.*Som/);
+assert.equal(media[1].paused, false, 'a count playback failure preserves kiai');
 rejectPlayback = false;
+audio.cancelKiai();
 const firstPrepared = media.length;
 const wasPaused = media[0].paused;
 audio.preload(['いち', 'に', 'いち']);
@@ -277,8 +303,17 @@ audio.speak('いち');
 assert.equal(media[firstPrepared].paused, false, 'play the already buffered count');
 assert.equal(media[firstPrepared].currentTime, 0);
 audio.playKiai();
-assert.equal(media[firstPrepared].paused, true, 'a kiai stops the active count');
-assert.match(media[0].src, /kiai-short\.mp3$/);
+assert.equal(media[firstPrepared].paused, false, 'a kiai preserves the buffered count');
+assert.match(media[1].src, /kiai-short\.mp3$/);
+audio.cancelVoice();
+assert.equal(media[firstPrepared].paused, true, 'voice mute stops the count');
+assert.equal(media[1].paused, false, 'voice mute preserves kiai');
+audio.speak('に');
+assert.equal(media[firstPrepared + 1].volume, 0.7 * 0.3, 'the next buffered count stays quieter');
+media[1].onended();
+assert.equal(media[firstPrepared + 1].volume, 0.7, 'kiai completion restores the count volume');
+assert.equal(media[firstPrepared + 1].paused, false, 'the count continues through kiai completion');
+assert.equal(speaking.at(-1), true, 'kiai completion does not clear the speaking indicator');
 audio.setVoice('male');
 audio.preload(['いち']);
 assert.equal(media.length, firstPrepared + 3, 'prepare the selected voice separately');
@@ -291,6 +326,10 @@ assert.equal(media.length, firstPrepared + 3, 'reuse the previously prepared voi
 media[firstPrepared].currentTime = 0.3;
 audio.speak('いち');
 assert.equal(media[firstPrepared].currentTime, 0, 'restart a repeated count from the beginning');
+audio.playKiai();
+audio.cancel();
+assert.equal(media[firstPrepared].paused, true, 'navigation stops speech');
+assert.equal(media[1].paused, true, 'navigation also stops kiai');
 console.log(
   'Playback checks passed: animated navigation, continuous playback, MP3 pronunciation, Brave permission errors, and kiai impact timing.',
 );

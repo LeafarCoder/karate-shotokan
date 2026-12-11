@@ -1,7 +1,7 @@
 import { blendKneeAxis } from './leg-motion.js';
 import { impactProgress, smoothProgress, armProgress, forearmProgress } from './motion-dynamics.js';
 import { interpolateKataJoints } from './kata-joint-motion.js';
-import { orientKataFeet } from './kata-foot-motion.js';
+import { orientKataFeet, pivotKataFeet } from './kata-foot-motion.js';
 import { interpolateArms } from './arm-motion.js';
 import { lerpPose } from './poses.js';
 
@@ -40,6 +40,8 @@ function evalSeq(fr, time) {
         const pose = lerpPose(from, f.p, fraction, segEase(fr, i));
         if (f.p.kataClearance) {
           pose.kataClearance = true;
+          if (f.p.kataPivot)
+            pivotKataFeet(pose, from, f.p, segEase(fr, i)(fraction), f.p.kataPivot);
           if (pose.authoredLegAxes)
             for (const side of ['L', 'R'])
               pose[side + 'K'] = blendKneeAxis(

@@ -5,18 +5,30 @@ images remain unchanged; the browser clips each image around the supplied box.
 """
 import hashlib
 import json
-import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 BOXES=ROOT/'references/karateka-boxes.json'
 OVERRIDES={
+ 'heian-nidan/previews/20-KD-001735-reference.jpg':[295,25,245,360],
  'heian-sandan/previews/12-B-000982-raised-knee.jpg':[45,0,145,187],
  'heian-yondan/previews/09-B-000812-reference.jpg':[4,0,202,206],
  'heian-yondan/previews/12-B-000889-chamber.jpg':[148,0,91,224],
  'heian-yondan/previews/12-B-000894-reference.jpg':[115,0,116,219],
 }
+def optimize_preview(source, destination):
+    original = source.read_bytes()
+    # Both variants copy the original DCT coefficients and metadata without re-encoding.
+    candidates = [original]
+    for scan in ([], ['-progressive']):
+        candidates.append(subprocess.run(
+            ['jpegtran', '-copy', 'all', '-optimize', *scan],
+            input=original, capture_output=True, check=True,
+        ).stdout)
+    destination.write_bytes(min(candidates, key=len))
+
 if len(sys.argv)>1:
     boxes={}
     for row in json.loads(Path(sys.argv[1]).read_text()):
@@ -43,7 +55,7 @@ for manifest in sorted((ROOT/'references/kata').glob('*/manifest.json')):
         # a performer near one edge would be pushed off-centre in the crop.
         mx=max(8,w*.12);my=max(8,h*.10)
         crop=[round(x-mx,2),round(y-my,2),round(w+mx*2,2),round(h+my*2,2)]
-        name=original.name;shutil.copyfile(original,out/name)
+        name=original.name;optimize_preview(original,out/name)
         frames.append({'movement':shot['movement'],'source':shot['source'],
             'phase':shot['phase'],'time':shot['time'],'frame':shot['frame'],
             'image':name,'width':geometry['width'],'height':geometry['height'],

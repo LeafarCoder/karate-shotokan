@@ -43,7 +43,7 @@ Regenerate them with `python tools/generate-pronunciation.py --voice jm_kumo`.
 
 ## Recorded kiai
 
-`public/audio/ja/kiai-short.mp3` is the first single shout from [“Kung Fu Yell.aif” by oldedgar](https://freesound.org/people/oldedgar/sounds/97977/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The high-quality MP3 preview was trimmed, filtered below 70 Hz, volume-normalized, and given short fades. The call is time-compressed to about 0.6 seconds for a sharper kata cue while preserving its natural pitch. `tools/prepare-kiai.py` documents the source URL and exact processing.
+`public/audio/ja/kiai-short.mp3` is the first single shout from [“Kung Fu Yell.aif” by oldedgar](https://freesound.org/people/oldedgar/sounds/97977/), released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The high-quality MP3 preview was trimmed, filtered below 70 Hz, volume-normalized, and given short fades. The call is time-compressed to about 0.6 seconds and lowered by four semitones, with independent tempo compensation preserving the short burst. `tools/prepare-kiai.py` documents the source URL and exact processing.
 
 ## Lucide icons
 
@@ -54,7 +54,7 @@ with `npm run icons:build`. The full license is in `public/vendor/lucide/LICENSE
 
 ## Kata reference images
 
-`public/references/` contains 805 selected preview stills from the 21 YouTube
+`public/references/` contains 953 selected preview stills from the 26 YouTube
 videos catalogued in `references/kata/*/manifest.json`. Each public collection's
 `index.json` retains the channel, video title, original URL, exact timestamp and
 frame number. The app displays attribution and timestamped links beside images.
@@ -89,3 +89,34 @@ reshaped neckline and hems. The belt is authored locally. The source rig adds
 `tools/build-karate-model.py` and `tools/karate_garment.py`. The editable source and development
 limitations are in `assets/characters/karate/`. No CGTrader or Sketchfab female
 character geometry is used in this prototype.
+
+## karate.dev study references
+
+The study library links to 24 practice videos and all 26 kata demonstrations
+selected on [karate.dev](https://karate.dev/) and the
+[Kashun technique portal](https://mitglieder.kashun.de/technik-portal/). Credits
+distinguish Colorado Karate Club, Soon Pretorius and Kashun Kampfsport. Video IDs, discovery pages and credits are retained in
+`public/js/data/practice-videos.js` and `public/js/data/kata-library.js`. Practice and non-Heian references use external YouTube links. The follow-up
+Heian review adds 148 attributed stills from Colorado Karate Club, with original
+URLs, native frame times and source metadata retained. Full video files and
+transcripts are not deployed. The stills are not claimed as openly licensed or
+app-authored; see `docs/karate-dev-heian-review.md`.
+
+The expanded study vocabulary uses original Portuguese explanations and reuses
+existing Embusen definitions. The glossary structure was informed by karate.dev;
+terminology and class notes were cross-checked with
+[SKA](https://sandiego.ska.org/shotokan-vocabulary/),
+[SKIF](https://www.skifworld.com/SKIF-Important-Points.php),
+[JKA](https://www.jka.or.jp/en/faq-en/) and
+[ISKF](https://www.iskf.com/dojokun.html). No open reuse licence was established
+for karate.dev's prose or embedded media. The inspection scope, exclusions and
+future reference-review work are recorded in `docs/karate-dev-research.md`.
+
+## Kata declaration recordings
+
+`public/audio/ja/announcements/` and `public/audio/ja/male/announcements/`
+contain dedicated versions of the five Heian names, generated with the same
+Kokoro-82M Japanese voices documented above. `tools/prepare-kata-announcements.py`
+uses an emphatic sentence ending, a firmer speaking pace, restrained presence EQ
+and compression. Ordinary vocabulary recordings remain separate. These are
+synthesised spoken declarations, not recordings of an instructor or kiai.

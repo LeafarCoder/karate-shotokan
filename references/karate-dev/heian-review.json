@@ -1,0 +1,41 @@
+{
+  "reviewedAt": "2026-12-11",
+  "method": "Visual overview of all five full videos, then native timestamped snapshots mapped to all 117 application counts. Source-specific phases; no choreography change.",
+  "collections": [
+    {
+      "kataId": "heian-shodan",
+      "videoId": "oqhVPnPTHUQ",
+      "counts": 21,
+      "addedShots": 22,
+      "reviewedRange": [12, 86]
+    },
+    {
+      "kataId": "heian-nidan",
+      "videoId": "c8rva21Qda0",
+      "counts": 26,
+      "addedShots": 32,
+      "reviewedRange": [11, 77.5]
+    },
+    {
+      "kataId": "heian-sandan",
+      "videoId": "6f3gfs206zI",
+      "counts": 20,
+      "addedShots": 24,
+      "reviewedRange": [10.5, 60.5]
+    },
+    {
+      "kataId": "heian-yondan",
+      "videoId": "qosspLJ8fW4",
+      "counts": 27,
+      "addedShots": 39,
+      "reviewedRange": [194, 240.2]
+    },
+    {
+      "kataId": "heian-godan",
+      "videoId": "BPMrhvUStwA",
+      "counts": 23,
+      "addedShots": 31,
+      "reviewedRange": [10.3, 52.3]
+    }
+  ]
+}

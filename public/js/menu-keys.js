@@ -31,6 +31,9 @@ function guarded(event, blocked) {
 export function handleMenuKey(event, { items, active, blocked = false }) {
   if (guarded(event, blocked) || !items.length) return;
   const index = items.indexOf(active);
+  // Movement selection leaves focus on the row. Space must resume playback,
+  // rather than selecting that same frozen pose again via native activation.
+  if (event.key === ' ' && active?.closest?.('#stepList')) return;
   let next;
   if (event.key === 'ArrowDown') next = index < 0 ? 0 : (index + 1) % items.length;
   else if (event.key === 'ArrowUp')
@@ -56,7 +59,9 @@ export function handleMenuKey(event, { items, active, blocked = false }) {
 export function initMenuKeyboard() {
   const triggers = [...document.querySelectorAll('[data-tray]')];
   const visible = (element) =>
-    !element.disabled && !element.closest('[inert]') && element.getClientRects().length > 0;
+    !element.disabled &&
+    !element.closest('[inert], details:not([open]) > :not(summary)') &&
+    element.getClientRects().length > 0;
   const itemsIn = (scope) =>
     [
       ...scope.querySelectorAll('button, input:not([type="hidden"]), select, a[href], summary'),
@@ -64,8 +69,14 @@ export function initMenuKeyboard() {
   function focusMenu(tray) {
     const items = itemsIn(tray);
     const selected =
-      items.find((item) => item.matches('.tech[aria-pressed="true"]')) ||
-      items.find((item) => item.matches('[aria-pressed="true"], [aria-selected="true"], :checked'));
+      items.find((item) =>
+        item.matches('.tech[aria-pressed="true"], .kata-choice[aria-pressed="true"]'),
+      ) ||
+      (tray.id === 'kataTray'
+        ? items.find((item) => item.matches('.kata-family-button'))
+        : items.find((item) =>
+            item.matches('[aria-pressed="true"], [aria-selected="true"], :checked'),
+          ));
     if (!items.length) tray.tabIndex = -1;
     (selected || items[0] || tray).focus();
   }
@@ -96,14 +107,30 @@ export function initMenuKeyboard() {
         else trigger.focus();
         return;
       }
-      const tray = [...document.querySelectorAll('.tool-tray')].find(
-        (element) => !element.hidden && visible(element),
-      );
+      const tray =
+        document.activeElement?.closest('.tool-tray:not([hidden])') ||
+        [...document.querySelectorAll('.tool-tray')].find(
+          (element) => !element.hidden && visible(element),
+        );
       const movements = document.getElementById('kataMovements');
       const scope =
         tray ||
         (!movements?.hidden && movements?.contains(document.activeElement) ? movements : null);
       if (!scope) return;
+      if (tray?.id === 'kataSubmenu' && ['Escape', 'ArrowLeft'].includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const family = document.querySelector('.kata-family-button[aria-expanded="true"]');
+        tray.dispatchEvent(new Event('close'));
+        family?.focus();
+        return;
+      }
+      if (event.key === 'ArrowRight' && event.target.matches?.('.kata-family-button')) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.target.click();
+        return;
+      }
       if (event.key === 'Escape') {
         if (event.target.closest?.('[data-hint][aria-expanded="true"]')) return;
         event.preventDefault();

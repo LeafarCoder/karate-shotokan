@@ -1,5 +1,5 @@
 import { rotY } from './math.js';
-import { ft, YOI, P } from './poses.js';
+import { ft, YOI, P, HK, W } from './poses.js';
 import { F, fixAxes } from './techniques.js';
 import { placeIn } from './kata.js';
 import { preparationHands, stampLift, jumpPhases, wristEscape } from './heian-phases.js';
@@ -77,7 +77,22 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
         ? { ...pose, LH: previous.LH, RH: previous.RH, kihonArms: true }
         : pose;
     target = keepKickGuard(target);
-    if (move.travel === 'kick' && move.tech !== 'chamber') {
+    if (move.pivotFoot) {
+      frames.push(
+        F(
+          {
+            ...target,
+            LH: HK(1),
+            RH: W([-0.3, 0.68, 0.26], [-1, 0, 0], [0, 1, 0]),
+            closeChamber: true,
+            kataPivot: move.pivotFoot,
+            label: 'Rodar sobre o pé de apoio',
+          },
+          0.6,
+          0,
+        ),
+      );
+    } else if (move.travel === 'kick' && move.tech !== 'chamber') {
       frames.push(F(keepKickGuard(positioned(rawPose(move, true), 'Elevar o joelho')), 0.35, 0.08));
       if (move.tech === 'mikazuki') {
         const arc = rawPose(move);

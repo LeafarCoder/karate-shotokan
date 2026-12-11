@@ -25,6 +25,12 @@
       "title": "Heian Shodan – Shotokan Karate Kata Tutorial (2022) 🥋 | Step-by-Step with Technique Names",
       "channel": "Global Karate Academy",
       "url": "https://www.youtube.com/watch?v=she8aP-54aA"
+    },
+    "KD": {
+      "id": "oqhVPnPTHUQ",
+      "title": "Heian Shodan",
+      "channel": "Colorado Karate Club",
+      "url": "https://www.youtube.com/watch?v=oqhVPnPTHUQ"
     }
   },
   "frames": [
@@ -120,6 +126,19 @@
       "automatic": false
     },
     {
+      "movement": 1,
+      "source": "KD",
+      "phase": "reference",
+      "time": 15.015,
+      "frame": 450,
+      "image": "01-KD-000450-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [160.76, 87.04, 222.93, 283.91],
+      "crop": [134.01, 58.65, 276.43, 340.69],
+      "automatic": false
+    },
+    {
       "movement": 2,
       "source": "A",
       "phase": "reference",
@@ -211,6 +230,19 @@
       "automatic": false
     },
     {
+      "movement": 2,
+      "source": "KD",
+      "phase": "reference",
+      "time": 18.985633,
+      "frame": 569,
+      "image": "02-KD-000569-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [237.95, 81.27, 160.61, 320.03],
+      "crop": [218.68, 49.27, 199.16, 384.04],
+      "automatic": false
+    },
+    {
       "movement": 3,
       "source": "A",
       "phase": "reference",
@@ -260,6 +292,19 @@
       "height": 405,
       "box": [445.26, 55.29, 90.0, 228.7],
       "crop": [434.46, 32.42, 111.6, 274.44],
+      "automatic": false
+    },
+    {
+      "movement": 3,
+      "source": "KD",
+      "phase": "reference",
+      "time": 23.990633,
+      "frame": 719,
+      "image": "03-KD-000719-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [234.55, 73.35, 151.43, 301.53],
+      "crop": [216.38, 43.2, 187.77, 361.84],
       "automatic": false
     },
     {
@@ -354,6 +399,32 @@
       "automatic": false
     },
     {
+      "movement": 4,
+      "source": "KD",
+      "phase": "preparation",
+      "time": 25.892533,
+      "frame": 776,
+      "image": "04-KD-000776-preparation.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [237.88, 60.25, 138.85, 313.22],
+      "crop": [221.22, 28.93, 172.17, 375.86],
+      "automatic": false
+    },
+    {
+      "movement": 4,
+      "source": "KD",
+      "phase": "reference",
+      "time": 26.793433,
+      "frame": 803,
+      "image": "04-KD-000803-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [232.99, 83.78, 145.07, 290.43],
+      "crop": [215.58, 54.74, 179.89, 348.52],
+      "automatic": false
+    },
+    {
       "movement": 5,
       "source": "A",
       "phase": "reference",
@@ -403,6 +474,19 @@
       "height": 405,
       "box": [212.2, 68.31, 187.25, 240.54],
       "crop": [189.73, 44.26, 232.19, 288.65],
+      "automatic": false
+    },
+    {
+      "movement": 5,
+      "source": "KD",
+      "phase": "reference",
+      "time": 29.996633,
+      "frame": 899,
+      "image": "05-KD-000899-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [221.6, 88.74, 193.91, 259.79],
+      "crop": [198.33, 62.76, 240.45, 311.75],
       "automatic": false
     },
     {
@@ -497,6 +581,19 @@
       "automatic": false
     },
     {
+      "movement": 6,
+      "source": "KD",
+      "phase": "reference",
+      "time": 34.000633,
+      "frame": 1019,
+      "image": "06-KD-001019-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [277.7, 84.6, 113.68, 290.28],
+      "crop": [264.06, 55.57, 140.96, 348.34],
+      "automatic": false
+    },
+    {
       "movement": 7,
       "source": "A",
       "phase": "reference",
@@ -585,6 +682,19 @@
       "height": 405,
       "box": [200.8, 63.58, 205.31, 279.03],
       "crop": [176.16, 35.68, 254.58, 334.84],
+      "automatic": false
+    },
+    {
+      "movement": 7,
+      "source": "KD",
+      "phase": "reference",
+      "time": 37.003633,
+      "frame": 1109,
+      "image": "07-KD-001109-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [137.29, 68.24, 223.08, 307.3],
+      "crop": [110.52, 37.51, 276.62, 368.76],
       "automatic": false
     },
     {
@@ -679,6 +789,19 @@
       "automatic": false
     },
     {
+      "movement": 8,
+      "source": "KD",
+      "phase": "reference",
+      "time": 40.507133,
+      "frame": 1214,
+      "image": "08-KD-001214-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [316.48, 56.84, 123.75, 340.16],
+      "crop": [301.63, 22.82, 153.45, 408.19],
+      "automatic": false
+    },
+    {
       "movement": 9,
       "source": "A",
       "phase": "reference",
@@ -767,6 +890,19 @@
       "height": 405,
       "box": [242.91, 7.11, 138.26, 356.15],
       "crop": [226.32, -28.51, 171.44, 427.38],
+      "automatic": false
+    },
+    {
+      "movement": 9,
+      "source": "KD",
+      "phase": "reference",
+      "time": 43.009633,
+      "frame": 1289,
+      "image": "09-KD-001289-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [266.37, 54.47, 261.27, 346.38],
+      "crop": [235.02, 19.83, 323.97, 415.66],
       "automatic": false
     },
     {
@@ -861,6 +997,19 @@
       "automatic": false
     },
     {
+      "movement": 10,
+      "source": "KD",
+      "phase": "reference",
+      "time": 48.014633,
+      "frame": 1439,
+      "image": "10-KD-001439-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [258.6, 61.28, 219.97, 337.8],
+      "crop": [232.2, 27.5, 272.76, 405.36],
+      "automatic": false
+    },
+    {
       "movement": 11,
       "source": "A",
       "phase": "reference",
@@ -949,6 +1098,19 @@
       "height": 405,
       "box": [307.15, 12.29, 224.11, 280.07],
       "crop": [280.26, -15.72, 277.9, 336.08],
+      "automatic": false
+    },
+    {
+      "movement": 11,
+      "source": "KD",
+      "phase": "reference",
+      "time": 50.984267,
+      "frame": 1528,
+      "image": "11-KD-001528-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [315.89, 56.18, 120.79, 298.57],
+      "crop": [301.4, 26.32, 149.78, 358.28],
       "automatic": false
     },
     {
@@ -1043,6 +1205,19 @@
       "automatic": false
     },
     {
+      "movement": 12,
+      "source": "KD",
+      "phase": "reference",
+      "time": 53.987267,
+      "frame": 1618,
+      "image": "12-KD-001618-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [239.14, 43.37, 110.87, 347.57],
+      "crop": [225.84, 8.61, 137.48, 417.08],
+      "automatic": false
+    },
+    {
       "movement": 13,
       "source": "A",
       "phase": "reference",
@@ -1131,6 +1306,19 @@
       "height": 405,
       "box": [90.15, 12.06, 201.91, 297.38],
       "crop": [65.92, -17.68, 250.37, 356.86],
+      "automatic": false
+    },
+    {
+      "movement": 13,
+      "source": "KD",
+      "phase": "reference",
+      "time": 56.990267,
+      "frame": 1708,
+      "image": "13-KD-001708-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [204.13, 22.35, 258.45, 376.87],
+      "crop": [173.12, -15.34, 320.48, 452.24],
       "automatic": false
     },
     {
@@ -1225,6 +1413,19 @@
       "automatic": false
     },
     {
+      "movement": 14,
+      "source": "KD",
+      "phase": "reference",
+      "time": 59.993267,
+      "frame": 1798,
+      "image": "14-KD-001798-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [143.29, 35.82, 192.14, 348.16],
+      "crop": [120.23, 1.0, 238.25, 417.79],
+      "automatic": false
+    },
+    {
       "movement": 15,
       "source": "A",
       "phase": "reference",
@@ -1313,6 +1514,19 @@
       "height": 405,
       "box": [379.1, 7.03, 180.89, 301.23],
       "crop": [357.39, -23.09, 224.3, 361.48],
+      "automatic": false
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "reference",
+      "time": 62.996267,
+      "frame": 1888,
+      "image": "15-KD-001888-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [193.32, 56.84, 239.21, 318.85],
+      "crop": [164.61, 24.95, 296.62, 382.62],
       "automatic": false
     },
     {
@@ -1407,6 +1621,19 @@
       "automatic": false
     },
     {
+      "movement": 16,
+      "source": "KD",
+      "phase": "reference",
+      "time": 65.498767,
+      "frame": 1963,
+      "image": "16-KD-001963-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [213.53, 71.5, 184.59, 310.86],
+      "crop": [191.38, 40.41, 228.89, 373.03],
+      "automatic": false
+    },
+    {
       "movement": 17,
       "source": "A",
       "phase": "reference",
@@ -1495,6 +1722,19 @@
       "height": 405,
       "box": [318.85, 101.99, 201.91, 238.03],
       "crop": [294.62, 78.19, 250.37, 285.64],
+      "automatic": false
+    },
+    {
+      "movement": 17,
+      "source": "KD",
+      "phase": "reference",
+      "time": 68.001267,
+      "frame": 2038,
+      "image": "17-KD-002038-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [205.39, 76.53, 215.08, 278.59],
+      "crop": [179.58, 48.67, 266.7, 334.31],
       "automatic": false
     },
     {
@@ -1589,6 +1829,19 @@
       "automatic": false
     },
     {
+      "movement": 18,
+      "source": "KD",
+      "phase": "reference",
+      "time": 72.005267,
+      "frame": 2158,
+      "image": "18-KD-002158-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [186.14, 64.47, 202.65, 296.79],
+      "crop": [161.82, 34.79, 251.29, 356.15],
+      "automatic": false
+    },
+    {
       "movement": 19,
       "source": "A",
       "phase": "reference",
@@ -1677,6 +1930,19 @@
       "height": 405,
       "box": [581.45, 62.17, 104.21, 338.98],
       "crop": [568.94, 28.27, 129.22, 406.78],
+      "automatic": false
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "reference",
+      "time": 76.209467,
+      "frame": 2284,
+      "image": "19-KD-002284-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [248.02, 47.37, 116.79, 351.71],
+      "crop": [234.01, 12.2, 144.82, 422.05],
       "automatic": false
     },
     {
@@ -1771,6 +2037,19 @@
       "automatic": false
     },
     {
+      "movement": 20,
+      "source": "KD",
+      "phase": "reference",
+      "time": 80.013267,
+      "frame": 2398,
+      "image": "20-KD-002398-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [271.63, 56.99, 161.94, 298.72],
+      "crop": [252.2, 27.12, 200.81, 358.46],
+      "automatic": false
+    },
+    {
       "movement": 21,
       "source": "A",
       "phase": "reference",
@@ -1859,6 +2138,19 @@
       "height": 405,
       "box": [338.09, 88.82, 193.62, 244.84],
       "crop": [314.86, 64.34, 240.09, 293.81],
+      "automatic": false
+    },
+    {
+      "movement": 21,
+      "source": "KD",
+      "phase": "reference",
+      "time": 83.9839,
+      "frame": 2517,
+      "image": "21-KD-002517-reference.jpg",
+      "width": 720,
+      "height": 405,
+      "box": [214.56, 75.42, 218.04, 273.11],
+      "crop": [188.4, 48.11, 270.37, 327.73],
       "automatic": false
     }
   ]

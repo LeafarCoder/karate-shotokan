@@ -43,9 +43,18 @@ the unretimed kata definitions after a choreography change.
 
 See [references/README.md](../references/README.md) and
 [references/catalog.json](../references/catalog.json) for the reusable, attributed
-five-kata collection: 799 screenshots, 21 video sources, all 117 counted
+five-kata collection: 953 screenshots, 26 video sources, all 117 counted
 movements, and mappings to the app technique keys. Each of Shodan, Sandan,
 Yondan and Godan has four source videos per count. The offline entry point is
 [references/index.html](../references/index.html);
 [research notes](../references/research-notes.md) retain source differences,
 review status and findings relevant to future animation corrections.
+
+## Colorado Karate Club additions
+
+The five Heian videos discovered through karate.dev were visually reviewed and
+mapped to the application's 117 counts. Source `KD` adds 148 snapshots, including
+kick recoil, stamping and jump phases. See
+[the source review](karate-dev-heian-review.md) for precise intervals, count
+conventions, source-specific differences and review limits. These additions do
+not change animation choreography or claim calibrated synchronization.

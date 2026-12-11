@@ -5635,6 +5635,1042 @@
       "box": [334.69, 51.37, 124.64, 180.74],
       "method": "person-and-pose",
       "sha256": "e7e941dda23bc389cbf34a3cee174cf530fb06bf36a3af9092c4143b95771bdb"
+    },
+    "heian-shodan/previews/01-KD-000450-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [160.76, 87.04, 222.93, 283.91],
+      "method": "person-and-pose",
+      "sha256": "d11050042850dc98bf4b08eef012262ba66ed88268016fe02167f060de440ab6"
+    },
+    "heian-shodan/previews/02-KD-000569-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [237.95, 81.27, 160.61, 320.03],
+      "method": "person-and-pose",
+      "sha256": "311674f9d612d391d1aca1f52e584fc086777e298714d260e38b70a85ea4dc65"
+    },
+    "heian-shodan/previews/03-KD-000719-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [234.55, 73.35, 151.43, 301.53],
+      "method": "person-and-pose",
+      "sha256": "1b4963e871ee5dc19b2f151565cbc06e416f7fce3b216cbed47c40826f4e427b"
+    },
+    "heian-shodan/previews/04-KD-000803-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [232.99, 83.78, 145.07, 290.43],
+      "method": "person-and-pose",
+      "sha256": "1a7bd2ea2e1f05a02dd8d2625c6de7f5ee24c190cda7318cca0f6f2cecf3c240"
+    },
+    "heian-shodan/previews/05-KD-000899-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [221.6, 88.74, 193.91, 259.79],
+      "method": "person-and-pose",
+      "sha256": "142eefda77339f4ca91bb0dcb5dae8c1a9c032152f6232778b8a4d3d7a48e40b"
+    },
+    "heian-shodan/previews/06-KD-001019-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [277.7, 84.6, 113.68, 290.28],
+      "method": "person-and-pose",
+      "sha256": "fa36c89fadb4c86f549ef67a6184ec5f64a3739a495bbc7feb477f284d6bbd63"
+    },
+    "heian-shodan/previews/07-KD-001109-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [137.29, 68.24, 223.08, 307.3],
+      "method": "person-and-pose",
+      "sha256": "9cd21fb5a49deb6453be1e611a0cede0e1430d18a894ec780f8177572f13c453"
+    },
+    "heian-shodan/previews/08-KD-001214-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [316.48, 56.84, 123.75, 340.16],
+      "method": "person-and-pose",
+      "sha256": "89647f017ce11e25502e54c6b98d6a8e89a41e116afd977a679512e61d08b80a"
+    },
+    "heian-shodan/previews/09-KD-001289-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [266.37, 54.47, 261.27, 346.38],
+      "method": "person-and-pose",
+      "sha256": "32c61626cb42166843ead6131dfffb9999e97c9321845bb4d4c8cdbd031165c6"
+    },
+    "heian-shodan/previews/10-KD-001439-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [258.6, 61.28, 219.97, 337.8],
+      "method": "person-and-pose",
+      "sha256": "44f56d22256b462bce685bf954dc3126956116bf6185b414a72be022fda1433d"
+    },
+    "heian-shodan/previews/11-KD-001528-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [315.89, 56.18, 120.79, 298.57],
+      "method": "person-and-pose",
+      "sha256": "e96502abcfb7908e96919003fab1b35dedd337974b6ba906dff0c436837b4f64"
+    },
+    "heian-shodan/previews/12-KD-001618-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [239.14, 43.37, 110.87, 347.57],
+      "method": "person-and-pose",
+      "sha256": "d98e0f3c69d29832ef25f022d6928a2c998e8bf9b928936780920a58e3142e3f"
+    },
+    "heian-shodan/previews/13-KD-001708-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [204.13, 22.35, 258.45, 376.87],
+      "method": "person-and-pose",
+      "sha256": "e8750d066bf30afd893673b5e439a96f6073db14e12857b50ca876a36633530e"
+    },
+    "heian-shodan/previews/14-KD-001798-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [143.29, 35.82, 192.14, 348.16],
+      "method": "person-and-pose",
+      "sha256": "04702e71d42daa93a2d9799fef74f5f8624cd6ae9675e2f1c6216976d7257b7d"
+    },
+    "heian-shodan/previews/15-KD-001888-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [193.32, 56.84, 239.21, 318.85],
+      "method": "person-and-pose",
+      "sha256": "611a5f132f742f4a73504ae370ae08e2febb306e5755180d5ac088ff45b603dd"
+    },
+    "heian-shodan/previews/16-KD-001963-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [213.53, 71.5, 184.59, 310.86],
+      "method": "person-and-pose",
+      "sha256": "e1b6a2c23c5364eff10cec8931e43d5bf75fccfd46b881ccc1be77198e3d5d57"
+    },
+    "heian-shodan/previews/17-KD-002038-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [205.39, 76.53, 215.08, 278.59],
+      "method": "person-and-pose",
+      "sha256": "410354d3b39a2fc3d9fbaee0a231d8c2bd2bcc7bf52ea0fceeff7584177dd6fc"
+    },
+    "heian-shodan/previews/18-KD-002158-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [186.14, 64.47, 202.65, 296.79],
+      "method": "person-and-pose",
+      "sha256": "ca3deeffd8b358c4722183f87b0b5465b3db28b4195b48d7893a50b04e7c285e"
+    },
+    "heian-shodan/previews/19-KD-002284-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [248.02, 47.37, 116.79, 351.71],
+      "method": "person-and-pose",
+      "sha256": "3e4956432373964429743b2254bcc71a1e3de5941487dcaa63cb21546bc9e36e"
+    },
+    "heian-shodan/previews/20-KD-002398-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [271.63, 56.99, 161.94, 298.72],
+      "method": "person-and-pose",
+      "sha256": "b3b8699f666956c859fed052ba85f5d36e070c77318eccee7e908a05a6e0f7b9"
+    },
+    "heian-shodan/previews/21-KD-002517-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [214.56, 75.42, 218.04, 273.11],
+      "method": "person-and-pose",
+      "sha256": "d0c0e0829f57b49af37f88e6e109d60e85e632d9ff4a0137f259be037a940e7e"
+    },
+    "heian-shodan/previews/04-KD-000776-preparation.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [237.88, 60.25, 138.85, 313.22],
+      "method": "person-and-pose",
+      "sha256": "73f743785d7388222df5859c29003ebd98cce08e4b5d96750c0bceb1c6ab9121"
+    },
+    "heian-nidan/previews/01-KD-000420-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [209.75, 33.9, 270.3, 361.48],
+      "method": "person-and-pose",
+      "sha256": "95f4e5e9cec791f7ce9c82cab5af144ed43d9a3f3c1c10f14a007d21a9cc5f8f"
+    },
+    "heian-nidan/previews/02-KD-000465-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [214.42, 42.78, 265.12, 353.49],
+      "method": "person-and-pose",
+      "sha256": "ac5d5d3b199336fc1dc439e6f9fcdf5d951aad53b6ab754ed5055a9518fa8d32"
+    },
+    "heian-nidan/previews/03-KD-000509-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [216.34, 40.71, 262.45, 355.86],
+      "method": "person-and-pose",
+      "sha256": "eb7f4eda6860a572300e3cd9ebf203622b71e876f75d11e8d2f31cbf6a9bb879"
+    },
+    "heian-nidan/previews/04-KD-000599-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [236.55, 31.09, 209.01, 365.63],
+      "method": "person-and-pose",
+      "sha256": "dcdba51b11fa4286c7c04690659011c61903b471b611a9335063f6af6433f847"
+    },
+    "heian-nidan/previews/05-KD-000638-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [237.43, 34.05, 209.61, 362.96],
+      "method": "person-and-pose",
+      "sha256": "2c5b20bd01bc88759ed9ef106fd5da8a1e027cf1dbef488e5667ebec8e26706f"
+    },
+    "heian-nidan/previews/06-KD-000689-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [196.58, 27.68, 260.53, 371.55],
+      "method": "person-and-pose",
+      "sha256": "00bd0a385331335fc3b28a7b917c9ae3026414174fcc67802cd7f288de4ec27c"
+    },
+    "heian-nidan/previews/07-KD-000782-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [295.02, 33.6, 252.53, 340.46],
+      "method": "person-and-pose",
+      "sha256": "408714d0be0a9b012c047a44eb2f43d84ffa43ad2936df9444e278b9321add43"
+    },
+    "heian-nidan/previews/08-KD-000824-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [360.59, 38.93, 179.41, 333.06],
+      "method": "person-and-pose",
+      "sha256": "4a7e99380396d32d75d40712d27af807abc33d20ef8b2044f962b2e802275180"
+    },
+    "heian-nidan/previews/09-KD-000899-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [219.6, 32.57, 235.21, 367.4],
+      "method": "person-and-pose",
+      "sha256": "69aac13de306690e4989cc6d301ec63250cc34a7702d70687cff3e8291cfaf2d"
+    },
+    "heian-nidan/previews/10-KD-000959-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [299.31, 27.24, 217.3, 356.15],
+      "method": "person-and-pose",
+      "sha256": "19de4d5bb66a38dfbdc241adf35965fda2828344ebfb7dc74dc1731c63aa86f5"
+    },
+    "heian-nidan/previews/11-KD-001049-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [188.59, 24.42, 331.58, 366.22],
+      "method": "person-and-pose",
+      "sha256": "b703dfdd655c703a7873b4a4abeb6082c9924fcfb72a94032c475d57ebe0ff37"
+    },
+    "heian-nidan/previews/12-KD-001169-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [298.05, 39.67, 148.17, 360.59],
+      "method": "person-and-pose",
+      "sha256": "0023c1cd5a74322779736d06729e222517e8bd400a2721355f231622cca86d65"
+    },
+    "heian-nidan/previews/13-KD-001229-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [289.61, 32.42, 150.25, 348.16],
+      "method": "person-and-pose",
+      "sha256": "ac85e218c7a0d7d124e5ba09e0778aa19921018dfba87e3e95f10568fa9cd50b"
+    },
+    "heian-nidan/previews/14-KD-001289-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [292.43, 47.07, 187.25, 324.47],
+      "method": "person-and-pose",
+      "sha256": "c7396dd8d05af783874fb3d82847a612c1825aaa80800448ab4712040650cc08"
+    },
+    "heian-nidan/previews/15-KD-001349-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [283.03, 24.72, 130.86, 360.3],
+      "method": "person-and-pose",
+      "sha256": "a94cfc7782ce40fd15a85988116446e17d487e9a48531eac0e26540bc763fd2d"
+    },
+    "heian-nidan/previews/16-KD-001499-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [199.24, 21.91, 306.71, 368.29],
+      "method": "person-and-pose",
+      "sha256": "a949fd8817c4e2ad478910d5e9063b6b38986c1bf2db5e3363dce14b4d054db3"
+    },
+    "heian-nidan/previews/17-KD-001613-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [243.43, 39.82, 275.18, 333.65],
+      "method": "person-and-pose",
+      "sha256": "e03272b4cc91c6d7f7490a2dfaec308e5131921d93b45cef006b70caf650c8ca"
+    },
+    "heian-nidan/previews/18-KD-001654-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [303.06, 53.73, 229.83, 325.07],
+      "method": "person-and-pose",
+      "sha256": "1f0430c6a758562f1782b26dedbcc76ae65c6c39ab506aa53328d0ffb9d57dd1"
+    },
+    "heian-nidan/previews/19-KD-001708-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [206.72, 41.15, 224.85, 335.43],
+      "method": "person-and-pose",
+      "sha256": "8e8d10ee64c1b1d3436c542b82a8c023c20b05a84e87bf6efe2555ddd5337327"
+    },
+    "heian-nidan/previews/20-KD-001735-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [295, 25, 245, 360],
+      "method": "visually-reviewed",
+      "sha256": "9ed563ed4ae93ace1c505ffb0f119f489e2e73628d27985f58555368b6df8ea0"
+    },
+    "heian-nidan/previews/21-KD-001798-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [159.79, 41.45, 213.31, 361.18],
+      "method": "person-and-pose",
+      "sha256": "442c9b2da22a4bd1f538e2bd7fec8099777269259a9e7e994abac25a9370deff"
+    },
+    "heian-nidan/previews/22-KD-001873-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [205.46, 42.93, 259.93, 342.24],
+      "method": "person-and-pose",
+      "sha256": "86ed0d48cbcbe9419e144c5d52c9619ea5df106db0eb4d5955bffa0eaf53ef75"
+    },
+    "heian-nidan/previews/23-KD-001978-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [193.54, 40.86, 229.88, 326.55],
+      "method": "person-and-pose",
+      "sha256": "7a5e09f56b17837cf55a3983e77401356dfa95bedc33066cb04cae04f4d2e205"
+    },
+    "heian-nidan/previews/24-KD-002038-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [292.28, 15.69, 132.48, 347.27],
+      "method": "person-and-pose",
+      "sha256": "07d142ba426262256d6deee450232ce9afab102c0d82e688c04d45ce742b4795"
+    },
+    "heian-nidan/previews/25-KD-002158-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [302.49, 70.61, 159.42, 303.75],
+      "method": "person-and-pose",
+      "sha256": "2ba9a268f32df619881f6ce4d2b5480f22f434d12fc752ddf5652a444053e928"
+    },
+    "heian-nidan/previews/26-KD-002248-reference.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [226.33, 73.94, 222.34, 286.13],
+      "method": "person-and-pose",
+      "sha256": "c67a3d595f2e230cd04f790ef0032d33637a173be0365630c589649723b5340f"
+    },
+    "heian-nidan/previews/07-KD-000772-chamber.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [307.6, 10.21, 192.43, 365.33],
+      "method": "person-and-pose",
+      "sha256": "1a4ff417d28c66dc8ff441549b59081d198e9561a19437a50331976881bc903a"
+    },
+    "heian-nidan/previews/07-KD-000791-retraction.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [305.53, 14.21, 169.34, 361.18],
+      "method": "person-and-pose",
+      "sha256": "ca551862588aa4dab5ed160abdb1c2ebb183f763fa60303ef1d45e8f07a081f3"
+    },
+    "heian-nidan/previews/17-KD-001605-chamber.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [233.66, 35.38, 188.14, 332.47],
+      "method": "person-and-pose",
+      "sha256": "76653c7d41bee954c0d96f59b9f0e2ff016dcf85ed19af06025f4a282d892ec4"
+    },
+    "heian-nidan/previews/17-KD-001623-retraction.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [279.92, 37.15, 193.32, 334.84],
+      "method": "person-and-pose",
+      "sha256": "d5a47cbfd8b31cda2a39aa031388bdf09074eafc0327a40a5b21ce7c59434421"
+    },
+    "heian-nidan/previews/20-KD-001731-chamber.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [319.88, 25.31, 148.91, 355.86],
+      "method": "person-and-pose",
+      "sha256": "fdd647734beffc989b773e3092d6f3441d9023373482d5c5fef72fefd6c64d14"
+    },
+    "heian-nidan/previews/20-KD-001750-retraction.jpg": {
+      "width": 720,
+      "height": 405,
+      "box": [254.16, 25.9, 144.77, 361.18],
+      "method": "person-and-pose",
+      "sha256": "84a11068181be2764400d4e9aa773ab61b060c8f1dbe6dd820a7d45a2850ca46"
+    },
+    "heian-sandan/previews/01-KD-000360-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [188.71, 111.07, 151.52, 196.56],
+      "method": "person-and-pose",
+      "sha256": "2dc307caecddb654534385cff9b8a1dc0b30528e04b30f3c97fd7d1e5a2af4c1"
+    },
+    "heian-sandan/previews/02-KD-000402-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [284.86, 81.96, 102.92, 220.37],
+      "method": "person-and-pose",
+      "sha256": "20a9f8f0e22a8024587ea4ece06fc4a44effe2aafad8c2edb6c2fbaa5778a7cd"
+    },
+    "heian-sandan/previews/03-KD-000438-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [310.1, 78.0, 90.8, 222.36],
+      "method": "person-and-pose",
+      "sha256": "6522b5fdf677e469b28232aadc050d9aa56f9d65e138621751a49a2e41829ad3"
+    },
+    "heian-sandan/previews/04-KD-000498-reference.jpg": {
+      "width": 536,
+      "height": 367,
+      "box": [285.19, 103.16, 123.86, 191.77],
+      "method": "person-and-pose",
+      "sha256": "8f6974406cd16e78b137464471bedf9986e982b45920c97fe778aa99d7231d40"
+    },
+    "heian-sandan/previews/05-KD-000545-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [273.29, 76.62, 73.17, 212.99],
+      "method": "person-and-pose",
+      "sha256": "c230ced4f47587fd09c45931b17a48dedcc9b2c652414424d9b6c5b356503098"
+    },
+    "heian-sandan/previews/06-KD-000569-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [252.35, 73.31, 93.89, 211.88],
+      "method": "person-and-pose",
+      "sha256": "868dfa0e5361f6a04e6757a7ef0f4611ab2d6a0e35360d79b91742ba54044591"
+    },
+    "heian-sandan/previews/07-KD-000629-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [238.8, 94.48, 113.06, 205.27],
+      "method": "person-and-pose",
+      "sha256": "ab0b7f88e6e8f6bbd77401cd3434a587230847c5e0245c8c873b032f89dada7d"
+    },
+    "heian-sandan/previews/08-KD-000713-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [198.47, 80.03, 161.99, 222.03],
+      "method": "person-and-pose",
+      "sha256": "013231826db97aa4512fef630f4e03fe1e1a9299057188ea964ba9b43aabf534"
+    },
+    "heian-sandan/previews/09-KD-000809-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [238.03, 75.85, 164.58, 235.47],
+      "method": "person-and-pose",
+      "sha256": "c7a79070a6885fda06cb2d4552b0376f72bdebab46f52f6110bfb143d0aeda01"
+    },
+    "heian-sandan/previews/10-KD-000899-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [150.2, 73.09, 203.42, 254.88],
+      "method": "person-and-pose",
+      "sha256": "e31775f5ff22e3fc18a2de1aaea50676478b46e0e2551d5cb6a8277f6a4cf3cb"
+    },
+    "heian-sandan/previews/11-KD-001019-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [117.19, 49.06, 92.24, 280.67],
+      "method": "person-and-pose",
+      "sha256": "fa844b2247f174f30ecece3a601feb2a4f3bff79996ea1962079a8496ff1d80e"
+    },
+    "heian-sandan/previews/12-KD-001097-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [112.51, 103.85, 171.25, 226.21],
+      "method": "person-and-pose",
+      "sha256": "1d28632b48d2acbedb0b7eb22ba2f287e1e73c2e1f37809f1951cded7b4bf348"
+    },
+    "heian-sandan/previews/13-KD-001127-reference.jpg": {
+      "width": 536,
+      "height": 367,
+      "box": [89.43, 95.28, 171.8, 229.15],
+      "method": "person-and-pose",
+      "sha256": "0e5dd81036ab641ba1b961213b4594a6ba1067d04df567c253f6807b895e2dcb"
+    },
+    "heian-sandan/previews/14-KD-001220-reference.jpg": {
+      "width": 536,
+      "height": 367,
+      "box": [211.58, 99.86, 141.05, 209.19],
+      "method": "person-and-pose",
+      "sha256": "68f710a4249b10a9dc0aa8292489e194acafe51d368afaa8719fd1b3001adb95"
+    },
+    "heian-sandan/previews/15-KD-001247-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [202.27, 92.99, 140.28, 216.62],
+      "method": "person-and-pose",
+      "sha256": "d84dfc6c7820ed1789c94c90ac055e88fe4a23d593ee11c8dd99628b24dc44da"
+    },
+    "heian-sandan/previews/16-KD-001334-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [259.07, 104.95, 119.67, 185.43],
+      "method": "person-and-pose",
+      "sha256": "d21a76c2e58ce546ec244db2439446538ea09c2e0c98080224818a6d8e652f17"
+    },
+    "heian-sandan/previews/17-KD-001367-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [219.35, 100.21, 108.76, 184.1],
+      "method": "person-and-pose",
+      "sha256": "9eec0a1a87441aabd97ef0e387c8fd393b19702eaaf05fff47336c3d260abcea"
+    },
+    "heian-sandan/previews/18-KD-001516-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [246.29, 102.03, 76.48, 182.67],
+      "method": "person-and-pose",
+      "sha256": "32a7b94a094a897d7814f83414ca0e6ed5ca229dd5c617b9913fee33ce8a41de"
+    },
+    "heian-sandan/previews/19-KD-001636-reference.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [238.03, 111.73, 119.45, 178.7],
+      "method": "person-and-pose",
+      "sha256": "264c79fa882154610abe42c2380af7700d351b6ca73f81b2236edf523df4b8da"
+    },
+    "heian-sandan/previews/20-KD-001738-reference.jpg": {
+      "width": 536,
+      "height": 367,
+      "box": [201.28, 120.15, 107.44, 177.21],
+      "method": "person-and-pose",
+      "sha256": "8699b98302650c2588170cd08f64440915381f6e10377015619892c88310ac7d"
+    },
+    "heian-sandan/previews/12-KD-001073-raised-knee.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [88.05, 61.4, 166.84, 270.09],
+      "method": "person-and-pose",
+      "sha256": "8950c0a7d9f2d7bafcdcfdc5410bfc8c5630a578fc439d16b4f3cac108c9f3e9"
+    },
+    "heian-sandan/previews/14-KD-001187-raised-knee.jpg": {
+      "width": 536,
+      "height": 367,
+      "box": [206.22, 74.22, 130.48, 235.99],
+      "method": "person-and-pose",
+      "sha256": "80e3c20cee795a4130222a09824388a3d2ff9db66f6a5cf23ecd8175c993c077"
+    },
+    "heian-sandan/previews/16-KD-001304-raised-knee.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [248.94, 80.42, 143.04, 210.45],
+      "method": "person-and-pose",
+      "sha256": "9b57da18cc1a640c68811ec4639c1afa4ef6e5dfbb299fd3e0abe7e6393b44fa"
+    },
+    "heian-sandan/previews/18-KD-001457-preparation.jpg": {
+      "width": 536,
+      "height": 366,
+      "box": [177.64, 101.37, 125.62, 196.78],
+      "method": "person-and-pose",
+      "sha256": "d0d378cedfa20514c3b8f0fb281e8d65d9505bbe161c739c31cdd358afce4ad8"
+    },
+    "heian-yondan/previews/01-KD-005925-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [139.74, 72.69, 221.32, 271.02],
+      "method": "person-and-pose",
+      "sha256": "2ebe7414f472c0099817b203c1f4143c090c247c02aa190da0f49e7baed11599"
+    },
+    "heian-yondan/previews/02-KD-006042-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [228.03, 52.94, 214.47, 305.52],
+      "method": "person-and-pose",
+      "sha256": "68e513a85a0712bccfecabce7e037f43efac47c2b80b27ff19f051c95a546c02"
+    },
+    "heian-yondan/previews/03-KD-006132-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [262.96, 59.52, 97.76, 292.09],
+      "method": "person-and-pose",
+      "sha256": "ac71935e16dd04919e8661c2341c50af943f44022ed3d752ca6e156e44ac0186"
+    },
+    "heian-yondan/previews/04-KD-006177-reference.jpg": {
+      "width": 640,
+      "height": 375,
+      "box": [259.67, 54.27, 188.55, 314.52],
+      "method": "person-and-pose",
+      "sha256": "a70d82185330bd5c963239dc14fbd64c9e3bc5ec2cf6149e2e9eeb7789cd7d74"
+    },
+    "heian-yondan/previews/05-KD-006204-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [252.3, 18.57, 128.03, 347.14],
+      "method": "person-and-pose",
+      "sha256": "71c1b85605265258b5f072317e6100460333f132ce9f4165e5f1f12a398e5d1d"
+    },
+    "heian-yondan/previews/06-KD-006223-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [237.24, 11.59, 278.16, 345.55],
+      "method": "person-and-pose",
+      "sha256": "6e3dc73606e0822be41beedf526905ac2c6f465e68444c7575748c0ed889cdbd"
+    },
+    "heian-yondan/previews/07-KD-006264-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [188.42, 35.16, 242.63, 315.79],
+      "method": "person-and-pose",
+      "sha256": "317c1c3854b54aec1f660a8fb51dce604c578c5ab00153b533eba4c0c4c38438"
+    },
+    "heian-yondan/previews/08-KD-006294-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [383.76, 2.11, 159.0, 353.46],
+      "method": "person-and-pose",
+      "sha256": "96ab1d64b6a1cd9a61efbd12c4e4c608596632ba88484670e974737c5e594c4a"
+    },
+    "heian-yondan/previews/09-KD-006303-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [288.29, 9.48, 255.0, 343.45],
+      "method": "person-and-pose",
+      "sha256": "6dc9f12b7a7c8a5c58d9f224d3ca753fda81530b6daf29c1aab475cc2a5e6e88"
+    },
+    "heian-yondan/previews/10-KD-006342-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [334.61, 45.3, 170.79, 307.89],
+      "method": "person-and-pose",
+      "sha256": "239388ee64ac7747c040bf3afc2acf90b4659c9413b0bbe373f254755aeedd9d"
+    },
+    "heian-yondan/previews/11-KD-006420-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [264.34, 45.96, 155.0, 294.99],
+      "method": "person-and-pose",
+      "sha256": "cb9a1f1eed63697954b506e9d18b29c6b2febca1d1735560ef4affd5668f2e08"
+    },
+    "heian-yondan/previews/12-KD-006447-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [279.61, 22.65, 164.5, 318.69],
+      "method": "person-and-pose",
+      "sha256": "5cab5b5c1f3b70078bf4bec966fc60250892a9c1c267d8e3f2ca39d34c68e97d"
+    },
+    "heian-yondan/previews/13-KD-006509-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [217.24, 43.33, 151.32, 324.75],
+      "method": "person-and-pose",
+      "sha256": "0707bcd4c89171f1f32690ae61facde270413b075221b5ad47989bd75e4d2315"
+    },
+    "heian-yondan/previews/14-KD-006608-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [199.08, 74.27, 143.95, 273.13],
+      "method": "person-and-pose",
+      "sha256": "742d517b2ee4345bbb82dc648ccaf4fa4f2dd21d7d57da3b852b6171dbd5841c"
+    },
+    "heian-yondan/previews/15-KD-006650-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [170.99, 56.3, 113.29, 265.62],
+      "method": "person-and-pose",
+      "sha256": "ab554b2a6ae1045aafa250954fff07ada8afe208888cac6be3e80bb367241a98"
+    },
+    "heian-yondan/previews/16-KD-006671-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [198.95, 43.72, 120.79, 277.6],
+      "method": "person-and-pose",
+      "sha256": "75ec3924ed1056e28b655e10bf2dbc624c607309c19d4c2664fe99990e1098b9"
+    },
+    "heian-yondan/previews/17-KD-006716-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [228.22, 62.68, 110.39, 268.12],
+      "method": "person-and-pose",
+      "sha256": "dfcf811e8d94a6f0985fac0c96acd26e27c128765fb4002be431ea97274006f0"
+    },
+    "heian-yondan/previews/18-KD-006806-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [160.2, 70.52, 211.45, 254.82],
+      "method": "person-and-pose",
+      "sha256": "7f24f06fae56ad7b16217fb0f9ac8d8ba9a97f200a2bbd674069201c6a630f25"
+    },
+    "heian-yondan/previews/19-KD-006854-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [259.28, 51.75, 205.13, 273.65],
+      "method": "person-and-pose",
+      "sha256": "62ec0e6c61dd61332fe7b6f4fca27a94c53d921e7fd69d5429ab4b4cf11874de"
+    },
+    "heian-yondan/previews/20-KD-006887-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [251.12, 64.2, 194.08, 258.24],
+      "method": "person-and-pose",
+      "sha256": "5479db0d2539b72fc32bb5433f2c185d9aeb91074773df0bc39313cda9124baa"
+    },
+    "heian-yondan/previews/21-KD-006908-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [225.99, 66.31, 190.13, 256.93],
+      "method": "person-and-pose",
+      "sha256": "95b2b7f7fd70ca7da8b0e2a8a82543f267d979d994718d03092dadbf83d53c60"
+    },
+    "heian-yondan/previews/22-KD-006950-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [255.46, 67.89, 81.18, 256.4],
+      "method": "person-and-pose",
+      "sha256": "e6bb5ab0a5aa7c3ece022b938f635039050942e653bba07c7a4ae509cda7e680"
+    },
+    "heian-yondan/previews/23-KD-006998-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [306.18, 65.78, 120.26, 231.38],
+      "method": "person-and-pose",
+      "sha256": "68a98e15c8971510833956fb3f783ffa1951f58a7194cea4ce74bc46b60b7029"
+    },
+    "heian-yondan/previews/24-KD-007040-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [366.45, 70.26, 65.53, 205.83],
+      "method": "person-and-pose",
+      "sha256": "3f970d9f2f497993613dfc7401359a3137b8ffaf43711731da39f5ac15f2e21c"
+    },
+    "heian-yondan/previews/25-KD-007085-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [296.05, 48.13, 84.21, 213.73],
+      "method": "person-and-pose",
+      "sha256": "b875550f3e47e9565487a2b6bcf352ea655dd2c0fd687e7b1775ad1318a41706"
+    },
+    "heian-yondan/previews/26-KD-007118-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [303.95, 83.95, 80.0, 218.47],
+      "method": "person-and-pose",
+      "sha256": "6766fc5e86e8261d4c3f165729934921f8a841578b2d66c98cf5f236960643a6"
+    },
+    "heian-yondan/previews/27-KD-007169-reference.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [250.59, 73.88, 143.03, 276.55],
+      "method": "person-and-pose",
+      "sha256": "73991a5c16e436eb446800ccec4feb3f2389244b5cf561c41c3cfe7385adeaeb"
+    },
+    "heian-yondan/previews/06-KD-006213-chamber.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [291.84, 11.59, 107.89, 348.98],
+      "method": "person-and-pose",
+      "sha256": "a2b418b8f50d0a06ce6b444d8c93224331fb9e6f262319ce6557153666acbd03"
+    },
+    "heian-yondan/previews/06-KD-006232-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [223.68, 24.63, 219.47, 328.17],
+      "method": "person-and-pose",
+      "sha256": "c79076b22ac22e0ee015a4c6a947a15c4f1b33388ef6d793d9affe528af8b2d1"
+    },
+    "heian-yondan/previews/09-KD-006298-chamber.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [371.92, 2.77, 177.69, 353.46],
+      "method": "person-and-pose",
+      "sha256": "69d2527d558fc555769994885f48fe6db82f51c8bd61b0bd267d8f1080310c1b"
+    },
+    "heian-yondan/previews/09-KD-006313-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [364.47, 22.39, 165.79, 334.49],
+      "method": "person-and-pose",
+      "sha256": "045218ce4d19071ef27170705165288c3b15368e33fedb0b889dcb65c9f43f49"
+    },
+    "heian-yondan/previews/12-KD-006441-chamber.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [295.39, 23.05, 149.39, 320.53],
+      "method": "person-and-pose",
+      "sha256": "319a19a3ab448a1b2a51d007eb787b73d0b045efc922510958609768989c2202"
+    },
+    "heian-yondan/previews/12-KD-006456-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [310.53, 18.3, 126.84, 329.75],
+      "method": "person-and-pose",
+      "sha256": "008204f7b1f72a9e12e73d9fa342daf9185a80dff2ea4cd5025b4c545db449a3"
+    },
+    "heian-yondan/previews/15-KD-006641-chamber.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [186.51, 62.68, 153.03, 289.45],
+      "method": "person-and-pose",
+      "sha256": "73196e97ad15e06432cd8e950958210e16e18a42c87d322b18f4706e3396aa2d"
+    },
+    "heian-yondan/previews/15-KD-006658-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [186.84, 53.47, 106.58, 264.7],
+      "method": "person-and-pose",
+      "sha256": "7c682a9cbf6d137d0e49b9f466822e1d12ff71c0074d935c4b341e4bac0fe1e6"
+    },
+    "heian-yondan/previews/19-KD-006848-chamber.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [258.03, 52.41, 126.05, 272.6],
+      "method": "person-and-pose",
+      "sha256": "c22f92afed228fb3e861b2e8acf72a89a54f6dd6e82080aa3f9d5cc9a5897d44"
+    },
+    "heian-yondan/previews/19-KD-006865-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [275.53, 49.25, 126.84, 276.29],
+      "method": "person-and-pose",
+      "sha256": "bdd6382b8a7567004c3dfeb3b7b8660936e57bdb85286db18a7e043ecf9081eb"
+    },
+    "heian-yondan/previews/25-KD-007071-preparation.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [304.08, 64.73, 84.47, 208.73],
+      "method": "person-and-pose",
+      "sha256": "2d87b4675d0aee667f403432390316789a3870f36e736b77973fe3af715abe59"
+    },
+    "heian-yondan/previews/25-KD-007094-retraction.jpg": {
+      "width": 640,
+      "height": 374,
+      "box": [280.79, 43.98, 88.42, 227.03],
+      "method": "person-and-pose",
+      "sha256": "44b0934f2709a8405dfa52575eaa33e5507e9ce1c64a866e846fd3c829c501e6"
+    },
+    "heian-godan/previews/01-KD-000345-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [217.04, 86.52, 196.77, 189.62],
+      "method": "person-and-pose",
+      "sha256": "61ec6c6aab649c4fd32ac8f779669ed3e0b31ce21031b3f005ddf1b0b6c031e5"
+    },
+    "heian-godan/previews/02-KD-000390-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [192.43, 89.19, 201.77, 191.4],
+      "method": "person-and-pose",
+      "sha256": "5dc0534e32274fc46d20a48c8a7079fae80383de594aaad9a2b8e96b95cb8c89"
+    },
+    "heian-godan/previews/03-KD-000462-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [284.51, 61.36, 116.64, 225.44],
+      "method": "person-and-pose",
+      "sha256": "6d23974c575ef819c8b537207c6e23eb26302ce39e0d4318db5d0b18a9a12b4b"
+    },
+    "heian-godan/previews/04-KD-000506-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [224.11, 83.19, 186.51, 203.68],
+      "method": "person-and-pose",
+      "sha256": "60b78d45d57811a92dbaf1c42bb8c5515f8c7f9f6d2f61dc735c1802bb9d3e0a"
+    },
+    "heian-godan/previews/05-KD-000542-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [221.0, 87.56, 187.4, 199.98],
+      "method": "person-and-pose",
+      "sha256": "b751cf0ef7095cad4e69c6dc34b73208e6cdd1b2e9681d70305509c554ec0d19"
+    },
+    "heian-godan/previews/06-KD-000605-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [261.71, 68.91, 95.33, 205.02],
+      "method": "person-and-pose",
+      "sha256": "a4881c1dd652ce2af92c9c3afc89442fbd7651cfcfda0070dbc3b022f29ea021"
+    },
+    "heian-godan/previews/07-KD-000659-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [251.13, 96.0, 146.69, 192.88],
+      "method": "person-and-pose",
+      "sha256": "5190ff6291bf0344e4bde0b46c9351cde769f37457fdc6b151d82ec1aa2ee051"
+    },
+    "heian-godan/previews/08-KD-000716-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [250.39, 97.4, 95.18, 197.47],
+      "method": "person-and-pose",
+      "sha256": "86c94f38a82a11d2a5f12daeb86a3291cbb28d8f5f00b381ab621cf23e69a19c"
+    },
+    "heian-godan/previews/09-KD-000740-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [271.48, 90.44, 87.63, 205.76],
+      "method": "person-and-pose",
+      "sha256": "61d36f41a4bb714965695df6e6274a09d25b3dfadc6a2a56caee9d16e570d3fa"
+    },
+    "heian-godan/previews/10-KD-000776-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [270.59, 97.92, 87.04, 193.47],
+      "method": "person-and-pose",
+      "sha256": "04d3c3553f8e76b5fc532e897d3511972e3b5a36f97dfceb8fdcb141ac6bad1e"
+    },
+    "heian-godan/previews/11-KD-000803-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [256.31, 98.07, 97.85, 194.65],
+      "method": "person-and-pose",
+      "sha256": "d994f34db2be709c9d1e0651fc0d32e0589c89c87a2fabdbdbcedc3e0b1885fd"
+    },
+    "heian-godan/previews/12-KD-000857-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [195.91, 104.95, 181.04, 181.18],
+      "method": "person-and-pose",
+      "sha256": "564f31dbef7434be148c2c82016e08f1d0b54feda8dfb3106cc12135fecaac52"
+    },
+    "heian-godan/previews/13-KD-000950-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [378.36, 115.83, 110.13, 157.94],
+      "method": "person-and-pose",
+      "sha256": "2a6f938cf05648191aa4802cb9fc49a2770861bdb09c2fee6459ef6487dad236"
+    },
+    "heian-godan/previews/14-KD-001010-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [360.89, 117.53, 118.42, 165.2],
+      "method": "person-and-pose",
+      "sha256": "fa866340d8f76373b6adcba46a7a2d613f4ae372e9e1e54b44bb3228c7c6ecc3"
+    },
+    "heian-godan/previews/15-KD-001049-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [238.54, 111.76, 160.61, 176.15],
+      "method": "person-and-pose",
+      "sha256": "a39986c1105fd04fb3d3536b28629b48c7d737c0713712105c900a640446ee4f"
+    },
+    "heian-godan/previews/16-KD-001082-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [226.7, 121.53, 139.29, 179.7],
+      "method": "person-and-pose",
+      "sha256": "356b996dc99a905f6bd44ee852eda30dd542a80430321453d496cac79b58ccd4"
+    },
+    "heian-godan/previews/17-KD-001127-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [167.94, 114.57, 100.21, 191.25],
+      "method": "person-and-pose",
+      "sha256": "6d1ac971cba80fa8a9fd017623fe88032644e43e4be66cbc16619e4621272390"
+    },
+    "heian-godan/previews/18-KD-001172-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [231.22, 90.81, 92.37, 206.5],
+      "method": "person-and-pose",
+      "sha256": "d11352165a2fb9081fb1892ca345b6077508856d7fbf8bc896dfadc0df69160a"
+    },
+    "heian-godan/previews/19-KD-001226-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [341.05, 139.33, 87.63, 131.37],
+      "method": "person-and-pose",
+      "sha256": "7465d46b8427ae44684f73eee007c7a66189a95095dc32df7c949c641267b0ca"
+    },
+    "heian-godan/previews/20-KD-001280-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [377.76, 136.3, 113.09, 129.75],
+      "method": "person-and-pose",
+      "sha256": "39e144394e47fd5d42b32034cfc973d1c2e9e2d35c6b7b7a572656c124f70a5a"
+    },
+    "heian-godan/previews/21-KD-001307-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [396.41, 140.74, 88.22, 130.04],
+      "method": "person-and-pose",
+      "sha256": "1cf340e33290f8860fbb4ed195aaf76be22cbfae440e38ed8a67b88ba09d0d5d"
+    },
+    "heian-godan/previews/22-KD-001361-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [416.55, 135.85, 67.5, 136.55],
+      "method": "person-and-pose",
+      "sha256": "8ab08bf2d5e384b86b99367bf07787de392d19f0c68ec0e542dbbc1c71509d48"
+    },
+    "heian-godan/previews/23-KD-001513-reference.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [306.41, 142.25, 97.11, 145.95],
+      "method": "person-and-pose",
+      "sha256": "16ac4311ccd677be67a14a69dee07556c7854faf20b07873bfc39979ba2f73ed"
+    },
+    "heian-godan/previews/15-KD-001043-chamber.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [331.72, 109.1, 79.94, 180.59],
+      "method": "person-and-pose",
+      "sha256": "eef04bc2b53c0dd652967894564d7980d093c37b26b9771f55fea4ee2afb39eb"
+    },
+    "heian-godan/previews/15-KD-001058-retraction.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [285.25, 110.28, 118.13, 181.78],
+      "method": "person-and-pose",
+      "sha256": "0c1942822424162e5f6a672ce5ef380c8adc2d7fd5502c0680b04c0425bfc956"
+    },
+    "heian-godan/previews/19-KD-001184-preparation.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [259.79, 119.01, 111.02, 164.9],
+      "method": "person-and-pose",
+      "sha256": "9c7ed70ad403a0641a2f51da1d8e39173f915ebd29fc79b7f9f4db9af98459e7"
+    },
+    "heian-godan/previews/19-KD-001190-jump-sequence.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [301.23, 113.09, 132.34, 162.53],
+      "method": "person-and-pose",
+      "sha256": "f0007ceb23c25955c0a5f837796a54165bfcc14dc2e7997d757e740ffb4f9bac"
+    },
+    "heian-godan/previews/19-KD-001196-jump-sequence.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [307.15, 79.49, 91.48, 163.12],
+      "method": "person-and-pose",
+      "sha256": "ce21021d9f7daef387523d022fbc7fe421af63c4549ff8b1f2fd596c00e4ebd6"
+    },
+    "heian-godan/previews/19-KD-001199-jump-sequence.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [310.31, 80.08, 98.69, 123.6],
+      "method": "person-and-pose",
+      "sha256": "64789243d8014d57fde23056d3ddb8169fbc711f6d9feb5ef26a146d9a536d92"
+    },
+    "heian-godan/previews/19-KD-001208-jump-sequence.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [329.65, 118.2, 93.85, 151.43],
+      "method": "person-and-pose",
+      "sha256": "b2120538e7637e96f4ba834a0886df51fa7aba6e153cafafea566620e8c5a2b4"
+    },
+    "heian-godan/previews/19-KD-001217-landing.jpg": {
+      "width": 720,
+      "height": 315,
+      "box": [342.53, 141.48, 81.71, 128.56],
+      "method": "person-and-pose",
+      "sha256": "8f881503338d527659f32e3a4a29611c69dc74df47bb7c04a01054bdaa4a6aa5"
     }
   }
 }

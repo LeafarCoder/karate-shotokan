@@ -1,18 +1,38 @@
-import { GLOSS } from './data/techniques.js';
+import { GLOSS, glossaryKey } from './data/techniques.js';
+
+export function glossaryMatches(text) {
+  const words = [...text.matchAll(/[\p{L}\p{M}]+(?:[-‑–][\p{L}\p{M}]+)*/gu)];
+  const matches = [];
+  for (let i = 0; i < words.length; i++) {
+    for (let last = Math.min(words.length - 1, i + 2); last >= i; last--) {
+      if (
+        words
+          .slice(i, last)
+          .some(
+            (word, n) =>
+              !/^\s+$/.test(text.slice(word.index + word[0].length, words[i + n + 1].index)),
+          )
+      )
+        continue;
+      const start = words[i].index;
+      const end = words[last].index + words[last][0].length;
+      const word = text.slice(start, end);
+      const key = glossaryKey(word);
+      if (!Object.hasOwn(GLOSS, key)) continue;
+      matches.push({ word, key, index: start });
+      i = last;
+      break;
+    }
+  }
+  return matches;
+}
 
 // Keep the original spelling, case, and punctuation in the running text.
 export function setGlossaryText(element, text) {
   const content = document.createDocumentFragment();
   let end = 0;
-  for (const match of text.matchAll(/[\p{L}\p{M}]+(?:[-‑–][\p{L}\p{M}]+)*/gu)) {
-    const word = match[0];
-    const normalized = word
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replace(/[-‑–]/g, '');
-    const key = normalized === 'osaeuke' ? 'osae' : normalized;
-    if (!Object.hasOwn(GLOSS, key)) continue;
+  for (const match of glossaryMatches(text)) {
+    const { word, key } = match;
     const tag = document.createElement('button');
     tag.type = 'button';
     tag.className = 'term';

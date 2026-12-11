@@ -6,6 +6,7 @@ import { pelvicVector } from '../public/js/core/pelvis-frame.js';
 import { dot, len, sub, nrm, rotY } from '../public/js/core/math.js';
 import { mirror } from '../public/js/core/poses.js';
 import { solve } from '../public/js/core/kinematics.js';
+import { constrainJoints } from '../public/js/core/joint-limits.js';
 import { ST, SEQ, getSeq } from '../public/js/core/techniques.js';
 import { seqDuration, evalSeq } from '../public/js/core/animation.js';
 import { HEIAN_MOVES, KATA } from '../public/js/core/kata.js';
@@ -123,6 +124,38 @@ for (const m of [0, 1]) {
         }
       }
     }
+}
+// A smooth unconstrained ankle path previously hid a mid-kick knee flip in
+// the rendered pose. Sample both sides after applying the character's limits.
+for (const level of LV_OF.mae) {
+  const frames = getSeq('mae', 'geri', level);
+  const duration = seqDuration(frames);
+  for (const flipped of [false, true]) {
+    const kicking = flipped ? 'L' : 'R',
+      planted = flipped ? 'R' : 'L';
+    const start = flipped ? mirror(frames[0].p) : frames[0].p;
+    let previous;
+    for (let tick = 0; tick <= Math.ceil(duration * 120); tick++) {
+      const { pose } = evalSeq(frames, tick / 120);
+      const raw = solve(flipped ? mirror(pose) : pose);
+      const rendered = constrainJoints(raw);
+      const knee = rendered['knee' + kicking];
+      assert.ok(
+        len(sub(knee, raw['knee' + kicking])) < 0.001,
+        'mae-geri stays in its authored knee plane',
+      );
+      assert.ok(
+        len(sub(rendered['foot' + planted].p, start[planted].p)) < 0.001,
+        'mae-geri support ankle stays planted',
+      );
+      if (previous)
+        assert.ok(
+          Math.abs(knee[0] - previous[0]) < 0.012,
+          'mae-geri knee moves continuously sideways',
+        );
+      previous = knee;
+    }
+  }
 }
 check('kata:heian-shodan', KATA.frames);
 for (const [n, stance, side, technique, heading] of HEIAN_MOVES) {

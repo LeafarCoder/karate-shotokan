@@ -1,0 +1,200 @@
+{
+  "inspectedAt": "2026-12-11",
+  "source": "https://karate.dev/kata",
+  "reviewStatus": "Five Heian videos visually reviewed and mapped to all 117 application counts; other 21 kata remain source-page links only.",
+  "mediaReuse": "Selected attributed stills from the five user-requested Heian videos are included as comparison references. Full video copies remain local/ignored. No explicit open licence was established.",
+  "kata": [
+    {
+      "name": "Heian Shodan",
+      "id": "oqhVPnPTHUQ",
+      "url": "https://www.youtube.com/watch?v=oqhVPnPTHUQ",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "movement-snapshots",
+      "reviewStatus": "All counted actions visually mapped; extra difficult phases inspected. See heian-review.json and per-kata manifests.",
+      "channel": "Colorado Karate Club"
+    },
+    {
+      "name": "Heian Nidan",
+      "id": "c8rva21Qda0",
+      "url": "https://www.youtube.com/watch?v=c8rva21Qda0",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "movement-snapshots",
+      "reviewStatus": "All counted actions visually mapped; extra difficult phases inspected. See heian-review.json and per-kata manifests.",
+      "channel": "Colorado Karate Club"
+    },
+    {
+      "name": "Heian Sandan",
+      "id": "6f3gfs206zI",
+      "url": "https://www.youtube.com/watch?v=6f3gfs206zI",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "movement-snapshots",
+      "reviewStatus": "All counted actions visually mapped; extra difficult phases inspected. See heian-review.json and per-kata manifests.",
+      "channel": "Colorado Karate Club"
+    },
+    {
+      "name": "Heian Yondan",
+      "id": "qosspLJ8fW4",
+      "url": "https://www.youtube.com/watch?v=qosspLJ8fW4",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "movement-snapshots",
+      "reviewStatus": "All counted actions visually mapped; extra difficult phases inspected. See heian-review.json and per-kata manifests.",
+      "channel": "Colorado Karate Club"
+    },
+    {
+      "name": "Heian Godan",
+      "id": "BPMrhvUStwA",
+      "url": "https://www.youtube.com/watch?v=BPMrhvUStwA",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "movement-snapshots",
+      "reviewStatus": "All counted actions visually mapped; extra difficult phases inspected. See heian-review.json and per-kata manifests.",
+      "channel": "Colorado Karate Club"
+    },
+    {
+      "name": "Tekki Shodan",
+      "id": "VGTy_Cvjyts",
+      "url": "https://www.youtube.com/watch?v=VGTy_Cvjyts",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Tekki Nidan",
+      "id": "7O8jN6lc250",
+      "url": "https://www.youtube.com/watch?v=7O8jN6lc250",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Tekki Sandan",
+      "id": "U4CnF07ueGw",
+      "url": "https://www.youtube.com/watch?v=U4CnF07ueGw",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Bassai Dai",
+      "id": "3-YAC-DosqQ",
+      "url": "https://www.youtube.com/watch?v=3-YAC-DosqQ",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Bassai Sho",
+      "id": "JS3lRK68bvI",
+      "url": "https://www.youtube.com/watch?v=JS3lRK68bvI",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Kanku Dai",
+      "id": "chdjFdrPPgw",
+      "url": "https://www.youtube.com/watch?v=chdjFdrPPgw",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Kanku Sho",
+      "id": "vQnidhH_xis",
+      "url": "https://www.youtube.com/watch?v=vQnidhH_xis",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Gojushiho Dai",
+      "id": "B7v6wi60GYw",
+      "url": "https://www.youtube.com/watch?v=B7v6wi60GYw",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Gojushiho Sho",
+      "id": "pLR6Gz8zJVs",
+      "url": "https://www.youtube.com/watch?v=pLR6Gz8zJVs",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Enpi",
+      "id": "Z9-RIPkuh8I",
+      "url": "https://www.youtube.com/watch?v=Z9-RIPkuh8I",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Sochin",
+      "id": "u4TQvHAbXq4",
+      "url": "https://www.youtube.com/watch?v=u4TQvHAbXq4",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Meikyo",
+      "id": "svP5eH-ciIY",
+      "url": "https://www.youtube.com/watch?v=svP5eH-ciIY",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Ji'in",
+      "id": "iIRTA7gf4eo",
+      "url": "https://www.youtube.com/watch?v=iIRTA7gf4eo",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Jion",
+      "id": "HCPCqsosrOo",
+      "url": "https://www.youtube.com/watch?v=HCPCqsosrOo",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Jitte",
+      "id": "mBJkLdrO4wI",
+      "url": "https://www.youtube.com/watch?v=mBJkLdrO4wI",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Hangetsu",
+      "id": "2_lMaSjwcyI",
+      "url": "https://www.youtube.com/watch?v=2_lMaSjwcyI",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Gankaku",
+      "id": "OQqX0sqFkp8",
+      "url": "https://www.youtube.com/watch?v=OQqX0sqFkp8",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Chinte",
+      "id": "Jviyvxq93uQ",
+      "url": "https://www.youtube.com/watch?v=Jviyvxq93uQ",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Nijushiho",
+      "id": "YCwYb5RYYFg",
+      "url": "https://www.youtube.com/watch?v=YCwYb5RYYFg",
+      "creditedPerformer": "Colorado Karate Club",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Unsu",
+      "id": "MuVlLm8qMQI",
+      "url": "https://www.youtube.com/watch?v=MuVlLm8qMQI",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    },
+    {
+      "name": "Wankan",
+      "id": "GHA7p6RntTk",
+      "url": "https://www.youtube.com/watch?v=GHA7p6RntTk",
+      "creditedPerformer": "Sensei Soon Pretorius",
+      "appStatus": "future-reference"
+    }
+  ]
+}

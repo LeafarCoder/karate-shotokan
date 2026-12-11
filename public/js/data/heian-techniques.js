@@ -142,7 +142,7 @@ export const HEIAN_TECHNIQUES = {
     'Mae-empi · palma de apoio',
     '前猿臂',
     'まええんぴ',
-    'Dirige o cotovelo à palma da outra mão, coordenando a rotação das ancas.',
+    'Mantém os antebraços à altura dos ombros, com a palma aberta apoiada no cotovelo oposto. Deixa um punho de espaço entre a mão fechada e o antebraço oposto.',
   ],
   'shuto-high': [
     'Shutō-uke · shutō-uchi',
@@ -196,7 +196,7 @@ export const HEIAN_TECHNIQUES = {
     'Mae-empi · kiba-dachi',
     '前猿臂',
     'まええんぴ',
-    'Pousa em kiba-dachi e dirige o cotovelo à palma que serviu de alvo ao pontapé.',
+    'Pousa em kiba-dachi, com a palma aberta apoiada no cotovelo oposto. Deixa um punho de espaço entre a mão fechada e o antebraço oposto.',
   ],
   'tsuki-age': [
     'Tsuki-age · preparar salto',

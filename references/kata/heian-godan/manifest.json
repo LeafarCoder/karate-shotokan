@@ -84,6 +84,28 @@
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
       ],
       "analysis": "analysis/D-motion.json"
+    },
+    "KD": {
+      "id": "BPMrhvUStwA",
+      "label": "Heian Godan",
+      "title": "Heian Godan",
+      "channel": "Colorado Karate Club",
+      "url": "https://www.youtube.com/watch?v=BPMrhvUStwA",
+      "duration": 234,
+      "width": 854,
+      "height": 480,
+      "fps": 29.97002997002997,
+      "view": "First complete demonstration with a wide oblique view, then reverse-angle and further slower repetitions. Native image resolution and rear-facing actions limit hand detail; the jump's take-off, tucked flight and landing are visible.",
+      "coverage": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23
+      ],
+      "discoveredOn": "https://karate.dev/kata",
+      "reviewedAt": "2026-12-11",
+      "review": "All counted actions visually mapped from timestamped overview/fine-sampling sheets; difficult phases checked separately. No joint angles inferred from hidden limbs.",
+      "analysisRange": [10.3, 52.3],
+      "timestampMethod": "Decoded native frame index and ffprobe best_effort_timestamp_time.",
+      "license": "No explicit open licence in retrieved YouTube metadata.",
+      "localSourceSha256": "6ea425c1712d9d9838853274457b4e9169a8891e285946dffcb92deb1754cdfd"
     }
   },
   "movements": [
@@ -276,6 +298,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 1,
+      "source": "KD",
+      "phase": "reference",
+      "time": 11.5115,
+      "frame": 345,
+      "file": "frames/01-KD-000345-reference.jpg",
+      "preview": "previews/01-KD-000345-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 2,
       "source": "A",
       "phase": "reference",
@@ -363,6 +398,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 2,
+      "source": "KD",
+      "phase": "reference",
+      "time": 13.013,
+      "frame": 390,
+      "file": "frames/02-KD-000390-reference.jpg",
+      "preview": "previews/02-KD-000390-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 3,
       "source": "A",
       "phase": "reference",
@@ -407,6 +455,19 @@
       "preview": "previews/03-D-001110-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 3,
+      "source": "KD",
+      "phase": "reference",
+      "time": 15.4154,
+      "frame": 462,
+      "file": "frames/03-KD-000462-reference.jpg",
+      "preview": "previews/03-KD-000462-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -511,6 +572,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 4,
+      "source": "KD",
+      "phase": "reference",
+      "time": 16.883533,
+      "frame": 506,
+      "file": "frames/04-KD-000506-reference.jpg",
+      "preview": "previews/04-KD-000506-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 5,
       "source": "A",
       "phase": "reference",
@@ -555,6 +629,19 @@
       "preview": "previews/05-D-001530-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 5,
+      "source": "KD",
+      "phase": "reference",
+      "time": 18.084733,
+      "frame": 542,
+      "file": "frames/05-KD-000542-reference.jpg",
+      "preview": "previews/05-KD-000542-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -646,6 +733,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 6,
+      "source": "KD",
+      "phase": "reference",
+      "time": 20.186833,
+      "frame": 605,
+      "file": "frames/06-KD-000605-reference.jpg",
+      "preview": "previews/06-KD-000605-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 7,
       "source": "A",
       "phase": "reference",
@@ -729,6 +829,19 @@
       "preview": "previews/07-D-001950-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 7,
+      "source": "KD",
+      "phase": "reference",
+      "time": 21.988633,
+      "frame": 659,
+      "file": "frames/07-KD-000659-reference.jpg",
+      "preview": "previews/07-KD-000659-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -820,6 +933,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 8,
+      "source": "KD",
+      "phase": "reference",
+      "time": 23.890533,
+      "frame": 716,
+      "file": "frames/08-KD-000716-reference.jpg",
+      "preview": "previews/08-KD-000716-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 9,
       "source": "A",
       "phase": "reference",
@@ -907,6 +1033,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 9,
+      "source": "KD",
+      "phase": "reference",
+      "time": 24.691333,
+      "frame": 740,
+      "file": "frames/09-KD-000740-reference.jpg",
+      "preview": "previews/09-KD-000740-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 10,
       "source": "A",
       "phase": "reference",
@@ -990,6 +1129,19 @@
       "preview": "previews/10-D-002490-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 10,
+      "source": "KD",
+      "phase": "reference",
+      "time": 25.892533,
+      "frame": 776,
+      "file": "frames/10-KD-000776-reference.jpg",
+      "preview": "previews/10-KD-000776-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -1086,6 +1238,20 @@
       "review": "visually mapped"
     },
     {
+      "movement": 11,
+      "source": "KD",
+      "phase": "reference",
+      "time": 26.793433,
+      "frame": 803,
+      "file": "frames/11-KD-000803-reference.jpg",
+      "preview": "previews/11-KD-000803-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "This source shows a fist in the forward hand action. Other sources label or perform an open-hand tate-shuto action; retain this difference instead of inferring one universal hand shape."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 12,
       "source": "A",
       "phase": "reference",
@@ -1169,6 +1335,19 @@
       "preview": "previews/12-D-002850-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 12,
+      "source": "KD",
+      "phase": "reference",
+      "time": 28.595233,
+      "frame": 857,
+      "file": "frames/12-KD-000857-reference.jpg",
+      "preview": "previews/12-KD-000857-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -1260,6 +1439,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 13,
+      "source": "KD",
+      "phase": "reference",
+      "time": 31.698333,
+      "frame": 950,
+      "file": "frames/13-KD-000950-reference.jpg",
+      "preview": "previews/13-KD-000950-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 14,
       "source": "A",
       "phase": "reference",
@@ -1347,6 +1539,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 14,
+      "source": "KD",
+      "phase": "reference",
+      "time": 33.700333,
+      "frame": 1010,
+      "file": "frames/14-KD-001010-reference.jpg",
+      "preview": "previews/14-KD-001010-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 15,
       "source": "A",
       "phase": "reference",
@@ -1393,6 +1598,45 @@
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
       ],
       "review": "visually mapped"
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 34.801433,
+      "frame": 1043,
+      "file": "frames/15-KD-001043-chamber.jpg",
+      "preview": "previews/15-KD-001043-chamber.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "reference",
+      "time": 35.001633,
+      "frame": 1049,
+      "file": "frames/15-KD-001049-reference.jpg",
+      "preview": "previews/15-KD-001049-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 35.301933,
+      "frame": 1058,
+      "file": "frames/15-KD-001058-retraction.jpg",
+      "preview": "previews/15-KD-001058-retraction.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "manually located phase"
     },
     {
       "movement": 16,
@@ -1478,6 +1722,19 @@
       "preview": "previews/16-D-003690-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 16,
+      "source": "KD",
+      "phase": "reference",
+      "time": 36.102733,
+      "frame": 1082,
+      "file": "frames/16-KD-001082-reference.jpg",
+      "preview": "previews/16-KD-001082-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -1569,6 +1826,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 17,
+      "source": "KD",
+      "phase": "reference",
+      "time": 37.604233,
+      "frame": 1127,
+      "file": "frames/17-KD-001127-reference.jpg",
+      "preview": "previews/17-KD-001127-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 18,
       "source": "A",
       "phase": "reference",
@@ -1652,6 +1922,19 @@
       "preview": "previews/18-D-004110-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 18,
+      "source": "KD",
+      "phase": "reference",
+      "time": 39.105733,
+      "frame": 1172,
+      "file": "frames/18-KD-001172-reference.jpg",
+      "preview": "previews/18-KD-001172-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -2207,6 +2490,104 @@
       "review": "visually mapped"
     },
     {
+      "movement": 19,
+      "source": "KD",
+      "phase": "preparation",
+      "time": 39.506133,
+      "frame": 1184,
+      "file": "frames/19-KD-001184-preparation.jpg",
+      "preview": "previews/19-KD-001184-preparation.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "jump sequence",
+      "time": 39.706333,
+      "frame": 1190,
+      "file": "frames/19-KD-001190-jump-sequence.jpg",
+      "preview": "previews/19-KD-001190-jump-sequence.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "jump sequence",
+      "time": 39.906533,
+      "frame": 1196,
+      "file": "frames/19-KD-001196-jump-sequence.jpg",
+      "preview": "previews/19-KD-001196-jump-sequence.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "jump sequence",
+      "time": 40.006633,
+      "frame": 1199,
+      "file": "frames/19-KD-001199-jump-sequence.jpg",
+      "preview": "previews/19-KD-001199-jump-sequence.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "jump sequence",
+      "time": 40.306933,
+      "frame": 1208,
+      "file": "frames/19-KD-001208-jump-sequence.jpg",
+      "preview": "previews/19-KD-001208-jump-sequence.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "landing",
+      "time": 40.607233,
+      "frame": 1217,
+      "file": "frames/19-KD-001217-landing.jpg",
+      "preview": "previews/19-KD-001217-landing.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "manually located phase"
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "reference",
+      "time": 40.907533,
+      "frame": 1226,
+      "file": "frames/19-KD-001226-reference.jpg",
+      "preview": "previews/19-KD-001226-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 20,
       "source": "A",
       "phase": "reference",
@@ -2290,6 +2671,19 @@
       "preview": "previews/20-D-004530-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 20,
+      "source": "KD",
+      "phase": "reference",
+      "time": 42.709333,
+      "frame": 1280,
+      "file": "frames/20-KD-001280-reference.jpg",
+      "preview": "previews/20-KD-001280-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
       ],
       "review": "visually mapped"
     },
@@ -2381,6 +2775,20 @@
       "review": "visually mapped"
     },
     {
+      "movement": 21,
+      "source": "KD",
+      "phase": "reference",
+      "time": 43.610233,
+      "frame": 1307,
+      "file": "frames/21-KD-001307-reference.jpg",
+      "preview": "previews/21-KD-001307-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "Sweeping action precedes the held manji guard; inspect count21 and22 together."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 22,
       "source": "A",
       "phase": "reference",
@@ -2468,6 +2876,19 @@
       "review": "visually mapped"
     },
     {
+      "movement": 22,
+      "source": "KD",
+      "phase": "reference",
+      "time": 45.412033,
+      "frame": 1361,
+      "file": "frames/22-KD-001361-reference.jpg",
+      "preview": "previews/22-KD-001361-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles."
+      ],
+      "review": "visually mapped"
+    },
+    {
       "movement": 23,
       "source": "A",
       "phase": "reference",
@@ -2551,6 +2972,20 @@
       "preview": "previews/23-D-005850-reference.jpg",
       "flags": [
         "Edited instructional footage with held frames and possible mirror reflections; follow the main performer."
+      ],
+      "review": "visually mapped"
+    },
+    {
+      "movement": 23,
+      "source": "KD",
+      "phase": "reference",
+      "time": 50.483767,
+      "frame": 1513,
+      "file": "frames/23-KD-001513-reference.jpg",
+      "preview": "previews/23-KD-001513-reference.jpg",
+      "flags": [
+        "Source-specific demonstration; perspective and occlusion do not establish calibrated 3D joint angles.",
+        "The opposite sweep and held guard share this count; keep the performer's orientation."
       ],
       "review": "visually mapped"
     }

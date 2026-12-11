@@ -1,7 +1,7 @@
 // Add every supported side/height variant, retaining existing clip filenames.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { TECHS } from '../public/js/data/techniques.js';
+import { TECHS, GLOSS } from '../public/js/data/techniques.js';
 import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
 import { kihonName, kataName } from '../public/js/technique-names.js';
 import { kataCountKana } from '../public/js/data/kata.js';
@@ -20,6 +20,7 @@ function add(text) {
   }
 }
 const before = phrases.size;
+for (const [, kana] of Object.values(GLOSS)) add(kana);
 for (const kata of KATA_CATALOG) {
   for (const info of kata.info) {
     if (!info.n) continue;

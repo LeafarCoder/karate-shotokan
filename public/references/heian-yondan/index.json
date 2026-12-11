@@ -25,6 +25,12 @@
       "title": "Heian Yondan – Shotokan Karate Kata Tutorial 🥋 | Step-by-Step with Technique Names",
       "channel": "Global Karate Academy",
       "url": "https://www.youtube.com/watch?v=kdmMFNIjYAI"
+    },
+    "KD": {
+      "id": "qosspLJ8fW4",
+      "title": "Heian Yondan Detailed Review",
+      "channel": "Colorado Karate Club",
+      "url": "https://www.youtube.com/watch?v=qosspLJ8fW4"
     }
   },
   "frames": [
@@ -78,6 +84,19 @@
       "height": 405,
       "box": [371.69, 31.23, 176.15, 234.92],
       "crop": [350.55, 7.74, 218.43, 281.9],
+      "automatic": false
+    },
+    {
+      "movement": 1,
+      "source": "KD",
+      "phase": "reference",
+      "time": 197.698,
+      "frame": 5925,
+      "image": "01-KD-005925-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [139.74, 72.69, 221.32, 271.02],
+      "crop": [113.18, 45.59, 274.44, 325.22],
       "automatic": false
     },
     {
@@ -172,6 +191,19 @@
       "automatic": false
     },
     {
+      "movement": 2,
+      "source": "KD",
+      "phase": "reference",
+      "time": 201.602,
+      "frame": 6042,
+      "image": "02-KD-006042-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [228.03, 52.94, 214.47, 305.52],
+      "crop": [202.29, 22.39, 265.94, 366.62],
+      "automatic": false
+    },
+    {
       "movement": 3,
       "source": "A",
       "phase": "reference",
@@ -237,6 +269,19 @@
       "automatic": false
     },
     {
+      "movement": 3,
+      "source": "KD",
+      "phase": "reference",
+      "time": 204.604,
+      "frame": 6132,
+      "image": "03-KD-006132-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [262.96, 59.52, 97.76, 292.09],
+      "crop": [251.23, 30.31, 121.22, 350.51],
+      "automatic": false
+    },
+    {
       "movement": 4,
       "source": "A",
       "phase": "reference",
@@ -299,6 +344,19 @@
       "height": 405,
       "box": [251.57, 64.91, 139.88, 196.73],
       "crop": [234.78, 45.24, 173.45, 236.08],
+      "automatic": false
+    },
+    {
+      "movement": 4,
+      "source": "KD",
+      "phase": "reference",
+      "time": 206.106,
+      "frame": 6177,
+      "image": "04-KD-006177-reference.jpg",
+      "width": 640,
+      "height": 375,
+      "box": [259.67, 54.27, 188.55, 314.52],
+      "crop": [237.04, 22.82, 233.8, 377.42],
       "automatic": false
     },
     {
@@ -403,6 +461,19 @@
       "height": 405,
       "box": [229.66, 52.25, 60.54, 212.57],
       "crop": [221.66, 30.99, 76.54, 255.08],
+      "automatic": false
+    },
+    {
+      "movement": 5,
+      "source": "KD",
+      "phase": "reference",
+      "time": 207.006,
+      "frame": 6204,
+      "image": "05-KD-006204-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [252.3, 18.57, 128.03, 347.14],
+      "crop": [236.94, -16.14, 158.76, 416.57],
       "automatic": false
     },
     {
@@ -575,6 +646,45 @@
       "automatic": false
     },
     {
+      "movement": 6,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 207.307,
+      "frame": 6213,
+      "image": "06-KD-006213-chamber.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [291.84, 11.59, 107.89, 348.98],
+      "crop": [278.89, -23.31, 133.78, 418.78],
+      "automatic": false
+    },
+    {
+      "movement": 6,
+      "source": "KD",
+      "phase": "reference",
+      "time": 207.64,
+      "frame": 6223,
+      "image": "06-KD-006223-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [237.24, 11.59, 278.16, 345.55],
+      "crop": [203.86, -22.96, 344.92, 414.66],
+      "automatic": false
+    },
+    {
+      "movement": 6,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 207.941,
+      "frame": 6232,
+      "image": "06-KD-006232-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [223.68, 24.63, 219.47, 328.17],
+      "crop": [197.34, -8.19, 272.14, 393.8],
+      "automatic": false
+    },
+    {
       "movement": 7,
       "source": "A",
       "phase": "reference",
@@ -666,6 +776,19 @@
       "automatic": false
     },
     {
+      "movement": 7,
+      "source": "KD",
+      "phase": "reference",
+      "time": 209.009,
+      "frame": 6264,
+      "image": "07-KD-006264-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [188.42, 35.16, 242.63, 315.79],
+      "crop": [159.3, 3.58, 300.86, 378.95],
+      "automatic": false
+    },
+    {
       "movement": 8,
       "source": "A",
       "phase": "reference",
@@ -754,6 +877,19 @@
       "height": 405,
       "box": [354.67, 60.32, 81.12, 214.79],
       "crop": [344.94, 38.84, 100.59, 257.75],
+      "automatic": false
+    },
+    {
+      "movement": 8,
+      "source": "KD",
+      "phase": "reference",
+      "time": 210.01,
+      "frame": 6294,
+      "image": "08-KD-006294-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [383.76, 2.11, 159.0, 353.46],
+      "crop": [364.68, -33.24, 197.16, 424.15],
       "automatic": false
     },
     {
@@ -926,6 +1062,45 @@
       "automatic": false
     },
     {
+      "movement": 9,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 210.143,
+      "frame": 6298,
+      "image": "09-KD-006298-chamber.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [371.92, 2.77, 177.69, 353.46],
+      "crop": [350.6, -32.58, 220.34, 424.15],
+      "automatic": false
+    },
+    {
+      "movement": 9,
+      "source": "KD",
+      "phase": "reference",
+      "time": 210.31,
+      "frame": 6303,
+      "image": "09-KD-006303-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [288.29, 9.48, 255.0, 343.45],
+      "crop": [257.69, -24.86, 316.2, 412.14],
+      "automatic": false
+    },
+    {
+      "movement": 9,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 210.644,
+      "frame": 6313,
+      "image": "09-KD-006313-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [364.47, 22.39, 165.79, 334.49],
+      "crop": [344.58, -11.06, 205.58, 401.39],
+      "automatic": false
+    },
+    {
       "movement": 10,
       "source": "A",
       "phase": "reference",
@@ -1017,6 +1192,19 @@
       "automatic": false
     },
     {
+      "movement": 10,
+      "source": "KD",
+      "phase": "reference",
+      "time": 211.611,
+      "frame": 6342,
+      "image": "10-KD-006342-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [334.61, 45.3, 170.79, 307.89],
+      "crop": [314.12, 14.51, 211.78, 369.47],
+      "automatic": false
+    },
+    {
       "movement": 11,
       "source": "A",
       "phase": "reference",
@@ -1066,6 +1254,19 @@
       "height": 405,
       "box": [287.99, 96.65, 103.17, 202.96],
       "crop": [275.61, 76.35, 127.93, 243.55],
+      "automatic": false
+    },
+    {
+      "movement": 11,
+      "source": "KD",
+      "phase": "reference",
+      "time": 214.214,
+      "frame": 6420,
+      "image": "11-KD-006420-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [264.34, 45.96, 155.0, 294.99],
+      "crop": [245.74, 16.46, 192.2, 353.99],
       "automatic": false
     },
     {
@@ -1238,6 +1439,45 @@
       "automatic": false
     },
     {
+      "movement": 12,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 214.915,
+      "frame": 6441,
+      "image": "12-KD-006441-chamber.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [295.39, 23.05, 149.39, 320.53],
+      "crop": [277.46, -9.0, 185.24, 384.64],
+      "automatic": false
+    },
+    {
+      "movement": 12,
+      "source": "KD",
+      "phase": "reference",
+      "time": 215.115,
+      "frame": 6447,
+      "image": "12-KD-006447-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [279.61, 22.65, 164.5, 318.69],
+      "crop": [259.87, -9.22, 203.98, 382.43],
+      "automatic": false
+    },
+    {
+      "movement": 12,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 215.416,
+      "frame": 6456,
+      "image": "12-KD-006456-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [310.53, 18.3, 126.84, 329.75],
+      "crop": [295.31, -14.68, 157.28, 395.7],
+      "automatic": false
+    },
+    {
       "movement": 13,
       "source": "A",
       "phase": "reference",
@@ -1326,6 +1566,19 @@
       "height": 405,
       "box": [171.86, 49.59, 106.88, 253.12],
       "crop": [159.03, 24.28, 132.53, 303.74],
+      "automatic": false
+    },
+    {
+      "movement": 13,
+      "source": "KD",
+      "phase": "reference",
+      "time": 217.184,
+      "frame": 6509,
+      "image": "13-KD-006509-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [217.24, 43.33, 151.32, 324.75],
+      "crop": [199.08, 10.85, 187.64, 389.7],
       "automatic": false
     },
     {
@@ -1420,6 +1673,19 @@
       "automatic": false
     },
     {
+      "movement": 14,
+      "source": "KD",
+      "phase": "reference",
+      "time": 220.487,
+      "frame": 6608,
+      "image": "14-KD-006608-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [199.08, 74.27, 143.95, 273.13],
+      "crop": [181.81, 46.96, 178.5, 327.76],
+      "automatic": false
+    },
+    {
       "movement": 15,
       "source": "A",
       "phase": "reference",
@@ -1508,6 +1774,45 @@
       "height": 405,
       "box": [523.87, 68.02, 90.89, 202.94],
       "crop": [512.96, 47.73, 112.7, 243.53],
+      "automatic": false
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 221.588,
+      "frame": 6641,
+      "image": "15-KD-006641-chamber.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [186.51, 62.68, 153.03, 289.45],
+      "crop": [168.15, 33.73, 189.76, 347.34],
+      "automatic": false
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "reference",
+      "time": 221.888,
+      "frame": 6650,
+      "image": "15-KD-006650-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [170.99, 56.3, 113.29, 265.62],
+      "crop": [157.4, 29.74, 140.48, 318.74],
+      "automatic": false
+    },
+    {
+      "movement": 15,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 222.155,
+      "frame": 6658,
+      "image": "15-KD-006658-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [186.84, 53.47, 106.58, 264.7],
+      "crop": [174.05, 27.0, 132.16, 317.64],
       "automatic": false
     },
     {
@@ -1602,6 +1907,19 @@
       "automatic": false
     },
     {
+      "movement": 16,
+      "source": "KD",
+      "phase": "reference",
+      "time": 222.589,
+      "frame": 6671,
+      "image": "16-KD-006671-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [198.95, 43.72, 120.79, 277.6],
+      "crop": [184.46, 15.96, 149.78, 333.12],
+      "automatic": false
+    },
+    {
       "movement": 17,
       "source": "A",
       "phase": "reference",
@@ -1651,6 +1969,19 @@
       "height": 405,
       "box": [487.01, 105.1, 91.78, 218.19],
       "crop": [476.0, 83.28, 113.81, 261.83],
+      "automatic": false
+    },
+    {
+      "movement": 17,
+      "source": "KD",
+      "phase": "reference",
+      "time": 224.09,
+      "frame": 6716,
+      "image": "17-KD-006716-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [228.22, 62.68, 110.39, 268.12],
+      "crop": [214.97, 35.87, 136.88, 321.74],
       "automatic": false
     },
     {
@@ -1745,6 +2076,19 @@
       "automatic": false
     },
     {
+      "movement": 18,
+      "source": "KD",
+      "phase": "reference",
+      "time": 227.094,
+      "frame": 6806,
+      "image": "18-KD-006806-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [160.2, 70.52, 211.45, 254.82],
+      "crop": [134.83, 45.04, 262.2, 305.78],
+      "automatic": false
+    },
+    {
       "movement": 19,
       "source": "A",
       "phase": "reference",
@@ -1833,6 +2177,45 @@
       "height": 405,
       "box": [405.59, 85.49, 140.33, 194.36],
       "crop": [388.75, 66.05, 174.01, 233.23],
+      "automatic": false
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "chamber",
+      "time": 228.495,
+      "frame": 6848,
+      "image": "19-KD-006848-chamber.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [258.03, 52.41, 126.05, 272.6],
+      "crop": [242.9, 25.15, 156.3, 327.12],
+      "automatic": false
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "reference",
+      "time": 228.695,
+      "frame": 6854,
+      "image": "19-KD-006854-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [259.28, 51.75, 205.13, 273.65],
+      "crop": [234.66, 24.39, 254.36, 328.38],
+      "automatic": false
+    },
+    {
+      "movement": 19,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 229.062,
+      "frame": 6865,
+      "image": "19-KD-006865-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [275.53, 49.25, 126.84, 276.29],
+      "crop": [260.31, 21.62, 157.28, 331.55],
       "automatic": false
     },
     {
@@ -1927,6 +2310,19 @@
       "automatic": false
     },
     {
+      "movement": 20,
+      "source": "KD",
+      "phase": "reference",
+      "time": 229.797,
+      "frame": 6887,
+      "image": "20-KD-006887-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [251.12, 64.2, 194.08, 258.24],
+      "crop": [227.83, 38.38, 240.66, 309.89],
+      "automatic": false
+    },
+    {
       "movement": 21,
       "source": "A",
       "phase": "reference",
@@ -2015,6 +2411,19 @@
       "height": 405,
       "box": [306.27, 91.11, 152.47, 183.11],
       "crop": [287.97, 72.8, 189.06, 219.73],
+      "automatic": false
+    },
+    {
+      "movement": 21,
+      "source": "KD",
+      "phase": "reference",
+      "time": 230.497,
+      "frame": 6908,
+      "image": "21-KD-006908-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [225.99, 66.31, 190.13, 256.93],
+      "crop": [203.17, 40.62, 235.76, 308.32],
       "automatic": false
     },
     {
@@ -2109,6 +2518,19 @@
       "automatic": false
     },
     {
+      "movement": 22,
+      "source": "KD",
+      "phase": "reference",
+      "time": 231.899,
+      "frame": 6950,
+      "image": "22-KD-006950-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [255.46, 67.89, 81.18, 256.4],
+      "crop": [245.72, 42.25, 100.66, 307.68],
+      "automatic": false
+    },
+    {
       "movement": 23,
       "source": "A",
       "phase": "reference",
@@ -2197,6 +2619,19 @@
       "height": 405,
       "box": [200.43, 116.94, 169.05, 199.24],
       "crop": [180.14, 97.02, 209.62, 239.09],
+      "automatic": false
+    },
+    {
+      "movement": 23,
+      "source": "KD",
+      "phase": "reference",
+      "time": 233.5,
+      "frame": 6998,
+      "image": "23-KD-006998-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [306.18, 65.78, 120.26, 231.38],
+      "crop": [291.75, 42.64, 149.12, 277.66],
       "automatic": false
     },
     {
@@ -2291,6 +2726,19 @@
       "automatic": false
     },
     {
+      "movement": 24,
+      "source": "KD",
+      "phase": "reference",
+      "time": 234.901,
+      "frame": 7040,
+      "image": "24-KD-007040-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [366.45, 70.26, 65.53, 205.83],
+      "crop": [358.45, 49.68, 81.53, 247.0],
+      "automatic": false
+    },
+    {
       "movement": 25,
       "source": "A",
       "phase": "reference",
@@ -2379,6 +2827,45 @@
       "height": 405,
       "box": [162.38, 90.81, 111.91, 243.5],
       "crop": [148.95, 66.46, 138.77, 292.2],
+      "automatic": false
+    },
+    {
+      "movement": 25,
+      "source": "KD",
+      "phase": "preparation",
+      "time": 235.935,
+      "frame": 7071,
+      "image": "25-KD-007071-preparation.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [304.08, 64.73, 84.47, 208.73],
+      "crop": [293.94, 43.86, 104.74, 250.48],
+      "automatic": false
+    },
+    {
+      "movement": 25,
+      "source": "KD",
+      "phase": "reference",
+      "time": 236.403,
+      "frame": 7085,
+      "image": "25-KD-007085-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [296.05, 48.13, 84.21, 213.73],
+      "crop": [285.94, 26.76, 104.42, 256.48],
+      "automatic": false
+    },
+    {
+      "movement": 25,
+      "source": "KD",
+      "phase": "retraction",
+      "time": 236.703,
+      "frame": 7094,
+      "image": "25-KD-007094-retraction.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [280.79, 43.98, 88.42, 227.03],
+      "crop": [270.18, 21.28, 109.64, 272.44],
       "automatic": false
     },
     {
@@ -2473,6 +2960,19 @@
       "automatic": false
     },
     {
+      "movement": 26,
+      "source": "KD",
+      "phase": "reference",
+      "time": 237.504,
+      "frame": 7118,
+      "image": "26-KD-007118-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [303.95, 83.95, 80.0, 218.47],
+      "crop": [294.35, 62.1, 99.2, 262.16],
+      "automatic": false
+    },
+    {
       "movement": 27,
       "source": "A",
       "phase": "reference",
@@ -2561,6 +3061,19 @@
       "height": 405,
       "box": [334.69, 51.37, 124.64, 180.74],
       "crop": [319.73, 33.3, 154.55, 216.89],
+      "automatic": false
+    },
+    {
+      "movement": 27,
+      "source": "KD",
+      "phase": "reference",
+      "time": 239.205,
+      "frame": 7169,
+      "image": "27-KD-007169-reference.jpg",
+      "width": 640,
+      "height": 374,
+      "box": [250.59, 73.88, 143.03, 276.55],
+      "crop": [233.43, 46.22, 177.36, 331.86],
       "automatic": false
     }
   ]

@@ -554,14 +554,16 @@ input:focus-visible {
   font-weight: 500;
 }
 .term {
-  display: inline;
+  display: inline-block;
   font: inherit;
   line-height: 1.15;
   color: inherit;
   border: 1px solid var(--line);
   background: var(--chip);
   border-radius: 0.4em;
-  padding: 0 0.3em;
+  /* Balance the inherited font's taller space above Latin letters. */
+  padding: 0 0.3em 0.12em;
+  vertical-align: baseline;
 }
 .term:hover,
 .term[aria-expanded='true'],
@@ -885,6 +887,20 @@ body[data-mode='kihon'] .kata-only {
 .kiaifx.on {
   opacity: 0.92;
   transform: translate(-50%, -50%) scale(1);
+}
+.kiaifx.kata-announcement {
+  font-size: clamp(38px, 8vw, 112px);
+  white-space: nowrap;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  line-height: 1.15;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kiaifx,
+  .kiaifx.on {
+    transform: translate(-50%, -50%);
+    transition: opacity 120ms;
+  }
 }
 .envseg button {
   font-size: 13px;
@@ -1335,6 +1351,23 @@ body:not([data-env='vazio']) .tategaki {
 .info li {
   font-size: 14px;
   line-height: 1.65;
+}
+.study-entry a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.study-entry a:hover {
+  color: var(--beni);
+}
+.study-entry a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.study-entry small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
 }
 .video-links {
   display: grid;
@@ -1809,40 +1842,58 @@ body[data-mode='kata'] #phaseTxt {
   display: none;
 }
 .movement-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin: 0;
-  min-height: 28px;
+  min-height: 36px;
   flex: none;
 }
-.kata-movements .compact-toggle {
-  flex: none;
-  white-space: nowrap;
-  min-height: 28px;
-  margin: 0;
-  font-size: 11px;
-  gap: 6px;
+.movement-settings-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
 }
-.kata-movements .compact-toggle input {
-  width: 28px;
-  height: 16px;
+.movement-settings-button svg {
+  width: 20px;
+  height: 20px;
 }
-.kata-movements .compact-toggle input::before {
-  width: 10px;
-  height: 10px;
-  top: 2px;
-  left: 2px;
+.movement-settings-button:hover,
+.movement-settings-button[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--chip);
 }
-.kata-movements .compact-toggle input:checked::before {
-  transform: translateX(12px);
+.kata-options-tray {
+  top: 0;
+  left: calc(100% + 8px);
+  width: 248px;
+  max-height: min(42svh, 320px);
 }
 .movement-options {
+  display: grid;
+  gap: 4px;
+}
+.movement-options .compact-toggle {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px 6px;
-  flex: none;
-  border-top: 1px solid var(--line);
-  padding-top: 4px;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  gap: 16px;
+  font-size: 14px;
+}
+@media (pointer: coarse) {
+  .movement-settings-button {
+    width: 44px;
+    height: 44px;
+  }
 }
 .movement-header h2 {
   font-size: 14px;
@@ -2675,20 +2726,6 @@ body.tour-active {
   overflow: hidden;
   background: var(--bg);
 }
-.reference-zoom {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  display: grid;
-  place-items: center;
-  padding: 6px;
-  background: var(--surface);
-  border-radius: 6px;
-}
-.reference-zoom svg {
-  width: 16px;
-  height: 16px;
-}
 .reference-caption {
   display: grid;
   gap: 4px;
@@ -2699,10 +2736,6 @@ body.tour-active {
 .reference-caption strong {
   font-size: 13px;
   font-weight: 500;
-}
-.reference-caption span {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 .reference-item.is-expanded {
   grid-column: 1 / -1;

@@ -1,4 +1,6 @@
 /* ================= content ================= */
+// Terminology references: https://www.jka.or.jp/en/faq-en/
+// https://sandiego.ska.org/shotokan-vocabulary/
 const GLOSS = {
   hikite: [
     '引き手',
@@ -9,6 +11,11 @@ const GLOSS = {
     '決め',
     'きめ',
     'O instante de foco no fim da técnica: o corpo todo contrai por uma fração de segundo e depois relaxa.',
+  ],
+  zanshin: [
+    '残心',
+    'ざんしん',
+    'Estado de atenção que se mantém depois da técnica. Conserva o olhar, a postura e a prontidão para reagir, sem perder a concentração nem ficar rígido.',
   ],
   hanmi: [
     '半身',
@@ -66,6 +73,109 @@ const GLOSS = {
   hidari: ['左', 'ひだり', 'Esquerda.'],
   migi: ['右', 'みぎ', 'Direita.'],
   rei: ['礼', 'れい', 'A saudação.'],
+  kata: [
+    '型',
+    'かた',
+    'Sequência organizada de técnicas, posições e deslocações que representa um combate com adversários imaginários.',
+  ],
+  kihon: [
+    '基本',
+    'きほん',
+    'Treino das técnicas fundamentais: posições, defesas, socos e pontapés.',
+  ],
+  kumite: [
+    '組手',
+    'くみて',
+    'Treino de combate com um parceiro, com exercícios combinados ou mais livres.',
+  ],
+  kiai: [
+    '気合',
+    'きあい',
+    'Grito que acompanha a concentração da energia e a expiração no momento da técnica.',
+  ],
+  yame: [
+    '止め',
+    'やめ',
+    'Comando para parar. No final do kata, termina a ação e regressa à posição indicada, mantendo a atenção.',
+  ],
+  oss: [
+    '押忍',
+    'おす',
+    'Expressão de saudação, respeito ou confirmação usada em muitos dojo. O uso varia entre escolas.',
+  ],
+  sensei: ['先生', 'せんせい', 'Professor ou instrutor. No dojo, é quem orienta o treino.'],
+  shizentai: [
+    '自然体',
+    'しぜんたい',
+    'Postura natural: corpo equilibrado, sem tensão desnecessária e pronto para se mover.',
+  ],
+  embusen: ['演武線', 'えんぶせん', 'Traçado das deslocações e mudanças de direção de um kata.'],
+  soto: [
+    '外',
+    'そと',
+    'Exterior. Na terminologia JKA, soto-uke é uma defesa que percorre um arco de fora para dentro.',
+  ],
+  sotomawashi: [
+    '外回し',
+    'そとまわし',
+    'Movimento circular para o exterior; aqui, o arco da mão em faca de dentro para fora.',
+  ],
+  yokomawashi: [
+    '横回し',
+    'よこまわし',
+    'Movimento circular lateral. Aqui descreve o arco do golpe ao lado do corpo.',
+  ],
+  renojidachi: [
+    'レの字立ち',
+    'れのじだち',
+    'Posição curta em que os pés formam um ângulo semelhante ao carácter レ, com um pé à frente do outro.',
+  ],
+  ipponashidachi: [
+    '一本足立ち',
+    'いっぽんあしだち',
+    'Posição de apoio numa só perna, mantendo a outra elevada e o equilíbrio sobre o pé de apoio.',
+  ],
+  kosadachi: [
+    '交差立ち',
+    'こうさだち',
+    'Posição de pernas cruzadas, com os joelhos fletidos e o peso controlado.',
+  ],
+  maeempi: [
+    '前猿臂',
+    'まええんぴ',
+    'Golpe frontal com o cotovelo. Nos movimentos aqui apresentados, dirige-se à palma da outra mão.',
+  ],
+  manjigamae: [
+    '卍構え',
+    'まんじがまえ',
+    'Guarda que combina um braço numa defesa alta e o outro numa defesa baixa.',
+  ],
+  heian: [
+    '平安',
+    'へいあん',
+    'Nome da série de cinco kata básicos apresentada na aplicação; significa paz e tranquilidade.',
+  ],
+  hangetsu: [
+    '半月',
+    'はんげつ',
+    'Meia-lua. Nome de um kata Shotokan e da posição característica usada nesse kata.',
+  ],
+  tekki: [
+    '鉄騎',
+    'てっき',
+    'Cavaleiro de ferro. Série de kata Shotokan com deslocações laterais em kiba-dachi.',
+  ],
+  shotokan: [
+    '松濤館',
+    'しょうとうかん',
+    'Estilo de karaté praticado nesta aplicação, associado ao ensino de Gichin Funakoshi.',
+  ],
+  dojo: ['道場', 'どうじょう', 'Local onde se pratica e estuda uma arte marcial.'],
+  jka: [
+    '日本空手協会',
+    'にほんからてきょうかい',
+    'Japan Karate Association: associação japonesa de karaté cuja terminologia é usada como referência nesta aplicação.',
+  ],
 };
 const CATS = [
   ['dachi', 'Dachi', 'posições'],
@@ -424,15 +534,15 @@ const TECHS = [
     levels: ['chudan'],
     def: 'chudan',
     strike: 'RE',
-    hikite: 'LH',
+    hikite: null,
     ds: 'Cotovelada para a frente (mae-empi). Uma das técnicas mais fortes a curta distância.',
     pts: [
-      'O cotovelo avança em arco horizontal.',
-      'O punho termina junto ao peito, palma para baixo.',
+      'Os dois antebraços ficam horizontais, à altura dos ombros.',
+      'A palma aberta toca no cotovelo oposto. A mão fechada fica a um punho de distância do outro antebraço.',
       'As ancas rodam com força para a frente.',
       'Alvo: plexo solar ou queixo.',
     ],
-    terms: ['uchi', 'empi', 'hikite'],
+    terms: ['uchi', 'empi'],
   },
   {
     id: 'nukite',
@@ -682,5 +792,38 @@ const SIDE = {
   hidari: { rom: 'Hidari', kj: '左', kana: 'ひだり' },
   migi: { rom: 'Migi', kj: '右', kana: 'みぎ' },
 };
+
+export const glossaryKey = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[-‑–\s]/g, '');
+// Reuse the authored technique explanations instead of maintaining a second,
+// potentially conflicting definition for compound names and positions.
+for (const technique of TECHS) {
+  GLOSS[glossaryKey(technique.rom)] = [technique.kj, technique.kana, technique.ds];
+}
+GLOSS.zenkutsu = GLOSS.zenkutsudachi;
+GLOSS.sanchin = GLOSS.sanchindachi;
+GLOSS.sochindachi = GLOSS.fudodachi;
+GLOSS.osaeuke = GLOSS.osae;
+GLOSS.sotoudeuke = GLOSS.sotouke;
+GLOSS.uchiudeuke = GLOSS.uchiuke;
+for (const [index, [name, kanji, kana]] of [
+  ['Shodan', '初段', 'しょだん'],
+  ['Nidan', '二段', 'にだん'],
+  ['Sandan', '三段', 'さんだん'],
+  ['Yondan', '四段', 'よんだん'],
+  ['Godan', '五段', 'ごだん'],
+].entries()) {
+  const meaning = `${index + 1}.º nível. Aqui identifica o ${index + 1}.º kata da série Heian.`;
+  GLOSS[glossaryKey(name)] = [kanji, kana, meaning];
+  GLOSS[glossaryKey('Heian ' + name)] = [
+    '平安' + kanji,
+    'へいあん ' + kana,
+    `Heian ${name}: o ${index + 1}.º kata da série Heian apresentada na aplicação.`,
+  ];
+}
 
 export { GLOSS, CATS, TECHS, SIDE };

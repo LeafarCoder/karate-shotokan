@@ -172,3 +172,46 @@ distal finger lengths. Clothing weights and textures remain from the artist.
 ## App identity
 
 Embusen uses the approved punching-karateka mark. Its production source and concept sheet live in `assets/branding/`; `npm run pwa:build` regenerates the favicon, Apple touch icon, standard app icons and the padded maskable icon. Existing `kihon3d.*` preference keys and the web-manifest ID remain stable so returning users keep their settings and installed app.
+
+## Study library
+
+Choose **Biblioteca de treino** in the explanation panel to open
+`library.html` in a separate tab, preserving the 3D session. It contains 207
+searchable Japanese terms with Portuguese explanations and reading guides,
+24 attributed practice video links, a grouped catalogue of 26 kata and dojo
+notes. Five Heian entries have animation; the other 21 have video references. Search supports Japanese script, Portuguese, macrons and common
+spelling variants. The library works offline after the shell cache completes;
+YouTube videos need internet. New study terms have written reading guides;
+the player's existing recorded pronunciation remains unchanged.
+
+See [the karate.dev research](docs/karate-dev-research.md) for source quality,
+reuse boundaries and recommended animation-review work. Run
+`npm run test:library` for focused data/search checks; it is also part of
+`npm test`. Rebuild the shell with `node tools/build-pwa.mjs` after editing it.
+
+The **Kata** chooser groups the collection by family and labels each entry
+**Animação 3D** or **Referências**. Reference-only selections open their study page
+in another tab and pause the current demonstration. Links from the library back
+to an animated Heian select that specific kata. No additional 3D choreography is
+claimed for reference-only kata.
+
+The five Colorado Karate Club Heian videos now supply 148 additional snapshots
+(117 main count anchors and 31 phase samples). Choose **Colorado Karate Club** in
+the movement reference gallery. Review details and limitations are in
+[the Heian review](docs/karate-dev-heian-review.md).
+
+The stage **Kata** chooser shows all six families as a flat list, then opens the
+specific kata in an adjacent panel. The path switch remains in the movement
+controls, behind the settings button beside the kata title. That popup also
+contains counting, kiai and floating-reference switches. Keyboard users can enter the second panel with Right/Enter and return
+with Left/Escape. Both panels remain aligned on phones.
+
+During the opening declaration (or when pressing the kata-name speaker), the
+Japanese kata name appears using the stage callout effect. Dedicated feminine
+and masculine announcement recordings are firmer than study pronunciation. The
+recorded male kiai is used for both voice selections. It is four semitones lower,
+retaining its short duration. Counting and kiai use independent players; counting briefly
+lowers in volume while kiai sounds. Space resumes playback from a selected
+movement; Enter selects the focused movement. Regenerate
+announcements with `tools/prepare-kata-announcements.py` in the same Kokoro
+model environment as the other speech assets.

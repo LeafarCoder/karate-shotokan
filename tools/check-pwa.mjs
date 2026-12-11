@@ -29,7 +29,8 @@ const cache = {
   addAll: async (files) => {
     for (const file of files) storage.set(new URL(file, scope).href, new Response(file));
   },
-  match: async (request) => storage.get(typeof request === 'string' ? request : request.url),
+  match: async (request) =>
+    storage.get(typeof request === 'string' ? request : request.url)?.clone(),
 };
 const self = {
   __PRECACHE: context.self.__PRECACHE,
@@ -56,6 +57,18 @@ handlers.fetch({
   respondWith: (p) => (response = p),
 });
 assert.equal(await (await response).text(), './index.html');
+for (const path of ['library.html', 'library.html?source=app', 'index.html?source=library']) {
+  response = undefined;
+  handlers.fetch({
+    request: { url: scope + path, method: 'GET', mode: 'navigate' },
+    respondWith: (p) => (response = p),
+  });
+  assert.equal(
+    await (await response).text(),
+    './' + path.split('?')[0],
+    'offline navigation preserves the requested page',
+  );
+}
 response = undefined;
 handlers.fetch({
   request: { url: scope + 'models/mpfb-human.glb', method: 'GET', mode: 'cors' },

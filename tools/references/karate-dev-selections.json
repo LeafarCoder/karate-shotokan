@@ -1,0 +1,113 @@
+{
+  "heian-shodan": {
+    "videoId": "oqhVPnPTHUQ",
+    "interval": [12, 86],
+    "main": [
+      15, 19, 24, 26.8, 30, 34, 37, 40.5, 43, 48, 51, 54, 57, 60, 63, 65.5, 68, 72, 76.2, 80, 84
+    ],
+    "extras": [[4, 25.9, "preparation"]],
+    "view": "Three-quarter teaching-speed demonstration followed by reverse-angle and full-speed repetitions. Selected frames use the first complete view; source orientation is preserved.",
+    "notes": {
+      "4": "The short rising/chambering action precedes the hammer-fist finish. The view foreshortens the fist; compare the source-specific arm path with the other videos."
+    }
+  },
+  "heian-nidan": {
+    "videoId": "c8rva21Qda0",
+    "interval": [11, 77.5],
+    "main": [
+      14, 15.5, 17, 20, 21.3, 23, 26.1, 27.5, 30, 32, 35, 39, 41, 43, 45, 50, 53.83, 55.2, 57, 57.9,
+      60, 62.5, 66, 68, 72, 75
+    ],
+    "extras": [
+      [7, 25.75, "chamber"],
+      [7, 26.4, "retraction"],
+      [17, 53.55, "chamber"],
+      [17, 54.15, "retraction"],
+      [20, 57.75, "chamber"],
+      [20, 58.38, "retraction"]
+    ],
+    "view": "First complete teaching-speed view, with rear and oblique directions as the performer turns. The later reverse-angle and annotated details were surveyed but are not mixed into this movement sequence.",
+    "notes": {
+      "7": "Kick and backfist occur together. The performer is seen from the rear/oblique angle; the supporting foot turns away from the kick, and the kicking leg visibly recoils before landing.",
+      "17": "Rear view foreshortens the front kick; use the chamber and recoil to identify its phase rather than measuring a joint angle.",
+      "20": "The second front kick is shown from a different oblique direction; preserve the performer's side."
+    }
+  },
+  "heian-sandan": {
+    "videoId": "6f3gfs206zI",
+    "interval": [10.5, 60.5],
+    "main": [
+      12, 13.4, 14.6, 16.6, 18.2, 19, 21, 23.8, 27, 30, 34, 36.6, 37.6, 40.7, 41.6, 44.5, 45.6,
+      50.6, 54.6, 58
+    ],
+    "extras": [
+      [12, 35.8, "raised knee"],
+      [14, 39.6, "raised knee"],
+      [16, 43.5, "raised knee"],
+      [18, 48.6, "preparation"]
+    ],
+    "view": "First complete half-speed view of a letterboxed historical recording, followed by annotated details and further angles. Some hand actions are small or hidden in rear views; no hidden joint angles are inferred.",
+    "notes": {
+      "12": "Raised leg, stamping descent and elbow defence share this app count. The tutorial later discusses a snapping action at the top; inspect the sequence before equating it with a stationary knee lift.",
+      "13": "Brief backfist is partially hidden in the rear view; compare the other sources for the hand trajectory.",
+      "16": "Rear view partially hides the arm; the raised leg and landing remain visible.",
+      "17": "Rear view limits hand-shape detail; use the other source angles for anatomy."
+    }
+  },
+  "heian-yondan": {
+    "videoId": "qosspLJ8fW4",
+    "interval": [194, 240.2],
+    "main": [
+      197.7, 201.6, 204.6, 206.1, 207, 207.65, 209, 210, 210.3, 211.6, 214.2, 215.1, 217.2, 220.5,
+      221.88, 222.6, 224.1, 227.1, 228.7, 229.8, 230.5, 231.9, 233.5, 234.9, 236.4, 237.5, 239.2
+    ],
+    "extras": [
+      [6, 207.3, "chamber"],
+      [6, 207.95, "retraction"],
+      [9, 210.15, "chamber"],
+      [9, 210.65, "retraction"],
+      [12, 214.9, "chamber"],
+      [12, 215.4, "retraction"],
+      [15, 221.6, "chamber"],
+      [15, 222.15, "retraction"],
+      [19, 228.5, "chamber"],
+      [19, 229.05, "retraction"],
+      [25, 235.95, "preparation"],
+      [25, 236.7, "retraction"]
+    ],
+    "view": "Complete demonstration after the opening detailed review, in a fixed oblique view. Hands and front kicks can be foreshortened during the rear-facing middle section. Letterbox bars are removed only in previews; full source frames remain available.",
+    "notes": {
+      "5": "The app's 27-count convention assigns a separate count to the closed preparation before the kick; match this action rather than copying the video's spoken count.",
+      "8": "Separate closed preparation under the app's 27-count convention; this is not a second kick.",
+      "15": "Rear-facing front kick; motion blur and foreshortening limit measurement.",
+      "17": "Rear view partly obscures the reverse punching hand.",
+      "19": "Oblique front kick: the leg retracts before the advancing punch.",
+      "25": "The raised knee and arm pull are one counted action before the final two knife-hand defences."
+    }
+  },
+  "heian-godan": {
+    "videoId": "BPMrhvUStwA",
+    "interval": [10.3, 52.3],
+    "main": [
+      11.5, 13, 15.4, 16.9, 18.1, 20.2, 22, 23.9, 24.7, 25.9, 26.8, 28.6, 31.7, 33.7, 35, 36.1,
+      37.6, 39.1, 40.9, 42.7, 43.6, 45.4, 50.5
+    ],
+    "extras": [
+      [15, 34.8, "chamber"],
+      [15, 35.3, "retraction"],
+      [19, 39.5, "preparation"],
+      [19, 39.7, "jump sequence"],
+      [19, 39.9, "jump sequence"],
+      [19, 40, "jump sequence"],
+      [19, 40.3, "jump sequence"],
+      [19, 40.6, "landing"]
+    ],
+    "view": "First complete demonstration with a wide oblique view, then reverse-angle and further slower repetitions. Native image resolution and rear-facing actions limit hand detail; the jump's take-off, tucked flight and landing are visible.",
+    "notes": {
+      "11": "This source shows a fist in the forward hand action. Other sources label or perform an open-hand tate-shuto action; retain this difference instead of inferring one universal hand shape.",
+      "19": "Turning jump is mapped to the app's count19, including take-off, tucked flight and low crossed-block landing. The main reference is the settled landing, with separate flight frames.",
+      "21": "Sweeping action precedes the held manji guard; inspect count21 and22 together.",
+      "23": "The opposite sweep and held guard share this count; keep the performer's orientation."
+    }
+  }
+}

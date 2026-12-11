@@ -1,24 +1,75 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
 import {
   movementReferences,
+  galleryReferences,
   referenceAtProgress,
   referencePhase,
 } from '../public/js/kata-references.js';
 const root = new URL('../', import.meta.url);
 const boxes = JSON.parse(readFileSync(new URL('references/karateka-boxes.json', root))).images;
+function decodedHash(file) {
+  const pixels = execFileSync('djpeg', ['-rgb', fileURLToPath(file)], {
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  return createHash('sha256').update(pixels).digest('hex');
+}
+let sourceBytes = 0,
+  publishedBytes = 0;
 let images = 0,
   movements = 0;
+let expectedImages = 0;
 for (const kata of KATA_CATALOG) {
+  const research = JSON.parse(
+    readFileSync(new URL(`references/kata/${kata.id}/manifest.json`, root)),
+  );
+  expectedImages += research.shots.length;
   const data = JSON.parse(readFileSync(new URL(`public/references/${kata.id}/index.json`, root)));
+  assert.equal(data.frames.length, research.shots.length, 'all curated snapshots are packaged');
+  assert.ok(data.sources.KD, 'new Colorado Karate Club source is selectable');
+  assert.equal(data.sources.KD.id, research.sources.KD.id);
   assert.equal(
     data.count,
     kata.info.length - 2,
     'source numbering matches the actual kata movements',
   );
   for (let movement = 1; movement <= data.count; movement++) {
+    assert.ok(
+      data.frames.some(
+        (frame) =>
+          frame.source === 'KD' && frame.movement === movement && frame.phase === 'reference',
+      ),
+      'Colorado source covers every application count',
+    );
+    const gallery = galleryReferences(data, movement);
+    assert.ok(gallery.length > 0);
+    const videos = gallery.map((frame) => data.sources[frame.source].id);
+    assert.equal(
+      new Set(videos).size,
+      gallery.length,
+      'only one gallery image per YouTube video and movement',
+    );
+    for (const source of Object.keys(data.sources)) {
+      const selected = galleryReferences(data, movement, source);
+      assert.ok(selected.length <= 1, 'source filtering also stays deduplicated');
+      const main = data.frames.find(
+        (frame) =>
+          frame.movement === movement &&
+          frame.source === source &&
+          frame.phase === 'reference' &&
+          !frame.automatic,
+      );
+      if (main)
+        assert.equal(
+          selected[0],
+          main,
+          'prefer the curated main reference over preparation/transition frames',
+        );
+    }
     assert.ok(
       data.frames.some((frame) => frame.movement === movement),
       'every counted movement has references',
@@ -29,10 +80,17 @@ for (const kata of KATA_CATALOG) {
     const file = new URL(`public/references/${kata.id}/${frame.image}`, root);
     assert.ok(existsSync(file));
     const recorded = boxes[`${kata.id}/previews/${frame.image}`];
+    const original = new URL(`references/kata/${kata.id}/previews/${frame.image}`, root);
+    const originalBytes = readFileSync(original);
+    const encodedBytes = readFileSync(file).length;
+    assert.ok(encodedBytes <= originalBytes.length, frame.image + ' grew');
+    sourceBytes += originalBytes.length;
+    publishedBytes += encodedBytes;
+    assert.equal(decodedHash(file), decodedHash(original), frame.image + ' changed pixels');
     assert.equal(
-      createHash('sha256').update(readFileSync(file)).digest('hex'),
+      createHash('sha256').update(originalBytes).digest('hex'),
       recorded.sha256,
-      'published pixels match the source, without fabricated image content',
+      'source matches the reviewed preview',
     );
     const [x, y, w, h] = frame.box,
       [cx, cy, cw, ch] = frame.crop;
@@ -66,12 +124,13 @@ for (const kata of KATA_CATALOG) {
   }
 }
 assert.equal(movements, 117);
-assert.equal(images, 805);
+assert.equal(images, expectedImages);
+assert.ok(images >= 805 + 117, 'retain the original selection and add a reference for every count');
 assert.equal(
   referenceAtProgress([], 1),
   null,
   'missing video coverage stays empty instead of mixing sources',
 );
 console.log(
-  `Kata references passed: ${images} unchanged images, ${movements} movements, centred padded crops and source-consistent playback.`,
+  `Kata references passed: ${images} pixel-identical images (${sourceBytes} → ${publishedBytes} bytes), ${movements} movements, centred padded crops and source-consistent playback.`,
 );

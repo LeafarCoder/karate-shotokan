@@ -61,6 +61,7 @@ export function initSceneControls() {
   });
   const triggers = [...document.querySelectorAll('[data-tray]')];
   function closeTrays() {
+    document.getElementById('kataSubmenu')?.dispatchEvent(new Event('close'));
     triggers.forEach((b) => {
       b.setAttribute('aria-expanded', 'false');
       document.getElementById(b.dataset.tray).hidden = true;

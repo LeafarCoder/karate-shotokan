@@ -73,7 +73,7 @@ export const HEIAN_SERIES = [
       move('stamp-empi', 'R', 630, 'kiba', 'step'),
       move('uraken', 'R', 630, 'kiba', 'still'),
       move('grab-zuki', 'L', 540, 'zen', 'step', 'L', { slow: true }),
-      move('back-empi', 'L', 720, 'kiba', 'turn', 'R'),
+      move('back-empi', 'L', 720, 'kiba', 'turn', 'R', { pivotFoot: 'R' }),
       move('back-empi', 'R', 720, 'kiba', 'slide', 'L'),
     ],
   },

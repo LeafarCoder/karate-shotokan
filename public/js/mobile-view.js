@@ -5,11 +5,15 @@ export function initMobileView() {
   const media = window.matchMedia(MOBILE_VIEW);
   const toggle = document.getElementById('panelToggle');
   const panel = document.getElementById('detailPanel');
-  const trays = [...document.querySelectorAll('.tool-tray')].map((tray) => {
-    const marker = document.createComment('menu position');
-    tray.before(marker);
-    return { tray, marker };
-  });
+  // The adjacent kata panels stay anchored to the top scene commands. Other
+  // mobile menus move beside the bottom controls as before.
+  const trays = [...document.querySelectorAll('.tool-tray:not(#kataTray):not(#kataSubmenu)')].map(
+    (tray) => {
+      const marker = document.createComment('menu position');
+      tray.before(marker);
+      return { tray, marker };
+    },
+  );
   const bar = document.createElement('div');
   bar.className = 'mobile-explanation-bar';
   bar.hidden = true;

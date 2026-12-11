@@ -21,6 +21,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/kata-chooser.css" />
   </head>
   <body>
     <div class="app">
@@ -30,7 +31,7 @@
           <img src="./icons/app-192.png" width="36" height="36" alt="" />
           <b>Embusen</b>
         </div>
-        <div class="kiaifx" id="kiaiFx" aria-hidden="true">気合</div>
+        <div class="kiaifx" id="kiaiFx" lang="ja" aria-hidden="true">気合</div>
         <button class="stagesay" id="stageSay" aria-label="Ouvir o nome da técnica">
           <svg data-lucide="volume-2" aria-hidden="true"></svg><span id="stageName"></span>
         </button>
@@ -90,18 +91,22 @@
             <div class="tool-tray kata-tray" id="kataTray" hidden>
               <div class="kata-header">
                 <h2>Kata</h2>
-                <label class="sound-option compact-toggle" for="showKataPath">
-                  <span>Mostrar percurso</span>
-                  <input type="checkbox" id="showKataPath" role="switch" checked />
-                </label>
+                <span class="kata-total">26 kata</span>
               </div>
               <div
-                class="list kata-list"
+                class="kata-chooser"
                 id="kataCatalog"
                 role="group"
-                aria-label="Kata disponíveis"
+                aria-label="Kata por família"
               ></div>
             </div>
+            <div
+              class="tool-tray kata-specific-tray kata-chooser"
+              id="kataSubmenu"
+              data-parent-tray="kataTray"
+              aria-label="Kata da família"
+              hidden
+            ></div>
           </div>
         </div>
 
@@ -148,35 +153,55 @@
             >
               <header class="movement-header">
                 <h2 id="kataMovementsTitle">Heian Shodan</h2>
+                <div class="tool-group">
+                  <button
+                    type="button"
+                    class="movement-settings-button"
+                    data-tray="kataOptionsTray"
+                    data-icon="settings"
+                    aria-label="Opções do kata"
+                    title="Opções do kata"
+                    aria-expanded="false"
+                    aria-controls="kataOptionsTray"
+                  ></button>
+                </div>
               </header>
               <ol class="steplist" id="stepList" aria-label="Movimentos de Heian Shodan"></ol>
-              <div class="movement-options" role="group" aria-label="Opções do kata">
-                <label class="sound-option compact-toggle movement-path" for="movementKataPath">
-                  <span>Percurso</span>
-                  <input type="checkbox" id="movementKataPath" role="switch" checked />
-                </label>
-                <label class="sound-option compact-toggle" for="movementKataCount">
-                  <span>Contagem</span>
-                  <input
-                    type="checkbox"
-                    id="movementKataCount"
-                    role="switch"
-                    aria-label="Contagem do kata"
-                  />
-                </label>
-                <label class="sound-option compact-toggle" for="movementKiaiSound">
-                  <span>Kiai</span>
-                  <input
-                    type="checkbox"
-                    id="movementKiaiSound"
-                    role="switch"
-                    aria-label="Kiai do kata"
-                  />
-                </label>
-                <label class="sound-option compact-toggle" for="showReferenceFloating">
-                  <span>Mostrar referência</span>
-                  <input type="checkbox" id="showReferenceFloating" role="switch" />
-                </label>
+              <div
+                class="tool-tray kata-options-tray kata-only"
+                id="kataOptionsTray"
+                aria-labelledby="kataOptionsTitle"
+                hidden
+              >
+                <h2 id="kataOptionsTitle">Opções do kata</h2>
+                <div class="movement-options" role="group" aria-label="Opções do kata">
+                  <label class="sound-option compact-toggle movement-path" for="movementKataPath">
+                    <span>Mostrar percurso</span>
+                    <input type="checkbox" id="movementKataPath" role="switch" checked />
+                  </label>
+                  <label class="sound-option compact-toggle" for="movementKataCount">
+                    <span>Incluir contagem</span>
+                    <input
+                      type="checkbox"
+                      id="movementKataCount"
+                      role="switch"
+                      aria-label="Incluir contagem do kata"
+                    />
+                  </label>
+                  <label class="sound-option compact-toggle" for="movementKiaiSound">
+                    <span>Incluir «kiai»</span>
+                    <input
+                      type="checkbox"
+                      id="movementKiaiSound"
+                      role="switch"
+                      aria-label="Incluir kiai"
+                    />
+                  </label>
+                  <label class="sound-option compact-toggle" for="showReferenceFloating">
+                    <span>Mostrar referência</span>
+                    <input type="checkbox" id="showReferenceFloating" role="switch" />
+                  </label>
+                </div>
               </div>
             </section>
             <div class="phase" id="phase"><span class="dot"></span><span id="phaseTxt"></span></div>
@@ -533,6 +558,10 @@
       ></button>
       <div class="panel-clip">
         <aside class="panel" id="detailPanel" aria-label="Explicação da técnica">
+          <nav class="sec study-entry" aria-label="Biblioteca de estudo">
+            <a href="./library.html" target="_blank" rel="noopener">Biblioteca de treino</a>
+            <small>Termos japoneses, prática e vídeos · abre noutro separador</small>
+          </nav>
           <div class="sec info kihon-only" id="info">
             <div class="head">
               <div id="nameBox">

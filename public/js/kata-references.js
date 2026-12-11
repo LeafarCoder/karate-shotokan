@@ -23,6 +23,35 @@ export function movementReferences(data, movement, source) {
     .filter((frame) => frame.movement === movement && frame.source === source)
     .sort((a, b) => a.time - b.time);
 }
+// The gallery compares videos; phase sequences belong to the floating player.
+export function galleryReferences(data, movement, source = 'all') {
+  const phases = [
+    'reference',
+    'extension',
+    'backfist delivery',
+    'kick sequence',
+    'landing',
+    'turn',
+    'raised knee',
+    'chamber',
+    'extension approach',
+    'preparation',
+    'transition',
+    'transition candidate',
+  ];
+  const rank = (frame) =>
+    (frame.automatic ? 100 : 0) +
+    (phases.includes(frame.phase) ? phases.indexOf(frame.phase) : phases.length);
+  const videos = new Map();
+  for (const frame of data.frames) {
+    if (frame.movement !== movement || (source !== 'all' && frame.source !== source)) continue;
+    const video = data.sources[frame.source];
+    const key = video.id || new URL(video.url).searchParams.get('v') || video.url;
+    const previous = videos.get(key);
+    if (!previous || rank(frame) < rank(previous)) videos.set(key, frame);
+  }
+  return [...videos.values()];
+}
 export function referenceAtProgress(frames, progress) {
   if (!frames.length) return null;
   if (progress <= 0) return frames[0];
@@ -41,7 +70,9 @@ const node = (tag, className, text) => {
   if (text !== undefined) element.textContent = text;
   return element;
 };
-function picture(frame, kataId, label) {
+const referenceUrl = (kataId, frame) => `./references/${kataId}/${frame.image}`;
+
+function picture(frame, kataId, label, observer) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.classList.add('reference-picture');
   svg.setAttribute('viewBox', frame.crop.join(' '));
@@ -49,14 +80,16 @@ function picture(frame, kataId, label) {
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', label);
   const image = document.createElementNS(svg.namespaceURI, 'image');
-  image.setAttribute('href', `./references/${kataId}/${frame.image}`);
+  const url = referenceUrl(kataId, frame);
+  if (observer) {
+    image.dataset.src = url;
+    observer.observe(svg);
+  } else image.setAttribute('href', url);
   image.setAttribute('width', frame.width);
   image.setAttribute('height', frame.height);
   svg.append(image);
   return svg;
 }
-const stamp = (time) =>
-  `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
 
 // Prefer the demonstrator when the uploaded title identifies them.
 function videoLabel({ channel, title }) {
@@ -137,6 +170,17 @@ export function initKataReferences({ getContext }) {
   const floatingImage = document.getElementById('floatingReferenceImage');
   const floatingCaption = document.getElementById('floatingReferenceCaption');
   const setting = document.getElementById('showReferenceFloating');
+  const galleryObserver = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.isConnected) continue;
+        const image = target.querySelector('image');
+        image.setAttribute('href', image.dataset.src);
+        galleryObserver.unobserve(target);
+      }
+    },
+    { rootMargin: '120px 0px' },
+  );
   const cache = new Map(),
     selections = new Map();
   let context = null,
@@ -207,20 +251,31 @@ export function initKataReferences({ getContext }) {
       floatingCaption.textContent = `Movimento ${context.step}`;
       return;
     }
-    floatingImage.append(
-      picture(
-        frame,
-        context.kataId,
-        `${context.kataName}, movimento ${context.step}, ${referencePhase(frame.phase)}`,
-      ),
+    const current = picture(
+      frame,
+      context.kataId,
+      `${context.kataName}, movimento ${context.step}, ${referencePhase(frame.phase)}`,
     );
-    floatingCaption.textContent = `${context.step} · ${referencePhase(frame.phase)}`;
+    const next = sequence[sequence.indexOf(frame) + 1];
+    if (next && !navigator.connection?.saveData) {
+      const url = referenceUrl(context.kataId, next);
+      current.querySelector('image').addEventListener(
+        'load',
+        () => {
+          if (!current.isConnected || floating.hidden) return;
+          const upcoming = new Image();
+          upcoming.fetchPriority = 'low';
+          upcoming.src = url;
+        },
+        { once: true },
+      );
+    }
+    floatingImage.append(current);
+    floatingCaption.textContent = `Movimento ${context.step}`;
   }
   function renderGallery() {
-    const frames =
-      gallerySource === 'all'
-        ? Object.keys(data.sources).flatMap((key) => movementReferences(data, context.step, key))
-        : movementReferences(data, context.step, gallerySource);
+    const frames = galleryReferences(data, context.step, gallerySource);
+    galleryObserver.disconnect();
     body.replaceChildren();
     expanded = null;
     document.getElementById('referenceCount').textContent = String(frames.length);
@@ -243,18 +298,16 @@ export function initKataReferences({ getContext }) {
       button.setAttribute('aria-expanded', 'false');
       button.setAttribute(
         'aria-label',
-        `Ampliar ${referencePhase(frame.phase)}, ${stamp(frame.time)}`,
+        `Ampliar referência de ${videoLabel(data.sources[frame.source])}`,
       );
       button.append(
         picture(
           frame,
           context.kataId,
-          `${context.kataName}, movimento ${frame.movement}, ${referencePhase(frame.phase)}`,
+          `${context.kataName}, movimento ${frame.movement}, ${videoLabel(data.sources[frame.source])}`,
+          galleryObserver,
         ),
       );
-      const hint = node('span', 'reference-zoom');
-      hint.innerHTML = icon('scan-eye');
-      button.append(hint);
       button.onclick = () => {
         const opening = !figure.classList.contains('is-expanded');
         if (expanded) {
@@ -267,10 +320,7 @@ export function initKataReferences({ getContext }) {
       };
       const imageWrap = node('div', 'reference-image-wrap');
       const caption = node('figcaption', 'reference-caption');
-      caption.append(
-        node('strong', '', videoLabel(data.sources[frame.source])),
-        node('span', '', `${referencePhase(frame.phase)} · ${stamp(frame.time)}`),
-      );
+      caption.append(node('strong', '', videoLabel(data.sources[frame.source])));
       const link = node('a', 'reference-external');
       link.innerHTML = icon('external-link');
       const video = data.sources[frame.source];
@@ -279,7 +329,7 @@ export function initKataReferences({ getContext }) {
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `Ver no YouTube: ${videoLabel(video)}, ${stamp(frame.time)}`);
+      link.setAttribute('aria-label', `Ver no YouTube: ${videoLabel(video)}`);
       link.dataset.referenceTip = 'Ver no YouTube';
       imageWrap.append(button, link);
       figure.append(imageWrap, caption);
@@ -301,6 +351,7 @@ export function initKataReferences({ getContext }) {
     renderFloating();
   }
   async function sync() {
+    galleryObserver.disconnect();
     context = getContext();
     const request = ++token;
     data = null;

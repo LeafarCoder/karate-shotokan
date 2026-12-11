@@ -473,7 +473,7 @@ for (const level of mae.levels) {
 }
 assert.equal(
   fingerprint.digest('hex'),
-  '6a377a53b5458fb1518753dfb242fd98b88aacf114d450bd8f5c1d2c3241fddf',
+  'c6c668c06dc795da452e86c88e7388f8a91258a3e9937b77416727b06bfef351',
 );
 // Opening and closing the hand must not introduce a transient finger fan.
 {

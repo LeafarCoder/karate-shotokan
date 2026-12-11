@@ -28,12 +28,14 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(shell);
+      const navigationUrl = new URL(url);
+      navigationUrl.search = '';
+      navigationUrl.hash = '';
+      const requestedPath = url.pathname.endsWith('/')
+        ? new URL('./index.html', self.registration.scope).href
+        : navigationUrl.href;
       return (
-        (await cache.match(
-          request.mode === 'navigate'
-            ? new URL('./index.html', self.registration.scope).href
-            : request,
-        )) || fetch(request)
+        (await cache.match(request.mode === 'navigate' ? requestedPath : request)) || fetch(request)
       );
     })(),
   );

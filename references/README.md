@@ -20,25 +20,25 @@ this is an illustrative sequence, not calibrated synchronization or motion captu
 four failed detections have manually reviewed boxes. The app uses padded SVG
 viewports centred on these boxes, preserving the original pixels and orientation.
 Already cropped source limbs cannot be recovered. Regenerate the public selection
-with `python3 tools/references/build-app-references.py`, then run
+with `python3 tools/references/build-app-references.py` (requires libjpeg-turbo’s `jpegtran` and `djpeg` for packaging and pixel verification), then run
 `npm run test:references`. Images load on demand and are excluded from the shell
 precache to keep installation small.
 
 ## Browse all five kata
 
 Open [the library index](index.html) for the five galleries and a cross-kata
-technique lookup. The collection contains 805 screenshots from 21 source videos
-covering all 117 counted movements. The new Shodan, Sandan, Yondan and Godan
-collections each have four distinct videos for every count. The existing Nidan
-collection retains its five videos (four cover every count).
+technique lookup. The collection contains 953 screenshots from 26 source videos
+covering all 117 counted movements. All five kata now include an additional Colorado Karate Club source (`KD`)
+covering every count. Shodan, Sandan, Yondan and Godan each have five videos;
+Nidan has six (five cover every count). See the [new-source review](../docs/karate-dev-heian-review.md).
 
 | Kata         | Counts | Videos | Screenshots |
 | ------------ | -----: | -----: | ----------: |
-| Heian Shodan |     21 |      4 |         141 |
-| Heian Nidan  |     26 |      5 |         151 |
-| Heian Sandan |     20 |      4 |         131 |
-| Heian Yondan |     27 |      4 |         195 |
-| Heian Godan  |     23 |      4 |         187 |
+| Heian Shodan |     21 |      5 |         163 |
+| Heian Nidan  |     26 |      6 |         183 |
+| Heian Sandan |     20 |      5 |         155 |
+| Heian Yondan |     27 |      5 |         234 |
+| Heian Godan  |     23 |      5 |         218 |
 
 See [research notes](research-notes.md) for all 16 new source links, source
 selection, sampling, count-mapping caveats and findings relevant to animation.
@@ -110,7 +110,7 @@ extension, retraction, transition and landing rather than labelling every frame
 as a finished pose. Flags identify cropped, blurred, foreshortened or occluded
 limbs; those images must not be used to infer hidden joint angles.
 
-12,272 source frames were analyzed at native 24–30 fps. Motion detection retained
+The original collection analyzed 12,272 source frames at native 24–30 fps. Motion detection retained
 native-rate candidates around rapid actions with 150 ms padding and sparse
 samples during quieter holds; selected phases were visually reviewed. The
 references do not provide calibrated 3D motion capture or clinical joint angles.
@@ -146,3 +146,14 @@ as preparations and replaced at native video frame timestamps.
 ## Fuller woodland and longer river
 
 [Latest forest review](forest-review/index.html) compares the denser canopy, varied low plants and 200 m river from four fixed views, including both river directions.
+
+## karate.dev Heian sources
+
+The five additional Colorado Karate Club videos are mapped under source `KD`.
+[Review details](../docs/karate-dev-heian-review.md) distinguish end-to-end
+sampling, exact per-count anchors, extra phases, source-specific differences and
+occlusions. Each kata gallery links `karate-dev-counts.jpg` and
+`karate-dev-phases.jpg` contact sheets. The importer and source selections are
+retained in `tools/references/add-karate-dev-heian.py` and
+`tools/references/karate-dev-selections.json`. Full downloaded video copies remain
+in ignored `artifacts/karate-dev/`, outside deployment.

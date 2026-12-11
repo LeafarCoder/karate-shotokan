@@ -3,7 +3,7 @@
 Authoring dependencies: kokoro==0.9.4, misaki[ja]==0.9.4, unidic-lite, soundfile, ffmpeg.
 Run with HF_HOME pointing to a writable model cache. This is not a Pages build step.
 Use --voice jm_kumo for the masculine voice; the default jf_alpha is feminine.
-Run node tools/build-pronunciation-options.mjs first after changing name options.
+Run node tools/build-pronunciation-options.mjs first after changing name options or glossary terms.
 """
 import argparse
 import json

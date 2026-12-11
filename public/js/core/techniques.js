@@ -1,3 +1,4 @@
+import { add } from './math.js';
 import { FRONT_STANCE as FRONT } from '../data/posture.js';
 import { frontStance } from './front-stance.js';
 import {
@@ -13,6 +14,7 @@ import {
 import { prepareFrontStancePose } from './posture-motion.js';
 import { setHandRollKeys } from './arm-motion.js';
 import {
+  B,
   SHOMEN,
   LEFT_HANMI,
   ft,
@@ -393,26 +395,36 @@ const SEQ = {
   },
   mae(lv) {
     const R0 = P({ ...zenL(), ...KAMAE, label: 'Kamae' });
-    const support = { ...R0.L };
-    const C = P({
-      pel: [0.04, 0.8, 0.36, -20],
+    const support = R0.L;
+    const high = lv === 'jodan';
+    // Rise over the planted leg before extending. Give the raised thigh room
+    // in front of the pelvis so the hip limit never forces a sideways swivel.
+    const balance = {
+      pel: [support.p[0] - B.hipW, high ? 0.96 : 0.94, support.p[2] - (high ? 0.15 : 0.08), SHOMEN],
       L: support,
-      R: maeFoot(lv, true, 'R', support),
+      LA: [1, 0, 0],
       RA: [1, 0, 0],
       ...KAMAE,
+    };
+    const C = P({
+      ...balance,
+      pelvicTilt: [0, 0, high ? -0.26 : 0],
+      lean: [0, 0, high ? -0.035 : 0],
+      R: maeFoot(lv, true, 'R', support),
       label: 'Joelho em cima',
     });
     const E = P({
-      pel: [0.04, 0.8, 0.4, SHOMEN],
-      L: support,
+      ...balance,
+      pelvicTilt: [0, 0, high ? -0.5 : 0],
+      lean: [0, 0, high ? -0.08 : 0],
       R: maeFoot(lv, false, 'R', support),
-      RA: [1, 0, 0],
-      ...KAMAE,
       label: 'Kime',
     });
-    // Carry the resting arm with the torso as the hips turn. Its initial
-    // world-space target belongs to the opening stance only.
-    C.LH = E.LH = R0.LH;
+    // The guard follows the shoulders as the torso leans back on the high kick.
+    for (const pose of [C, E]) {
+      pose.LH = { ...R0.LH, p: add(R0.LH.p, pose.lean) };
+      pose.RH = { ...pose.RH, p: add(pose.RH.p, pose.lean) };
+    }
     return [
       F(R0, 0, 0.5),
       F(C, 0.28, 0),
