@@ -144,7 +144,24 @@
         camera.lookAt(7.1, 1, -2);
       }
     } else if (kind === 'ferroviarios') {
-      if (view === 'zoom-ladders' || view === 'zoom-windows') {
+      if (view === 'whiteboard') {
+        camera.position.set(-2.9, 1.75, 12.35);
+        camera.lookAt(-6.05, 1.5, 12.35);
+      } else if (view === 'seat-detail') {
+        camera.position.set(-0.2, 1.2, 12.4);
+        camera.lookAt(0.1, 0.77, 14.55);
+      } else if (view === 'wooden-door') {
+        camera.fov = 42;
+        camera.updateProjectionMatrix();
+        camera.position.set(-1.85, 1.6, 11.3);
+        camera.lookAt(-4.55, 1.4, 14.8);
+      } else if (view === 'window-detail') {
+        camera.position.set(3.9, 3.65, 8.6);
+        camera.lookAt(6.35, 3.4, 9.7);
+      } else if (view === 'floor-corner') {
+        camera.position.set(-3.8, 1.8, 12.7);
+        camera.lookAt(-5.4, 0, 14);
+      } else if (view === 'zoom-ladders' || view === 'zoom-windows') {
         const { keepOrbitInsideRoom, keepOrbitAboveFloor, FERROVIARIOS_CAMERA_BOUNDS } =
           await import(prefix + '/js/scene/camera-orbit.js');
         const target = new THREE.Vector3(0, 0.82, 0);
@@ -181,8 +198,8 @@
         camera.position.set(0, view === 'stage-crest-low' ? 0.45 : 3.2, -4.5);
         camera.lookAt(0, 6.25, -13.25);
       } else if (view === 'founder') {
-        camera.position.set(4.25, 3.12, 1.6);
-        camera.lookAt(6.33, 3.12, 1.6);
+        camera.position.set(4.25, 3.12, -0.275);
+        camera.lookAt(6.33, 3.12, -0.275);
       } else if (view === 'floor') {
         camera.position.set(2.8, 1.35, 3.9);
         camera.lookAt(1.1, 0, 1.7);

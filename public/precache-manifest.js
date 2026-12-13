@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '7819dee850ab3410',
+  revision: '06908b0ef39663dc',
   files: [
     './css/kata-chooser.css',
     './css/library.css',
@@ -99,10 +99,13 @@ self.__PRECACHE = {
     './js/scene/ferroviarios-entrance.js',
     './js/scene/ferroviarios-equipment.js',
     './js/scene/ferroviarios-hall.js',
+    './js/scene/ferroviarios-primitives.js',
     './js/scene/ferroviarios-side-exit.js',
     './js/scene/ferroviarios-stage-crest.js',
     './js/scene/ferroviarios-surfaces.js',
     './js/scene/ferroviarios-waiting-seats.js',
+    './js/scene/ferroviarios-whiteboard.js',
+    './js/scene/ferroviarios-windows.js',
     './js/scene/forest-vegetation.js',
     './js/scene/index.js',
     './js/scene/lighthouse-beacon.js',

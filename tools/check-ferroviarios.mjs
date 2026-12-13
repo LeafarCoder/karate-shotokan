@@ -94,27 +94,28 @@ assert(
   waitingSeats.count >= 9 && waitingSeats.count <= 10,
   'nine or ten seats form the waiting row',
 );
-assert(waitingRow.min.y > 0.2, 'seats are wall mounted with no feet touching the floor');
 assert(
-  waitingRow.min.z > 14.2 && waitingRow.max.z < 14.88,
+  bounds('ferroviarios-waiting-chair-seats').min.y > 0.4,
+  'upholstered seats remain above the shared support base',
+);
+assert(
+  bounds('ferroviarios-waiting-seat-plinth').min.y >= 0,
+  'seat base meets the floor without sinking',
+);
+assert(
+  waitingRow.min.z >= 14.18 && waitingRow.max.z <= 14.9,
   'waiting row stays against the mural wall',
 );
 assert(waitingRow.min.x > -3.4, 'waiting seats leave the doorway clear');
 const board = bounds('ferroviarios-information-board');
 const chart = bounds('ferroviarios-karate-chart');
-assert(
-  chart.min.z > board.min.z &&
-    chart.max.z < board.max.z &&
-    chart.min.y > board.min.y &&
-    chart.max.y < board.max.y,
-  'smaller chart sits inside the right side of the information board',
-);
+assert(chart.max.z < board.min.z, 'karate chart is separate, just to the right of the whiteboard');
 assert(board.max.x < -6, 'information board is on the ladder-side wall');
 assert(chart.max.y - chart.min.y < 0.6, 'karate chart is smaller within the board');
 const support = bounds('ferroviarios-entrance-support');
 assert(
-  Math.abs(support.max.z - support.min.z - 1.5) < 1e-5,
-  'horizontal support is 1.5 metres wide',
+  support.max.z - support.min.z > 2.5 && support.max.z - support.min.z < 2.7,
+  'six-pad shelf spans the observed longer assembly',
 );
 assert(support.max.y < board.min.y, 'support sits below the board');
 const openDoor = envGroup.getObjectByName('ferroviarios-open-door');
@@ -199,7 +200,17 @@ envGroup.traverse((object) => {
   if (object.name === 'ferroviarios-window-blind')
     assert(object.position.z < 11.2, 'the metal exit does not retain a window blind');
 });
-assert.equal(windowCount, 8, 'one of the nine windows is replaced by the exit');
+assert.equal(windowCount, 9, 'nine full windows remain in addition to the exit transom');
+assert(bounds('ferroviarios-exit-transom').min.y > 2.8, 'arched transom sits above the metal exit');
+let pads = 0,
+  openCells = 0;
+envGroup.traverse((o) => {
+  if (o.name === 'ferroviarios-shelf-pad-top') pads++;
+  if (o.name === 'ferroviarios-open-window-cell') openCells++;
+});
+assert.equal(pads, 6, 'six separate wooden shelf pads');
+assert.equal(openCells, 3, 'three observed dark/open cells in the nearest window');
+assert(bounds('ferroviarios-wall-clock').min.y > board.max.y, 'clock is above the whiteboard');
 // Removing only the closed leaves reveals a real opening, free of dado or stripe geometry.
 for (const leaf of metalLeaves) sideExit.remove(leaf);
 for (const y of [1.2, 2.2]) {
@@ -257,10 +268,10 @@ envGroup.traverse((object) => {
 });
 windowsFromDoor.sort((a, b) => b.min.z + b.max.z - (a.min.z + a.max.z));
 assert(
-  founder.max.z < windowsFromDoor[2].min.z &&
-    founder.min.z > windowsFromDoor[3].max.z &&
+  founder.max.z < windowsFromDoor[3].min.z &&
+    founder.min.z > windowsFromDoor[4].max.z &&
     founder.min.x > 6,
-  'founder portrait fits between the third and fourth windows counted from the entrance door',
+  'founder portrait fits between the fourth and fifth full windows counted from the entrance door',
 );
 assert(
   founder.max.y - founder.min.y < 1.1 && founder.max.z - founder.min.z < 0.75,

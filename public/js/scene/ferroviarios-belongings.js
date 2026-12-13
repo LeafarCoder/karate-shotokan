@@ -109,11 +109,11 @@ export function createFerroviariosBelongings({ THREE, parent, std }) {
     );
   }
   // Two occupied seats out of ten; the other bags tuck below the waiting row.
-  bag(3.99, 0.49, 14.49, -0.16, 0, 0.86);
-  bag(-0.57, 0.49, 14.48, 0.23, 1, 0.82);
-  bag(4.75, 0.004, 14.53, 0.11, 3, 0.84);
-  bag(1.71, 0.004, 14.52, -0.25, 2, 0.79);
-  bag(-2.09, 0.004, 14.52, 0.18, 0, 0.86);
+  bag(2.01, 0.49, 14.49, -0.16, 0, 0.86);
+
+  bag(2.55, 0.004, 14.53, 0.11, 3, 0.84);
+  bag(0.39, 0.004, 14.52, -0.25, 2, 0.79);
+  bag(-2.31, 0.004, 14.52, 0.18, 0, 0.86);
   // The gap beside the chairs and the space under the floating shelf are drop-off spots.
   bag(-2.91, 0.004, 14.56, -0.4, 4, 1);
   bag(-3.13, 0.004, 14.03, 0.27, 1, 0.8);
@@ -161,8 +161,95 @@ export function createFerroviariosBelongings({ THREE, parent, std }) {
       part(shoe, 'ferroviarios-sandal-band', band, sandalBands[color], [0, 0, 0]);
     }
   }
-  sandals(2.46, 14.43, -0.32, 0);
+  sandals(1.47, 14.43, -0.32, 0);
   sandals(-2.63, 14.01, 0.6, 1);
   sandals(-3.28, 14.65, -0.2, 2);
   sandals(-5.79, 12.15, Math.PI / 2 + 0.3, 2);
+  // Long sports backpack with pale shoulder straps draped down the occupied seat.
+  const backpack = new THREE.Group();
+  backpack.name = 'ferroviarios-backpack';
+  backpack.position.set(-1.23, 0.46, 14.46);
+  backpack.rotation.x = -0.14;
+  belongings.add(backpack);
+  part(
+    backpack,
+    'ferroviarios-backpack-body',
+    bagBody,
+    fabrics[0],
+    [0, 0.32, 0],
+    [0.78, 2.7, 0.76],
+  );
+  part(
+    backpack,
+    'ferroviarios-backpack-pocket',
+    bagBody,
+    fabrics[3],
+    [0, 0.26, -0.1],
+    [0.66, 1.9, 0.2],
+  );
+  const paleStrap = std({ color: 0xc9c9b9, roughness: 1 });
+  for (const x of [-0.11, 0.11]) {
+    const path = new THREE.CatmullRomCurve3(
+      [
+        [x, 0.61, -0.08],
+        [x, 0.52, -0.17],
+        [x, 0.16, -0.19],
+        [x, -0.15, -0.13],
+        [x, -0.12, 0.01],
+      ].map((v) => new THREE.Vector3(...v)),
+    );
+    part(
+      backpack,
+      'ferroviarios-backpack-shoulder-strap',
+      new THREE.TubeGeometry(path, 18, 0.018, 5, false),
+      paleStrap,
+      [0, 0, 0],
+    );
+  }
+  // A pair of trainers under the row, alongside the existing sandals.
+  const shoeWhite = std({ color: 0xcacbc1, roughness: 0.95 });
+  for (const x of [-0.88, -0.67]) {
+    const shoe = part(
+      belongings,
+      'ferroviarios-trainer',
+      new THREE.SphereGeometry(1, 14, 10),
+      fabrics[3],
+      [x, 0.085, 14.32],
+      [0.075, 0.07, 0.155],
+    );
+    part(
+      belongings,
+      'ferroviarios-trainer-sole',
+      cube,
+      shoeWhite,
+      [x, 0.025, 14.32],
+      [0.146, 0.035, 0.28],
+    );
+    for (let i = 0; i < 4; i++)
+      part(
+        belongings,
+        'ferroviarios-trainer-lace',
+        cube,
+        shoeWhite,
+        [x, 0.146, 14.26 + i * 0.022],
+        [0.075, 0.004, 0.005],
+      );
+  }
+  // A draped jacket under the shelf, rather than a row of identical duffel bags.
+  const clothGeometry = new THREE.PlaneGeometry(0.58, 0.65, 16, 16);
+  const clothVertices = clothGeometry.attributes.position;
+  for (let i = 0; i < clothVertices.count; i++)
+    clothVertices.setZ(
+      i,
+      0.035 * Math.sin(clothVertices.getX(i) * 25) + 0.025 * Math.cos(clothVertices.getY(i) * 17),
+    );
+  clothGeometry.computeVertexNormals();
+  const jacket = part(
+    belongings,
+    'ferroviarios-brown-jacket',
+    clothGeometry,
+    std({ color: 0x805137, roughness: 1, side: THREE.DoubleSide }),
+    [-5.96, 0.15, 13.2],
+  );
+  jacket.rotation.set(-Math.PI / 2 + 0.18, 0.15, 0.4);
 }

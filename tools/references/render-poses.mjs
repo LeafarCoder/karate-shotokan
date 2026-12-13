@@ -186,6 +186,11 @@ try {
                 'overhead',
                 'zoom-ladders',
                 'zoom-windows',
+                'whiteboard',
+                'seat-detail',
+                'wooden-door',
+                'window-detail',
+                'floor-corner',
               ]
             : kind === 'praia'
               ? ['practice', 'landscape', 'beacon', 'beacon-quarter']

@@ -1,5 +1,5 @@
 import { createFerroviariosStageCrest } from './ferroviarios-stage-crest.js';
-import { createFerroviariosSideExit, FERROVIARIOS_SIDE_EXIT } from './ferroviarios-side-exit.js';
+import { createFerroviariosWindows, FERROVIARIOS_WINDOWS } from './ferroviarios-windows.js';
 import { createFerroviariosEntrance } from './ferroviarios-entrance.js';
 import { createFerroviariosEquipment } from './ferroviarios-equipment.js';
 import { createFerroviariosSurfaces } from './ferroviarios-surfaces.js';
@@ -107,7 +107,43 @@ export function createFerroviariosHall({
   const trainingWidth = 10.8,
     trainingLength = 26;
   box('ferroviarios-blue-perimeter', blueFloor, [0, -0.035, 0], [12.8, 0.07, 30]);
-  box('ferroviarios-training-floor', floor, [0, -0.018, 1], [trainingWidth, 0.04, trainingLength]);
+  // The actual colour boundary follows the interlocking teeth, with no raised edges.
+  const matOutline = new THREE.Shape();
+  const corners = [
+    [-trainingWidth / 2, -14],
+    [trainingWidth / 2, -14],
+    [trainingWidth / 2, 12],
+    [-trainingWidth / 2, 12],
+  ];
+  matOutline.moveTo(...corners[0]);
+  for (let edge = 0; edge < 4; edge++) {
+    const a = corners[edge],
+      b = corners[(edge + 1) % 4],
+      dx = b[0] - a[0],
+      dy = b[1] - a[1],
+      length = Math.hypot(dx, dy),
+      n = Math.round(length * 16);
+    for (let i = 0; i < n; i++)
+      for (const [part, depth] of [
+        [0.2, 0],
+        [0.35, 0.014],
+        [0.65, 0.014],
+        [0.8, 0],
+        [1, 0],
+      ]) {
+        const t = (i + part) / n,
+          off = depth * (i % 2 ? 1 : -1);
+        matOutline.lineTo(a[0] + dx * t + (dy / length) * off, a[1] + dy * t - (dx / length) * off);
+      }
+  }
+  matOutline.closePath();
+  mesh(
+    'ferroviarios-training-floor',
+    new THREE.ShapeGeometry(matOutline),
+    floor,
+    [0, 0.002, 0],
+    [-Math.PI / 2, 0, 0],
+  );
 
   // Wall bars stop three structural bays short of the stage.
   box('ferroviarios-ladder-wall', plaster, [-6.48, 3.05, 0], [0.18, 6.1, 30]);
@@ -146,138 +182,36 @@ export function createFerroviariosHall({
 
   createFerroviariosEquipment({ THREE, parent: hall, wood });
 
-  // Right wall: real arched openings, red steel mullions and partly lowered grey blinds.
-  const exitStart = FERROVIARIOS_SIDE_EXIT.z - FERROVIARIOS_SIDE_EXIT.width / 2;
-  const exitEnd = FERROVIARIOS_SIDE_EXIT.z + FERROVIARIOS_SIDE_EXIT.width / 2;
-  const windowWallRuns = [
-    [-15, exitStart],
-    [exitEnd, 15],
-  ];
-  for (const [start, end] of windowWallRuns) {
-    box(
-      'ferroviarios-window-dado',
-      plaster,
-      [6.45, 1.08, (start + end) / 2],
-      [0.16, 2.16, end - start],
-    );
-  }
-  const windowFrame = std({ color: 0x7d4942, roughness: 0.65 });
-  const glazing = std({
-    color: 0xc7e3ed,
-    emissive: 0xa6c9df,
-    emissiveIntensity: 0.38,
-    roughness: 0.32,
-    side: THREE.DoubleSide,
+  createFerroviariosWindows({
+    THREE,
+    parent: hall,
+    std,
+    ctex,
+    plaster,
+    panelling: surfaces.panelling,
   });
-  const blinds = std({ color: 0x929996, transparent: true, opacity: 0.72, depthWrite: false });
-  const mullions = [],
-    arches = [],
-    reveals = [];
-  // Fixed irregular drops keep the blinds varied without changing on scene switches.
-  const blindDrops = [0.08, 1.25, 1.8, 0.7, 1.4, 1.05, 0.12, 1.65, 0.95];
-  for (let i = 0; i < 9; i++) {
-    const z = -12.8 + i * 3.2;
-    if (i === 8) {
-      createFerroviariosSideExit({ THREE, parent: hall, std, ctex, plaster });
-      continue;
-    }
-    const shape = new THREE.Shape();
-    shape.moveTo(-1.6, 2.16);
-    shape.lineTo(1.6, 2.16);
-    shape.lineTo(1.6, 6.1);
-    shape.lineTo(-1.6, 6.1);
-    shape.closePath();
-    const arch = new THREE.Path();
-    arch.moveTo(-0.94, 2.16);
-    arch.lineTo(-0.94, 4.12);
-    arch.quadraticCurveTo(0, 5.12, 0.94, 4.12);
-    arch.lineTo(0.94, 2.16);
-    arch.closePath();
-    shape.holes.push(arch);
-    mesh(
-      'ferroviarios-window-wall',
-      new THREE.ShapeGeometry(shape, 16),
-      plaster,
-      [6.43, 0, z],
-      [0, -Math.PI / 2, 0],
-    );
-    const pane = new THREE.Shape();
-    pane.moveTo(-0.94, 2.17);
-    pane.lineTo(0.94, 2.17);
-    pane.lineTo(0.94, 4.12);
-    pane.quadraticCurveTo(0, 5.12, -0.94, 4.12);
-    pane.closePath();
-    mesh(
-      'ferroviarios-arched-window',
-      new THREE.ShapeGeometry(pane, 20),
-      glazing,
-      [6.47, 0, z],
-      [0, -Math.PI / 2, 0],
-    );
-    for (const dz of [-0.94, -0.31, 0.31, 0.94]) {
-      const top = 4.12 + 0.5 * (1 - (dz / 0.94) ** 2);
-      mullions.push({ p: [6.36, (2.16 + top) / 2, z + dz], s: [0.055, top - 2.16, 0.035] });
-    }
-    for (const y of [2.18, 2.94, 3.66, 4.13])
-      mullions.push({ p: [6.35, y, z], s: [0.06, 0.035, 1.88] });
-    for (let j = 0; j < 24; j++) {
-      const a = j / 24,
-        b = (j + 1) / 24;
-      arches.push(
-        beam(
-          [6.35, 4.12 + 2 * a * (1 - a), z - 0.94 + 1.88 * a],
-          [6.35, 4.12 + 2 * b * (1 - b), z - 0.94 + 1.88 * b],
-          0.025,
-        ),
-      );
-    }
-    reveals.push({ p: [6.31, 2.16, z], s: [0.3, 0.085, 2.02] });
-    mesh(
-      'ferroviarios-window-blind',
-      new THREE.PlaneGeometry(2.13, blindDrops[i]),
-      blinds,
-      [6.27, 4.95 - blindDrops[i] / 2, z],
-      [0, -Math.PI / 2, 0],
-    );
-    box('ferroviarios-blind-rail', neutral, [6.22, 4.95 - blindDrops[i], z], [0.065, 0.035, 2.18]);
-    box('ferroviarios-blind-roller', neutral, [6.24, 4.98, z], [0.08, 0.08, 2.19]);
-    mesh('ferroviarios-blind-cord', new THREE.CylinderGeometry(0.005, 0.005, 1.65, 4), neutral, [
-      6.2,
-      3.34,
-      z + 1.1,
-    ]);
-  }
-  // Close the half-bays at each end of the window wall.
-  for (const z of [-14.7, 14.7])
-    box('ferroviarios-window-end-pier', plaster, [6.43, 4.13, z], [0.16, 3.94, 0.6]);
-  batch('ferroviarios-window-mullions', cube, windowFrame, mullions);
-  batch('ferroviarios-window-arches', new THREE.CylinderGeometry(1, 1, 1, 6), windowFrame, arches);
-  batch('ferroviarios-window-sills', cube, plaster, reveals);
   box('ferroviarios-red-wall-stripe', red, [-6.36, 2.2, 0], [0.055, 0.075, 30]);
-  // Split at the metal exit so the stripe never crosses its doorway.
-  for (const [start, end] of windowWallRuns)
-    box(
-      'ferroviarios-red-wall-stripe',
-      red,
-      [6.33, 2.2, (start + end) / 2],
-      [0.055, 0.075, end - start],
-    );
 
-  // A smaller version of the dojo's original portrait sits between the third and fourth windows from the entrance.
+  // A smaller version of the dojo's original portrait sits between the fourth and fifth full windows in the new photos.
   const founderFrame = std({ color: 0x35312b, roughness: 0.7 });
-  box('ferroviarios-founder-frame', founderFrame, [6.385, 3.12, 1.6], [0.09, 0.996, 0.66]);
+  box(
+    'ferroviarios-founder-frame',
+    founderFrame,
+    [6.385, 3.12, FERROVIARIOS_WINDOWS.founderZ],
+    [0.09, 0.996, 0.66],
+  );
   mesh(
     'ferroviarios-founder-mount',
     new THREE.PlaneGeometry(0.6, 0.936),
     std({ color: 0xe9dfcc, roughness: 1 }),
-    [6.333, 3.12, 1.6],
+    [6.333, 3.12, FERROVIARIOS_WINDOWS.founderZ],
     [0, -Math.PI / 2, 0],
   );
   mesh(
     'ferroviarios-founder-portrait',
     new THREE.PlaneGeometry(0.492, (0.492 * 356) / 247),
     std({ map: founderTexture, roughness: 1 }),
-    [6.328, 3.168, 1.6],
+    [6.328, 3.168, FERROVIARIOS_WINDOWS.founderZ],
     [0, -Math.PI / 2, 0],
   );
   const founderName = ctex(1024, 128, (ctx, w, h) => {
@@ -293,7 +227,7 @@ export function createFerroviariosHall({
     'ferroviarios-founder-name',
     new THREE.PlaneGeometry(0.552, 0.069),
     std({ map: founderName, roughness: 1 }),
-    [6.325, 2.73, 1.6],
+    [6.325, 2.73, FERROVIARIOS_WINDOWS.founderZ],
     [0, -Math.PI / 2, 0],
   );
   founderCaption.userData.label = 'Gichin Funakoshi';
@@ -353,6 +287,7 @@ export function createFerroviariosHall({
     neutral,
     wood,
     chartTexture,
+    crestTexture,
   });
   label(
     'ferroviarios-exit-sign',
@@ -363,14 +298,22 @@ export function createFerroviariosHall({
     '#35644a',
     Math.PI,
   );
-  const highCurtain = new THREE.PlaneGeometry(12.45, 2.65, 180, 1);
+  const highCurtain = new THREE.PlaneGeometry(12.45, 2.65, 420, 1);
   const hp = highCurtain.attributes.position;
-  for (let i = 0; i < hp.count; i++) hp.setZ(i, Math.cos(hp.getX(i) * 13) * 0.045);
+  for (let i = 0; i < hp.count; i++) {
+    const phase = ((hp.getX(i) + 6.225) / 0.18) % 1;
+    hp.setZ(i, phase > 0.2 && phase < 0.55 ? 0.024 : 0);
+  }
+  box('ferroviarios-cladding-fixing-strip', neutral, [0, 3.34, 14.68], [12.45, 0.045, 0.025]);
+  const fixings = [];
+  for (let x = -6; x <= 6; x += 0.3)
+    fixings.push({ p: [x, 3.34, 14.66], s: [0.012, 0.012, 0.008] });
+  batch('ferroviarios-cladding-screws', cube, iron, fixings);
   highCurtain.computeVertexNormals();
   mesh(
-    'ferroviarios-entrance-high-curtain',
+    'ferroviarios-entrance-high-cladding',
     highCurtain,
-    surfaces.cloth(0xcecec4),
+    std({ color: 0xd3d4ca, roughness: 0.9, side: THREE.DoubleSide, flatShading: true }),
     [0, 4.66, 14.74],
     [0, Math.PI, 0],
   );
@@ -383,9 +326,9 @@ export function createFerroviariosHall({
   );
   label(
     'ferroviarios-entrance-history',
-    '1930 — 2005 · 75 ANOS DE HISTÓRIA',
-    [4.3, 3.16, 14.72],
-    [2.4, 0.16],
+    '75 ANOS DE HISTÓRIA',
+    [4.05, 3.12, 14.72],
+    [1.4, 0.16],
     '#983d32',
     null,
     Math.PI,
@@ -438,7 +381,7 @@ export function createFerroviariosHall({
   batch('ferroviarios-steel-trusses', cube, iron, trusses, roof);
   batch('ferroviarios-truss-ties', cube, iron, ties, roof);
   batch('ferroviarios-roof-purlins', cube, iron, purlins, roof);
-  const shade = std({ color: 0x9ca59d, metalness: 0.3, roughness: 0.65 });
+  const shade = std({ color: 0xd4d8cf, metalness: 0.25, roughness: 0.6 });
   const bulb = new THREE.MeshBasicMaterial({ color: 0xfff1cf });
   for (const z of [-10.5, -3.5, 3.5, 10.5]) {
     for (const x of [-2.9, 2.9]) {
@@ -452,17 +395,17 @@ export function createFerroviariosHall({
       );
       mesh(
         'ferroviarios-pendant-shade',
-        new THREE.CylinderGeometry(0.12, 0.32, 0.24, 20, 1, true),
+        new THREE.CylinderGeometry(0.14, 0.205, 0.08, 20, 1, true),
         shade,
-        [x, 5.81, z],
+        [x, 5.74, z],
         undefined,
         roof,
       );
       mesh(
         'ferroviarios-pendant-light',
-        new THREE.CircleGeometry(0.285, 20),
+        new THREE.CircleGeometry(0.19, 20),
         bulb,
-        [x, 5.685, z],
+        [x, 5.695, z],
         [-Math.PI / 2, 0, 0],
         roof,
       );

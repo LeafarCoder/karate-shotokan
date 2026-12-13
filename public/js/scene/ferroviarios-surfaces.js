@@ -132,12 +132,12 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
                 ctx.fillRect((col + 0.5) * tile + dx, (row + 0.5) * tile + dy, tile, tile);
           }
         mottling(ctx, w, h, rng, 90, 0.035);
-        grain(ctx, w, h, rng, 11);
+        grain(ctx, w, h, rng, 5);
         // Short rubbed marks and faint curved sole scuffs are spread across a 4 m atlas.
         for (let i = 0; i < 170; i++) {
           const x = rng() * w,
             y = rng() * h,
-            length = 4 + rng() * 25;
+            length = 8 + rng() * 72;
           ctx.save();
           ctx.translate(x, y);
           ctx.rotate(rng() * Math.PI * 2);
@@ -159,14 +159,14 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
             const centre = line * tile + tile / 2;
             const point = (along, across) => (vertical ? [across, along] : [along, across]);
             ctx.moveTo(...point(0, centre));
-            for (let tooth = 0; tooth < 96; tooth++) {
-              const start = (tooth * w) / 96,
-                pitch = w / 96;
-              const offset = (tooth % 2 ? -1 : 1) * 1.75;
-              ctx.lineTo(...point(start + pitch * 0.25, centre));
-              ctx.lineTo(...point(start + pitch * 0.25, centre + offset));
-              ctx.lineTo(...point(start + pitch * 0.75, centre + offset));
-              ctx.lineTo(...point(start + pitch * 0.75, centre));
+            for (let tooth = 0; tooth < 64; tooth++) {
+              const start = (tooth * w) / 64,
+                pitch = w / 64;
+              const offset = (tooth % 2 ? -1 : 1) * 3;
+              ctx.lineTo(...point(start + pitch * 0.2, centre));
+              ctx.lineTo(...point(start + pitch * 0.35, centre + offset));
+              ctx.lineTo(...point(start + pitch * 0.65, centre + offset));
+              ctx.lineTo(...point(start + pitch * 0.8, centre));
               ctx.lineTo(...point(start + pitch, centre));
             }
           }
@@ -177,7 +177,7 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
     const material = std({
       map,
       bumpMap: micro,
-      bumpScale: 0.0025,
+      bumpScale: 0.0006,
       roughnessMap: micro,
       roughness: 0.98,
     });
@@ -244,12 +244,35 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
       side: THREE.DoubleSide,
     });
   }
+  const panelling = std({
+    map: ctex(
+      512,
+      512,
+      (c, w, h) => {
+        c.fillStyle = '#ddded6';
+        c.fillRect(0, 0, w, h);
+        for (let x = 0; x < w; x += 32) {
+          c.fillStyle = 'rgba(64,68,61,.19)';
+          c.fillRect(x, 0, 1.3, h);
+          c.fillStyle = 'rgba(255,255,255,.3)';
+          c.fillRect(x + 2, 0, 1, h);
+        }
+        grain(c, w, h, random(217), 4);
+      },
+      [0.5, 0.5],
+    ),
+    roughness: 0.85,
+    bumpMap: micro,
+    bumpScale: 0.001,
+  });
+  worldMaterials.add(panelling);
   return {
     plaster: paint('#dedbd0', 37),
-    lowerWall: paint('#b8a366', 51),
-    floor: flooring('#b8b39c', 72, 'rgba(102,91,64,.2)'),
+    lowerWall: paint('#bead89', 51),
+    floor: flooring('#b5a080', 72, 'rgba(102,91,64,.2)'),
     blueFloor: flooring('#2b62a3', 83, 'rgba(22,51,83,.22)'),
     roofing,
+    panelling,
     cloth,
     applyScale(group) {
       group.updateMatrixWorld(true);
