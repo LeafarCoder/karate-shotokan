@@ -2,6 +2,24 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { needsOpening } from '../public/js/walkthrough.js';
+
+const preferences = new Map([
+  ['kihon3d.walkthrough.v1', 'seen'],
+  ['kihon3d.env', 'vulcao'],
+]);
+const read = (key) => preferences.get(key);
+assert.ok(needsOpening(read), 'an old tour and saved scene must not skip the new opening');
+preferences.set('kihon3d.opening.v1', 'seen');
+assert.equal(needsOpening(read), false, 'return to practice after the new opening');
+preferences.clear();
+assert.ok(needsOpening(read), 'clearing site data restores the opening');
+assert.ok(
+  needsOpening(() => {
+    throw new Error('storage unavailable');
+  }),
+);
+
 const root = new URL('../public/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', root)));
 assert.equal(manifest.display, 'standalone');

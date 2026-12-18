@@ -2257,6 +2257,10 @@ body[data-mode='kata'] #phaseTxt {
   padding: 8px 10px;
   font-size: 13px;
 }
+.tour-home {
+  margin-right: auto;
+  background: var(--chip);
+}
 .tour-back {
   display: inline-flex;
   align-items: center;

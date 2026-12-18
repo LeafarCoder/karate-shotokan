@@ -943,7 +943,10 @@ setCharacterModel(previewSensei ? 'sensei' : 'legacy');
 selectEnvironment(savedEnv);
 applyTheme();
 setMode(savedMode === 'kata' ? 'kata' : 'kihon');
-const welcoming = initWalkthrough(state.mode === 'kata' ? selectedKata : null);
+const welcoming = initWalkthrough(state.mode === 'kata' ? selectedKata : null, () => {
+  setMode('kata');
+  return selectedKata;
+});
 if (!welcoming) {
   if (state.mode === 'kata') kataPlayback.play();
   state.playing = true;

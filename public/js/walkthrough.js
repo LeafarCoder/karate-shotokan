@@ -1,15 +1,19 @@
 import { icon } from './icons.js';
 import { MOBILE_VIEW } from './mobile-view.js';
 
-const STORAGE_KEY = 'kihon3d.walkthrough.v1';
+// Completing the old guided tour doesn't mean the new start screen was seen.
+const STORAGE_KEY = 'kihon3d.opening.v1';
 const byId = (id) => document.getElementById(id);
 
-function showOpening(kata) {
-  if (!kata) return false;
+export function needsOpening(read = (key) => localStorage.getItem(key)) {
   try {
-    if (localStorage.getItem(STORAGE_KEY) === 'seen') return false;
-  } catch {}
+    return read(STORAGE_KEY) !== 'seen';
+  } catch {
+    return true;
+  }
+}
 
+function showOpening(kata) {
   const opening = byId('opening');
   const guide = byId('openingGuide');
   const play = byId('playBtn');
@@ -54,10 +58,9 @@ function showOpening(kata) {
     play.click();
     if (event.detail === 0) play.focus({ preventScroll: true });
   };
-  return true;
 }
 
-export function initWalkthrough(kata) {
+export function initWalkthrough(kata, restartKata) {
   const trigger = byId('tourHelp');
   const guide = document.createElement('aside');
   guide.className = 'walkthrough';
@@ -72,6 +75,7 @@ export function initWalkthrough(kata) {
     </div>
     <p aria-live="polite"></p>
     <div class="walkthrough-actions">
+      <button class="tour-home">Ecrã inicial</button>
       <button class="tour-back">${icon('chevron-left')}Anterior</button>
       <button class="tour-next">Seguinte</button>
     </div>`;
@@ -79,6 +83,7 @@ export function initWalkthrough(kata) {
   trigger.setAttribute('aria-controls', guide.id);
   trigger.setAttribute('aria-expanded', 'false');
   const back = guide.querySelector('.tour-back');
+  const home = guide.querySelector('.tour-home');
   const next = guide.querySelector('.tour-next');
   const mobile = matchMedia(MOBILE_VIEW);
   const touch = matchMedia('(pointer: coarse)');
@@ -135,6 +140,7 @@ export function initWalkthrough(kata) {
     byId('tourTitle').textContent = title;
     guide.querySelector('p').textContent = copy();
     back.hidden = i === 0;
+    home.hidden = i !== 0;
     next.textContent = i === steps.length - 1 ? 'Concluir' : 'Seguinte';
     if (back.hidden) next.focus({ preventScroll: true });
   }
@@ -152,6 +158,11 @@ export function initWalkthrough(kata) {
     show(0);
   };
   back.onclick = () => show(index - 1);
+  home.onclick = () => {
+    close(false);
+    showOpening(restartKata());
+    byId('beginPractice').focus({ preventScroll: true });
+  };
   next.onclick = () => (index === steps.length - 1 ? close() : show(index + 1));
   guide.querySelector('.tour-close').onclick = () => close();
   document.addEventListener('keydown', (event) => {
@@ -179,5 +190,7 @@ export function initWalkthrough(kata) {
   mobile.addEventListener('change', () => {
     if (!guide.hidden) show(index);
   });
-  return showOpening(kata);
+  if (!kata || !needsOpening()) return false;
+  showOpening(kata);
+  return true;
 }
