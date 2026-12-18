@@ -17,7 +17,9 @@ const page = {
   },
   removeEventListener() {},
 };
+let resting = false;
 const driver = createPlaybackDriver({
+  idle: () => resting,
   tick: (dt) => {
     total += dt;
   },
@@ -60,6 +62,14 @@ assert(
   Math.abs(total - 5.2) < 1e-8,
   'returning to the tab neither freezes nor doubles playback time',
 );
+resting = true;
+const startCount = rendered;
+for (let i = 0; i < 120; i++) raf(5200 + ((i + 1) * 1000) / 120);
+assert.equal(rendered - startCount, 30, 'paused scenery draws 30 frames on a 120 Hz screen');
+assert(Math.abs(total - 6.2) < 1e-8, 'the full wall clock still advances');
+resting = false;
+for (let i = 1; i <= 12; i++) raf(6200 + (i * 1000) / 120);
+assert.equal(rendered - startCount, 42, 'active playback immediately resumes full-rate rendering');
 driver.stop();
 assert.equal(interval, null);
 

@@ -90,6 +90,9 @@ try {
   });
   assert.equal(group.getObjectByName('dojo-practice-group').children.length, 4);
   assert.equal(group.getObjectByName('dojo-partner-group').children.length, 4);
+  const shadows = group.getObjectByName('dojo-group-shadows');
+  assert.equal(shadows.count, 16);
+  const instance = new THREE.Matrix4();
   const point = new THREE.Vector3();
   let triangles = 0;
   group.traverse((mesh) => {
@@ -102,6 +105,17 @@ try {
     group.updateMatrixWorld(true);
     group.traverse((mesh) => {
       assert(mesh.matrixWorld.elements.every(Number.isFinite));
+      if (mesh === shadows) {
+        for (let i = 0; i < mesh.count; i++) {
+          mesh.getMatrixAt(i, instance);
+          point.setFromMatrixPosition(instance);
+          assert(
+            point.y > 0 && point.y < 0.005 && Math.hypot(point.x, point.z) > 5.8,
+            'student shadows stay on the perimeter floor',
+          );
+        }
+        return;
+      }
       if (!mesh.isMesh) return;
       const positions = mesh.geometry.attributes.position;
       for (let i = 0; i < positions.count; i++) {

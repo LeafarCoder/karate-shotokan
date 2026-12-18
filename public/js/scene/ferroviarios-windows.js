@@ -24,13 +24,18 @@ export function createFerroviariosWindows({ THREE, parent, std, ctex, plaster, p
     std({
       map: sheet,
       color: [0xb9c0bd, 0x9ca6a3, 0xabb6b3, 0xb7bbb4][i],
-      emissive: 0x6a7774,
-      emissiveIntensity: 0.1,
+      emissive: 0xc3e6ff,
+      emissiveIntensity: 0.58 + i * 0.04,
       roughness: 0.78,
       side: THREE.DoubleSide,
     }),
   );
-  const darkness = std({ color: 0x242c2b, roughness: 1, side: THREE.DoubleSide });
+  const darkness = std({
+    color: 0xbacddd,
+    emissive: 0x647990,
+    roughness: 1,
+    side: THREE.DoubleSide,
+  });
   const blindMat = std({
     map: ctex(128, 256, (c, w, h) => {
       c.fillStyle = '#9a9c92';
@@ -40,6 +45,8 @@ export function createFerroviariosWindows({ THREE, parent, std, ctex, plaster, p
         c.fillRect(0, y, w, 1);
       }
     }),
+    emissive: 0x7d8079,
+    emissiveIntensity: 0.39,
     roughness: 1,
     side: THREE.DoubleSide,
   });

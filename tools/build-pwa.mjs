@@ -18,6 +18,8 @@ const files = [
   'images/ferroviarios/club-crest.png',
   'images/ferroviarios/karate-chart.png',
   'images/ferroviarios/sports-mural.png',
+  ...(await walk('images/scenes/')),
+  ...(await walk('images/materials/')),
   ...(await walk('js/')),
   ...(await walk('css/')),
   ...(await walk('icons/')),

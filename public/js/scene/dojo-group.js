@@ -1,3 +1,4 @@
+import { softShadows } from './training-light.js';
 import { createCharacter } from './character-legacy.js';
 import { DOJO_GROUP_STUDENTS, sampleDojoGroupStudent } from './dojo-group-motion.js';
 import { DOJO_PARTNER_STUDENTS, sampleDojoPartner } from './dojo-partner-motion.js';
@@ -12,6 +13,7 @@ export function createDojoGroup({ THREE, envGroup, std }) {
   const gi = std({ color: 0xe7e3d6, roughness: 0.96 });
   const eye = std({ color: 0x242321, roughness: 0.9 });
   const configurations = [...DOJO_GROUP_STUDENTS, ...DOJO_PARTNER_STUDENTS];
+  const projectFeet = studentShadows(THREE, envGroup, configurations.length);
   const actors = configurations.map((config, index) => {
     const paired = index >= DOJO_GROUP_STUDENTS.length;
     const root = new THREE.Group();
@@ -57,6 +59,7 @@ export function createDojoGroup({ THREE, envGroup, std }) {
     actor.root.userData.practicePhase = sample.phase;
     actor.root.userData.localTime = sample.localTime;
     actor.student.draw(sample.joints);
+    projectFeet(actor, sample.joints);
   }
   actors.forEach(draw);
   const frustum = new THREE.Frustum(),
@@ -77,5 +80,28 @@ export function createDojoGroup({ THREE, envGroup, std }) {
       frustum.setFromProjectionMatrix(projection);
       for (const actor of actors) actor.inView = frustum.intersectsSphere(actor.bounds);
     },
+  };
+}
+
+// Each pair of soles gets a soft contact patch in a single draw for the class.
+function studentShadows(THREE, parent, count) {
+  const patch = new THREE.Object3D();
+  const shadows = softShadows(THREE, count * 2);
+  shadows.name = 'dojo-group-shadows';
+  shadows.frustumCulled = false;
+  shadows.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  parent.add(shadows);
+  return ({ index, root }, { footL, footR }) => {
+    root.updateMatrix();
+    for (let side = 0; side < 2; side++) {
+      const { p, d } = side ? footR : footL;
+      const scale = root.scale.x * Math.exp(-5 * Math.max(0, p[1] - 0.08));
+      patch.position.set(p[0] + d[0] * 0.05, 0.003, p[2] + d[2] * 0.05).applyMatrix4(root.matrix);
+      patch.rotation.y = root.rotation.y + Math.atan2(d[0], d[2]);
+      patch.scale.set(0.55 * scale, 1, 0.95 * scale);
+      patch.updateMatrix();
+      shadows.setMatrixAt(index * 2 + side, patch.matrix);
+    }
+    shadows.instanceMatrix.needsUpdate = true;
   };
 }

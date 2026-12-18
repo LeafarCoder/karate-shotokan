@@ -2,7 +2,7 @@ import { createCharacter as createLegacyCharacter } from './character-legacy.js'
 import { createMpfbCharacter } from './character-mpfb.js';
 import { constrainJoints } from '../core/joint-limits.js';
 
-const assets = { mpfb: 'mpfb-human', kento: 'kento', karate: 'karate-prototype' };
+const assets = { sensei: 'sensei', mpfb: 'mpfb-human', kento: 'kento', karate: 'karate-prototype' };
 export function createCharacter(dependencies) {
   const { THREE, onStatus = () => {} } = dependencies;
   const legacy = createLegacyCharacter(dependencies);

@@ -1,3 +1,4 @@
+import { cushionGeometry } from './upholstery.js';
 // Equipment lives against the walls, beyond the full kata footprint.
 export function createDojoEquipment({ THREE, envGroup, std, surfaces }) {
   const group = new THREE.Group();
@@ -5,7 +6,7 @@ export function createDojoEquipment({ THREE, envGroup, std, surfaces }) {
   envGroup.add(group);
   const { wood, darkWood, rope, cloth } = surfaces;
   const iron = std({ color: 0x333733, metalness: 0.6, roughness: 0.55 });
-  const leather = std({ color: 0x302d28, roughness: 0.78 });
+  const leather = std({ color: 0x302d28, roughness: 0.64, bumpMap: cloth.map, bumpScale: 0.0015 });
   const stitching = std({ color: 0xa39b81, roughness: 1 });
   const cube = new THREE.BoxGeometry(1, 1, 1);
   function mesh(name, geometry, material, position, scale = [1, 1, 1], parent = group) {
@@ -75,7 +76,14 @@ export function createDojoEquipment({ THREE, envGroup, std, surfaces }) {
     );
   }
   // A kick shield on the lower shelf, with stitched edges and a visible carry strap.
-  const shield = box('dojo-kick-shield', leather, [6.85, 0.59, -8.36], [0.43, 0.49, 0.13], rack);
+  const shield = mesh(
+    'dojo-kick-shield',
+    cushionGeometry(THREE, 0.43, 0.49, 0.13, 0.048),
+    leather,
+    [6.85, 0.59, -8.36],
+    undefined,
+    rack,
+  );
   shield.rotation.z = -0.07;
   box('dojo-shield-stripe', cloth, [6.85, 0.6, -8.289], [0.37, 0.055, 0.005], rack);
   box('dojo-shield-handle', leather, [6.85, 0.86, -8.35], [0.14, 0.035, 0.04], rack);
@@ -162,7 +170,7 @@ export function createDojoEquipment({ THREE, envGroup, std, surfaces }) {
       4.1 + i * 0.24,
     ]).rotation.x = Math.PI / 2;
   }
-  box('dojo-cloth-bag', cloth, [8.22, 0.17, 1.3], [0.34, 0.3, 0.28]);
+  mesh('dojo-cloth-bag', cushionGeometry(THREE, 0.34, 0.3, 0.28, 0.069), cloth, [8.22, 0.17, 1.3]);
   const handle = mesh(
     'dojo-bag-handle',
     new THREE.TorusGeometry(0.075, 0.012, 5, 16, Math.PI),

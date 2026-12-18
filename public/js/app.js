@@ -66,9 +66,11 @@ const state = {
   character: 'legacy',
   orbitSpeed: 1,
   showTarget: true,
+  sceneryMotion: true,
 };
 let guideActive = false;
 try {
+  state.sceneryMotion = localStorage.getItem('kihon3d.sceneryMotion') !== 'false';
   state.showTarget = localStorage.getItem('kihon3d.showTarget') !== 'false';
 } catch {}
 $('showTarget').checked = state.showTarget;
@@ -76,6 +78,19 @@ $('showTarget').addEventListener('change', (event) => {
   state.showTarget = event.target.checked;
   try {
     localStorage.setItem('kihon3d.showTarget', String(state.showTarget));
+  } catch {}
+});
+const motionSetting = window.matchMedia('(prefers-reduced-motion: reduce)');
+function syncSceneryMotion() {
+  $('sceneryMotion').disabled = motionSetting.matches;
+  $('sceneryMotion').checked = state.sceneryMotion && !motionSetting.matches;
+}
+motionSetting.addEventListener('change', syncSceneryMotion);
+syncSceneryMotion();
+$('sceneryMotion').addEventListener('change', (event) => {
+  state.sceneryMotion = event.target.checked;
+  try {
+    localStorage.setItem('kihon3d.sceneryMotion', String(state.sceneryMotion));
   } catch {}
 });
 const pathToggles = [$('movementKataPath')];
@@ -138,9 +153,11 @@ const {
   cam,
   draw,
   drawTarget,
+  isCameraMoving,
   render,
   updateCamera,
   toggleAutoRotate,
+  resetCamera,
   setKataMode,
   setKataPath,
   animateCamTo,
@@ -580,6 +597,7 @@ document
   .querySelectorAll('.vbtn[data-az]')
   .forEach((b) => (b.onclick = () => animateCamTo(+b.dataset.az, +b.dataset.el)));
 $('autoRot').onclick = toggleAutoRotate;
+$('resetCamera').onclick = resetCamera;
 $('orbitSpeed').oninput = (e) => {
   state.orbitSpeed = +e.target.value;
   $('orbitSpeedOut').textContent = state.orbitSpeed.toLocaleString('pt-PT') + '×';
@@ -767,7 +785,8 @@ function setMode(m) {
 document
   .querySelectorAll('#envSeg button')
   .forEach((b) => (b.onclick = () => selectEnvironment(b.dataset.env)));
-if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+const localModels = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+if (localModels) {
   $('localModels').hidden = false;
   document.querySelectorAll('#characterSeg button').forEach((button) => {
     button.onclick = () => setCharacterModel(button.dataset.character);
@@ -913,7 +932,8 @@ if (KATA_CATALOG.some((kata) => kata.id === requestedKata)) {
   savedMode = 'kata';
 }
 selectKata(savedKata);
-setCharacterModel('legacy');
+const previewSensei = localModels && new URLSearchParams(location.search).get('model') === 'sensei';
+setCharacterModel(previewSensei ? 'sensei' : 'legacy');
 selectEnvironment(savedEnv);
 applyTheme();
 setMode(savedMode === 'kata' ? 'kata' : 'kihon');
@@ -944,4 +964,8 @@ initWalkthrough({
   },
 });
 // Apply the first-visit guide's pause before rendering advances the playback clock.
-createPlaybackDriver({ tick: advancePlayback, render: renderFrame }).start();
+createPlaybackDriver({
+  tick: advancePlayback,
+  render: renderFrame,
+  idle: () => !state.playing && !isCameraMoving(),
+}).start();

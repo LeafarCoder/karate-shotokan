@@ -30,7 +30,10 @@ export function createBearWalk({ bear, heightAt, random = Math.random }) {
     length = straight * 2 + Math.PI * radius * 2;
     bends = [(random() - 0.5) * 0.8, (random() - 0.5) * 0.8];
   }
-  function sample(s) {
+  // Traverse the loop in reverse, starting three quarters into the near
+  // bend. The first steps approach the clearing on the shrine side.
+  function sample(distanceAlong) {
+    const s = length - distanceAlong;
     let x, z, dx, dz;
     if (s < straight) {
       const u = s / straight;
@@ -58,10 +61,11 @@ export function createBearWalk({ bear, heightAt, random = Math.random }) {
       dx = -Math.sin(angle);
       dz = Math.cos(angle);
     }
-    return { x, z, yaw: Math.atan2(dz, -dx) };
+    return { x, z, yaw: Math.atan2(-dz, dx) };
   }
   newLap();
-  const start = sample(0);
+  distance = radius * 0.78;
+  const start = sample(distance);
   bear.position.set(start.x, heightAt(start.x, start.z), start.z);
   bear.rotation.y = start.yaw;
   function tick(dt) {

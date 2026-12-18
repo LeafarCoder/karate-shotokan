@@ -95,9 +95,9 @@ export function createSceneAccents({
   } else if (kind === 'vulcao') {
     const items = [],
       anchors = [
-        [-6.4, 1],
+        [-9.6, 1],
         [6.8, 2],
-        [-7, -2],
+        [-8.3, -2],
         [7, -10],
       ];
     for (let i = 0; i < 48; i++) {

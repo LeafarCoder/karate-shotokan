@@ -146,6 +146,22 @@ export function createWinterShrine({ THREE, envGroup, std, x, y, z }) {
     paperFold.position.set(px, 2.48, 1.53);
     shrine.add(paperFold);
   }
+  // Close the gable behind the rafters and recess the painted panels.
+  const gable = new THREE.Shape();
+  gable.moveTo(-2, 2.73);
+  gable.lineTo(0, 3.675);
+  gable.lineTo(2, 2.73);
+  const panel = new THREE.ShapeGeometry(gable);
+  for (const sign of [-1, 1]) {
+    const face = new THREE.Mesh(panel, plaster);
+    face.rotation.y = sign === 1 ? 0 : Math.PI;
+    face.position.z = sign * 1.202;
+    shrine.add(face);
+    for (let i = -3; i <= 3; i++) {
+      const height = 0.883 - Math.abs(i) * 0.22;
+      box(timber, 0.074, height, 0.066, i * 0.452, 2.735 + height * 0.5, sign * 1.235);
+    }
+  }
   // Small icicles under the front eave reward a closer look without adding
   // another landmark or obscuring the shrine's silhouette.
   const icicles = new THREE.InstancedMesh(

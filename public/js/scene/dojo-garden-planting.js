@@ -39,12 +39,12 @@ export function createGardenPlanting({ THREE, group, std, surfaces }) {
     group.add(mesh);
     return mesh;
   }
-  function mapleLeaf() {
+  function mapleLeaf(lobes) {
     const points = [0, 0, 0];
-    // Seven pointed lobes with recessed valleys; a shallow fold catches the garden light.
+    // Keep fine lobes on the near maple. Distant leaves cover only a few pixels.
     const outline = [];
-    for (let i = 0; i < 14; i++) {
-      const a = -Math.PI * 0.9 + (i * Math.PI * 1.8) / 13;
+    for (let i = 0; i < lobes * 2; i++) {
+      const a = -Math.PI * 0.9 + (i * Math.PI * 1.8) / (lobes * 2 - 1);
       const radius = i % 2 ? 0.48 : 1;
       outline.push([Math.sin(a) * radius, Math.cos(a) * radius + 0.42, i % 2 ? 0 : 0.05]);
     }
@@ -108,38 +108,89 @@ export function createGardenPlanting({ THREE, group, std, surfaces }) {
     [-9.8, -34.5, 6, 'green'],
     [-2, -37, 6.7, 'green'],
   ];
-  for (const [x, z, height, type] of treePositions) {
-    const bend = 0.2 + random() * 0.3;
-    branch([x, -0.02, z], [x + bend, height * 0.6, z - 0.12], height * 0.025);
-    branch([x + bend, height * 0.6, z - 0.12], [x + 0.1, height * 0.91, z - 0.25], height * 0.014);
-    for (let crown = 0; crown < 5; crown++) {
-      const angle = crown * 2.4,
-        radius = crown === 4 ? 0.25 : height * 0.3;
-      const cx = x + Math.cos(angle) * radius,
-        cy = height * (0.66 + crown * 0.055),
-        cz = z + Math.sin(angle) * radius;
-      branch([x + bend * 0.6, height * 0.48, z], [cx, cy, cz], height * 0.012);
-      branch([cx, cy, cz], [cx + 0.25, cy + 0.25, cz - 0.18], height * 0.005);
-      for (let i = 0; i < (type === 'maple' ? 280 : 230); i++) {
-        const theta = random() * Math.PI * 2,
-          t = random() * 2 - 1,
-          radial = Math.cbrt(random());
-        const spread = height * 0.23;
-        const p = [
-          cx + Math.cos(theta) * Math.sqrt(1 - t * t) * spread * radial,
-          cy + t * spread * 0.32 * radial,
-          cz + Math.sin(theta) * Math.sqrt(1 - t * t) * spread * radial,
+  // Individual maples grow from asymmetric forks. Leaves cluster around
+  // fine twigs and shade each other lower down the crown.
+  const autumn = [
+    [0x9c3520, 0xdb5128, 0xf2892b, 0xb93317],
+    [0xd48e37, 0xf4af44, 0xb65420, 0xce7d31],
+    [0x952423, 0xbe3025, 0xab4430, 0xe27039],
+    [0xac522f, 0xcb782c, 0xa6873d, 0xcba950],
+  ];
+  for (const [index, [x, z, height, type]] of treePositions.entries()) {
+    const maple = type === 'maple';
+    const palette = maple ? autumn[index] : [0x326047, 0x59753c, 0x859447, 0x385d35];
+    const phase = random() * Math.PI * 2;
+    const spread = height * (maple ? 0.355 : 0.25) * (0.85 + 0.45 * random());
+    const lean = (index === 0 ? 0.71 : random() - 0.5) * height * 0.2;
+    const trunk = [[x, -0.06, z]];
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 5;
+      const end = [
+        x + lean * t + 0.24 * Math.sin(phase + 7 * t),
+        height * t * 0.89,
+        z + Math.sin(phase + 7 * t) * 0.18,
+      ];
+      branch(trunk[i - 1], end, height * (0.032 - 0.0049 * i));
+      trunk.push(end);
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.04 + phase;
+      branch(
+        [x, 0.32, z],
+        [x + 0.42 * Math.cos(a), 0.018, z + 0.42 * Math.sin(a)],
+        height * 0.0175,
+      );
+    }
+    const count = maple ? 7 : 9;
+    for (let crown = 0; crown < count; crown++) {
+      const angle = crown * 2.4 + phase + random() * 0.36;
+      const t = crown / (count - 1);
+      const radius = spread * (0.77 + 0.45 * random()) * (1 - (maple ? 0.65 : 0.86) * t * t);
+      const origin = trunk[2 + Math.floor(t * 2)];
+      const dx = Math.cos(angle) * radius,
+        dz = Math.sin(angle) * radius;
+      const heightAt = height * (0.52 + 0.43 * t + 0.11 * random());
+      const elbow = [
+        origin[0] + dx * 0.55,
+        origin[1] + 0.63 * (heightAt - origin[1]),
+        origin[2] + dz * 0.55,
+      ];
+      const tip = [origin[0] + dx, heightAt, origin[2] + dz];
+      branch(origin, elbow, height * 0.013);
+      branch(elbow, tip, height * 0.007);
+      for (let spray = 0; spray < 6; spray++) {
+        const a = angle + (spray % 2 ? 1 : -1) * random() * 1.64;
+        const r = spread * (0.15 + 0.32 * random());
+        const from = spray < 2 ? elbow : tip;
+        const target = [
+          from[0] + r * Math.cos(a),
+          from[1] + r * (random() - 0.3),
+          from[2] + r * Math.sin(a),
         ];
-        const size = 0.075 + random() * 0.07;
-        (type === 'maple' ? maples : greens).push({
-          p,
-          s: [size, size * (type === 'maple' ? 1 : 2), size],
-          r: [random() * Math.PI, random() * Math.PI * 2, random() * Math.PI],
-          color:
-            type === 'maple'
-              ? [0x9b5137, 0xb36a43, 0x844a35, 0x997345][Math.floor(random() * 4)]
-              : [0x456442, 0x5d754b, 0x708052][Math.floor(random() * 3)],
-        });
+        branch(from, target, height * 0.0025);
+        const shade = palette[Math.floor(random() * palette.length)];
+        for (let i = 0; i < (maple ? 48 : 32); i++) {
+          const theta = random() * Math.PI * 2;
+          const reach = Math.sqrt(random());
+          const width = height * (maple ? 0.12 : 0.108);
+          const level = random() - 0.5;
+          const p = [
+            target[0] + Math.cos(theta) * width * reach,
+            target[1] + (level - 0.32 * reach) * width * 0.61,
+            target[2] + Math.sin(theta) * width * reach,
+          ];
+          const size = (maple ? 0.054 : 0.082) + random() * 0.052;
+          const color = new THREE.Color(
+            random() < 0.66 ? shade : palette[Math.floor(random() * palette.length)],
+          );
+          color.multiplyScalar(0.76 + 0.23 * t + 0.33 * level + 0.21 * random());
+          (maple ? maples : greens).push({
+            p,
+            s: [size, size * (maple ? 1 : 1.75), size],
+            r: [Math.PI * 0.39 + random() * 1.93, random() * Math.PI * 2, theta],
+            color,
+          });
+        }
       }
     }
   }
@@ -202,9 +253,20 @@ export function createGardenPlanting({ THREE, group, std, surfaces }) {
     color: 0x908b6d,
     roughness: 1,
   });
-  batch('dojo-garden-branches', new THREE.CylinderGeometry(0.65, 1, 1, 8), bark, branches);
+  batch('dojo-garden-branches', new THREE.CylinderGeometry(0.65, 1, 1, 7, 1, true), bark, branches);
   const leaves = std({ color: 0xffffff, roughness: 0.92, side: THREE.DoubleSide });
-  batch('dojo-garden-maple-leaves', mapleLeaf(), leaves, maples);
+  batch(
+    'dojo-garden-maple-leaves',
+    mapleLeaf(7),
+    leaves,
+    maples.filter((item) => item.p[2] > -18),
+  );
+  batch(
+    'dojo-garden-distant-maples',
+    mapleLeaf(3),
+    leaves,
+    maples.filter((item) => item.p[2] <= -18),
+  );
   batch('dojo-garden-green-leaves', pointedLeaf(), leaves, greens);
   batch(
     'dojo-garden-bamboo',
@@ -221,9 +283,100 @@ export function createGardenPlanting({ THREE, group, std, surfaces }) {
   batch('dojo-garden-ferns', fern(), leaves, ferns);
   batch(
     'dojo-garden-moss',
-    new THREE.DodecahedronGeometry(1, 1),
+    new THREE.SphereGeometry(1, 8, 3, 0, Math.PI * 2, 0, Math.PI / 2),
     std({ map: surfaces.moss.map, color: 0xffffff, roughness: 1 }),
     moss,
   );
   return { treeCount: treePositions.length, leafCount: maples.length + greens.length };
+}
+
+// Windswept pine on the kamiza. The longer pads extend away from the portrait.
+export function addBonsai(THREE, parent, std) {
+  const random = dojoRandom(918);
+  const vertices = [],
+    colors = [],
+    up = new THREE.Vector3(0, 1, 0);
+  function face(a, b, c, tint) {
+    for (const point of [a, b, c]) {
+      vertices.push(point.x, point.y, point.z);
+      colors.push(tint.r, tint.g, tint.b);
+    }
+  }
+  function limb(a, b, radius) {
+    const axis = b.clone().sub(a).normalize();
+    const u = axis
+      .clone()
+      .cross(Math.abs(axis.y) < 0.98 ? up : new THREE.Vector3(1, 0, 0))
+      .normalize();
+    const v = axis.clone().cross(u);
+    function edge(i) {
+      return u
+        .clone()
+        .multiplyScalar(Math.cos((i * Math.PI) / 4) * radius)
+        .addScaledVector(v, Math.sin((i * Math.PI) / 4) * radius);
+    }
+    for (let i = 0; i < 8; i++) {
+      const d = edge(i),
+        e = edge(i + 1);
+      const left = a.clone().add(d),
+        right = a.clone().add(e),
+        tip = b.clone().addScaledVector(d, 0.78);
+      const bark = new THREE.Color(0x523925).multiplyScalar(0.78 + 0.46 * random());
+      face(left, right, tip, bark);
+      face(right, b.clone().addScaledVector(e, 0.78), tip, bark);
+    }
+  }
+  const trunk = [
+    [0, -0.013, 0],
+    [0.022, 0.059, 0.006],
+    [-0.046, 0.137, 0.018],
+    [-0.034, 0.201, 0],
+    [-0.091, 0.267, 0.015],
+    [-0.077, 0.324, 0.019],
+  ].map((p) => new THREE.Vector3(...p));
+  for (let i = 1; i < trunk.length; i++) limb(trunk[i - 1], trunk[i], 0.027 - i * 0.004);
+  for (const [joint, x, y, z, width] of [
+    [2, -0.214, 0.118, 0.043, 0.115],
+    [2, 0.045, 0.146, 0.067, 0.067],
+    [3, -0.153, 0.215, -0.032, 0.099],
+    [4, 0.01, 0.262, 0.015, 0.082],
+    [4, -0.085, 0.325, 0.025, 0.096],
+  ]) {
+    const end = new THREE.Vector3(x, y, z);
+    limb(trunk[joint], end, 0.008);
+    for (let i = 0; i < 140; i++) {
+      const a = i * 2.4,
+        r = Math.sqrt(random());
+      const base = end
+        .clone()
+        .addScaledVector(
+          new THREE.Vector3(Math.cos(a), 0.24 * (1 - r), Math.sin(a) * 0.67),
+          width * r,
+        );
+      const tip = base
+        .clone()
+        .add(new THREE.Vector3(0.021 * Math.cos(a), 0.018 + random() * 0.022, 0.015 * Math.sin(a)));
+      const tint = new THREE.Color(0x4d762f).multiplyScalar(
+        (1.21 - r * 0.46) * (0.86 + 0.4 * random()),
+      );
+      face(base.clone().addScalar(-0.011), base.clone().addScalar(0.011), tip, tint);
+      face(
+        base.clone().add(new THREE.Vector3(0.012, 0, -0.012)),
+        base.clone().add(new THREE.Vector3(-0.012, 0, 0.012)),
+        tip,
+        tint,
+      );
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  const pine = new THREE.Mesh(
+    geometry,
+    std({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.92 }),
+  );
+  pine.name = 'dojo-kamiza-bonsai';
+  pine.position.set(-1.23, 1.28, -8.7);
+  parent.add(pine);
 }

@@ -244,12 +244,31 @@ export function createFerroviariosHall({
   for (let i = 0; i < cp.count; i++) {
     const x = cp.getX(i),
       y = cp.getY(i);
-    const fold = Math.cos(x * Math.PI * 7.2);
-    cp.setZ(i, fold * 0.09 + Math.sin(x * 2.3) * 0.025);
-    cp.setY(i, y + (y < -1.8 ? Math.cos(x * 5) * 0.025 : 0));
+    const drape = (2.075 - y) / 4.15;
+    const fold =
+      x * Math.PI * 7.2 +
+      0.65 * Math.sin(3.43 * x) +
+      0.27 * Math.sin(9.14 * x) +
+      drape * (0.91 * Math.sin(x * 3.1) + 0.52 * Math.cos(4.5 * y + x));
+    const thickness = 0.089 + 0.017 * Math.sin(x * 1.6) + 0.012 * Math.cos(x * 7.4);
+    cp.setZ(
+      i,
+      thickness * (Math.cos(fold) + 0.16 * Math.sin(2 * fold)) + 0.033 * Math.sin(x * 2.3),
+    );
+    cp.setY(i, y + drape ** 4 * (0.018 * Math.cos(x * 5) + 0.011 * Math.sin(fold)));
   }
   curtainGeo.computeVertexNormals();
-  mesh('ferroviarios-blue-stage-curtain', curtainGeo, surfaces.cloth(0x1d4e9a), [0, 3.13, -13.45]);
+  // Retain shadows deep in the gathers even under the diffuse ceiling lights.
+  const lining = [];
+  for (let i = 0; i < cp.count; i++) {
+    const value = 0.79 + 0.26 * THREE.MathUtils.smoothstep(cp.getZ(i), -0.11, 0.082);
+    const hem = cp.getY(i) < -2 ? 0.79 : 1;
+    lining.push(value * hem, value * hem, value * hem);
+  }
+  curtainGeo.setAttribute('color', new THREE.Float32BufferAttribute(lining, 3));
+  const fabric = surfaces.cloth(0x2356a5);
+  fabric.vertexColors = true;
+  mesh('ferroviarios-blue-stage-curtain', curtainGeo, fabric, [0, 3.13, -13.45]);
   for (const x of [-4.94, 4.94])
     box('ferroviarios-stage-red-jamb', red, [x, 3.22, -13.38], [0.25, 4.6, 0.25]);
   box('ferroviarios-stage-red-lintel', red, [0, 5.5, -13.38], [10.13, 0.25, 0.25]);

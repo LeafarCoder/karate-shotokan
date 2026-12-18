@@ -150,7 +150,7 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
           ctx.restore();
         }
         ctx.strokeStyle = seam;
-        ctx.lineWidth = 0.8;
+        ctx.lineWidth = 1.15;
         ctx.lineJoin = 'round';
         ctx.beginPath();
         // One-metre interlocking joints; the blue and yellow fields share their origin.
@@ -269,7 +269,7 @@ export function createFerroviariosSurfaces({ THREE, std, ctex }) {
   return {
     plaster: paint('#dedbd0', 37),
     lowerWall: paint('#bead89', 51),
-    floor: flooring('#b5a080', 72, 'rgba(102,91,64,.2)'),
+    floor: flooring('#b5a080', 72, 'rgba(102,91,64,.35)'),
     blueFloor: flooring('#2b62a3', 83, 'rgba(22,51,83,.22)'),
     roofing,
     panelling,

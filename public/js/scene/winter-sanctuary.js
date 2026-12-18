@@ -1,20 +1,20 @@
-import { winterMountainGeometry } from './winter-mountains.js';
+import { winterGate } from './winter-gate.js';
+import { winterHearth } from './winter-hearth.js';
+import { stoneLanterns } from './stone-lanterns.js';
+import { snowCedars } from './woodland.js';
+import {
+  winterMountainGeometry,
+  winterHeight,
+  winterMountainMaterial,
+} from './winter-mountains.js';
 import { createPolarBear } from './polar-bear.js';
 import { createWinterShrine } from './winter-shrine.js';
 import { BEAR_WALK_BOUNDS } from './polar-bear-walk.js';
 
-export function winterHeight(x, z) {
-  const distance = Math.hypot(x, z);
-  const edge = Math.max(0, Math.min(1, (distance - 8) / 9));
-  return -0.02 + edge * (0.25 + 0.3 * Math.sin(x * 0.16) * Math.cos(z * 0.18));
-}
+export { winterHeight };
 
-export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTex }) {
+export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTex, noise }) {
   const random = rng(918);
-  const snow = std({ color: 0xe2ebf2, roughness: 1 });
-  const cedar = std({ color: 0x233d47, roughness: 1, flatShading: true });
-  const wood = std({ color: 0x59423d, roughness: 0.95 });
-  const stone = std({ color: 0x72818c, roughness: 1 });
   const ground = new THREE.PlaneGeometry(200, 200, 90, 90);
   ground.rotateX(-Math.PI / 2);
   const positions = ground.attributes.position;
@@ -35,6 +35,7 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   ).name = 'winter-clearing';
 
   // Snow-covered cedar branches frame the clearing without intruding into kata footwork.
+  const locations = [];
   for (let i = 0; i < 28; i++) {
     const angle = i * 2.4,
       distance = 11 + random() * 33;
@@ -43,25 +44,10 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
     if ((z < -9 && x > -12 && x < 8) || Math.hypot(x + 5, z + 20) < 3) continue;
     const size = 0.7 + random() * 1.15,
       base = winterHeight(x, z);
-    addM(
-      new THREE.CylinderGeometry(0.09 * size, 0.16 * size, 2.8 * size, 7),
-      wood,
-      x,
-      base + 1.4 * size,
-      z,
-      { cast: false },
-    );
-    for (let tier = 0; tier < 3; tier++) {
-      const radius = (1.45 - tier * 0.35) * size,
-        height = 2.2 * size;
-      const y = base + (1.7 + tier * 0.95) * size;
-      addM(new THREE.ConeGeometry(radius, height, 9), cedar, x, y, z, { ry: angle, cast: false });
-      addM(new THREE.ConeGeometry(radius * 0.86, height * 0.83, 9), snow, x, y + height * 0.13, z, {
-        ry: angle,
-        cast: false,
-      });
-    }
+    if (Math.hypot(x + 12, z + 30) > 6 && Math.hypot(x - 6, z + 18) > 4)
+      locations.push([x, base, z, size * 0.88]);
   }
+  snowCedars(THREE, envGroup, rng(492), locations);
   const sanctuary = createWinterShrine({
     THREE,
     envGroup,
@@ -72,65 +58,47 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   });
   sanctuary.scale.setScalar(0.9);
 
-  const vermilion = std({ color: 0xa53d37, roughness: 0.8 });
-  const tx = 6,
-    tz = -18;
-  for (const dx of [-1.15, 1.15])
-    addM(new THREE.CylinderGeometry(0.12, 0.16, 3.8, 10), vermilion, tx + dx, 1.9, tz, {
-      cast: false,
-    });
-  addM(new THREE.BoxGeometry(3.8, 0.2, 0.35), wood, tx, 3.9, tz, { cast: false });
-  addM(new THREE.BoxGeometry(3.85, 0.12, 0.39), snow, tx, 4.04, tz, { cast: false });
-  addM(new THREE.BoxGeometry(3.2, 0.15, 0.25), vermilion, tx, 2.9, tz, { cast: false });
-  addM(new THREE.BoxGeometry(0.15, 0.85, 0.2), vermilion, tx, 3.38, tz, { cast: false });
-
-  const amber = new THREE.MeshBasicMaterial({ color: 0xffc778 });
-  for (const [x, z] of [
-    [-9, -13],
-    [9, -11],
-    [-10, 4],
-  ]) {
-    const base = winterHeight(x, z);
-    addM(new THREE.CylinderGeometry(0.48, 0.6, 0.2, 6), stone, x, base + 0.1, z, { cast: false });
-    addM(new THREE.CylinderGeometry(0.13, 0.2, 0.75, 8), stone, x, base + 0.57, z, { cast: false });
-    addM(new THREE.BoxGeometry(0.45, 0.38, 0.45), amber, x, base + 1.13, z, { cast: false }).name =
-      'winter-lantern';
-    for (const dx of [-0.24, 0.24])
-      for (const dz of [-0.24, 0.24])
-        addM(new THREE.BoxGeometry(0.07, 0.45, 0.07), stone, x + dx, base + 1.13, z + dz, {
-          cast: false,
-        });
-    const cap = addM(new THREE.ConeGeometry(0.61, 0.3, 4), snow, x, base + 1.55, z, {
-      ry: Math.PI / 4,
-      cast: false,
-    });
-    cap.scale.z = 0.95;
-    const glow = new THREE.PointLight(0xffbf73, 0.65, 5, 2);
-    glow.position.set(x, base + 1.2, z);
-    envGroup.add(glow);
-  }
+  winterGate(THREE, envGroup, winterHeight, rng(591));
+  const updateFire = winterHearth(THREE, envGroup, winterHeight, noise, rng(81));
+  stoneLanterns(
+    THREE,
+    envGroup,
+    [
+      [-9, -13],
+      [9, -11],
+      [-10, 4],
+    ].map(([x, z]) => [x, winterHeight(x, z), z, 1.15]),
+    'winter-lantern',
+    true,
+  );
   const route = BEAR_WALK_BOUNDS;
   const bearCorridor = new THREE.Box3(
     new THREE.Vector3(route.minX - route.clearance, -Infinity, route.minZ - route.clearance),
     new THREE.Vector3(route.maxX + route.clearance, Infinity, route.maxZ + route.clearance),
   );
   const mountainBounds = new THREE.Box3();
+  const mountainMaterial = winterMountainMaterial(THREE, std, noise);
   for (let i = 0; i < 12; i++) {
-    const angle = i * 2.4,
-      distance = 72 + random() * 30;
+    // Local Z runs radially: the nearest point of the entire rectangle
+    // stays beyond the tree line, even at the ends of a broad ridge.
+    const angle = (i * Math.PI) / 6 + 0.063 * Math.sin(7.4 * i);
+    const setback = 70 + random() * 16;
+    const width = 79 + random() * 26,
+      depth = 42 + random() * 17;
+    const distance = setback + depth / 2;
     const mountain = winterMountainGeometry(THREE, {
-      width: 60 + random() * 25,
-      depth: 40 + random() * 20,
-      height: 14 + random() * 12,
+      width,
+      depth,
+      height: 19 + random() * 13,
       seed: i * 1.71 + 3,
     });
     const ridge = addM(
       mountain,
-      std({ vertexColors: true, roughness: 1 }),
+      mountainMaterial,
       Math.cos(angle) * distance,
       0,
       Math.sin(angle) * distance,
-      { ry: angle, cast: false },
+      { ry: Math.PI / 2 - angle, cast: false },
     );
     ridge.name = 'winter-mountain';
     // Broad, rotated ridge meshes reach much farther than their centre points.
@@ -162,15 +130,6 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
 
   const snowCount = 2400;
   const flakes = new Float32Array(snowCount * 3);
-  for (let i = 0; i < 12; i++) {
-    const z = -27 + i * 1.5,
-      x = -12 + (i / 11) * 4 + Math.sin(i * 0.5) * 0.35;
-    addM(new THREE.CylinderGeometry(0.35, 0.44, 0.07, 7), stone, x, winterHeight(x, z) + 0.04, z, {
-      s: [1.2, 1, 0.8],
-      ry: i,
-      cast: false,
-    });
-  }
   const fall = [];
   for (let i = 0; i < snowCount; i++) {
     flakes[i * 3] = (random() - 0.5) * 44;
@@ -190,6 +149,15 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   const snowTexture = new THREE.CanvasTexture(snowCanvas);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(flakes, 3));
+  // A range of crystal sizes and depths, capped near the lens so a
+  // passing flake cannot obscure the karateka.
+  geometry.setAttribute(
+    'flakeSize',
+    new THREE.Float32BufferAttribute(
+      fall.map((speed, i) => 0.36 + speed * 0.32 + 0.78 * (0.5 + 0.5 * Math.sin(i * 17.53)) ** 2),
+      1,
+    ),
+  );
   const snowflakes = new THREE.Points(
     geometry,
     new THREE.PointsMaterial({
@@ -202,6 +170,16 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
       depthWrite: false,
     }),
   );
+  snowflakes.material.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      'attribute float flakeSize;\n' +
+      shader.vertexShader.replace(
+        '#include <logdepthbuf_vertex>',
+        `
+        gl_PointSize=clamp(gl_PointSize*flakeSize,1.1,11.)*smoothstep(.42,1.55,-mvPosition.z);
+        #include <logdepthbuf_vertex>`,
+      );
+  };
   snowflakes.name = 'falling-snow';
   snowflakes.frustumCulled = false;
   envGroup.add(snowflakes);
@@ -209,9 +187,13 @@ export function createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTe
   return (dt) => {
     time += dt;
     updateBear(dt);
+    updateFire(dt);
     for (let i = 0; i < fall.length; i++) {
       const n = i * 3;
-      flakes[n] += dt * (0.2 + Math.sin(time * 0.35 + i) * 0.12);
+      const gust = Math.sin(time * 0.66 + flakes[n + 2] * 0.31);
+      flakes[n] += dt * (0.15 + 0.28 * gust + 0.18 * Math.sin(time * 1.77 + i));
+      flakes[n + 2] += 0.11 * dt * Math.cos(time * 1.4 + i);
+      if (flakes[n] < -22) flakes[n] = 22;
       flakes[n + 1] -= dt * fall[i];
       if (flakes[n + 1] < winterHeight(flakes[n], flakes[n + 2])) flakes[n + 1] = 12;
       if (flakes[n] > 22) flakes[n] = -22;

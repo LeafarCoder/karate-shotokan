@@ -25,16 +25,13 @@ export function initSceneControls() {
       b.append(label);
     }
   });
-  const environmentIcons = {
-    dojo: 'house',
-    ferroviarios: 'house',
-    natureza: 'trees',
-    praia: 'umbrella',
-    vulcao: 'flame',
-    neve: 'mountain-snow',
-  };
-  document.querySelectorAll('#envSeg button').forEach((b) => {
-    b.innerHTML = `${icon(environmentIcons[b.dataset.env])}<span>${b.textContent}</span>`;
+  document.querySelectorAll('#envSeg button').forEach((button) => {
+    const preview = document.createElement('img');
+    preview.alt = '';
+    preview.src = './images/scenes/' + button.dataset.env + '.webp';
+    const name = document.createElement('span');
+    name.textContent = button.textContent;
+    button.replaceChildren(preview, name);
   });
   const cameraIcons = [
     'panel-top',

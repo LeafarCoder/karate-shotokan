@@ -60,15 +60,46 @@ The animation core is independent of the DOM and Three.js. Scene factories recei
 
 To add a technique, define its keyframe sequence in `core/techniques.js` and its display information in `data/techniques.js`. To add a kata, follow `HEIAN_MOVES` / `buildHeian()` in `core/kata.js`, then add its descriptions and UI selection.
 
+## Practice views
+
+Open **Cenário** to choose a setting. Turn off **Movimento de fundo** to freeze the scenery while the technique or kata keeps playing. The app remembers both choices on this device. The system’s reduced motion setting also pauses scenery.
+
+Scroll or pinch to zoom. Outdoors, you can zoom out to see three times as much width at the practice area. Tilt the camera down for a bird’s-eye view.
+
+Use **Câmara → Repor vista** or press **0** to stop orbiting, clear the pan and restore the initial angle and zoom around the current movement. This keeps the current step and playback speed.
+
 ## Character models
 
-The **Modelo** selector above the environment controls switches between **MPFB** and **Clássico** (the exact original geometry). The browser remembers the choice under `kihon3d.character`. The former `detailed` preference migrates to MPFB. Switching preserves the current technique, kata step, camera, and playback position.
+On localhost, **Definições → Modelo** switches between Figura (the default), Humano, Kento, Karate and **Sensei** without restarting playback. The model selector is local to development. The public app still starts with Figura.
+
+### Sensei preview
+
+Run `npm run dev` and open [Sensei](http://127.0.0.1:8000/?model=sensei). The optional `model=sensei` parameter works alongside `kata=heian-nidan` and the other kata links. The GLB loads on demand. Figura remains visible while it loads and is the fallback on a failed request.
+
+Sensei reuses the Karate prototype’s MPFB anatomy and 65-bone rig. The new uniform has a wrap jacket, raised lapels, lined cuffs, a stitched black belt and an original sunrise emblem. The 3D head has a finer facial mesh, a detailed skin texture, eye reflections and tapered strands over a swept hair cap. The viewer blends the new texture into the original skin and hair in the head’s bind pose. The existing joint solver, hand poses, foot articulation and playback timing are shared.
+
+The jacket hangs from the obi. Eight Blender shape keys describe folds at the hips, shoulders, elbows and knees. The viewer measures slack around each sleeve and forms pleats where the arm compresses the cloth. The shoulder folds and turned cuffs follow the arm through a strike and settle under gravity. The jacket gives at the ribs when the arm pulls back. The hem responds to the moving trousers, and each belt tail follows a separate curve over the jacket and thigh. The viewer also matches skin colour across the jaw, throat and chest.
+
+The trouser legs follow curved paths through the hips and knees. On a high kick, the fabric compresses on the inside of the bend and the cuffs trail the feet. The cloth uses a shared cotton twill texture with stitched seams. These effects run in the viewer. Standalone GLB viewers only show the authored mesh and materials.
+
+Run `npm run test:sensei-cloth` to check the skinned and folded triangles at 60 samples per second for all five jōdan kicks, gyaku-zuki, age-uke and shutō-uke on both sides, plus elevated kicks in the Heian kata. It checks both trouser legs for self-intersection, the trousers against the jacket and belt, loose belt ends against the jacket, the forearm sections of the sleeves against the upper arms and torso, and the cuffs against exposed forearms and hands. The waist wraps and knot touch the jacket by design. The checks cover selected contact pairs and sampled motions. Other folds and playback transitions can still intersect.
+
+To regenerate from the checked-in prototype in Blender 5.3, run
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
+  --python tools/build-sensei.py -- --save-source
+node_modules/.bin/prettier --write public/models/sensei.json
+node tools/check-karate-model.mjs --sensei
+```
+
+The optional `--save-source` writes an editable copy to `artifacts/sensei.blend`. The test compares every bone’s world matrix against the original Karate model for sampled kihon, mirrored poses and all five animated Heian kata. It also checks garment connectivity, skin weights, fold activation, belt hang, sleeve settling after a punch and jacket and trouser hems settling during a high front kick.
+
+### Humano (MPFB)
 
 MPFB uses an authored, textured human mesh and a 53-bone `game_engine` skeleton, including finger bones. It is generated from **MPFB 2.0.18** and the free MakeHuman system assets, and exported as GLB. The runtime adapter maps our existing solved joint positions to the imported bones and poses the finger chains as open hands or a tucked karate fist, with the thumb outside the folded fingers. It preserves the native spine curvature, fits arms around a clothed torso envelope, and uses a shared elbow bend plane to avoid twisting the skin thin. It adds no muscle simulation and does not change the underlying pose solver. Age-uke and Choku-zuki share shoulder, elbow, and forearm rotation paths across both renderers.
 
-**Trial clothing:** the imported T-shirt and trousers are neutral training wear, **not a karate gi**. A suitable fitted gi is still needed for the finished character. The original model keeps the colored limb highlights; the imported model currently uses its natural materials, with the existing target marker indicating the strike position.
-
-The model loads on demand and is reused. While it loads, the classic character stays visible; an error keeps that fallback and allows retry by selecting MPFB again. There is no external avatar service or runtime Blender dependency. All MPFB runtime files are served from `public/models/`. The matching Three.js r128 GLTFLoader is vendored under `public/vendor/three/` with its MIT license.
+Humano wears a T-shirt and trousers. Figura retains the colored limb highlights. The imported models use their own materials, with the target marker indicating the strike position. All models are served from `public/models/` and reuse loaded assets. The matching Three.js r128 GLTFLoader is vendored under `public/vendor/three/` with its MIT license.
 
 ### Regenerate or edit the MPFB character
 

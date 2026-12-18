@@ -1,3 +1,13 @@
+import { forestDeer } from './forest-deer.js';
+import { onTrail } from './forest-layout.js';
+import { sceneryVisibility } from './scenery-visibility.js';
+import { addBonsai } from './dojo-garden-planting.js';
+import { lightInterior } from './interior-light.js';
+import { sceneParticles } from './scene-particles.js';
+import { landscapeContacts, stoneGeometry, applyScans } from './scenic-materials.js';
+import { trainingLight, softShadows } from './training-light.js';
+import { cloudTexture, createSky, seaGeometry, sunsetSea } from './atmosphere.js';
+import { addWoodland } from './woodland.js';
 import { createSceneAccents } from './scene-accents.js';
 import { createForestVegetation } from './forest-vegetation.js';
 import { createOutdoorDetails } from './outdoor-details.js';
@@ -11,17 +21,15 @@ import { createDojoGroup } from './dojo-group.js';
 import { createDojoScrolls } from './dojo-scrolls.js';
 import { createVolcanicSummit, summitHeight } from './volcanic-summit.js';
 import { createWinterSanctuary, winterHeight } from './winter-sanctuary.js';
-import {
-  createNatureStream,
-  createCoastalPines,
-  waterRibbon,
-  waterTexture,
-} from './outdoor-water.js';
+import { createCoastalPines } from './coastal-pines.js';
+import { createNatureStream } from './outdoor-water.js';
 
 export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, floor, state }) {
   /* ================= environments ================= */
   const envGroup = new THREE.Group();
   scene.add(envGroup);
+  const light = trainingLight(THREE);
+  let sky, noise, visibility;
   const envLight = { sx: 2.2, sy: 5.2, sz: 3.2 };
   function rng(seed) {
     return () => {
@@ -44,14 +52,6 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     }
     t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return t;
-  }
-  function gradTex(stops) {
-    return ctex(4, 256, (x, w, h) => {
-      const g = x.createLinearGradient(0, 0, 0, h);
-      stops.forEach(([p, c]) => g.addColorStop(p, c));
-      x.fillStyle = g;
-      x.fillRect(0, 0, w, h);
-    });
   }
   function noiseTex(base, cols, n, size, rep, seed) {
     const r = rng(seed);
@@ -95,6 +95,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   const sunDirection = new THREE.Vector3(-30, 2.4, -125);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
+    visibility = null;
     animateEnvironment = () => {};
     dojoCeiling = null;
     ferroviariosHall = null;
@@ -102,17 +103,25 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     dojoGroup = null;
     dojoSurfaces = null;
     beachSun = null;
+    sky?.material.uniforms.panorama.value.dispose();
+    sky = null;
+    noise?.dispose();
     sun.castShadow = true;
     sun.shadow.radius = 1;
     rim.intensity = 0.28;
     rim.color.set(0xffffff);
+    rim.position.set(-3, 2.5, -2.5);
     envGroup.children.slice().forEach((o) => {
       envGroup.remove(o);
       o.traverse((n) => {
+        if (n.isInstancedMesh) n.dispose();
+        if (n.isSkinnedMesh) n.skeleton.dispose();
         if (n.geometry) n.geometry.dispose();
         if (n.material)
           [].concat(n.material).forEach((m) => {
-            ['map', 'alphaMap', 'bumpMap', 'roughnessMap'].forEach((k) => m[k] && m[k].dispose());
+            ['map', 'alphaMap', 'bumpMap', 'roughnessMap', 'normalMap'].forEach(
+              (k) => m[k] && m[k].dispose(),
+            );
             m.dispose();
           });
       });
@@ -134,12 +143,13 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       // Diffuse ceiling bounce and a restrained overhead key, rather than outdoor sun.
       hemi.color.set(0xfff5e8);
       hemi.groundColor.set(0xa39482);
-      hemi.intensity = 0.78;
+      hemi.intensity = 0.72;
       sun.color.set(0xfff1de);
-      sun.intensity = 0.32;
+      sun.intensity = 0.36;
       sun.shadow.radius = 4;
-      rim.intensity = 0.08;
-      Object.assign(envLight, { sx: 0, sy: 4.1, sz: 0.8 });
+      rim.intensity = 0.15;
+      rim.color.set(0xffe6bc);
+      Object.assign(envLight, { sx: 1.28, sy: 4.1, sz: 1.16 });
       scene.background = new THREE.Color(0x2a1e15);
       const surfaces = (dojoSurfaces = createDojoSurfaces({ THREE, std, ctex }));
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), surfaces.floor);
@@ -204,6 +214,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         ),
       );
       const updateGarden = createDojoGarden({
+        noise,
         THREE,
         envGroup,
         std,
@@ -277,19 +288,18 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       caption.userData.label = 'Gichin Funakoshi';
       caption.userData.dojoTopic = 'funakoshi';
       const pot = std({ color: 0x2d4a3a, roughness: 0.6 });
-      addM(new THREE.CylinderGeometry(0.12, 0.1, 0.22, 16), pot, -1.1, 1.17, -8.7, { cast: false });
-      addM(new THREE.SphereGeometry(0.18, 10, 8), std({ color: 0x5f7d3a }), -1.1, 1.38, -8.7, {
+      addM(new THREE.CylinderGeometry(0.12, 0.1, 0.22, 16), pot, -1.23, 1.17, -8.7, {
         cast: false,
-        s: [1, 0.8, 1],
       });
+      addBonsai(THREE, envGroup, std);
       createDojoEquipment({ THREE, envGroup, std, surfaces });
     },
     ferroviarios() {
       hemi.color.set(0xe9f1f3);
       hemi.groundColor.set(0xa59a7d);
-      hemi.intensity = 0.9;
+      hemi.intensity = 0.706;
       sun.color.set(0xfff1d8);
-      sun.intensity = 0.38;
+      sun.intensity = 0.502;
       sun.shadow.radius = 4;
       rim.color.set(0xd0e7f2);
       rim.intensity = 0.15;
@@ -322,18 +332,14 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     },
     natureza() {
       hemi.color.set(0xd8ecff);
-      hemi.groundColor.set(0x6b7853);
+      hemi.groundColor.set(0x918568);
       hemi.intensity = 0.72;
       sun.color.set(0xfff6e2);
-      sun.intensity = 0.65;
+      sun.intensity = 0.51;
+      rim.intensity = 0.22;
       Object.assign(envLight, { sx: 3, sy: 7, sz: 2 });
-      scene.background = gradTex([
-        [0, '#6fa9de'],
-        [0.55, '#bcdcef'],
-        [1, '#e9f2ee'],
-      ]);
-      scene.fog = new THREE.Fog(0xdbe9ea, 16, 70);
-      ground(
+      scene.fog = new THREE.Fog(0xb6ccc3, 10, 55);
+      const turf = ground(
         120,
         std({
           map: noiseTex(
@@ -347,42 +353,27 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
           roughness: 1,
         }),
       );
-      ground(
-        4.6,
-        std({
-          map: noiseTex(
-            '#a6987c',
-            ['#a29378', '#ab9d81', '#a09277', '#b0a286'],
-            1600,
-            3,
-            [3, 3],
-            5,
-          ),
-          roughness: 1,
-          transparent: false,
-        }),
-        0.003,
-      ).position.z = 1.6;
-      const streamMotion = createNatureStream({ THREE, envGroup, std, addM, ctex, rng });
-      const forestMotion = createForestVegetation({ THREE, envGroup, std, rng });
-      animateEnvironment = (dt) => {
-        streamMotion(dt);
-        forestMotion(dt);
-      };
+      turf.name = 'forest-floor';
+      const streamMotion = createNatureStream({ noise, THREE, envGroup, std, addM, ctex, rng });
       const r = rng(11);
       const rock = std({ color: 0x8d8f8a, roughness: 0.95, flatShading: true });
       for (let i = 0; i < 14; i++) {
         const a = r() * 6.28,
-          d = 5.5 + r() * 6;
-        addM(
-          new THREE.DodecahedronGeometry(0.2 + r() * 0.45, 0),
-          rock,
-          Math.cos(a) * d,
-          0.1,
-          Math.sin(a) * d + 1.6,
-          { s: [1, 0.6, 1], ry: r() * 3 },
-        );
+          d = 5.5 + r() * 6,
+          radius = 0.2 + r() * 0.45,
+          ry = r() * 3,
+          x = Math.cos(a) * d,
+          z = Math.sin(a) * d + 1.6;
+        if (onTrail(x, z, radius)) continue;
+        addM(stoneGeometry(THREE, radius, i), rock, x, 0.1, z, { s: [1, 0.6, 1], ry, cast: false });
       }
+      const deerMotion = forestDeer(THREE, envGroup, rng);
+      const forestMotion = createForestVegetation({ THREE, envGroup, std, rng });
+      animateEnvironment = (dt) => {
+        streamMotion(dt);
+        forestMotion(dt);
+        deerMotion(dt);
+      };
       const hill = std({ color: 0x7f9e86, roughness: 1 });
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * 6.28 + r() * 0.3,
@@ -404,15 +395,18 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       sun.color.set(0xc9c9c1);
       sun.intensity = 0.65;
       rim.color.set(0xff7844);
-      rim.intensity = 0.45;
+      rim.intensity = 0.59;
       Object.assign(envLight, { sx: -6, sy: 9, sz: 5 });
-      scene.background = gradTex([
-        [0, '#161b20'],
-        [0.5, '#464a49'],
-        [1, '#82786b'],
-      ]);
-      scene.fog = new THREE.FogExp2(0x68665e, 0.009);
-      animateEnvironment = createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex });
+      scene.fog = new THREE.FogExp2(0x896963, 0.0105);
+      animateEnvironment = createVolcanicSummit({
+        THREE,
+        envGroup,
+        std,
+        addM,
+        rng,
+        noiseTex,
+        noise,
+      });
     },
     neve() {
       hemi.color.set(0xdceafb);
@@ -423,13 +417,16 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       rim.color.set(0xc1dbff);
       rim.intensity = 0.35;
       Object.assign(envLight, { sx: -8, sy: 12, sz: 5 });
-      scene.background = gradTex([
-        [0, '#6d8da9'],
-        [0.6, '#bacbd9'],
-        [1, '#f2d5c5'],
-      ]);
-      scene.fog = new THREE.FogExp2(0xb9c9d5, 0.01);
-      animateEnvironment = createWinterSanctuary({ THREE, envGroup, std, addM, rng, noiseTex });
+      scene.fog = new THREE.FogExp2(0xcbd6e1, 0.0109);
+      animateEnvironment = createWinterSanctuary({
+        THREE,
+        envGroup,
+        std,
+        addM,
+        rng,
+        noiseTex,
+        noise,
+      });
       addM(
         new THREE.SphereGeometry(2.4, 24, 16),
         new THREE.MeshBasicMaterial({ color: 0xffe3ba }),
@@ -442,24 +439,18 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     praia() {
       hemi.color.set(0xffe2c6);
       hemi.groundColor.set(0x8a6a50);
-      hemi.intensity = 0.62;
+      hemi.intensity = 0.76;
+      rim.position.set(1.4, 2.4, 3.8);
+      rim.color.set(0xe4eaff);
+      rim.intensity = 0.3;
       sun.color.set(0xffc996);
-      sun.intensity = 0.62;
-      Object.assign(envLight, { sx: -5, sy: 4, sz: -6 });
-      scene.background = gradTex([
-        [0, '#34477a'],
-        [0.45, '#c98ea0'],
-        [0.72, '#f5b07a'],
-        [1, '#ffe0a8'],
-      ]);
+      sun.intensity = 0.55;
+      Object.assign(envLight, { sx: -2.2, sy: 3.2, sz: -7.9 });
       scene.fog = new THREE.Fog(0xf2c49b, 25, 110);
-      const seaTexture = waterTexture(ctex, true);
-      const sea = new THREE.Mesh(
-        new THREE.PlaneGeometry(400, 200),
-        std({ map: seaTexture, color: 0x97b1b8, roughness: 0.68, metalness: 0 }),
-      );
+
+      const sea = new THREE.Mesh(seaGeometry(THREE), sunsetSea(THREE, noise));
       sea.rotation.x = -Math.PI / 2;
-      sea.position.set(0, -0.04, -109);
+      sea.position.set(0, 0.015, -106.6);
       sea.name = 'beach-sea';
       envGroup.add(sea);
       const heightAt = createBeachLandscape({
@@ -471,7 +462,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         sandMaterial: std({
           map: noiseTex(
             '#d8c098',
-            ['#ccb287', '#e0cba5', '#c6aa7e', '#e6d4b2'],
+            ['#d2b88e', '#dfc7a2', '#d2b68b', '#e1caa3'],
             2400,
             2,
             [35, 25],
@@ -480,57 +471,18 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
           roughness: 1,
         }),
       });
-      const wet = new THREE.Mesh(
-        new THREE.PlaneGeometry(400, 2.2),
-        std({ color: 0xb8a079, roughness: 0.35 }),
-      );
-      wet.rotation.x = -Math.PI / 2;
-      wet.position.set(0, 0.002, -8.4);
-      wet.receiveShadow = true;
-      envGroup.add(wet);
-      const shore = (x) => -9.05 + Math.sin(x * 0.22) * 0.14;
-      const foam = waterRibbon(
-        THREE,
-        shore,
-        0.1,
-        0.009,
-        new THREE.MeshBasicMaterial({ color: 0xf1eee2, transparent: true, opacity: 0.48 }),
-        100,
-      );
-      envGroup.add(foam);
-      const breakers = Array.from({ length: 3 }, (_, i) => {
-        const wave = waterRibbon(
-          THREE,
-          (x) => shore(x) - 1.5 - i * 1.7 + Math.sin(x * 0.12 + i) * 0.17,
-          0.04 + i * 0.025,
-          -0.023,
-          new THREE.MeshBasicMaterial({ color: 0xeee7d7, transparent: true, opacity: 0.18 }),
-          120,
-        );
-        envGroup.add(wave);
-        return wave;
-      });
       // Place the whole solar disc above the horizon, at sky distance rather than in the bay.
       const sunD = new THREE.Mesh(
         new THREE.CircleGeometry(1.6, 64),
-        new THREE.MeshBasicMaterial({ color: 0xffe6b0, fog: false, depthWrite: false }),
+        new THREE.MeshBasicMaterial({ color: 0xfffce4, fog: false, depthWrite: false }),
       );
       sunD.name = 'beach-sun';
+      sunD.renderOrder = 101;
       sunD.position.copy(sunDirection);
       beachSun = sunD;
       envGroup.add(sunD);
-      let tide = 0;
       animateEnvironment = (dt) => {
-        tide += dt;
-        seaTexture.offset.x = (seaTexture.offset.x + dt * 0.008) % 1;
-        seaTexture.offset.y = (seaTexture.offset.y + dt * 0.012) % 1;
-        foam.position.z = Math.sin(tide * 0.55) * 0.16;
-        foam.material.opacity = 0.35 + Math.sin(tide * 0.55) * 0.12;
-        breakers.forEach((wave, i) => {
-          const phase = tide * 0.45 - i * 1.2;
-          wave.position.z = Math.sin(phase) * 0.4;
-          wave.material.opacity = 0.12 + (Math.sin(phase) + 1) * 0.07;
-        });
+        sea.material.uniforms.clock.value += dt;
       };
       // torii in the water
       const red = std({ color: 0xc8322b, roughness: 0.6 }),
@@ -540,30 +492,102 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       [-0.85, 0.85].forEach((dx) =>
         addM(new THREE.CylinderGeometry(0.11, 0.13, 3, 14), red, tx + dx, 1.5, tz, { cast: false }),
       );
-      addM(new THREE.BoxGeometry(2.7, 0.175, 0.25), blk, tx, 3.075, tz, { cast: false });
+      // The cap rises gently towards the ends of the lintel.
+      const cap = new THREE.BoxGeometry(2.84, 0.147, 0.31, 18);
+      const vertices = cap.attributes.position;
+      for (let i = 0; i < vertices.count; i++)
+        vertices.setY(i, vertices.getY(i) + 0.133 * (vertices.getX(i) / 1.42) ** 4);
+      cap.computeVertexNormals();
+      addM(cap, blk, tx, 3.058, tz, { cast: false });
+      addM(new THREE.BoxGeometry(0.14, 0.6, 0.14), red, tx, 2.6, tz, { cast: false });
+      for (const dx of [-0.85, 0.85]) {
+        addM(new THREE.CylinderGeometry(0.156, 0.173, 0.46, 16), blk, tx + dx, 0.18, tz, {
+          cast: false,
+        });
+        addM(new THREE.BoxGeometry(0.37, 0.105, 0.35), blk, tx + dx, 2.76, tz, { cast: false });
+      }
       addM(new THREE.BoxGeometry(2.4, 0.175, 0.225), red, tx, 2.9, tz, { cast: false });
       addM(new THREE.BoxGeometry(2.1, 0.125, 0.15), red, tx, 2.3, tz, { cast: false });
       // Wind-pruned pines connect the beach to the Japanese coastal setting.
-      createCoastalPines({ THREE, std, addM, heightAt });
+      createCoastalPines({ THREE, rng, addM, heightAt });
       const rock = std({ color: 0x7c746b, roughness: 0.9, flatShading: true });
       const r = rng(21);
-      for (let i = 0; i < 8; i++)
-        addM(
-          new THREE.DodecahedronGeometry(0.25 + r() * 0.5, 0),
+      // Small groups of sea-worn stones leave room for the incoming wash.
+      const reefs = [
+        [-10.6, -8.6, 0.6],
+        [-5.25, -8.12, 0.46],
+        [3.73, -8.78, 0.74],
+        [8.6, -7.82, 0.48],
+      ];
+      const shadows = softShadows(THREE, reefs.length * 4);
+      const patch = new THREE.Object3D();
+      for (let i = 0; i < shadows.count; i++) {
+        const [cx, cz, size] = reefs[Math.floor(i / 4)];
+        const a = i * 2.38;
+        const radius = size * (i % 4 ? 0.17 + r() * 0.49 : 1);
+        const offset = i % 4 ? size * 1.27 + r() * 0.43 : 0;
+        const stone = addM(
+          stoneGeometry(THREE, radius, i, i % 4 ? 4 : 8),
           rock,
-          (r() - 0.5) * 24,
-          0.1,
-          -7.5 - r() * 2,
-          { s: [1.2, 0.6, 1], ry: r() * 3 },
+          cx + offset * Math.cos(a),
+          radius * 0.034,
+          cz + offset * Math.sin(a),
+          { s: [1.08 + r() * 0.37, 0.45 + r() * 0.42, 1], ry: r() * 6, cast: false },
         );
+        patch.position.set(
+          stone.position.x + 0.12 * radius,
+          0.021,
+          stone.position.z + 0.46 * radius,
+        );
+        patch.scale.set(4.2 * radius, 1, 6 * radius);
+        patch.rotation.y = 0.27;
+        patch.updateMatrix();
+        shadows.setMatrixAt(i, patch.matrix);
+      }
+      envGroup.add(shadows);
     },
   };
   function setEnv(name) {
     if (!Object.hasOwn(ENVS, name)) name = 'dojo';
+    if (state.env === name && envGroup.children.length) return;
     state.env = name;
     document.body.dataset.env = name;
     clearEnv();
+    noise = cloudTexture(THREE, rng(143));
     ENVS[name]();
+    // Indoor targets are fixed while the performer traverses the kata.
+    // Cover both ends of the practice strip, even at full extension.
+    const extent = name === 'dojo' || name === 'ferroviarios' ? 5.65 : 3.2;
+    Object.assign(sun.shadow.camera, {
+      left: -extent,
+      right: extent,
+      bottom: -extent,
+      top: extent,
+    });
+    sun.shadow.camera.updateProjectionMatrix();
+    if (name !== 'dojo' && name !== 'ferroviarios') {
+      sky = createSky(THREE, name, noise);
+      envGroup.add(sky);
+      if (name === 'praia') {
+        const { panorama, loaded, azimuth } = sky.material.uniforms;
+        Object.assign(envGroup.getObjectByName('beach-sea').material.uniforms, {
+          panorama,
+          loaded,
+          azimuth,
+        });
+      }
+    }
+    if (name === 'neve' || name === 'natureza')
+      addWoodland(THREE, envGroup, rng(391), name === 'neve');
+    const floors = {
+      dojo: ['dojo-wood-floor'],
+      ferroviarios: ['ferroviarios-training-floor', 'ferroviarios-blue-perimeter'],
+      natureza: ['forest-floor'],
+      praia: ['beach-dunes'],
+      neve: ['winter-clearing'],
+      vulcao: ['volcanic-mountain'],
+    };
+    for (const id of floors[name]) light.apply(envGroup.getObjectByName(id).material, name, noise);
     createSceneAccents({
       THREE,
       envGroup,
@@ -588,6 +612,16 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         animateDetails(dt);
       };
     }
+    applyScans(THREE, envGroup, name, renderer);
+    if (name === 'neve' || name === 'natureza') landscapeContacts(THREE, envGroup, name);
+    if (name === 'dojo' || name === 'ferroviarios') lightInterior(envGroup, name, noise);
+    const particles = sceneParticles(THREE, envGroup, name, rng(3931));
+    visibility = sceneryVisibility(THREE, envGroup);
+    const advance = animateEnvironment;
+    animateEnvironment = (dt) => {
+      advance(dt);
+      particles(dt);
+    };
     floor.visible = false;
     document
       .querySelectorAll('#envSeg button')
@@ -598,9 +632,13 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   }
 
   function updateEnvironment(dt) {
-    if (!reducedMotion.matches) animateEnvironment(dt);
+    if (reducedMotion.matches || state.sceneryMotion === false) return;
+    if (sky) sky.material.uniforms.clock.value += dt;
+    animateEnvironment(dt);
   }
   function prepareEnvironment(camera) {
+    visibility?.(camera);
+    if (sky) sky.position.copy(camera.position);
     dojoStudent?.prepare(camera, reducedMotion.matches);
     dojoGroup?.prepare(camera, reducedMotion.matches);
     ferroviariosHall?.prepare(camera);
@@ -614,5 +652,5 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     if (dojoCeiling) dojoCeiling.visible = camera.position.y < 4;
   }
 
-  return { setEnv, envLight, updateEnvironment, prepareEnvironment };
+  return { setEnv, envLight, updateEnvironment, prepareEnvironment, trackFeet: light.track };
 }

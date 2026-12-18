@@ -4,6 +4,7 @@ export const CONTROL_SHORTCUTS = [
   { key: '3', selector: '.vbtn[data-az="180"]', label: 'Vista de costas' },
   { key: '4', selector: '.vbtn[data-az="270"]', label: 'Vista da direita' },
   { key: '5', selector: '.vbtn[data-az="20"]', label: 'Vista de cima' },
+  { key: '0', selector: '#resetCamera', label: 'Repor vista' },
   { key: 'o', selector: '#autoRot', label: 'Orbitar' },
   { key: 't', selector: '[data-tray="techniqueTray"]', label: 'Técnicas', tooltip: false },
   {
@@ -184,7 +185,8 @@ export function initControlShortcuts() {
       ? 'Reprodução'
       : binding.sound
         ? 'Som'
-        : binding.selector.includes('.vbtn') || binding.selector === '#autoRot'
+        : binding.selector.includes('.vbtn') ||
+            ['#autoRot', '#resetCamera'].includes(binding.selector)
           ? 'Câmara'
           : 'Menus e ações';
     if (!groups.has(group)) groups.set(group, []);

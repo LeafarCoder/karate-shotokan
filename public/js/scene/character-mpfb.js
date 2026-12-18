@@ -1,3 +1,4 @@
+import { prepareSensei } from './sensei.js';
 import { palmFrame } from '../core/poses.js';
 import { createForearmTwist } from './mpfb-forearm-twist.js';
 import { createMpfbHands } from './mpfb-hands.js';
@@ -8,11 +9,10 @@ import { refineMpfbEyes } from './mpfb-eyes.js';
 // Skinning, topology, face, hair, hands, and clothes all come from the GLB asset.
 export function createMpfbCharacter({ THREE, scene, root, metadata }) {
   const isKento = metadata.rig === 'kento-mixamo';
-  root.name = isKento
-    ? 'character-kento'
-    : metadata.rig === 'karate-mpfb'
-      ? 'character-karate'
-      : 'character-mpfb';
+  const isSensei = metadata.appearance === 'sensei';
+  if (isSensei) root.name = 'character-sensei';
+  else if (isKento) root.name = 'character-kento';
+  else root.name = metadata.rig === 'karate-mpfb' ? 'character-karate' : 'character-mpfb';
   refineMpfbEyes({ THREE, root });
   root.updateMatrixWorld(true);
   const bones = new Map(),
@@ -87,6 +87,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       .multiply(bind.worldQuaternion);
     place(name, start, q);
   }
+  const updateUniform = isSensei ? prepareSensei(THREE, root, rest) : null;
   const poseHand = createMpfbHands({ THREE, rest, aim, place });
   const updateForearms = createForearmTwist({ THREE, root, bones, rest });
   const armPlanes = {};
@@ -271,6 +272,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       ball.rotateOnAxis(toeAxes[side], THREE.MathUtils.degToRad(foot.toeLift ?? 0));
     }
     updateForearms(dt);
+    updateUniform?.(j, bones.get('pelvis'), dt);
     root.updateMatrixWorld(true);
   }
   return { group: root, draw, bones };

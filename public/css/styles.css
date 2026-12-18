@@ -903,9 +903,6 @@ body[data-mode='kihon'] .kata-only {
     transition: opacity 120ms;
   }
 }
-.envseg button {
-  font-size: 13px;
-}
 body[data-env] .brand,
 body[data-env] .phase,
 body[data-env] .legend {
@@ -1113,6 +1110,68 @@ body[data-env] .tategaki {
   background: var(--ink);
   color: var(--surface);
 }
+.tool-tray:has(#envSeg) {
+  width: 344px;
+}
+.tool-tray .envseg button {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: 12px;
+}
+.envseg img {
+  width: 100%;
+  height: clamp(54px, 9svh, 78px);
+  object-fit: cover;
+}
+.envseg span {
+  padding: 7px 3px;
+}
+.envseg button[aria-pressed='true']::before {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  line-height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+}
+.tool-tray .sound-option.scenery-toggle {
+  justify-content: space-between;
+  width: 100%;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.scenery-toggle:has(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+.camera-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.camera-heading h2 {
+  margin: 0;
+}
+#resetCamera {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+#resetCamera:hover {
+  background: var(--chip);
+}
 .settings-tray {
   width: 290px;
 }
@@ -1233,6 +1292,9 @@ body[data-env] .tategaki {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
+}
+#characterSeg [data-character='sensei'] {
+  grid-column: 1 / -1;
 }
 #characterSeg svg {
   width: 20px;

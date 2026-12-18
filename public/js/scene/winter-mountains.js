@@ -1,3 +1,9 @@
+export function winterHeight(x, z) {
+  const distance = Math.hypot(x, z);
+  const edge = Math.max(0, Math.min(1, (distance - 8) / 9));
+  return -0.02 + edge * (0.25 + 0.3 * Math.sin(x * 0.16) * Math.cos(z * 0.18));
+}
+
 const smooth = (a, b, value) => {
   const t = Math.max(0, Math.min(1, (value - a) / (b - a)));
   return t * t * (3 - 2 * t);
@@ -17,43 +23,95 @@ function noise(x, z, seed) {
   );
 }
 
-// A continuous height field has several offset summits and branching ridges.
-// Rock and snow share the same surface, avoiding overlapping snow caps.
+// Merge overlapping spurs along a broken crest. Gully noise follows the
+// fall line so the snowfields and exposed ribs run into the same valleys.
 export function winterMountainGeometry(THREE, { width, depth, height, seed }) {
-  const geometry = new THREE.PlaneGeometry(width, depth, 52, 36);
-  geometry.rotateX(-Math.PI / 2);
-  const points = geometry.attributes.position;
+  const geo = new THREE.PlaneGeometry(width, depth, 100, 44);
+  geo.rotateX(-Math.PI / 2);
+  const points = geo.attributes.position;
+  const peaks = Array.from({ length: 7 }, (_, i) => ({
+    x: (i - 3) * 0.255 + 0.074 * Math.sin(i * 12.1 + seed),
+    z: 0.22 * Math.cos(i * 2.7 + seed),
+    top: 0.48 + 0.47 * noise(i * 2.7, 1, seed) + 0.12 * Math.cos(i * 2 + seed),
+    taper: 1.04 + 0.72 * noise(i, 5, seed),
+  }));
   for (let i = 0; i < points.count; i++) {
-    const x = (points.getX(i) / width) * 2,
-      z = (points.getZ(i) / depth) * 2;
-    const warp = (noise(x * 3, z * 3, seed) - 0.5) * 0.2;
-    const spine = 0.16 * Math.sin(x * 3.1 + seed) + 0.12 * Math.sin(x * 7.4 + seed * 0.7);
-    const ridge = Math.exp(-(((z - spine + warp) / 0.38) ** 2));
-    const peaks = 0.6 + 0.23 * Math.sin(x * 4.6 + seed) + 0.07 * Math.sin(x * 10.2 + seed * 2);
-    const shoulder = Math.exp(-(((z + 0.3) / 0.65) ** 2)) * 0.28;
-    const detail =
-      (noise(x * 12, z * 10, seed) - 0.5) * 0.075 + (noise(x * 26, z * 23, seed) - 0.5) * 0.025;
-    const edge = (1 - smooth(0.65, 1, Math.abs(x))) * (1 - smooth(0.65, 1, Math.abs(z)));
-    points.setY(i, Math.max(0, ridge * peaks + shoulder + detail) * height * edge - 0.3);
+    const x = (2 * points.getX(i)) / width,
+      z = (2 * points.getZ(i)) / depth;
+    const bend = noise(x * 4, z * 3, seed) - 0.5;
+    const flank = x + 0.14 * bend + 0.11 * z * Math.sin(7 * x + seed);
+    let summit = 0;
+    for (const peak of peaks) {
+      const cross = Math.abs(flank - peak.x),
+        along = Math.abs(z - peak.z);
+      const rib = Math.hypot(cross * peak.taper, along * 0.88) + 0.38 * cross + 0.18 * along;
+      summit = Math.max(summit, peak.top - rib);
+    }
+    const cut = Math.abs(noise(flank * 22, z * 3, seed) - 0.5);
+    const folds =
+      0.086 * bend -
+      0.24 * cut +
+      0.08 * (noise(x * 28, z * 16, seed) - 0.5) +
+      0.04 * (noise(x * 51, z * 30, seed) - 0.5);
+    const edge = (1 - smooth(0.71, 1, Math.abs(x))) * (1 - smooth(0.73, 1, Math.abs(z)));
+    points.setY(i, Math.max(0, summit + folds) * height * edge - 0.44);
   }
-  geometry.computeVertexNormals();
-  const normals = geometry.attributes.normal,
+  geo.computeVertexNormals();
+  const normals = geo.attributes.normal,
     colors = [];
   for (let i = 0; i < points.count; i++) {
     const x = points.getX(i),
       z = points.getZ(i),
       y = points.getY(i);
     const drift = noise(x * 0.13, z * 0.13, seed);
-    const snow =
-      smooth(height * 0.12, height * 0.31, y + drift * height * 0.1) *
-      smooth(0.36, 0.78, normals.getY(i));
-    const rock = new THREE.Color(0x788b9d).multiplyScalar(
-      0.85 + noise(x * 0.5, y * 0.8, seed) * 0.2,
-    );
-    const white = new THREE.Color(0xe4edf4);
-    rock.lerp(white, snow);
-    colors.push(rock.r, rock.g, rock.b);
+    // Store the snow line, slope and wind exposure for the shared material.
+    const altitude = smooth(0.03, 0.63, y / height);
+    const slope = normals.getY(i);
+    const cover = 0.67 * slope + 0.29 * altitude + 0.18 * (drift - 0.5) + 0.07 * normals.getX(i);
+    colors.push(cover, altitude, 0.65 + 0.35 * drift);
   }
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  return geometry;
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  return geo;
+}
+
+// Break up the snow line at pixel scale with the scene's existing mipmapped
+// cloud noise. No additional image downloads or per-frame geometry updates.
+export function winterMountainMaterial(THREE, std, noiseMap) {
+  const material = std({ vertexColors: true, roughness: 1 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.screeNoise = { value: noiseMap };
+    shader.vertexShader =
+      'varying vec3 ridge;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n ridge=position;',
+      );
+    shader.fragmentShader =
+      'varying vec3 ridge;\nuniform sampler2D screeNoise;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `
+        vec2 face=vec2(ridge.x+.32*ridge.z,ridge.y-.47*ridge.z);
+        float strata=texture2D(screeNoise,face*vec2(.055,.016)).r;
+        float fissures=texture2D(screeNoise,face*vec2(.31,.123)+.24*strata).r;
+        float grain=texture2D(screeNoise,face*vec2(.55,.91)).r;
+        float dust=.43*(strata-.5)+.31*(fissures-.5)+.14*(grain-.5);
+        float ledge=sin(face.y*8.6+face.x*2.7+strata*14.+fissures*5.);
+        float snow=smoothstep(.584,.655,vColor.r+dust+.034*ledge);
+        vec3 rock=vec3(.21,.256,.33)*(.33+.81*fissures+.38*grain+.14*ledge);
+        vec3 ice=mix(vec3(.57,.681,.78),vec3(.85,.89,.947),vColor.g);
+        diffuseColor.rgb*=mix(rock,ice,snow)*(.72+.24*vColor.b+.15*(grain-.5));`,
+        )
+        .replace(
+          '#include <fog_fragment>',
+          `
+        #ifdef USE_FOG
+        float mist=smoothstep(56.,145.,fogDepth);
+        gl_FragColor.rgb=mix(gl_FragColor.rgb, fogColor, .18+.61*mist);
+        #endif
+      `,
+        );
+  };
+  return material;
 }

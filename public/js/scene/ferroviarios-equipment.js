@@ -1,3 +1,4 @@
+import { cushionGeometry } from './upholstery.js';
 // Stored gymnastics apparatus seen beside the stage in the supplied close-up.
 export function createFerroviariosEquipment({ THREE, parent, wood }) {
   const equipment = new THREE.Group();
@@ -80,7 +81,7 @@ export function createFerroviariosEquipment({ THREE, parent, wood }) {
   horse.name = 'ferroviarios-vaulting-horse';
   horse.position.set(-4.05, 0, -11.48);
   equipment.add(horse);
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.39, 0.46, 1, 1, 1), material(0x8c8675));
+  const pad = new THREE.Mesh(cushionGeometry(THREE, 0.9, 0.39, 0.46, 0.085), material(0x8c8675));
   pad.position.y = 1.1;
   pad.name = 'ferroviarios-horse-padded-top';
   horse.add(pad);
@@ -111,7 +112,11 @@ export function createFerroviariosEquipment({ THREE, parent, wood }) {
   const stageMatPalette = [
     0x315e87, 0x3e7d61, 0xb35c3c, 0x426b91, 0x9b443c, 0x2d756b, 0xc17b3d, 0x36557b,
   ];
-  const layers = new THREE.InstancedMesh(cube, material(0xffffff), 32);
+  const layers = new THREE.InstancedMesh(
+    cushionGeometry(THREE, 3.1, 0.063, 0.76, 0.011),
+    material(0xffffff),
+    32,
+  );
   layers.name = 'ferroviarios-stage-mat-layers';
   const edges = new THREE.InstancedMesh(cube, material(0xffffff), 32);
   edges.name = 'ferroviarios-stage-mat-edges';
@@ -119,14 +124,17 @@ export function createFerroviariosEquipment({ THREE, parent, wood }) {
   let index = 0;
   for (const [stack, x] of [0.1, 3.3].entries())
     for (let i = 0; i < 16; i++) {
-      dummy.position.set(x, 0.045 + i * 0.065, -12.62);
-      dummy.scale.set(3.1, 0.06, 0.76);
+      const shiftX = 0.03 * Math.sin(i * 3.46 + stack);
+      const shiftZ = 0.014 * Math.cos(i * 2.31 - stack);
+      dummy.position.set(x + shiftX, 0.045 + i * 0.065, -12.62 + shiftZ);
+      dummy.rotation.y = 0.013 * Math.sin(i * 7.19 + stack);
+      dummy.scale.setScalar(1);
       dummy.updateMatrix();
       layers.setMatrixAt(index, dummy.matrix);
       const color = new THREE.Color(stageMatPalette[(i + stack * 3) % stageMatPalette.length]);
       layers.setColorAt(index, color);
       edges.setColorAt(index, color.clone().multiplyScalar(0.65));
-      dummy.position.set(x, 0.02 + i * 0.065, -12.235);
+      dummy.position.set(x + shiftX, 0.02 + i * 0.065, -12.239 + shiftZ);
       dummy.scale.set(3.08, 0.01, 0.012);
       dummy.updateMatrix();
       edges.setMatrixAt(index++, dummy.matrix);

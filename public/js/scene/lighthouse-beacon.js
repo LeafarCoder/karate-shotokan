@@ -70,7 +70,7 @@ export function createLighthouseBeacon({ THREE, envGroup, x, y, z }) {
       #include <fog_pars_fragment>
       void main() {
         float edge=pow(abs(dot(normalize(beamNormal),normalize(beamView))),.8);
-        float alpha=edge*pow(1.-beamAlong,.9)*.45;
+        float alpha=edge*edge*pow(1.-beamAlong,1.65)*.137;
         #ifdef USE_FOG
           #ifdef FOG_EXP2
             alpha*=exp2(-fogDensity*fogDensity*fogDepth*fogDepth*1.442695);

@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
+import { solve } from '../public/js/core/kinematics.js';
+import { getSeq } from '../public/js/core/techniques.js';
+import { cloudTexture } from '../public/js/scene/atmosphere.js';
+import { trainingLight } from '../public/js/scene/training-light.js';
+import { volcanicRockMaterial } from '../public/js/scene/volcanic-rock.js';
+import { sceneryVisibility } from '../public/js/scene/scenery-visibility.js';
+import { forestDeer } from '../public/js/scene/forest-deer.js';
+import { grazingGround, plantingClearance } from '../public/js/scene/forest-layout.js';
+import { addWoodland } from '../public/js/scene/woodland.js';
+import { sceneParticles } from '../public/js/scene/scene-particles.js';
+import { stoneGeometry } from '../public/js/scene/scenic-materials.js';
 import { createForestVegetation, forestPlantable } from '../public/js/scene/forest-vegetation.js';
 import { createNatureStream, NATURE_STREAM_LENGTH } from '../public/js/scene/outdoor-water.js';
 import { createLighthouseBeacon } from '../public/js/scene/lighthouse-beacon.js';
@@ -13,6 +24,101 @@ const rng = (seed) => () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 };
+const noise = cloudTexture(THREE, rng(143));
+const light = trainingLight(THREE);
+const kick = solve(getSeq('mae', 'geri', 'jodan').find((frame) => frame.kime).p);
+const original = structuredClone(kick);
+const programs = new Set();
+for (const name of ['dojo', 'ferroviarios', 'natureza', 'praia', 'vulcao', 'neve']) {
+  const floor = name === 'vulcao' ? volcanicRockMaterial(THREE, std) : std();
+  light.apply(floor, name, noise);
+  programs.add(floor.customProgramCacheKey());
+  const shader = { ...THREE.ShaderLib.standard, uniforms: {} };
+  floor.onBeforeCompile(shader);
+  if (name === 'vulcao') assert.match(shader.fragmentShader, /basaltNoise/);
+  assert.equal(shader.uniforms.lightNoise.value, noise);
+  const [heel, toe, raisedHeel, raisedToe] = shader.uniforms.contactFeet.value;
+  light.track(kick);
+  assert(
+    Math.abs(heel.y) < 0.01 && Math.abs(toe.y) < 0.01 && toe.z > heel.z,
+    'planting foot follows the floor',
+  );
+  assert(raisedHeel.y > 1 && raisedToe.y > 1, 'high kick clears both shadow contacts');
+  light.track({ ...kick, footR: kick.footL });
+  assert(raisedHeel.equals(heel) && raisedToe.equals(toe), 'contacts update after landing');
+}
+assert.equal(programs.size, 6, 'Three.js distinguishes all six floor shaders');
+assert.deepEqual(kick, original, 'lighting never mutates the pose');
+noise.dispose();
+for (const winter of [false, true]) {
+  const grove = new THREE.Group();
+  addWoodland(THREE, grove, rng(391), winter);
+  assert.equal(grove.children.length, 1);
+  const [trees] = grove.children;
+  assert(trees.isInstancedMesh);
+  const habits = trees.geometry.attributes.habit;
+  assert.equal(habits.count, trees.count);
+  assert(
+    new Set(Array.from({ length: trees.count }, (_, i) => habits.getX(i))).size === trees.count,
+    'every cedar has its own branch arrangement',
+  );
+  const transform = new THREE.Matrix4(),
+    originals = new Map();
+  for (let i = 0; i < trees.count; i++) {
+    trees.getMatrixAt(i, transform);
+    const { x, z } = new THREE.Vector3().setFromMatrixPosition(transform);
+    assert(Math.hypot(x, z) >= (winter ? 34 : 22), 'trees leave the training area and paths clear');
+    originals.set(x, [z, habits.getX(i), trees.instanceColor.getY(i)]);
+  }
+  const camera = new THREE.PerspectiveCamera(32, 1.5, 0.05, 160);
+  camera.position.set(0, 1.6, 0);
+  const checkVisibility = sceneryVisibility(THREE, grove);
+  function face(z) {
+    camera.lookAt(0, 1.6, z);
+    checkVisibility(camera);
+    assert(
+      trees.count > 0 && trees.count < originals.size * 0.75,
+      'skip trees outside the camera view',
+    );
+    const version = trees.instanceMatrix.version;
+    checkVisibility(camera);
+    assert.equal(trees.instanceMatrix.version, version, 'stationary views reuse uploaded buffers');
+    const visible = [];
+    for (let i = 0; i < trees.count; i++) {
+      trees.getMatrixAt(i, transform);
+      const { x, z } = new THREE.Vector3().setFromMatrixPosition(transform);
+      assert.deepEqual([z, habits.getX(i), trees.instanceColor.getY(i)], originals.get(x));
+      visible.push(x);
+    }
+    return visible;
+  }
+  const initial = face(-1);
+  assert.notDeepEqual(face(1), initial);
+  assert.deepEqual(face(-1), initial, 'orbiting back brings back the same trees');
+}
+const a = stoneGeometry(THREE, 1, 1),
+  b = stoneGeometry(THREE, 1, 2);
+assert.notDeepEqual(a.attributes.position.array, b.attributes.position.array);
+for (const geometry of [a, b]) {
+  assert(geometry.attributes.normal.array.every(Number.isFinite));
+  assert.equal(geometry.attributes.uv.count, geometry.attributes.position.count);
+}
+for (const kind of ['dojo', 'ferroviarios', 'natureza', 'vulcao']) {
+  const group = new THREE.Group();
+  const tick = sceneParticles(THREE, group, kind, rng(1234));
+  const dust = group.getObjectByName(kind === 'vulcao' ? 'rising-embers' : 'sunlit-dust');
+  const leaves = group.getObjectByName('falling-leaves');
+  const before = leaves?.instanceMatrix.array.slice();
+  tick(0);
+  assert.equal(dust.material.uniforms.time.value, 0);
+  if (kind === 'natureza' || kind === 'dojo') assert.deepEqual(leaves.instanceMatrix.array, before);
+  tick(0.25);
+  assert.equal(dust.material.uniforms.time.value, 0.25);
+  if (leaves) {
+    assert.notDeepEqual(leaves.instanceMatrix.array, before);
+    assert(leaves.instanceMatrix.array.every(Number.isFinite));
+  }
+}
 const update = createForestVegetation({ THREE, envGroup, std, rng });
 const matrix = new THREE.Matrix4(),
   position = new THREE.Vector3();
@@ -132,6 +238,71 @@ assert.equal(
 assert(
   streamGroup.getObjectByName('woodland-bank-stones').count > 200,
   'bank detail continues along the long river',
+);
+// Place a boulder directly under an existing plant and rebuild. Verify canopy
+// radius clearance as well as root clearance from the actual bank instances.
+envGroup.getObjectByName('woodland-rosettes').getMatrixAt(0, matrix);
+const testRock = new THREE.Mesh(stoneGeometry(THREE, 0.65, 93, 3), std());
+testRock.position.setFromMatrixPosition(matrix);
+streamGroup.add(testRock);
+const clear = plantingClearance(THREE, streamGroup);
+assert(!clear(testRock.position.x, testRock.position.z, 0.1));
+createForestVegetation({ THREE, envGroup: streamGroup, std, rng });
+for (const name of [
+  'woodland-rosettes',
+  'woodland-grasses',
+  'woodland-ferns',
+  'woodland-moss',
+  'woodland-shrubs',
+]) {
+  const plants = streamGroup.getObjectByName(name);
+  plants.geometry.computeBoundingSphere();
+  const radius = plants.geometry.boundingSphere.radius;
+  for (let i = 0; i < plants.count; i++) {
+    plants.getMatrixAt(i, matrix);
+    const scale = new THREE.Vector3().setFromMatrixScale(matrix);
+    position.setFromMatrixPosition(matrix);
+    const reach = radius * Math.max(scale.x, scale.z);
+    assert(clear(position.x, position.z, reach), name + ' clears projected stone bounds');
+  }
+}
+const meadow = new THREE.Group(),
+  advance = forestDeer(THREE, meadow, rng);
+const animals = meadow.children.filter((mesh) => mesh.isSkinnedMesh);
+assert.equal(animals.length, 2);
+assert(animals.every((mesh) => mesh.geometry.index.count < 3000 * 3));
+const modes = animals.map(() => new Set());
+const lastPosition = animals.map((animal) => animal.position.clone());
+const nose = new THREE.Vector3();
+for (let frame = 0; frame < 3000; frame++) {
+  advance(0.1);
+  meadow.updateMatrixWorld(true);
+  assert(animals[0].position.distanceTo(animals[1].position) > 2.35);
+  animals.forEach((animal, i) => {
+    const { x, z } = animal.position;
+    assert(
+      grazingGround(x, z) && z < -11 && clear(x, z, 1),
+      'deer stay across the stream in the glades',
+    );
+    const distance = animal.position.distanceTo(lastPosition[i]);
+    assert(distance < 0.07, 'no teleporting between grazing patches');
+    lastPosition[i].copy(animal.position);
+    nose.set(0.317, 0, 0).applyMatrix4(animal.getObjectByName('head').matrixWorld);
+    assert(
+      nose.y > 0.012 && clear(nose.x, nose.z, 0.12),
+      'muzzle stays above the ground and away from rocks',
+    );
+    if (nose.y < 0.075) modes[i].add('grazing');
+    if (nose.y > 1) modes[i].add('alert');
+    if (distance > 0.025) modes[i].add('walking');
+  });
+}
+assert(
+  modes.every((states) => states.size === 3),
+  'both deer graze, look up and move',
+);
+console.log(
+  'Forest checks passed for bank and boulder clearance and five simulated minutes of deer motion.',
 );
 const foliage = envGroup.getObjectByName('forest-leaves'),
   shader = { uniforms: {}, vertexShader: '#include <begin_vertex>' };

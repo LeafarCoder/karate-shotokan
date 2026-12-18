@@ -1,3 +1,6 @@
+import { stoneLanterns } from './stone-lanterns.js';
+import { inlandWater } from './inland-water.js';
+import { stoneGeometry } from './scenic-materials.js';
 export const NATURE_STREAM_LENGTH = 200;
 export const natureStreamCenter = (x) =>
   -6.4 + Math.sin(x * 0.24) * 0.85 + Math.sin(x * 0.49) * 0.25;
@@ -30,62 +33,56 @@ export function waterRibbon(THREE, center, halfWidth, y, material, length = 48) 
   return mesh;
 }
 
-export function waterTexture(ctex, coastal = false) {
-  return ctex(
+export function createNatureStream({ THREE, envGroup, std, addM, rng, noise, ctex }) {
+  const center = natureStreamCenter;
+  const water = inlandWater(THREE, { noise, random: rng(114), repeats: NATURE_STREAM_LENGTH / 4 });
+  const waterWidth = (x) => 0.78 + Math.sin(x * 0.4) * 0.05 + Math.sin(x * 2.71) * 0.034;
+  // Exposed muddy gravel, repeated in short strips at the edges of the current.
+  const gravel = ctex(
     512,
-    128,
+    256,
     (ctx, w, h) => {
-      ctx.fillStyle = coastal ? '#557e88' : '#638d89';
+      const random = rng(317);
+      ctx.fillStyle = '#594d37';
       ctx.fillRect(0, 0, w, h);
-      for (let row = 0; row < 20; row++) {
-        ctx.strokeStyle = row % 3 ? 'rgba(217,236,221,.18)' : 'rgba(30,75,79,.2)';
-        ctx.lineWidth = row % 3 ? 1 : 2;
+      for (let i = 0; i < 7200; i++) {
+        const radius = 0.45 + random() ** 3 * 3;
+        ctx.fillStyle = ['#342e22', '#877954', '#596037', '#6f654b', '#453f30'][i % 5];
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 4) {
-          const y = row * 7 + Math.sin((x / w) * Math.PI * 4 + row * 1.7) * 2.5;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        ctx.ellipse(
+          random() * w,
+          random() * h,
+          radius,
+          radius * 0.7,
+          random() * Math.PI,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
       }
     },
-    coastal ? [36, 36] : [12, 1],
+    [NATURE_STREAM_LENGTH / 4, 1],
   );
-}
-
-export function createNatureStream({ THREE, envGroup, std, addM, ctex, rng }) {
-  const center = natureStreamCenter;
-  const water = waterTexture(ctex);
-  water.repeat.set(NATURE_STREAM_LENGTH / 4, 1);
-  const waterWidth = (x) => 0.78 + Math.sin(x * 0.4) * 0.05;
   const bank = waterRibbon(
     THREE,
     center,
-    (x) => 1.15 + Math.sin(x * 0.6) * 0.09,
+    (x) => 1.04 + Math.sin(x * 0.6) * 0.04 + Math.sin(x * 2.16) * 0.053,
     0.008,
-    std({ color: 0x9b9980, roughness: 1 }),
+    std({ map: gravel, bumpMap: gravel, bumpScale: 0.017, roughness: 0.92 }),
     NATURE_STREAM_LENGTH,
   );
-  const stream = waterRibbon(
-    THREE,
-    center,
-    waterWidth,
-    0.021,
-    std({ map: water, roughness: 0.38, metalness: 0 }),
-    NATURE_STREAM_LENGTH,
-  );
+  const stream = waterRibbon(THREE, center, waterWidth, 0.021, water, NATURE_STREAM_LENGTH);
   bank.name = 'woodland-stream-bank';
   stream.name = 'woodland-stream';
   envGroup.add(bank, stream);
-  const rock = std({ color: 0x777e70, roughness: 1, flatShading: true });
   const bridgeX = -5.3,
     r = rng(39),
     dummy = new THREE.Object3D();
   // The river and its irregular banks continue well beyond the fog horizon.
   const stones = new THREE.InstancedMesh(
-    new THREE.DodecahedronGeometry(1, 0),
+    stoneGeometry(THREE, 1, 6, 1),
     std({ color: 0xffffff, roughness: 1, flatShading: true }),
-    260,
+    440,
   );
   stones.name = 'woodland-bank-stones';
   let count = 0;
@@ -102,107 +99,94 @@ export function createNatureStream({ THREE, envGroup, std, addM, ctex, rng }) {
     stones.setMatrixAt(count, dummy.matrix);
     stones.setColorAt(count++, new THREE.Color(i % 5 ? 0x777e70 : 0x657947));
   }
+  // Small stones form discontinuous clusters along the part visible from the clearing.
+  for (let i = 0; i < 180; i++) {
+    const x = (r() - 0.5) * 34,
+      side = i % 2 ? 1 : -1;
+    if (Math.abs(x - bridgeX) < 0.85 || Math.abs(x - 3.2) < 0.43) continue;
+    const z = center(x) + side * (waterWidth(x) + 0.315 * r() - 0.055);
+    const size = 0.04 + 0.092 * r();
+    dummy.position.set(x, size * 0.267, z);
+    dummy.scale.set(size * (0.83 + r()), size * 0.58, size * 0.86);
+    dummy.rotation.set(0, 6 * r(), 0);
+    dummy.updateMatrix();
+    stones.setMatrixAt(count, dummy.matrix);
+    stones.setColorAt(count++, new THREE.Color(i % 3 ? 0x847765 : 0x5c613c));
+  }
   stones.count = count;
   stones.receiveShadow = true;
   envGroup.add(stones);
   // Stepping stones downstream from the bridge.
+  const steppingStone = std({ color: 0x827665, roughness: 0.68 });
   for (let i = 0; i < 5; i++) {
     const x = 3.2 + Math.sin(i) * 0.17,
       z = center(x) - 0.9 + i * 0.45;
-    addM(new THREE.CylinderGeometry(0.26, 0.31, 0.1, 8), rock, x, 0.075, z, {
+    addM(stoneGeometry(THREE, 0.257, i, 4), steppingStone, x, 0.052, z, {
       cast: false,
       recv: true,
-      s: [1.2, 1, 0.85],
+      s: [1.19, 0.4, 0.78],
       ry: i,
     });
   }
-  const timber = std({ color: 0x77523b, roughness: 0.9 }),
+  const grain = ctex(512, 128, (ctx, w, h) => {
+    const random = rng(587);
+    ctx.fillStyle = '#714d35';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 520; i++) {
+      const x = random() * w,
+        y = random() * h;
+      ctx.strokeStyle = i % 3 ? 'rgba(26,12,8,.12)' : 'rgba(255,230,197,.21)';
+      ctx.lineWidth = 0.25 + random() * 1.08;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x + 66, y + 2, x + 121, y - 3, x + 172, y + random() * 3);
+      ctx.stroke();
+    }
+  });
+  const timber = std({ map: grain, bumpMap: grain, bumpScale: 0.002, roughness: 0.82 }),
     bridgeZ = center(bridgeX);
   const arch = (t) => 0.12 + Math.sin(t * Math.PI) * 0.35;
-  const rail = (a, b) => {
-    const start = new THREE.Vector3(...a),
-      end = new THREE.Vector3(...b);
-    const mid = start.clone().add(end).multiplyScalar(0.5);
-    const mesh = addM(
-      new THREE.CylinderGeometry(0.035, 0.035, start.distanceTo(end), 7),
-      timber,
-      mid.x,
-      mid.y,
-      mid.z,
-      { cast: false },
-    );
-    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.sub(start).normalize());
-  };
+  // The entire bridge is two draws, including the arch and sloping handrails.
+  const boards = new THREE.InstancedMesh(new THREE.BoxGeometry(), timber, 29);
+  const rails = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 7), timber, 12);
+  boards.name = 'forest-bridge';
+  rails.name = 'forest-bridge-rails';
+  boards.receiveShadow = true;
+  envGroup.add(boards, rails);
+  let plank = 0,
+    rail = 0;
   for (let i = 0; i < 15; i++) {
     const t = i / 14;
-    addM(new THREE.BoxGeometry(1.4, 0.09, 0.21), timber, bridgeX, arch(t), bridgeZ - 1.5 + t * 3, {
-      cast: false,
-      recv: true,
-    });
+    dummy.position.set(bridgeX, arch(t), bridgeZ - 1.5 + 3 * t);
+    dummy.rotation.set(-Math.atan(((0.35 * Math.PI) / 3) * Math.cos(t * Math.PI)), 0, 0);
+    dummy.scale.set(1.4, 0.09, 0.211);
+    dummy.updateMatrix();
+    boards.setMatrixAt(plank++, dummy.matrix);
   }
-  [-0.66, 0.66].forEach((dx) => {
+  const up = new THREE.Vector3(0, 1, 0);
+  for (const dx of [-0.66, 0.66]) {
     for (let i = 0; i <= 6; i++) {
       const t = i / 6,
-        z = bridgeZ - 1.5 + t * 3;
-      addM(new THREE.BoxGeometry(0.07, 0.65, 0.07), timber, bridgeX + dx, arch(t) + 0.3, z, {
-        cast: false,
-      });
-      if (i < 6)
-        rail([bridgeX + dx, arch(t) + 0.62, z], [bridgeX + dx, arch((i + 1) / 6) + 0.62, z + 0.5]);
+        z = bridgeZ - 1.5 + 3 * t;
+      dummy.position.set(bridgeX + dx, arch(t) + 0.3, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(0.07, 0.65, 0.07);
+      dummy.updateMatrix();
+      boards.setMatrixAt(plank++, dummy.matrix);
+      if (i === 6) continue;
+      const direction = new THREE.Vector3(0, arch((i + 1) / 6) - arch(t), 0.5);
+      dummy.position.y += 0.32;
+      dummy.position.addScaledVector(direction, 0.5);
+      dummy.scale.set(1, direction.length(), 1);
+      dummy.quaternion.setFromUnitVectors(up, direction.normalize());
+      dummy.updateMatrix();
+      rails.setMatrixAt(rail++, dummy.matrix);
     }
-  });
+  }
   // A low stone lantern at the near bank marks the bridge approach.
-  const lx = -6.65,
-    lz = bridgeZ + 1.6;
-  addM(new THREE.CylinderGeometry(0.29, 0.38, 0.15, 8), rock, lx, 0.1, lz, { cast: false });
-  addM(new THREE.CylinderGeometry(0.09, 0.15, 0.65, 8), rock, lx, 0.48, lz, { cast: false });
-  addM(new THREE.BoxGeometry(0.42, 0.35, 0.42), rock, lx, 0.95, lz, { cast: false });
-  addM(new THREE.PlaneGeometry(0.21, 0.18), std({ color: 0x363c32 }), lx, 0.96, lz + 0.215, {
-    cast: false,
-  });
-  addM(new THREE.ConeGeometry(0.45, 0.22, 4), rock, lx, 1.25, lz, { cast: false, ry: Math.PI / 4 });
-  addM(new THREE.SphereGeometry(0.07, 8, 6), rock, lx, 1.42, lz, { cast: false });
+  stoneLanterns(THREE, envGroup, [[-6.65, 0, bridgeZ + 1.6]], 'forest-lantern');
   return (dt) => {
-    water.offset.x = (water.offset.x - dt * 0.025 + 1) % 1;
+    water.uniforms.clock.value += dt;
+    water.map.offset.x = (water.map.offset.x - dt * 0.06 + 1) % 1;
   };
-}
-
-export function createCoastalPines({ THREE, std, addM, heightAt = () => 0 }) {
-  const bark = std({ color: 0x665342, roughness: 1 });
-  const needles = std({ color: 0x3e5946, roughness: 1 });
-  [
-    [-10, 13, 1],
-    [12, 16, -1],
-    [-16, 24, 1],
-    [18, 30, -1],
-    [-5, 34, 1],
-  ].forEach(([x, z, lean]) => {
-    const groundY = heightAt(x, z);
-    addM(new THREE.CylinderGeometry(0.11, 0.19, 2.5, 9), bark, x, groundY + 1.2, z, {
-      rz: -lean * 0.17,
-      cast: false,
-    });
-    for (let i = 0; i < 4; i++) {
-      const dx = lean * (0.15 + i * 0.24);
-      addM(
-        new THREE.CylinderGeometry(0.045, 0.065, 0.8, 7),
-        bark,
-        x + dx,
-        groundY + 1.7 + i * 0.28,
-        z,
-        {
-          rz: lean * 0.95,
-          cast: false,
-        },
-      );
-      addM(
-        new THREE.IcosahedronGeometry(0.85 - i * 0.09, 2),
-        needles,
-        x + dx + lean * 0.2,
-        groundY + 2 + i * 0.27,
-        z + Math.sin(i) * 0.3,
-        { s: [1.35, 0.32, 0.85], cast: false },
-      );
-    }
-  });
 }

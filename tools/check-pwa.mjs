@@ -12,6 +12,13 @@ for (const icon of manifest.icons) {
 }
 const context = { self: {} };
 vm.runInNewContext(await readFile(new URL('precache-manifest.js', root), 'utf8'), context);
+const html = await readFile(new URL('index.html', root), 'utf8');
+for (const [, name] of html.matchAll(/<button data-env="([^"]+)"/g)) {
+  assert(
+    context.self.__PRECACHE.files.includes(`./images/scenes/${name}.webp`),
+    `offline preview for ${name}`,
+  );
+}
 const hash = createHash('sha256');
 hash.update(await readFile(new URL('sw.js', root)));
 for (const file of context.self.__PRECACHE.files) {

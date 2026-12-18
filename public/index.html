@@ -279,7 +279,10 @@
                   aria-controls="cameraTray"
                 ></button>
                 <div class="tool-tray" id="cameraTray" hidden>
-                  <h2>Câmara</h2>
+                  <div class="camera-heading">
+                    <h2>Câmara</h2>
+                    <button id="resetCamera" type="button">Repor vista</button>
+                  </div>
                   <div class="views" role="group" aria-label="Vistas">
                     <button class="vbtn" data-az="0" data-el="10">Frente</button>
                     <button class="vbtn" data-az="90" data-el="10">Esquerda</button>
@@ -397,7 +400,7 @@
                   <h2>Cenário</h2>
                   <div class="row">
                     <label>Cenário</label>
-                    <div class="seg envseg" id="envSeg">
+                    <div class="seg envseg" id="envSeg" role="group" aria-label="Cenário">
                       <button data-env="dojo">Dojo</button
                       ><button data-env="ferroviarios">Dojo Barreiro</button
                       ><button data-env="natureza">Natureza</button
@@ -406,6 +409,9 @@
                       ><button data-env="neve">Santuário nevado</button>
                     </div>
                   </div>
+                  <label class="sound-option compact-toggle scenery-toggle"
+                    >Movimento de fundo<input type="checkbox" role="switch" id="sceneryMotion"
+                  /></label>
                 </div>
               </div>
             </div>
@@ -512,6 +518,10 @@
               <div id="localModels" hidden>
                 <h2 id="characterLabel">Modelo</h2>
                 <div class="seg" id="characterSeg" role="group" aria-labelledby="characterLabel">
+                  <button data-character="sensei" aria-pressed="false">
+                    <svg data-lucide="user-round" aria-hidden="true"></svg>
+                    <span>Sensei <small>Experimental</small></span>
+                  </button>
                   <button data-character="karate" aria-pressed="false">
                     <svg data-lucide="user-round" aria-hidden="true"></svg
                     ><span>Karate <small>Protótipo</small></span>

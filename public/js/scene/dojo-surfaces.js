@@ -69,6 +69,21 @@ export function createDojoSurfaces({ THREE, std, ctex }) {
         ctx.stroke();
       }
       const lower = h * 0.72;
+      // Slightly darken the edge of each translucent paper square around the rails.
+      for (let c = 0; c < 4; c++)
+        for (let r = 0; r < 6; r++) {
+          const cellWidth = w / 4,
+            cellHeight = lower / 6;
+          const x = c * cellWidth,
+            y = r * cellHeight;
+          ctx.fillStyle = 'rgba(84,58,36,' + random() * 0.05 + ')';
+          ctx.fillRect(x, y, cellWidth, cellHeight);
+          for (let offset = 2; offset < 15; offset += 2) {
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(79,48,20,' + 0.075 * (1 - offset / 16) + ')';
+            ctx.strokeRect(x + offset, y + offset, cellWidth - 2 * offset, cellHeight - 2 * offset);
+          }
+        }
       ctx.fillStyle = '#513823';
       ctx.fillRect(0, lower, w, h - lower);
       ctx.save();
@@ -86,6 +101,7 @@ export function createDojoSurfaces({ THREE, std, ctex }) {
     [6, 1],
   );
   const shoji = std({ map: paper, roughness: 0.94 });
+  shoji.userData.shoji = true;
   function mineral(base, seed, scale = 0.008) {
     const map = texture(base, seed, (ctx, w, h, random) => {
       flecks(ctx, w, h, random, 14000, 'rgba(245,239,215,.15)', 'rgba(34,39,27,.16)');

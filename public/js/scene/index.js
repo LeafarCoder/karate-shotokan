@@ -1,7 +1,10 @@
 import {
+  clampOrbitDistance,
+  orbitRadius,
   keepOrbitAboveFloor,
   keepOrbitInsideRoom,
   FERROVIARIOS_CAMERA_BOUNDS,
+  DOJO_CAMERA_BOUNDS,
 } from './camera-orbit.js';
 import { D2R, add, lerp } from '../core/math.js';
 import { ease } from '../core/animation.js';
@@ -17,7 +20,6 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   const stage = $('stage');
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   stage.insertBefore(renderer.domElement, stage.firstChild);
@@ -28,7 +30,9 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   const sun = new THREE.DirectionalLight(0xffffff, 0.72);
   sun.position.set(2.2, 5.2, 3.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const compact = Math.min(stage.clientWidth, stage.clientHeight) < 620;
+  const shadowSize = Math.min(renderer.capabilities.maxTextureSize, compact ? 1024 : 2048);
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(sun.shadow.camera, {
     left: -3.2,
     right: 3.2,
@@ -49,16 +53,6 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
-  const arrowMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55 });
-  const arrowShape = new THREE.Shape();
-  arrowShape.moveTo(0, 0.16);
-  arrowShape.lineTo(0.09, 0);
-  arrowShape.lineTo(-0.09, 0);
-  arrowShape.lineTo(0, 0.16);
-  const arrow = new THREE.Mesh(new THREE.ShapeGeometry(arrowShape), arrowMat);
-  arrow.rotation.x = -Math.PI / 2;
-  arrow.position.set(0, 0.004, 1.75);
-  scene.add(arrow);
 
   const M = {
     gi: new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.92 }),
@@ -84,9 +78,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
 
   function applyTheme() {
     floorMat.color.set(css('--floor'));
-    markers.forEach((m) => m.mat.color.set(css('--grid')));
-    pathMat.color.set(css('--grid'));
-    arrowMat.color.set(css('--grid'));
+    paintMarkers(activeStep);
     targetMat.color.set(css('--beni'));
     targetMat.emissive = new THREE.Color(css('--beni'));
     targetMat.emissiveIntensity = 0.35;
@@ -146,7 +138,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
       x.font = '700 40px system-ui,sans-serif';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
-      x.fillText(g.ks.join('·'), 64, 34);
+      x.fillText(g.ks.join('·'), 64, 34, 124);
       const tex = new THREE.CanvasTexture(cv);
       const mat = new THREE.MeshBasicMaterial({
         color: 0x8a95a8,
@@ -162,13 +154,24 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     });
   }
   setKataPath(KATA);
+  let activeStep = null;
   function paintMarkers(k) {
-    const on = css('--beni'),
-      off = css('--grid');
+    activeStep = k;
+    // These markings sit on the scenery, independent of the UI theme.
+    const dark = state.env === 'vulcao';
+    const off = dark ? 0xf9eed2 : 0x22334b;
+    const on = dark ? 0xffc653 : 0xb10e37;
+    pathMat.color.set(off);
     markers.forEach((m) => m.mat.color.set(m.ks.includes(k) ? on : off));
   }
 
-  const { setEnv, envLight, updateEnvironment, prepareEnvironment } = createEnvironments({
+  const {
+    setEnv: changeScene,
+    envLight,
+    updateEnvironment,
+    prepareEnvironment,
+    trackFeet,
+  } = createEnvironments({
     THREE,
     scene,
     renderer,
@@ -179,7 +182,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     state,
   });
   const {
-    draw,
+    draw: drawCharacter,
     ball,
     seg,
     geometry: G,
@@ -190,15 +193,15 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     M,
     MAT,
     onStatus: (status, model = 'mpfb') => {
-      const label = model === 'karate' ? 'Karate' : model === 'kento' ? 'Kento' : 'Humano';
+      const label = { sensei: 'Sensei', karate: 'Karate', kento: 'Kento' }[model] || 'Humano';
       const messages = {
         loading: `A carregar ${label}…`,
-        ready:
-          model === 'karate'
-            ? 'Modelo próprio · primeiro protótipo. Roupa e deformações em desenvolvimento.'
-            : model === 'kento'
-              ? 'Kento · versão de teste. Experimenta as técnicas e os katas.'
-              : 'O modelo humano ainda está em desenvolvimento.',
+        ready: {
+          sensei: 'Sensei · Karategi de algodão com pregas articuladas e cinto preto.',
+          karate: 'Modelo próprio · primeiro protótipo. Roupa e deformações em desenvolvimento.',
+          kento: 'Kento · versão de teste. Experimenta as técnicas e os katas.',
+          mpfb: 'O modelo humano ainda está em desenvolvimento.',
+        }[model],
         legacy: '',
         error: `Não foi possível carregar ${label}. A mostrar a Figura. Seleciona ${label} para tentar novamente.`,
       };
@@ -223,17 +226,18 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   const pan = new THREE.Vector3();
   const focus = new THREE.Vector3();
   const dragOffset = new THREE.Vector3();
-  function placeCam() {
+  function placeCam(radius) {
     const a = cam.az * D2R,
       e = cam.el * D2R;
     focus.set(cam.tx, cam.ty, cam.tz).add(pan);
     camera.position.set(
-      focus.x + Math.sin(a) * Math.cos(e) * cam.dist,
-      focus.y + Math.sin(e) * cam.dist,
-      focus.z + Math.cos(a) * Math.cos(e) * cam.dist,
+      focus.x + Math.sin(a) * Math.cos(e) * radius,
+      focus.y + Math.sin(e) * radius,
+      focus.z + Math.cos(a) * Math.cos(e) * radius,
     );
     if (state.env === 'ferroviarios')
       keepOrbitInsideRoom(camera.position, focus, FERROVIARIOS_CAMERA_BOUNDS);
+    if (state.env === 'dojo') keepOrbitInsideRoom(camera.position, focus, DOJO_CAMERA_BOUNDS);
     keepOrbitAboveFloor(camera.position, focus);
     camera.lookAt(focus);
     const indoor = state.env === 'dojo' || state.env === 'ferroviarios';
@@ -269,12 +273,14 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     stageWidth = Math.round(entry.contentRect.width);
     stageHeight = Math.round(entry.contentRect.height);
   }).observe(stage);
-  function frameContent() {
+  function frameContent(radius) {
     const inset = Math.min(state.sceneInset || 0, viewWidth * 0.75);
-    if (inset === viewInset) return;
+    const fit = viewWidth < 600 && inset ? Math.max(0.45, (viewWidth - inset) / viewWidth) : 1;
+    const zoom = fit * (radius / cam.dist);
+    if (inset === viewInset && zoom === camera.zoom) return;
     viewInset = inset;
     // Fit narrow screens while centering the performer beside the movement list.
-    camera.zoom = viewWidth < 600 && inset ? Math.max(0.45, (viewWidth - inset) / viewWidth) : 1;
+    camera.zoom = zoom;
     camera.setViewOffset(viewWidth, viewHeight, -inset / 2, 0, viewWidth, viewHeight);
   }
   function resizeForFrame() {
@@ -286,7 +292,18 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     viewHeight = stageHeight;
     viewInset = -1;
     camera.fov = aspect < 0.9 ? 40 : 30;
-    renderer.setSize(viewWidth, viewHeight, false);
+    // Limit supersampling on large Retina displays while keeping native CSS resolution.
+    const ratio = Math.min(
+      window.devicePixelRatio || 1,
+      2,
+      Math.max(
+        1,
+        Math.sqrt(
+          (Math.min(viewWidth, viewHeight) < 620 ? 960000 : 2073600) / (viewWidth * viewHeight),
+        ),
+      ),
+    );
+    renderer.setDrawingBufferSize(viewWidth, viewHeight, ratio);
   }
 
   let autoRot = false,
@@ -294,6 +311,15 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   function animateCamTo(az, el) {
     let d = ((((az - cam.az) % 360) + 540) % 360) - 180;
     anim = { a0: cam.az, a1: cam.az + d, e0: cam.el, e1: el, t: 0 };
+    syncRot();
+  }
+  function resetCamera() {
+    if (autoRot) toggleAutoRotate();
+    pan.setScalar(0);
+    cam.dist = stageWidth / stageHeight < 0.9 ? 5.2 : 6;
+    anim = null;
+    cam.az = 25;
+    cam.el = 12;
     syncRot();
   }
   const ptrs = new Map();
@@ -323,7 +349,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
       const other = a === cur ? b : a;
       const before = Math.hypot(prev.x - other.x, prev.y - other.y);
       const after = Math.hypot(cur.x - other.x, cur.y - other.y);
-      if (before && after) cam.dist = Math.min(8, Math.max(2.2, (cam.dist * before) / after));
+      if (before && after) cam.dist = clampOrbitDistance(state.env, (cam.dist * before) / after);
       // Only one contact moves per pointer event, so the midpoint travels half as far.
       panCamera(dx / 2, dy / 2);
       return;
@@ -358,7 +384,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
       // a gentle two-finger scroll zoom far too much.
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? cvs.clientHeight : 1;
       const pixels = Math.max(-80, Math.min(80, e.deltaY * unit));
-      cam.dist = Math.min(8, Math.max(2.2, cam.dist * Math.exp(pixels * 0.0005)));
+      cam.dist = clampOrbitDistance(state.env, cam.dist * Math.exp(pixels * 0.0005));
     },
     { passive: false },
   );
@@ -390,7 +416,6 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   }
   function setKataMode(enabled, showPath = true) {
     markerGroup.visible = enabled && showPath;
-    arrow.visible = !enabled;
   }
   function drawTarget(position, pulse, reduce) {
     if (position) {
@@ -406,15 +431,21 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     // Resizing clears WebGL's drawing buffer. Redraw it in the same frame.
     resizeForFrame();
     if (!viewWidth || !viewHeight) return;
-    frameContent();
-    placeCam();
+    const radius = orbitRadius(state.env, cam.dist, cam.el);
+    frameContent(radius);
+    placeCam(radius);
     prepareEnvironment(camera);
     renderer.render(scene, camera);
   }
   return {
     cam,
-    draw,
+    draw(joints, dt) {
+      trackFeet(joints);
+      drawCharacter(joints, dt);
+    },
     drawTarget,
+    isCameraMoving: () =>
+      autoRot || !!anim || ptrs.size > 0 || stageWidth !== viewWidth || stageHeight !== viewHeight,
     render,
     updateCamera,
     toggleAutoRotate,
@@ -426,7 +457,12 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     applyTheme,
     paintHighlights,
     paintMarkers,
-    setEnv,
+    setEnv(name) {
+      changeScene(name);
+      cam.dist = clampOrbitDistance(state.env, cam.dist);
+      paintMarkers(activeStep);
+    },
+    resetCamera,
     setCharacterModel,
   };
 }

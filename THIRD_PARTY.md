@@ -137,3 +137,39 @@ synthesised spoken declarations, not recordings of an instructor or kiai.
 `public/images/ferroviarios/sports-mural.png` is an AI-generated reconstruction from the user-supplied entrance-wall photograph, made with the built-in Imagegen tool. It depicts the visible fisherman, butterfly swimmer, footballer, striped tiger motif and runner in the original order; portions occluded by people are inferred. It is not an archival reproduction. The original mural remains the work of its respective artist(s), whose names and licence were not supplied.
 
 The exact generation prompt and source reference are embedded as PNG metadata and preserved in `public/images/ferroviarios/sports-mural.png.json`. The bitmap has a transparent background so the hall's wall colours remain visible through the artwork.
+
+## Sensei character
+
+`public/models/sensei.glb` derives its human mesh, textures and rig from the CC0
+Karate prototype above. `tools/build-sensei.py` generates the garment geometry,
+woven normal map, emblem, belt and corrective shapes locally. The model uses
+the same CC0 license as the prototype. It contains no Kento assets.
+
+The built-in Imagegen tool generated the additional colour reference
+`assets/characters/karate/sensei-complexion.png` from an orthographic render
+of this fictional character. Blender embeds the image in the hair material.
+The Three.js viewer reuses it on the head and blends it with the original
+skin and hair maps. The generation prompt is preserved below.
+
+> Create a photorealistic facial texture reference for this fictional adult male karate teacher. Edit the attached image into an exceptionally lifelike skin and hair scan, real adult aged 32, keeping the exact facial layout, head position and portrait framing of the source for 3D texture projection. Orthographic, frontal, no perspective or tilt. Keep the eye centers, eyebrows, nose tip, lips, hairline, and jaw in exactly the same positions and size. Same warm medium tan brown skin, natural dark brown eyes, calm focused expression, mouth closed, natural dark eyebrows, athletic mature face with very short dark beard shadow, realistic skin pore detail, subtle freckles and skin tone variation, skin folds around eyelids, no makeup, dark short tousled hair swept across in the same silhouette, natural hairline. Neutral diffuse cross-polarized illumination evenly on all sides for albedo capture, shadowless, no shine or strong highlights, no dramatic lighting. Same gray background and white gi neckline. No text. Single centered portrait.
+
+## Scenery materials
+
+The app bundles the following [CC0 assets from Poly Haven](https://polyhaven.com/license) in `public/images/materials/`. The app uses locally compressed WebP versions of the 1K diffuse and OpenGL normal maps. The wood floor uses the diffuse map for both colour and grain relief. The four sky maps use the upper hemisphere of each 2K HDR panorama, tone mapped for this renderer. The original lighting and animation in the app remain independent of the source files.
+
+| Asset                                                                                                   | Artists                                 |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| [Wood Floor](https://polyhaven.com/a/wood_floor)                                                        | Dimitrios Savva                         |
+| [Coast Sand 01](https://polyhaven.com/a/coast_sand_01)                                                  | Rob Tuytel                              |
+| [Seaside Rock](https://polyhaven.com/a/seaside_rock)                                                    | Dimitrios Savva                         |
+| [Forest Ground 05](https://polyhaven.com/a/forest_ground_05)                                            | Charlotte Baglioni                      |
+| [Japanese Cedar Bark](https://polyhaven.com/a/japanese_cedar_bark)                                      | Charlotte Baglioni                      |
+| [Mossy Rock](https://polyhaven.com/a/mossy_rock)                                                        | Rob Tuytel                              |
+| [Snow 02](https://polyhaven.com/a/snow_02)                                                              | Rob Tuytel                              |
+| [Dark Rock 02](https://polyhaven.com/a/dark_rock_02)                                                    | Amal Kumar                              |
+| [Belfast Sunset (Pure Sky)](https://polyhaven.com/a/belfast_sunset_puresky)                             | Greg Zaal, Dimitrios Savva, Jarod Guest |
+| [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | Greg Zaal, Jarod Guest                  |
+| [Snow Field (Pure Sky)](https://polyhaven.com/a/snow_field_puresky)                                     | Jarod Guest, Sergej Majboroda           |
+| [Wasteland Clouds (Pure Sky)](https://polyhaven.com/a/wasteland_clouds_puresky)                         | Jarod Guest, Sergej Majboroda           |
+
+The cedar, snow cedar and broadleaf cutouts are original procedural foliage textures.

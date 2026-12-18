@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { addWoodland } from '../public/js/scene/woodland.js';
 import { createPolarBear } from '../public/js/scene/polar-bear.js';
 import { volcanicBuffer } from '../public/js/volcanic-audio.js';
 import * as THREE from 'three';
@@ -60,6 +61,39 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
   if (factory === createVolcanicSummit) {
     const pool = group.getObjectByName('lava-pool');
     assert.ok(pool);
+    const speed = pool.material.uniforms.speed.value;
+    assert(
+      speed.x > 0 && speed.x < 0.18 && speed.y > 0 && speed.y < speed.x,
+      'slow main flow and slower secondary streams',
+    );
+    // Check the rendered triangles too. A level analytic surface alone can
+    // miss a sloped triangle spanning the rim near the longest stance.
+    const platform = group.getObjectByName('volcanic-mountain');
+    const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
+    const footprints = new Set();
+    for (const kata of KATA_CATALOG)
+      for (const { p } of kata.model.frames) {
+        for (const foot of [p.L, p.R]) {
+          const [x, , z] = foot.p,
+            key = x.toFixed(3) + ',' + z.toFixed(3);
+          if (footprints.has(key)) continue;
+          footprints.add(key);
+          for (const [dx, dz] of [
+            [0, 0],
+            [0.22, 0],
+            [-0.22, 0],
+            [0, 0.22],
+            [0, -0.22],
+          ]) {
+            ray.ray.origin.set(x + dx, 1, z + dz);
+            const hit = ray.intersectObject(platform)[0];
+            assert(
+              hit && Math.abs(hit.point.y + 0.025) < 0.006,
+              'level foothold for ' + kata.id + ' at ' + key,
+            );
+          }
+        }
+      }
     assert.equal(group.children.filter((mesh) => mesh.name === 'lava-stream').length, 5);
     assert.ok(
       group.children
@@ -76,6 +110,7 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
         }),
       'a lava stream descends beside the left side of the training area',
     );
+    const outletWidths = [];
     for (const stream of group.children.filter((mesh) => mesh.name === 'lava-stream')) {
       assert.equal(
         stream.material,
@@ -95,6 +130,32 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
           'each outlet meets the lava level',
         );
       }
+      if (!stream.userData.nearbyRiver) {
+        const widths = [];
+        for (let i = 1; i < source.count; i += 3) {
+          const width = Math.hypot(
+            source.getX(i + 1) - source.getX(i - 1),
+            source.getZ(i + 1) - source.getZ(i - 1),
+          );
+          const x = source.getX(i),
+            y = source.getY(i),
+            z = source.getZ(i);
+          widths.push(width);
+          assert(width > 0.94, 'side channels maintain a broad molten core');
+          if (i > 1) assert(y <= source.getY(i - 3), 'flow always descends');
+          if (i % 36 === 1 && y < VOLCANIC_CRATER.level) {
+            ray.ray.origin.set(x, 1, z);
+            const ground = ray.intersectObject(platform)[0];
+            const gap = y - ground.point.y;
+            assert(
+              gap > 0 && gap < 0.26,
+              'continuous molten centre on the rendered bed, gap ' + gap,
+            );
+          }
+        }
+        assert(Math.max(...widths) - Math.min(...widths) > 0.42, 'variable bank widths');
+        outletWidths.push(widths.reduce((a, b) => a + b) / widths.length);
+      }
       stream.geometry.computeBoundingBox();
       assert.ok(stream.geometry.boundingBox.min.y < -6, 'lava follows the mountain downhill');
       const points = stream.geometry.attributes.position;
@@ -107,18 +168,104 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
         );
       }
     }
+    assert(
+      Math.max(...outletWidths) - Math.min(...outletWidths) > 0.5,
+      'distinct side river sizes',
+    );
     const river = group.children.find((mesh) => mesh.userData.nearbyRiver);
     assert.ok(river, 'a broad river passes close to the training area');
     const riverPositions = river.geometry.attributes.position;
-    const near = [];
-    for (let i = 0; i < riverPositions.count; i++) {
-      if (riverPositions.getZ(i) > 4.4 && riverPositions.getZ(i) < 5.8)
-        near.push(riverPositions.getX(i));
+    const c = VOLCANIC_CRATER;
+    const dx = riverPositions.getX(1) - c.x,
+      dz = riverPositions.getZ(1) - c.z;
+    for (let i = 1; i < riverPositions.count; i += 3) {
+      const x = riverPositions.getX(i),
+        y = riverPositions.getY(i),
+        z = riverPositions.getZ(i);
+      const radius = Math.hypot(x - c.x, z - c.z);
+      assert(
+        Math.abs((x - c.x) * dz - (z - c.z) * dx) < 0.001,
+        'straight fall line from the crater',
+      );
+      const width = Math.hypot(
+        riverPositions.getX(i + 1) - riverPositions.getX(i - 1),
+        riverPositions.getZ(i + 1) - riverPositions.getZ(i - 1),
+      );
+      assert(width > 2 && width < 2.8, 'broad channel with uneven margins');
+      if (radius > c.radius + 0.2) {
+        assert(
+          Math.abs(c.level - y - (radius - c.radius) * Math.tan(Math.PI / 6)) < 0.09,
+          '30 degree slope at the lip and downstream',
+        );
+        assert(
+          summitHeight(x, z) < y && summitHeight(x, z) > y - 0.21,
+          'lava follows a cut in the rock',
+        );
+      }
     }
-    assert.ok(
-      Math.min(...near) < -3 && Math.max(...near) > 3,
-      'nearby lava flows horizontally across the shoulder',
+    const tower = group.getObjectByName('caldera-observatory');
+    const head = tower.getObjectByName('solar-searchlight');
+    const range = Math.hypot(tower.position.x, tower.position.z);
+    const outer = group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge').at(-1);
+    const down = new THREE.Raycaster(tower.position, new THREE.Vector3(0, -1, 0));
+    const base = down.intersectObject(outer)[0];
+    assert(range > 125 && range < 145 && base, 'the tower stands on the outermost caldera wall');
+    assert(base.distance > 16 && base.distance < 24, 'a distant slender spire above the skyline');
+    // Check the whole footprint. A narrow central contact can leave the
+    // bottom of a projecting foundation exposed above the valley.
+    const masonry = tower.getObjectByName('dark-tower');
+    masonry.updateWorldMatrix(true, false);
+    const stone = masonry.geometry.attributes.position;
+    const foot = new THREE.Vector3();
+    const roots = new Set();
+    for (let i = 0; i < stone.count; i++) {
+      if (stone.getY(i) > -19) continue;
+      foot.fromBufferAttribute(stone, i).applyMatrix4(masonry.matrixWorld);
+      const key = [foot.x, foot.y, foot.z].map((v) => v.toFixed(2)).join('/');
+      if (roots.has(key)) continue;
+      roots.add(key);
+      ray.ray.origin.set(foot.x, tower.position.y, foot.z);
+      const rock = ray.intersectObject(outer)[0];
+      assert(rock && rock.point.y > foot.y, 'outer ridge buries the lower buttresses');
+    }
+    assert(roots.size > 12, 'tower has a buried foundation');
+    const sightline = new THREE.Vector3(0, 1.45, 0);
+    const middle = tower.position.clone().lerp(base.point, 0.65);
+    const sightRay = new THREE.Raycaster(
+      sightline,
+      middle.clone().sub(sightline).normalize(),
+      0,
+      sightline.distanceTo(middle),
     );
+    assert(
+      !sightRay.intersectObjects(
+        group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge'),
+      ).length,
+      'the middle of the shaft is visible through the pass',
+    );
+    const summitPitch = Math.atan2(tower.position.y - sightline.y, range);
+    const lens = tower.getObjectByName('furnace-lens');
+    const beam = head.getObjectByName('ash-search-beam');
+    assert.equal(lens.material.uniforms, beam.material.uniforms, 'beam flicker follows the lens');
+    let sweep = 0,
+      jump = 0,
+      hold = 0,
+      facing = 0;
+    for (let i = 0; i < 30 * 45; i++) {
+      const before = head.rotation.y;
+      update(1 / 30);
+      const speed = Math.abs(head.rotation.y - before) * 30;
+      if (speed > 3) jump++;
+      if (speed > 0.08 && speed < 0.6) sweep++;
+      if (speed < 0.001) hold++;
+      if (Math.abs(head.rotation.y) < 0.01 && Math.abs(head.rotation.x - summitPitch) < 0.01)
+        facing++;
+    }
+    assert(
+      jump > 15 && sweep > 150 && hold > 120,
+      'search alternates swift turns, sweeps and holds',
+    );
+    assert(facing > 30 && facing < 300, 'the lens sometimes holds its gaze on the summit');
     assert.ok(group.getObjectByName('volcanic-scree').count > 150);
     const columns = group.getObjectByName('basalt-columns');
     assert.ok(columns.count >= 40);
@@ -160,9 +307,23 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
       'wildlife remains well outside the kata clearing',
     );
     assert.equal(bear.children.filter((mesh) => mesh.name === 'bear-leg').length, 4);
+    const body = bear.getObjectByName('bear-body');
+    assert(body.isSkinnedMesh && body.skeleton.bones.length === 2);
+    assert(body.geometry.attributes.position.count > 1000);
+    const head = bear.getObjectByName('bear-head');
+    const facing = () =>
+      new THREE.Vector3(-1, 0, 0).applyQuaternion(head.getWorldQuaternion(new THREE.Quaternion()));
+    const audience = new THREE.Vector3(-bear.position.x, 0, -bear.position.z).normalize();
+    const initial = facing().dot(audience);
+    assert(initial > 0.73, 'the resting bear already faces the clearing');
     const bearPosition = bear.position.clone();
     update(0.7);
     assert.ok(bear.position.equals(bearPosition), 'the bear starts with a quiet pause');
+    update(0.98);
+    assert(
+      facing().dot(audience) > 0.97 && facing().dot(audience) > initial,
+      'head turns toward the viewer during the opening pause',
+    );
     assert.ok(group.getObjectByName('snowy-sanctuary-roof'));
     const mountains = group.children.filter((mesh) => mesh.name === 'winter-mountain');
     assert.equal(mountains.length, 12);
@@ -185,6 +346,35 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
         'no overlapping mountain caps',
       );
     }
+    addWoodland(THREE, group, options.rng(391), true);
+    group.updateMatrixWorld(true);
+    const trees = ['sanctuary-cedars', 'snow-cedar-grove'].map((name) =>
+      group.getObjectByName(name),
+    );
+    const matrix = new THREE.Matrix4(),
+      root = new THREE.Vector3();
+    const local = new THREE.Vector3();
+    for (const grove of trees)
+      for (let i = 0; i < grove.count; i++) {
+        grove.getMatrixAt(i, matrix);
+        root.setFromMatrixPosition(matrix);
+        assert(
+          Math.abs(root.y - winterHeight(root.x, root.z)) < 1e-5,
+          'cedar starts on the snowfield',
+        );
+        for (const ridge of mountains) {
+          ridge.worldToLocal(local.copy(root));
+          const { width, height } = ridge.geometry.parameters;
+          const margin = Math.hypot(
+            Math.max(0, Math.abs(local.x) - width / 2),
+            Math.max(0, Math.abs(local.z) - height / 2),
+          );
+          assert(
+            margin > 4.5 * matrix.elements[5],
+            'the full cedar crown clears the mountain footprint',
+          );
+        }
+      }
     const mountainBounds = mountains.map((mountain) => new THREE.Box3().setFromObject(mountain));
     const bearBounds = new THREE.Box3();
     // Exercise the real winter layout, not just an isolated bear on empty ground.
@@ -215,6 +405,21 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
     for (let i = 0; i < roof.count; i++)
       assert.ok(roofSnow.getY(i) - roof.getY(i) > 0.13, 'snow roof has real surface separation');
     assert.equal(group.children.filter((mesh) => mesh.name === 'winter-lantern').length, 3);
+    const gate = group.getObjectByName('winter-torii');
+    assert(gate.children[0].material.map.isDataTexture);
+    const fire = group.getObjectByName('winter-hearth');
+    assert(fire.position.distanceTo(shrine.position) < 5 && fire.position.x < -9.5);
+    const clock = fire.getObjectByName('hearth-fire').material.uniforms.clock;
+    const beforeFire = clock.value;
+    update(0.25);
+    assert.equal(clock.value, beforeFire + 0.25);
+    const lanterns = group.children.filter((mesh) => mesh.userData.stoneLantern);
+    assert.equal(lanterns.length, 3);
+    assert(
+      lanterns.every(
+        (mesh) => mesh.geometry === lanterns[0].geometry && mesh.children.length === 2,
+      ),
+    );
     const particles = group.getObjectByName('falling-snow').geometry.attributes.position;
     assert.equal(particles.count, 2400, 'denser snowfall');
     let falling = 0;
@@ -306,6 +511,8 @@ for (const seed of [13, 87, 391]) {
     if (distance > 0.14 && turn < 0.005) straightSteps++;
     if (distance > 0.14) cruisingSteps++;
     const nowMoving = distance > 0.0001;
+    if (nowMoving && !moving && !walks)
+      assert(bear.position.z > previous.z, 'the first steps approach the clearing');
     if (nowMoving && !moving) {
       walks++;
       if (stillTime > 2) pauses++;

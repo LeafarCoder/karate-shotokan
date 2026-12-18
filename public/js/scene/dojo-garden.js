@@ -1,8 +1,20 @@
+import { stoneLanterns } from './stone-lanterns.js';
+import { inlandWater } from './inland-water.js';
+import { stoneGeometry } from './scenic-materials.js';
 import { createGardenPlanting } from './dojo-garden-planting.js';
 import { dojoRandom } from './dojo-surfaces.js';
 
 // A sheltered foreground court opens into a longer garden and a borrowed woodland backdrop.
-export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGroup, surfaces }) {
+export function createDojoGarden({
+  THREE,
+  envGroup,
+  std,
+  addM,
+  ctex,
+  ceilingGroup,
+  surfaces,
+  noise,
+}) {
   const garden = new THREE.Group();
   garden.name = 'dojo-garden';
   garden.userData.depth = 23;
@@ -27,7 +39,7 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
   );
   sky.name = 'dojo-garden-sky';
   sky.position.set(-5.7, 0, -20);
-  sky.renderOrder = -10;
+  sky.renderOrder = 100;
   envGroup.add(sky);
   const cube = new THREE.BoxGeometry(1, 1, 1);
   function mesh(name, geo, mat, p, s = [1, 1, 1]) {
@@ -129,7 +141,9 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
     );
     step.rotation.y = random() * Math.PI;
   }
-  const boulder = new THREE.DodecahedronGeometry(1, 1);
+  const mossCap = new THREE.SphereGeometry(1, 10, 5);
+  const boulder = stoneGeometry(THREE, 1, 5, 3),
+    boulderSurface = std({ color: 0x787462, roughness: 0.9 });
   for (const [x, z, size] of [
     [-7.5, -11.8, 0.5],
     [-7.85, -12.5, 0.32],
@@ -142,13 +156,13 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
     mesh(
       'dojo-garden-boulder',
       boulder,
-      darkStone,
+      boulderSurface,
       [x, size * 0.29, z],
       [size * 1.2, size * 0.7, size],
     );
     mesh(
       'dojo-garden-rock-moss',
-      new THREE.SphereGeometry(1, 12, 6),
+      mossCap,
       moss,
       [x - size * 0.15, size * 0.65, z],
       [size * 0.72, size * 0.08, size * 0.65],
@@ -173,44 +187,7 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
     std({ color: 0x68725c, map: surfaces.darkStone.map, roughness: 1 }),
     [-4.6, -0.24, -18.3],
   );
-  const ripples = ctex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#808080';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 48; i++) {
-      const x = random() * w,
-        y = random() * h;
-      ctx.strokeStyle = 'rgba(228,235,216,.23)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 10 + random() * 30, 2 + random() * 6, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-  });
-  ripples.wrapS = ripples.wrapT = THREE.RepeatWrapping;
-  const waterColor = ctex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#779387';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 160; i++) {
-      const x = random() * w,
-        y = random() * h;
-      ctx.strokeStyle = i % 3 ? 'rgba(32,59,43,.13)' : 'rgba(212,230,215,.15)';
-      ctx.lineWidth = 1 + random() * 5;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.bezierCurveTo(x + 5, y + 10, x - 5, y + 20, x + 1, y + 30 + random() * 40);
-      ctx.stroke();
-    }
-  });
-  const water = std({
-    color: 0xffffff,
-    map: waterColor,
-    bumpMap: ripples,
-    bumpScale: 0.012,
-    roughness: 0.27,
-    metalness: 0.15,
-    transparent: true,
-    opacity: 0.68,
-  });
+  const water = inlandWater(THREE, { noise, random: dojoRandom(823), pond: true });
   mesh('dojo-garden-pond-water', pondGeo, water, [-4.6, -0.003, -18.3]);
   const fish = [];
   const fishBody = new THREE.SphereGeometry(1, 16, 8);
@@ -245,7 +222,7 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
     const rock = mesh(
       'dojo-garden-pond-stone',
       boulder,
-      i % 3 ? darkStone : stone,
+      boulderSurface,
       [x, size * 0.12, z],
       [size * 1.4, size * 0.7, size],
     );
@@ -293,49 +270,15 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
     }
   }
 
-  function lantern(x, z, scale = 1) {
-    const parts = [];
-    const piece = (name, geo, y, s, mat = stone) => {
-      const m = mesh(
-        name,
-        geo,
-        mat,
-        [x, y * scale, z],
-        s.map((v) => v * scale),
-      );
-      parts.push(m);
-      return m;
-    };
-    piece('dojo-garden-lantern-base', cube, 0.06, [0.62, 0.12, 0.62]);
-    piece(
-      'dojo-garden-lantern-stem',
-      new THREE.CylinderGeometry(0.09, 0.16, 0.65, 8),
-      0.43,
-      [1, 1, 1],
-    );
-    piece('dojo-garden-lantern-platform', cube, 0.79, [0.48, 0.1, 0.48]);
-    piece(
-      'dojo-garden-lantern-glow',
-      cube,
-      0.98,
-      [0.24, 0.25, 0.24],
-      new THREE.MeshBasicMaterial({ color: 0xf3d09a }),
-    );
-    for (const dx of [-0.18, 0.18])
-      for (const dz of [-0.18, 0.18])
-        piece('dojo-garden-lantern-corner', cube, 0.99, [0.07, 0.34, 0.07]).position.add(
-          new THREE.Vector3(dx * scale, 0, dz * scale),
-        );
-    piece(
-      'dojo-garden-lantern-cap',
-      new THREE.ConeGeometry(0.51, 0.25, 4),
-      1.28,
-      [1, 1, 1],
-    ).rotation.y = Math.PI / 4;
-    piece('dojo-garden-lantern-finial', new THREE.SphereGeometry(0.075, 10, 6), 1.47, [1, 1, 1]);
-  }
-  lantern(-4.15, -11.8);
-  lantern(-7.3, -23.2, 0.85);
+  stoneLanterns(
+    THREE,
+    garden,
+    [
+      [-4.15, 0, -11.8],
+      [-7.3, 0, -23.2, 0.85],
+    ],
+    'dojo-garden-lantern',
+  );
 
   // A recessed water basin, bamboo spout and wooden dipper in the near court.
   mesh(
@@ -407,10 +350,12 @@ export function createDojoGarden({ THREE, envGroup, std, addM, ctex, ceilingGrou
   let time = 0;
   function update(dt) {
     time += dt;
-    ripples.offset.x = (ripples.offset.x + dt * 0.008) % 1;
-    for (const { koi, tail, phase } of fish) {
+    water.uniforms.clock.value = time;
+    water.bumpMap.offset.x = (water.bumpMap.offset.x + dt * 0.008) % 1;
+    for (const [i, { koi, tail, phase }] of fish.entries()) {
       const angle = time * 0.12 + phase;
       koi.position.set(-4.3 + Math.cos(angle) * 1.15, -0.13, -18.3 + Math.sin(angle) * 0.75);
+      water.uniforms.koi.value[i].set(koi.position.x, koi.position.z);
       koi.rotation.y = Math.atan2(-0.75 * Math.cos(angle), -1.15 * Math.sin(angle));
       tail.rotation.y = Math.sin(time * 4 + phase) * 0.18;
     }
