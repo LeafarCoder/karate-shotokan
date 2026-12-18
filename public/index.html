@@ -110,6 +110,28 @@
           </div>
         </div>
 
+        <button
+          type="button"
+          class="tool-button"
+          id="openingGuide"
+          data-icon="circle-question-mark"
+          data-command-label="Guia"
+          aria-label="Guia de utilização"
+          hidden
+        ></button>
+        <section id="opening" aria-labelledby="openingTitle" hidden>
+          <header>
+            <h1 id="openingTitle"></h1>
+            <span id="openingCount"></span>
+          </header>
+          <p>Arrasta para ver de outro ângulo.</p>
+          <div class="opening-actions">
+            <button type="button" id="beginPractice">
+              <svg data-lucide="play"></svg>Iniciar kata
+            </button>
+          </div>
+        </section>
+
         <aside
           class="reference-floating"
           id="referenceFloating"
@@ -231,7 +253,16 @@
                 aria-label="Movimento seguinte"
                 data-icon="chevron-right"
               ></button>
-              <div class="counter kata-only"><b id="kNum">0</b><span id="kTotal">/ 21</span></div>
+              <button
+                type="button"
+                id="movementPicker"
+                class="counter kata-only"
+                aria-controls="kataMovements"
+              >
+                <span id="currentKata"></span>
+                <b id="kNum">0</b><span id="kTotal">/ 21</span
+                ><svg data-lucide="chevron-right"></svg>
+              </button>
               <div class="tool-group playback-speed">
                 <button
                   class="speed-button"

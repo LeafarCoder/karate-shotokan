@@ -61,7 +61,8 @@ export function initMenuKeyboard() {
   const visible = (element) =>
     !element.disabled &&
     !element.closest('[inert], details:not([open]) > :not(summary)') &&
-    element.getClientRects().length > 0;
+    element.getClientRects().length > 0 &&
+    getComputedStyle(element).visibility !== 'hidden';
   const itemsIn = (scope) =>
     [
       ...scope.querySelectorAll('button, input:not([type="hidden"]), select, a[href], summary'),
@@ -85,16 +86,14 @@ export function initMenuKeyboard() {
       // Run after all existing menu toggle and category handlers.
       queueMicrotask(() => {
         const tray = document.getElementById(trigger.dataset.tray);
-        if (tray && !tray.hidden && !document.body.classList.contains('tour-active'))
-          focusMenu(tray);
+        if (tray && !tray.hidden) focusMenu(tray);
       });
     });
   }
   document.addEventListener(
     'keydown',
     (event) => {
-      const blocked = document.body.classList.contains('tour-active');
-      if (guarded(event, blocked)) return;
+      if (guarded(event, false)) return;
       const id = MENU_KEYS[event.key.toLowerCase()];
       const trigger = id && triggers.find((button) => button.dataset.tray === id);
       if (trigger) {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { statSync } from 'node:fs';
 import { KATA_CATALOG, kataById } from '../public/js/data/kata-catalog.js';
+import { displayedKataStep } from '../public/js/kata-movements.js';
 import { createKataPlayback, crossedKiai } from '../public/js/core/kata-playback.js';
 import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
@@ -67,6 +68,13 @@ for (const [index, [id, count, kiai]] of expected.entries()) {
     assert.equal(controls.seek(n), n);
     assert.equal(controls.playback.time, n === 0 ? 0 : step.tA);
     assert.equal(controls.playback.playing, false);
+    assert.equal(
+      displayedKataStep(model.steps, controls.playback.time, controls.playback.playing),
+      n,
+      id + ' shows the selected movement even at a shared boundary',
+    );
+    if (step.tA === model.steps[n + 1]?.tB)
+      assert.equal(displayedKataStep(model.steps, step.tA, true), n + 1);
     if (n < count + 1) {
       controls.play();
       controls.update(0.02, 1);

@@ -89,7 +89,7 @@ input:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--panel-width);
   transition: grid-template-columns var(--panel-time) ease-in-out;
-  min-height: 100vh;
+  min-height: 100svh;
 }
 .app:has(.panel-toggle[aria-expanded='false']) {
   --panel-width: 0px;
@@ -155,7 +155,7 @@ input:focus-visible {
     transform: none;
     justify-self: center;
     width: 48px;
-    height: 32px;
+    height: 44px;
     border-radius: 0 0 10px 10px;
   }
   .panel-toggle svg {
@@ -165,7 +165,7 @@ input:focus-visible {
     transform: rotate(90deg);
   }
   .app:has(.panel-toggle[aria-expanded='false']) .stage {
-    height: calc(100svh - 32px);
+    height: calc(100svh - 44px);
   }
 }
 
@@ -944,8 +944,12 @@ body[data-env] .tategaki {
   gap: var(--scene-control-gap);
   touch-action: manipulation;
 }
-.scene-tools:has(#techniqueTray:not([hidden])) {
-  z-index: 4;
+.stage:has(.scene-tools .tool-tray:not([hidden]), .playback-dock .tool-tray:not([hidden]))
+  #kataMovements {
+  visibility: hidden;
+}
+body[data-mode='kata'] #techniqueTray .opts {
+  display: none;
 }
 .tool-button {
   display: grid;
@@ -995,56 +999,6 @@ body[data-env] .tategaki {
 }
 .tool-play:hover {
   background: var(--beni);
-}
-.playback-hint {
-  position: fixed;
-  z-index: 20;
-  width: 280px;
-  max-width: calc(100vw - 24px);
-  padding: 14px 16px;
-  border-radius: 12px;
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 24%);
-  pointer-events: none;
-}
-.playback-hint[hidden],
-.tour-active .playback-hint {
-  display: none;
-}
-.playback-hint strong {
-  display: block;
-  padding-right: 22px;
-  font-size: 14px;
-}
-.playback-hint-close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 6px;
-  border: 0;
-  border-radius: 6px;
-  color: var(--muted);
-  background: transparent;
-  pointer-events: auto;
-}
-.playback-hint-close:hover {
-  color: var(--ink);
-  background: var(--chip);
-}
-.playback-hint-close svg {
-  width: 16px;
-  height: 16px;
-}
-.playback-hint p {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
 }
 .tool-tray {
   position: absolute;
@@ -1425,8 +1379,15 @@ body[data-env] .tategaki {
 .technique-tray .tab b {
   font-size: 13px;
 }
+.technique-tray .tab {
+  min-height: 54px;
+  height: auto;
+  padding-inline: 1px;
+}
 .technique-tray .tab small {
-  font-size: 10px;
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
 }
 .technique-tray .row {
   flex-direction: column;
@@ -1615,9 +1576,7 @@ select:focus-visible {
   .technique-tray .sec {
     padding: 12px 14px;
   }
-  .technique-tray .tab small {
-    display: none;
-  }
+
   .panel > .info {
     padding: 24px 20px;
   }
@@ -1717,7 +1676,7 @@ select:focus-visible {
 }
 @media (max-width: 980px) {
   .technique-tray .list {
-    max-height: 170px;
+    max-height: 211px;
   }
 }
 
@@ -2118,6 +2077,11 @@ body[data-mode='kata'] #phaseTxt {
   color: var(--muted);
   font-size: 12px;
 }
+@container (max-width: 700px) {
+  .kata-movements {
+    width: 194px;
+  }
+}
 /* A narrow stage can have less room than the legend and dock combined. */
 @container (max-width: 815px) {
   .stage-footer {
@@ -2169,64 +2133,12 @@ body[data-mode='kata'] #phaseTxt {
     max-width: 48%;
   }
 }
-@media (max-width: 360px) {
-  .animation-controls .counter {
-    display: none;
-  }
-}
 @container (max-width: 590px) {
   .dock-pair,
   .help-tools {
     flex-direction: column;
   }
 }
-@media (max-width: 520px) {
-  .stagesay {
-    bottom: 112px;
-  }
-  .playback-dock .tool-tray,
-  .playback-dock :is(#environmentTray, #soundTray) {
-    left: 50%;
-    right: auto;
-    translate: -50% 0;
-  }
-  body[data-mode='kata'] .animation-controls {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: center;
-  }
-  body[data-mode='kata'] .animation-controls .counter {
-    display: flex;
-    grid-column: 1 / 3;
-    grid-row: 2;
-    justify-self: center;
-  }
-  body[data-mode='kata'] .playback-speed {
-    grid-column: 3;
-    grid-row: 2;
-  }
-  body[data-mode='kata'] .stagesay {
-    bottom: 118px;
-  }
-}
-
-@media (max-width: 375px) {
-  .stage-footer {
-    inset-inline: 6px;
-  }
-  .playback-dock {
-    gap: 6px;
-  }
-  body[data-mode='kata'] .animation-controls {
-    grid-template-columns: repeat(3, auto);
-  }
-  body[data-mode='kata'] .animation-controls .counter {
-    grid-column: 1 / 3;
-    grid-row: 2;
-    margin: 0;
-  }
-}
-
 .technique-selector-header {
   display: flex;
   align-items: center;
@@ -2265,52 +2177,20 @@ body[data-mode='kata'] #phaseTxt {
 }
 
 /* The guide stays beside the real controls; the scene remains interactive. */
-body.tour-active {
-  --tour-yellow: #f5c84b;
-}
-.tour-active .stage canvas {
-  filter: brightness(0.7);
-}
-.tour-active .panel:not(.tour-menu) {
-  opacity: 0.6;
-}
 .tour-target {
-  outline: 2px solid var(--tour-yellow);
-  outline-offset: 0;
-  animation: tour-beacon 2s ease-in-out infinite;
-}
-:is(.tool-button, .panel-toggle).tour-target {
-  color: var(--ink);
-}
-.tour-menu {
-  outline: 2px solid var(--tour-yellow);
-  outline-offset: -1px;
-  box-shadow: 0 0 18px 4px rgb(245 200 75 / 28%);
-}
-@keyframes tour-beacon {
-  0%,
-  100% {
-    background-color: var(--surface);
-    box-shadow: 0 0 8px 2px rgb(245 200 75 / 20%);
-  }
-  50% {
-    background-color: color-mix(in srgb, var(--tour-yellow) 18%, var(--surface));
-    box-shadow: 0 0 22px 7px rgb(245 200 75 / 55%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tour-target {
-    animation: none;
-    box-shadow: 0 0 12px 3px rgb(245 200 75 / 40%);
-  }
+  outline: 3px solid #ffc546;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #191e35;
 }
 .walkthrough {
-  position: fixed;
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
   z-index: 81;
   width: min(350px, calc(100vw - 24px));
   max-height: calc(100svh - 24px);
   overflow: auto;
-  padding: 20px;
+  padding: 10px 16px 14px;
   border-radius: 16px;
   background: var(--surface);
   color: var(--ink);
@@ -2335,9 +2215,9 @@ body.tour-active {
 .tour-close {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 7px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -2351,8 +2231,8 @@ body.tour-active {
   height: 18px;
 }
 .walkthrough h2 {
-  margin: 10px 0 10px;
-  font-size: 21px;
+  margin: 0 auto 0 0;
+  font-size: 18px;
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -2367,23 +2247,15 @@ body.tour-active {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 12px;
   flex-wrap: wrap;
 }
 .walkthrough-actions button {
-  min-height: 38px;
+  min-height: 44px;
   border: 0;
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 13px;
-}
-.walkthrough-actions .tour-skip {
-  margin-right: auto;
-  color: var(--ink);
-  background: var(--chip);
-}
-.tour-skip:hover {
-  background: color-mix(in srgb, var(--ink) 10%, var(--chip));
 }
 .tour-back {
   display: inline-flex;
@@ -2402,18 +2274,6 @@ body.tour-active {
 .tour-next:hover {
   background: color-mix(in srgb, var(--ink) 85%, var(--surface));
 }
-@media (max-width: 520px) {
-  .walkthrough {
-    padding: 16px;
-  }
-  .walkthrough h2 {
-    font-size: 19px;
-  }
-  .tour-back span {
-    display: none;
-  }
-}
-
 .voice-style {
   display: grid;
   gap: 8px;
@@ -2466,24 +2326,22 @@ body.tour-active {
 
 /* Place the controls against the stage edges so the middle stays available for gestures. */
 @media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
-  .kata-movements,
-  .kata-options-tray {
+  :root {
+    padding-block: 0;
+  }
+  .kata-movements {
     display: none;
   }
   .stage {
     --edge-left: max(12px, env(safe-area-inset-left));
     --edge-right: max(12px, env(safe-area-inset-right));
     --edge-top: max(10px, env(safe-area-inset-top));
-    --edge-bottom: max(10px, env(safe-area-inset-bottom));
-    --transport-height: 106px;
+    --edge-bottom: 10px;
     --viewer-height: min(76svh, 680px);
     height: var(--viewer-height);
-    display: grid;
-    grid-template-columns: var(--edge-left) auto minmax(0, 1fr) auto var(--edge-right);
-    grid-template-rows: var(--edge-top) minmax(0, 1fr) auto 6px auto var(--edge-bottom);
   }
   .app:has(.panel-toggle[aria-expanded='false']) .stage {
-    --viewer-height: calc(100svh - 44px);
+    --viewer-height: calc(100svh - 48px - max(4px, env(safe-area-inset-bottom)));
     height: var(--viewer-height);
   }
   .panel-toggle {
@@ -2506,61 +2364,11 @@ body.tour-active {
   .tool-tray input[type='range'] {
     min-height: 36px;
   }
-  .brand,
-  .scene-tools {
-    left: var(--edge-left);
-  }
-  .brand {
-    top: var(--edge-top);
-  }
-  .scene-tools {
-    top: calc(var(--edge-top) + var(--scene-brand-height) + var(--scene-control-gap));
-  }
-  .stage-footer,
-  .playback-dock {
-    display: contents;
-  }
-  .help-tools,
-  .dock-pair,
-  .animation-controls,
-  .stage-readout,
   .stage .stagesay {
     z-index: 4;
   }
-  .help-tools {
-    grid-area: 2 / 3 / 3 / 5;
-    place-self: start end;
-    flex-direction: row;
-  }
-  .dock-pair,
-  .animation-controls {
-    grid-row: 5;
-    align-self: end;
-    pointer-events: auto;
-  }
-  .animation-controls {
-    grid-column: 3;
-    justify-self: center;
-  }
-  .animation-controls + .dock-pair {
-    grid-column: 4;
-  }
-  .stage-readout,
-  .stage .stagesay {
-    grid-area: 3 / 2 / 4 / 5;
-    max-width: 49%;
-    align-self: center;
-  }
-  .stage-readout {
-    justify-self: start;
-  }
   .stage-readout .phase {
     max-width: 100%;
-  }
-  .stage .stagesay {
-    position: static;
-    justify-self: end;
-    min-height: 44px;
   }
   .tool-button,
   .help-tools .tool-button,
@@ -2573,49 +2381,24 @@ body.tour-active {
     overscroll-behavior: contain;
     touch-action: pan-y;
   }
-  :is(.dock-pair, .animation-controls, .help-tools):has(.tool-tray:not([hidden])) {
-    z-index: 6;
-  }
-  .stage .playback-dock :is(.tool-tray, #shortcutsTray, #environmentTray, #soundTray) {
-    z-index: 6;
-    position: absolute;
-    inset: auto var(--edge-right) calc(var(--edge-bottom) + var(--transport-height) + 6px)
-      var(--edge-left);
-    width: min(380px, calc(100% - var(--edge-left) - var(--edge-right)));
-    margin-inline: auto;
-    max-width: none;
-    max-height: calc(
-      var(--viewer-height) - var(--transport-height) - var(--edge-bottom) - var(--edge-top) - 12px
-    );
-    translate: none;
-  }
-  .stage .playback-dock .help-tools #shortcutsTray {
-    top: calc(var(--edge-top) + 52px);
-    bottom: auto;
-    max-height: calc(var(--viewer-height) - var(--edge-top) - 64px);
-  }
   .scene-tools .tool-tray {
     max-width: calc(100vw - var(--edge-left) - var(--edge-right));
-    max-height: calc(var(--viewer-height) - var(--edge-top) - 114px);
+    max-height: calc(var(--viewer-height) - var(--edge-top) - 128px);
   }
-  .walkthrough:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-  }
-  .walkthrough-content {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .walkthrough-top,
-  .walkthrough-actions {
-    flex: none;
+  .walkthrough {
+    inset: auto var(--edge-right) calc(var(--edge-bottom) + 65px) var(--edge-left);
+    margin-inline: auto;
+    padding: 4px 12px 10px;
+    width: min(350px, calc(100vw - var(--edge-left) - var(--edge-right)));
+    max-height: calc(var(--viewer-height) - var(--edge-top) - 132px);
   }
   .walkthrough-actions {
-    margin-top: 10px;
+    margin-top: 6px;
   }
-  .walkthrough-actions button {
-    min-height: 44px;
+  .walkthrough p {
+    line-height: 1.4;
   }
+  .stage:has(.walkthrough:not([hidden])) :is(#stageSay, .phase),
   .stage:has(.tool-tray:not([hidden])) .stage-readout,
   .stage:has(.tool-tray:not([hidden])) .stagesay {
     visibility: hidden;
@@ -2627,36 +2410,8 @@ body.tour-active {
   }
 }
 
-@media (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
-  .stage {
-    --viewer-height: calc(100svh - 44px);
-    --transport-height: 60px;
-  }
-  .dock-pair {
-    flex-direction: row;
-  }
-  .scene-tools {
-    top: var(--edge-top);
-    left: calc(var(--edge-left) + 206px);
-  }
-  .scene-tools .tool-tray {
-    left: -206px;
-    max-height: calc(var(--viewer-height) - var(--edge-top) - 64px);
-  }
-}
-
-@media (max-width: 600px) and (orientation: portrait) {
-  .scene-tools .tool-tray.tour-menu {
-    max-height: min(calc(var(--viewer-height) - var(--edge-top) - 114px), 34svh);
-  }
-}
-
-/* Fixed phone controls keep playback separate from the explanation menus. */
+/* The phone dock sits below the scene. The remaining buttons float over it. */
 @media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
-  .stage {
-    display: block;
-    --transport-height: 48px;
-  }
   .stage .brand {
     display: none;
   }
@@ -2710,10 +2465,10 @@ body.tour-active {
     flex: none;
   }
   .mobile-explanation-bar .tool-button {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    min-height: 36px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 8px;
     border-radius: 10px;
   }
@@ -2723,8 +2478,8 @@ body.tour-active {
   }
   .mobile-explanation-bar .panel-toggle {
     position: static;
-    height: 36px;
-    min-height: 36px;
+    height: 44px;
+    min-height: 44px;
     width: auto;
     min-width: 0;
     margin: 0;
@@ -2734,25 +2489,28 @@ body.tour-active {
     font-size: 12px;
     white-space: nowrap;
   }
-  .app:has(.mobile-explanation-bar:not([hidden])) .stage {
-    --viewer-height: min(76svh, 680px);
-  }
-  .app:has(.mobile-explanation-bar:not([hidden])):has(.panel-toggle[aria-expanded='false']) .stage {
-    --viewer-height: calc(100svh - 48px - env(safe-area-inset-bottom));
-  }
   .stage .counter {
     font-size: 12px;
     min-width: 44px;
   }
+  .stage #stageSay span,
+  .stage .stage-readout #phaseTxt {
+    white-space: normal;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .stage .stage-readout .phase {
-    height: 36px;
+    height: auto;
     min-height: 36px;
     padding-block: 4px;
     display: flex;
     align-items: center;
   }
 
-  .stage .playback-dock :is(.dock-pair, .help-tools, .animation-controls) {
+  .stage .playback-dock .animation-controls {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
@@ -2760,9 +2518,8 @@ body.tour-active {
     gap: 2px;
     flex: none;
     margin: 0;
-    padding: 0;
-    background: none;
-    box-shadow: none;
+    padding: 5px;
+    background: var(--surface);
   }
   .stage .playback-dock .tool-button,
   .stage .playback-dock .icon-action {
@@ -2773,6 +2530,7 @@ body.tour-active {
     flex: none;
   }
   .stage .playback-dock .speed-button {
+    min-height: 44px;
     width: 44px;
     min-width: 44px;
     padding-inline: 0;
@@ -2781,27 +2539,30 @@ body.tour-active {
   .stage .stage-readout {
     position: absolute;
     left: 0;
-    bottom: 54px;
-    height: 36px;
+    bottom: 62px;
+    height: 44px;
     display: flex;
     align-items: center;
     max-width: 45%;
   }
   .stage #stageSay {
     position: absolute;
-    inset: auto var(--edge-right) calc(var(--edge-bottom) + 54px) auto;
+    inset: auto var(--edge-right) calc(var(--edge-bottom) + 62px) auto;
     max-width: 49%;
-    min-height: 36px;
-    height: 36px;
+    min-height: 44px;
+    height: 44px;
+  }
+  body:has(.mobile-tray:not([hidden])) .stage :is(.phase, #stageSay) {
+    visibility: hidden;
   }
   .mobile-tray.tool-tray {
     position: fixed;
     z-index: 70;
-    inset: auto max(12px, env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom))
+    inset: auto max(12px, env(safe-area-inset-right)) calc(118px + env(safe-area-inset-bottom))
       max(12px, env(safe-area-inset-left));
     width: min(380px, calc(100vw - 24px));
     max-width: none;
-    max-height: calc(100svh - 174px);
+    max-height: calc(100svh - 186px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     margin-inline: auto;
     translate: none;
     overflow-y: auto;
@@ -2809,36 +2570,7 @@ body.tour-active {
   .mobile-tray#shortcutsTray {
     width: min(480px, calc(100vw - 24px));
   }
-  .mobile-tray#cameraTray.tour-menu {
-    max-height: min(calc(100svh - 174px), 48svh);
-  }
 }
-
-@media (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
-  .mobile-tray#cameraTray.tour-menu {
-    margin-inline: 0;
-    width: min(380px, calc(50vw - 24px));
-    padding: 10px;
-  }
-  #cameraTray.tour-menu h2 {
-    margin-bottom: 6px;
-  }
-  #cameraTray.tour-menu .views {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-  }
-  #cameraTray.tour-menu .vbtn {
-    flex-direction: row;
-    min-height: 44px;
-    gap: 4px;
-    font-size: 11px;
-  }
-  #cameraTray.tour-menu .vbtn svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
 .kata-references {
   margin-top: 28px;
   border-top: 1px solid var(--line);
@@ -3172,5 +2904,316 @@ body.tour-active {
   .reference-external {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* The first visit shares the scene and controls with regular practice. */
+body:not([data-mode]) .app {
+  visibility: hidden;
+}
+.welcoming
+  :is(
+    .stage-footer,
+    .mobile-explanation-bar,
+    .stagesay,
+    .panel-clip,
+    .panel-toggle,
+    #tourHelp,
+    .tategaki
+  ),
+#openingGuide[hidden] {
+  display: none !important;
+}
+.welcoming .app {
+  --panel-width: 0px;
+}
+.welcoming .app #stage {
+  --viewer-height: 100svh;
+  height: var(--viewer-height);
+  min-height: 0;
+  transition: none;
+}
+#openingGuide {
+  position: absolute;
+  z-index: 4;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: auto;
+  padding-inline: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+#openingGuide svg {
+  width: 19px;
+}
+body[data-mode='kata']:not(:has([data-tray='techniqueTray'][aria-expanded='true']))
+  [data-tray='kataTray'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.scene-tools > .tool-group > .tool-button {
+  font-weight: 700;
+  min-height: 44px;
+}
+#opening {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: max(22px, env(safe-area-inset-right));
+  width: min(390px, 46vw);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 17px 20px 20px;
+  border-radius: 22px;
+  box-shadow: 0 6px 26px rgb(22 29 44/0.18);
+  z-index: 3;
+}
+#opening header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#opening h1 {
+  font-size: clamp(20px, 6.1vw, 25px);
+  margin: 0;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+#openingCount {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+#opening > p {
+  margin: 6px 0 19px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+}
+.opening-actions {
+  display: flex;
+  gap: 10px;
+}
+#beginPractice,
+#opening [data-tray] {
+  background: var(--beni);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 9px;
+  min-height: 54px;
+}
+#beginPractice {
+  flex: 1;
+}
+#beginPractice:hover {
+  background: color-mix(in srgb, var(--beni), black 10%);
+}
+#opening [data-tray] {
+  width: auto;
+  padding: 0 15px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 14px;
+}
+#opening [data-tray][aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+#opening [data-tray] svg,
+#beginPractice svg {
+  width: 21px;
+  height: 21px;
+}
+#beginPractice svg {
+  fill: currentColor;
+}
+#opening .tool-group {
+  position: relative;
+}
+#opening #soundTray {
+  inset: auto 0 calc(100% + 12px) auto;
+  max-height: calc(100svh - 152px);
+}
+@media (orientation: portrait), (max-width: 600px) {
+  #opening {
+    inset: auto 0 0;
+    width: min(100%, 440px);
+    margin: auto;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: max(21px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 690px), (max-width: 760px) and (orientation: landscape) {
+  #opening {
+    padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+  }
+  #opening > p {
+    margin: 3px 0 10px;
+    font-size: 14px;
+  }
+  #beginPractice,
+  #opening [data-tray] {
+    min-height: 46px;
+  }
+}
+@media (max-width: 600px) {
+  .scene-tools > .tool-group > .tool-button {
+    width: min(28vw, 112px);
+  }
+}
+@media (max-width: 355px) {
+  .scene-tools > .tool-group > .tool-button {
+    width: 96px;
+    padding-inline: 5px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  #openingGuide {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #opening {
+    width: min(325px, 47vw);
+    left: auto;
+    bottom: var(--edge-bottom, 12px);
+    right: var(--edge-right, 12px);
+    border-radius: 16px;
+  }
+  #opening h1 {
+    font-size: 19px;
+  }
+  #openingCount {
+    font-size: 12px;
+  }
+  #opening [data-tray] {
+    padding: 0 9px;
+  }
+  #techniqueTray.mobile-tray {
+    width: 610px;
+    max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    inset-block: max(62px, env(safe-area-inset-top)) auto;
+    max-height: calc(100svh - 184px - env(safe-area-inset-bottom));
+  }
+  #techniqueTray .technique-selector-header {
+    padding-top: 4px;
+  }
+  #techniqueTray .sec {
+    padding: 4px 10px 8px;
+  }
+  #techniqueTray .tabs {
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+  }
+  #techniqueTray .tab {
+    min-height: 44px;
+  }
+  #techniqueTray .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #techniqueTray .tech {
+    padding: 2px;
+    min-height: 44px;
+    line-height: 1.2;
+  }
+  .walkthrough {
+    width: min(340px, 41vw);
+    inset: var(--edge-top) calc(var(--edge-right) + 56px) auto auto;
+    max-height: calc(var(--viewer-height) - 90px);
+  }
+}
+
+#movementPicker {
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  min-height: 44px;
+  align-items: center;
+}
+#movementPicker:hover,
+#movementPicker[aria-expanded='true'] {
+  background: var(--chip);
+}
+#currentKata,
+#movementPicker svg {
+  display: none;
+}
+@media (pointer: coarse) {
+  .kata-movements .steplist button,
+  .technique-tray .seg button,
+  .speed-presets button,
+  .random-technique,
+  .speed-button,
+  .stagesay,
+  .tool-button,
+  .animation-controls .icon-action,
+  .panel-toggle,
+  .movement-settings-button,
+  .panel .say {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (max-width: 600px), (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+  #movementPicker {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 0 4px;
+    justify-content: center;
+    margin: 0;
+    line-height: 1.15;
+    background: var(--chip);
+    padding: 3px 6px;
+  }
+  #currentKata {
+    display: block;
+    grid-column: 1/-1;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  #movementPicker b {
+    font-size: 16px;
+  }
+  #movementPicker svg {
+    display: block;
+    transform: rotate(-90deg);
+    height: 15px;
+    width: 15px;
+  }
+  #movementPicker[aria-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+  .kata-movements.picker-open:not([hidden]) {
+    display: flex;
+    width: min(380px, calc(100vw - var(--edge-left) - var(--edge-right)));
+    height: min(440px, calc(var(--viewer-height) - var(--edge-top) - var(--edge-bottom) - 124px));
+    max-height: none;
+    bottom: 0;
+  }
+  .kata-movements .steplist button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .stage:has(.picker-open) :is(.phase, #stageSay) {
+    visibility: hidden;
+  }
+  .welcoming #soundTray.mobile-tray {
+    bottom: calc(72px + max(21px, env(safe-area-inset-bottom)));
+    max-height: calc(100svh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   }
 }

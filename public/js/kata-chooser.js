@@ -97,7 +97,7 @@ function createKataChoice(
   return choice;
 }
 
-// The stage chooser keeps the family list visible and opens a sibling panel.
+// Use adjacent panes only when both lists have room for a full row.
 // The document library retains its independent inline browsing layout above.
 export function renderKataFlyout(container, submenu, options = {}) {
   const { animatedKata = [] } = options;
@@ -114,15 +114,15 @@ export function renderKataFlyout(container, submenu, options = {}) {
     // Use layout coordinates: the tray's entrance animation temporarily shifts its rect.
     const parent = tray.offsetParent.getBoundingClientRect();
     const available = stageBounds.right - (parent.left + tray.offsetLeft) - 12;
-    const familyWidth = available >= 590 ? 290 : Math.max(132, (available - 10) * 0.41);
+    const stacked = available < 520;
+    const familyWidth = stacked ? Math.min(380, available) : Math.min(290, (available - 10) / 2);
+    tray.classList.toggle('drilldown', stacked);
+    submenu.classList.toggle('drilldown', stacked);
     tray.style.width = familyWidth + 'px';
     if (submenu.hidden) return;
-    const submenuParent = submenu.offsetParent.getBoundingClientRect();
-    const bounds = tray.getBoundingClientRect();
-    submenu.style.left = bounds.right - submenuParent.left + 10 + 'px';
-    submenu.style.top = bounds.top - submenuParent.top + 'px';
-    submenu.style.width =
-      Math.min(290, Math.max(140, stageBounds.right - bounds.right - 22)) + 'px';
+    submenu.style.left = tray.offsetLeft + (stacked ? 0 : familyWidth + 10) + 'px';
+    submenu.style.top = tray.offsetTop + 'px';
+    submenu.style.width = familyWidth + 'px';
   }
   function close() {
     submenu.hidden = true;
@@ -162,10 +162,20 @@ export function renderKataFlyout(container, submenu, options = {}) {
       for (const kata of entries)
         choices.append(createKataChoice(kata, animations, currentOptions));
       submenu.setAttribute('aria-label', family.name + ' — kata');
-      submenu.append(heading, choices);
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'family-back';
+      back.append(createIcon('chevron-left'), 'Famílias');
+      back.onclick = () => {
+        close();
+        button.focus({ preventScroll: true });
+      };
+      submenu.append(back, heading, choices);
+      submenu.scrollTop = 0;
       submenu.hidden = false;
       place();
-      if (event.detail === 0) choices.querySelector('button, a')?.focus();
+      if (event.detail === 0 || submenu.classList.contains('drilldown'))
+        choices.querySelector('button, a')?.focus({ preventScroll: true });
     });
     buttons.set(family.id, button);
     container.append(button);

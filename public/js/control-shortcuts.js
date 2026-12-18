@@ -121,7 +121,7 @@ export function initControlShortcuts() {
     const title = document.createElement('span');
     title.textContent = text || binding.label || element.getAttribute('aria-label');
     tip.replaceChildren(title);
-    if (toggle.checked) {
+    if (toggle.checked || binding.key === ' ') {
       const key = document.createElement('kbd');
       key.textContent = binding.display || binding.key.toUpperCase();
       tip.append(key);
@@ -213,7 +213,6 @@ export function initControlShortcuts() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') hide();
     handleControlShortcut(event, {
-      blocked: document.body.classList.contains('tour-active'),
       activate: (binding) => {
         hide();
         if (binding.menu) {
