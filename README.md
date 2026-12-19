@@ -74,7 +74,9 @@ On localhost, **Definições → Modelo** switches between Figura (the default),
 
 ### Sensei preview
 
-Run `npm run dev` and open [Sensei](http://127.0.0.1:8000/?model=sensei). The optional `model=sensei` parameter works alongside `kata=heian-nidan` and the other kata links. The GLB loads on demand. Figura remains visible while it loads and is the fallback on a failed request.
+Run `npm run dev` and open [Sensei](http://127.0.0.1:8000/?model=sensei). The optional `model=sensei` parameter works alongside `kata=heian-nidan` and the other kata links. Figura remains visible while the selected model loads and is the fallback on a failed request.
+
+The development server includes all four GLBs and their metadata (about 61 MiB) in the local offline cache. After the service worker finishes installing, you can switch models even with the server stopped. If a previously cached page only shows Figura, start `npm run dev` and reload the local URL to update the cache. Production excludes these files from the offline download.
 
 Sensei reuses the Karate prototype’s MPFB anatomy and 65-bone rig. The new uniform has a wrap jacket, raised lapels, lined cuffs, a stitched black belt and an original sunrise emblem. The 3D head has a finer facial mesh, a detailed skin texture, eye reflections and tapered strands over a swept hair cap. The viewer blends the new texture into the original skin and hair in the head’s bind pose. The existing joint solver, hand poses, foot articulation and playback timing are shared.
 

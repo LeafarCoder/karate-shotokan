@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { buildManifest } from './precache.mjs';
 import { needsOpening } from '../public/js/walkthrough.js';
 
 const preferences = new Map([
@@ -54,11 +55,11 @@ const storage = new Map([
   ['kihon-shell-old', new Map()],
   ['other-app', new Map()],
 ]);
-function worker(revision) {
+function worker(revision, manifest = context.self.__PRECACHE) {
   const handlers = {};
   const state = { skipped: false, claimed: false, failInstall: false, failStorage: false };
   const self = {
-    __PRECACHE: { ...context.self.__PRECACHE, revision },
+    __PRECACHE: { ...manifest, revision },
     registration: { scope },
     location: { origin: 'https://example.test' },
     skipWaiting: async () => {
@@ -126,6 +127,19 @@ function worker(revision) {
     return pending;
   }
   return { state, lifecycle, request };
+}
+
+const localManifest = await buildManifest({ local: true });
+assert.notEqual(localManifest.revision, context.self.__PRECACHE.revision);
+const local = worker(localManifest.revision, localManifest);
+await local.lifecycle('install');
+for (const name of ['mpfb-human', 'kento', 'karate-prototype', 'sensei']) {
+  for (const ext of ['glb', 'json']) {
+    const path = `models/${name}.${ext}`;
+    assert(!context.self.__PRECACHE.files.includes('./' + path), 'models stay local');
+    const response = await local.request(path, { mode: 'cors' });
+    assert.equal(await response.text(), scope + path, 'local model is available offline');
+  }
 }
 
 const current = worker(context.self.__PRECACHE.revision);
