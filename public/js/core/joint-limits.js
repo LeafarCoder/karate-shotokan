@@ -14,9 +14,9 @@ export const JOINT_LIMITS = {
   toes: { flexion: [-45, 70] },
   trunk: { flexion: [-30, 90], lateral: [-30, 30], rotation: [-30, 30] },
   neck: { rotation: [-80, 80] },
-  // The present hand frame has no independent wrist bend; these are reserved
-  // for an articulated wrist. Forearm rotation must not be assigned to it.
+  // Wrist channels are relative to the forearm, independent of pronation.
   wrist: { flexion: [-70, 80], deviation: [-20, 30] },
+  thumb: { mcp: [0, 75], ip: [0, 80] },
   finger: { mcp: [0, 90], pip: [0, 110], dip: [0, 80], spread: [-20, 20] },
 };
 const R = Math.PI / 180;
@@ -106,63 +106,65 @@ function limb(j, side, arm) {
       : 0,
   };
 }
-function limitedLimb(l, profile, maxFlex, arm) {
+// Only swivel the knee to preserve a reachable ankle. Searching around a
+// raised leg or a folding arm can jump between opposite hinge solutions.
+function limitedLeg(l) {
+  const profile = JOINT_LIMITS.hip;
+  if (
+    l.flexion > JOINT_LIMITS.knee.flexion[1] ||
+    l.swing.flexion < profile.flexion[0] ||
+    l.swing.flexion > profile.flexion[1]
+  )
+    return l;
   const cost = (candidate) => {
     let total = 0;
     for (const [value, range] of [
       [candidate.swing.flexion, profile.flexion],
       [candidate.swing.abduction, profile.abduction],
       [candidate.rotation, profile.rotation],
-      [candidate.flexion, [0, maxFlex]],
     ])
       total += Math.max(0, range[0] - value, value - range[1]) ** 2;
     return total;
   };
   if (cost(l) < 1e-12) return l;
-  // An elbow/knee can swivel around the root-to-target line while preserving
-  // both segment lengths and the wrist/ankle target. Prefer that solution to
-  // displacing a planted foot or the authored strike point.
-  if (l.flexion <= maxFlex) {
-    const reach = add(mul(l.upper, l.length1), mul(l.fore, l.length2));
-    const axis = nrm(reach);
-    function candidate(radians) {
-      const upper = rotate(l.upper, axis, radians),
-        fore = rotate(l.fore, axis, radians);
-      const hinge = nrm(cross(upper, fore));
-      const neutral = neutralHinge(upper, l.sign, arm);
-      return {
-        ...l,
-        upper,
-        fore,
-        hinge,
-        swing: jointSwing(upper, l.sign, arm),
-        rotation: l.sign * degrees(signedAngle(neutral, hinge, upper)),
-      };
-    }
-    let best,
-      bestAngle = Infinity;
-    for (const sign of [-1, 1]) {
-      for (let step = 1; step <= 36; step++) {
-        const a = (step * Math.PI) / 36;
-        if (a > bestAngle + Math.PI / 36) break;
-        if (cost(candidate(sign * a)) > 1e-12) continue;
-        let lo = a - Math.PI / 36,
-          hi = a;
-        for (let n = 0; n < 18; n++) {
-          const mid = (lo + hi) / 2;
-          if (cost(candidate(sign * mid)) <= 1e-12) hi = mid;
-          else lo = mid;
-        }
-        if (hi < bestAngle) {
-          bestAngle = hi;
-          best = candidate(sign * hi);
-        }
-        break;
-      }
-    }
-    if (best) return best;
+  const reach = add(mul(l.upper, l.length1), mul(l.fore, l.length2));
+  const axis = nrm(reach);
+  function candidate(radians) {
+    const upper = rotate(l.upper, axis, radians),
+      fore = rotate(l.fore, axis, radians);
+    const hinge = nrm(cross(upper, fore));
+    const neutral = neutralHinge(upper, l.sign, false);
+    return {
+      ...l,
+      upper,
+      fore,
+      hinge,
+      swing: jointSwing(upper, l.sign, false),
+      rotation: l.sign * degrees(signedAngle(neutral, hinge, upper)),
+    };
   }
-  return l;
+  let best,
+    bestAngle = Infinity;
+  for (const sign of [-1, 1]) {
+    for (let step = 1; step <= 36; step++) {
+      const a = (step * Math.PI) / 36;
+      if (a > bestAngle + Math.PI / 36) break;
+      if (cost(candidate(sign * a)) > 1e-12) continue;
+      let lo = a - Math.PI / 36,
+        hi = a;
+      for (let n = 0; n < 18; n++) {
+        const mid = (lo + hi) / 2;
+        if (cost(candidate(sign * mid)) <= 1e-12) hi = mid;
+        else lo = mid;
+      }
+      if (hi < bestAngle) {
+        bestAngle = hi;
+        best = candidate(sign * hi);
+      }
+      break;
+    }
+  }
+  return best ?? l;
 }
 // Knee axial ROM shrinks near extension. These interpolated limits are an
 // animation policy informed by the 1983 rotational-motion experiment, not a
@@ -195,6 +197,29 @@ function footAngles(j, side, leg) {
     toes: foot.toeLift ?? 0,
   };
 }
+// Use the same shin-relative axes for authored kicks and ROM projection.
+export function orientFoot(fore, hinge, sign, rotation, pitch, roll) {
+  const up = mul(fore, -1);
+  const heading = rotate(nrm(cross(fore, hinge)), up, rotation * sign * R);
+  const lateral = nrm(cross(up, heading));
+  const d = rotate(heading, lateral, -pitch * R);
+  return { d, u: rotate(nrm(cross(d, lateral)), d, roll * sign * R) };
+}
+
+export function legKey(j, side) {
+  const leg = limb(j, side, false);
+  const foot = footAngles(j, side, leg);
+  return [
+    leg.swing.flexion,
+    leg.swing.abduction,
+    leg.rotation,
+    leg.flexion,
+    foot.rotation,
+    foot.dorsiflexion,
+    foot.inversion,
+  ];
+}
+
 // Return every measured coordinate, including compliant ones, so the auditor
 // can report raw violations as well as independently remeasure final geometry.
 export function measureJoints(j) {
@@ -288,12 +313,7 @@ export function constrainJoints(source) {
     for (const arm of [true, false]) {
       const original = limb(j, side, arm),
         profile = JOINT_LIMITS[arm ? 'shoulder' : 'hip'];
-      const l = limitedLimb(
-        original,
-        profile,
-        JOINT_LIMITS[arm ? 'elbow' : 'knee'].flexion[1],
-        arm,
-      );
+      const l = arm ? original : limitedLeg(original);
       const upper = (arm ? direction : hipDirection)(
         bounded(l.swing.flexion, profile.flexion),
         bounded(l.swing.abduction, profile.abduction),
@@ -314,24 +334,14 @@ export function constrainJoints(source) {
         );
         j['h' + side] = { ...j['h' + side], w: end, f: world(fore, l.b), t: world(thumb, l.b) };
       } else {
-        const foot = footAngles(j, side, original);
-        const up = mul(fore, -1),
-          forward = nrm(cross(fore, hinge));
-        const heading = rotate(
-          forward,
-          up,
-          bounded(foot.rotation, kneeRotationRange(flex)) * l.sign * R,
-        );
-        const lateral = nrm(cross(up, heading));
-        const d = rotate(
-          heading,
-          lateral,
-          -bounded(foot.dorsiflexion, ankleDorsiflexionRange(j['foot' + side])) * R,
-        );
-        const u = rotate(
-          nrm(cross(d, lateral)),
-          d,
-          bounded(foot.inversion, JOINT_LIMITS.ankle.inversion) * l.sign * R,
+        const foot = footAngles(j, side, l);
+        const { d, u } = orientFoot(
+          fore,
+          hinge,
+          l.sign,
+          bounded(foot.rotation, kneeRotationRange(flex)),
+          bounded(foot.dorsiflexion, ankleDorsiflexionRange({ p: end })),
+          bounded(foot.inversion, JOINT_LIMITS.ankle.inversion),
         );
         j['foot' + side] = {
           ...j['foot' + side],

@@ -13,11 +13,12 @@ import {
   fitConstrainedMpfbArms,
   armTorsoPenetration,
 } from '../public/js/scene/mpfb-arm-fit.js';
-import { len, sub, dot } from '../public/js/core/math.js';
+import { len, sub, dot, nrm, cross } from '../public/js/core/math.js';
 
 const sequences = TECHS.flatMap((tech) =>
   (tech.levels.length ? tech.levels : ['chudan']).map((level) => ({
     name: `${tech.id}:${level}`,
+    kick: tech.cat === 'geri',
     frames: getSeq(tech.id, tech.cat, level),
   })),
 ).concat(KATA_CATALOG.map((k) => ({ name: k.id, frames: k.model.frames, model: k.model })));
@@ -47,6 +48,33 @@ function reflectJoints(j) {
   }
   return result;
 }
+// Unsigned angles alone accept a backwards knee. Check the bend against
+// the foot and track the hinge planes even when the endpoints barely move.
+function motion(j, side, label) {
+  const hand = j['h' + side],
+    foot = j['foot' + side],
+    knee = j['knee' + side],
+    elbow = j['el' + side];
+  const leg = nrm(cross(sub(knee, j['hip' + side]), sub(foot.p, knee)));
+  const arm = nrm(cross(sub(elbow, j['sh' + side]), hand.f));
+  assert.ok(dot(leg, cross(foot.u, foot.d)) > 0, label + ' backwards knee');
+  return {
+    positions: [hand.w, elbow, knee, foot.p],
+    directions: [hand.f, hand.t, foot.d, foot.u, leg, arm],
+  };
+}
+function checkContinuity(entry, prev, current, dt, label) {
+  const step = Math.max(...current.positions.map((p, i) => len(sub(p, prev.positions[i]))));
+  const turn = Math.acos(
+    Math.max(-1, Math.min(1, ...current.directions.map((v, i) => dot(v, prev.directions[i])))),
+  );
+  const block = entry.name.startsWith('shuto_uke:');
+  const boundary = dt < 5e-6;
+  assert.ok(step < (boundary ? 0.001 : block ? 0.04 : 0.1), label + ' limb jump ' + step);
+  assert.ok(turn < (boundary ? 0.01 : block ? 0.16 : 0.29), label + ' hinge or palm flip ' + turn);
+  entry.maxLimbStepMetres = Math.max(entry.maxLimbStepMetres, step);
+  entry.maxDirectionStepDegrees = Math.max(entry.maxDirectionStepDegrees, (turn * 180) / Math.PI);
+}
 let samples = 0;
 const report = {
   sampleRate: 120,
@@ -72,12 +100,14 @@ const report = {
   assert.equal(result.head - result.T, 80, 'head rotation is relative to torso');
   assert.deepEqual(jointViolations(result), []);
 }
-for (const { name, frames, model } of sequences) {
+for (const { name, frames, model, kick } of sequences) {
   const entry = {
     name,
     samples: 0,
     rawViolations: {},
     rawHumanViolations: {},
+    maxLimbStepMetres: 0,
+    maxDirectionStepDegrees: 0,
     maxWristCorrectionMetres: 0,
     maxAnkleCorrectionMetres: 0,
     maxFinalTorsoPenetration: 0,
@@ -93,23 +123,20 @@ for (const { name, frames, model } of sequences) {
         if (boundary + offset >= 0) times.add(boundary + offset);
     }
   }
-  for (const flipped of [false, true])
+  for (const flipped of [false, true]) {
+    const previous = new Map();
+    const poses = flipped && !model ? frames.map((f) => ({ ...f, p: mirror(f.p) })) : frames;
+    const duration = seqDuration(frames);
+    let last;
     for (const time of [...times].sort((a, b) => a - b)) {
-      const pose = evalSeq(frames, time).pose;
+      const { pose, kime } = evalSeq(poses, time);
       let raw = solve(pose);
       if (model)
         raw = applyOpeningBow(raw, openingBowAngle(model.opening, time % seqDuration(frames)));
       // Mirroring solved landmarks also covers bows and the final world frames.
-      if (flipped) {
-        raw = model
-          ? reflectJoints(raw)
-          : solve(
-              evalSeq(
-                frames.map((f) => ({ ...f, p: mirror(f.p) })),
-                time,
-              ).pose,
-            );
-      }
+      if (flipped && model) raw = reflectJoints(raw);
+      // Kata playback stops at Yame. Only kihon loops back to frame zero.
+      if (model && time >= duration && last < duration) previous.clear();
       const before = JSON.stringify(raw);
       const legacy = constrainJoints(raw),
         human = fitConstrainedMpfbArms(legacy);
@@ -134,11 +161,28 @@ for (const { name, frames, model } of sequences) {
         }
       }
       for (const final of [legacy, human]) {
+        if (kick) {
+          const support = flipped ? 'R' : 'L',
+            raised = flipped ? 'L' : 'R';
+          assert.ok(
+            len(sub(final['foot' + support].p, poses[0].p[support].p)) < 1e-6,
+            name + ' sliding support',
+          );
+          if (name.endsWith(':jodan') && kime)
+            assert.ok(final['foot' + raised].p[1] > 1.15, name + ' lost high kick reach');
+        }
         const failures = jointViolations(final);
         entry.finalViolations += failures.length;
         assert.deepEqual(failures, [], `${name} ${time}: final joint limits`);
         assert.ok(measureJoints(final).every((v) => Number.isFinite(v.value)));
         for (const side of ['L', 'R']) {
+          const key = (final === legacy ? 'legacy' : 'human') + side;
+          const label = name + ' ' + key + ' ' + round(time);
+          assert.ok(final['foot' + side].p[1] >= 0.069, label + ' ankle below ground clearance');
+          const current = motion(final, side, label);
+          if (previous.has(key))
+            checkContinuity(entry, previous.get(key), current, time - last, label);
+          previous.set(key, current);
           for (const [a, b, c] of [
             [`sh${side}`, `el${side}`, null],
             [`hip${side}`, `knee${side}`, `foot${side}`],
@@ -175,8 +219,12 @@ for (const { name, frames, model } of sequences) {
       );
       entry.samples++;
       samples++;
+      last = time;
     }
+  }
   for (const key of [
+    'maxLimbStepMetres',
+    'maxDirectionStepDegrees',
     'maxWristCorrectionMetres',
     'maxAnkleCorrectionMetres',
     'maxFinalTorsoPenetration',

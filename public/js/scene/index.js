@@ -1,5 +1,6 @@
 import {
   clampOrbitDistance,
+  clearOutdoorOrbit,
   orbitRadius,
   keepOrbitAboveFloor,
   keepOrbitInsideRoom,
@@ -158,7 +159,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   function paintMarkers(k) {
     activeStep = k;
     // These markings sit on the scenery, independent of the UI theme.
-    const dark = state.env === 'vulcao';
+    const dark = state.env === 'vulcao' || state.env === 'reator';
     const off = dark ? 0xf9eed2 : 0x22334b;
     const on = dark ? 0xffc653 : 0xb10e37;
     pathMat.color.set(off);
@@ -170,6 +171,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     envLight,
     updateEnvironment,
     prepareEnvironment,
+    setDojoModel,
     trackFeet,
   } = createEnvironments({
     THREE,
@@ -192,6 +194,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     scene,
     M,
     MAT,
+    onModel: setDojoModel,
     onStatus: (status, model = 'mpfb') => {
       const label = { sensei: 'Sensei', karate: 'Karate', kento: 'Kento' }[model] || 'Humano';
       const messages = {
@@ -227,9 +230,9 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   const focus = new THREE.Vector3();
   const dragOffset = new THREE.Vector3();
   function placeCam(radius) {
-    const a = cam.az * D2R,
-      e = cam.el * D2R;
     focus.set(cam.tx, cam.ty, cam.tz).add(pan);
+    const a = cam.az * D2R,
+      e = clearOutdoorOrbit(state.env, focus, a, cam.el * D2R, radius);
     camera.position.set(
       focus.x + Math.sin(a) * Math.cos(e) * radius,
       focus.y + Math.sin(e) * radius,
@@ -283,11 +286,20 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     camera.zoom = zoom;
     camera.setViewOffset(viewWidth, viewHeight, -inset / 2, 0, viewWidth, viewHeight);
   }
+  // The portal is just to the right of the performer. On portrait phones,
+  // turn slightly towards it to keep both emitter columns inside the frame.
+  function defaultAzimuth(aspect) {
+    return state.env === 'reator' && aspect < 0.9 ? 22 : 25;
+  }
+  function defaultDistance(aspect) {
+    if (state.env === 'reator') return aspect < 0.9 ? 5.6 : 7.6;
+    return aspect < 0.9 ? 5.2 : 6;
+  }
   function resizeForFrame() {
     if (!stageWidth || !stageHeight || (viewWidth === stageWidth && viewHeight === stageHeight))
       return;
     const aspect = stageWidth / stageHeight;
-    if (!viewWidth) cam.dist = aspect < 0.9 ? 5.2 : 6;
+    if (!viewWidth) cam.dist = defaultDistance(aspect);
     viewWidth = stageWidth;
     viewHeight = stageHeight;
     viewInset = -1;
@@ -316,10 +328,10 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
   function resetCamera() {
     if (autoRot) toggleAutoRotate();
     pan.setScalar(0);
-    cam.dist = stageWidth / stageHeight < 0.9 ? 5.2 : 6;
+    cam.dist = defaultDistance(stageWidth / stageHeight);
     anim = null;
-    cam.az = 25;
-    cam.el = 12;
+    cam.az = defaultAzimuth(stageWidth / stageHeight);
+    cam.el = state.env === 'reator' ? 1 : 12;
     syncRot();
   }
   const ptrs = new Map();
@@ -431,7 +443,7 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     // Resizing clears WebGL's drawing buffer. Redraw it in the same frame.
     resizeForFrame();
     if (!viewWidth || !viewHeight) return;
-    const radius = orbitRadius(state.env, cam.dist, cam.el);
+    const radius = orbitRadius(state.env, cam.dist);
     frameContent(radius);
     placeCam(radius);
     prepareEnvironment(camera);
@@ -458,8 +470,20 @@ export function createScene({ THREE, state, getRoles, onSelectTopic = () => {} }
     paintHighlights,
     paintMarkers,
     setEnv(name) {
+      const aspect = stageWidth / stageHeight;
+      const defaultView =
+        cam.az === defaultAzimuth(aspect) && cam.el === (state.env === 'reator' ? 1 : 12);
+      const defaultZoom = cam.dist === defaultDistance(aspect);
       changeScene(name);
+      if (defaultZoom) cam.dist = defaultDistance(aspect);
+      if (defaultView) {
+        cam.az = defaultAzimuth(aspect);
+        cam.el = state.env === 'reator' ? 1 : 12;
+      }
       cam.dist = clampOrbitDistance(state.env, cam.dist);
+      // The far caldera ridge and tower can be over 160 m from a low, wide orbit.
+      camera.far = state.env === 'vulcao' ? 200 : 160;
+      camera.updateProjectionMatrix();
       paintMarkers(activeStep);
     },
     resetCamera,

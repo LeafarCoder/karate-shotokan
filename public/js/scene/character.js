@@ -9,9 +9,15 @@ export function createCharacter(dependencies) {
   const models = new Map(),
     pending = new Map();
   let desired = 'legacy';
+  let activeTemplate = null;
   function sync() {
     legacy.group.visible = desired === 'legacy' || !models.has(desired);
     for (const [id, model] of models) model.group.visible = desired === id;
+    const template = models.get(desired)?.template ?? null;
+    if (template !== activeTemplate) {
+      dependencies.onModel?.(template);
+      activeTemplate = template;
+    }
   }
   function load(id = 'mpfb') {
     if (!assets[id]) return Promise.reject(new Error('Unknown character: ' + id));
@@ -33,7 +39,23 @@ export function createCharacter(dependencies) {
     const request = Promise.resolve()
       .then(() => getAsset(id))
       .then(([gltf, metadata]) => {
+        // Preserve the sewn bind pose before Sensei's cloth solver takes ownership
+        // of the garment buffers. The class shares the original weighted garments.
+        const garments = new Map();
+        if (dependencies.onModel && metadata.appearance === 'sensei') {
+          gltf.scene.traverse((mesh) => {
+            if (mesh.morphTargetDictionary || mesh.userData.obiKnot || mesh.userData.obiSide)
+              garments.set(mesh.name, mesh.geometry.clone());
+          });
+        }
         const model = createMpfbCharacter({ ...dependencies, root: gltf.scene, metadata });
+        if (dependencies.onModel) {
+          const root = model.group.clone();
+          root.traverse((mesh) => {
+            if (garments.has(mesh.name)) mesh.geometry = garments.get(mesh.name);
+          });
+          model.template = { root, metadata, rest: model.rest };
+        }
         models.set(id, model);
         sync();
         if (desired === id) onStatus('ready', id);

@@ -6,74 +6,35 @@
     {
       "name": "heisoku:chudan",
       "samples": 892,
-      "rawViolations": {
-        "forearm.rotation": {
-          "value": 82.824,
-          "range": [-85, 80],
-          "excessDegrees": 2.824,
-          "time": 1.025,
-          "side": "R",
-          "mirrored": true
-        }
-      },
-      "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 119.279,
-          "range": [-85, 80],
-          "excessDegrees": 39.279,
-          "time": 1.025,
-          "side": "L",
-          "mirrored": false
-        }
-      },
-      "maxWristCorrectionMetres": 0.234,
+      "rawViolations": {},
+      "rawHumanViolations": {},
+      "maxLimbStepMetres": 0.006,
+      "maxDirectionStepDegrees": 1.909,
+      "maxWristCorrectionMetres": 0.086,
       "maxAnkleCorrectionMetres": 0,
-      "maxFinalTorsoPenetration": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "musubi:chudan",
       "samples": 892,
-      "rawViolations": {
-        "forearm.rotation": {
-          "value": 82.824,
-          "range": [-85, 80],
-          "excessDegrees": 2.824,
-          "time": 1.025,
-          "side": "R",
-          "mirrored": true
-        }
-      },
-      "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 119.279,
-          "range": [-85, 80],
-          "excessDegrees": 39.279,
-          "time": 1.025,
-          "side": "L",
-          "mirrored": false
-        }
-      },
-      "maxWristCorrectionMetres": 0.234,
+      "rawViolations": {},
+      "rawHumanViolations": {},
+      "maxLimbStepMetres": 0.006,
+      "maxDirectionStepDegrees": 1.909,
+      "maxWristCorrectionMetres": 0.086,
       "maxAnkleCorrectionMetres": 0,
-      "maxFinalTorsoPenetration": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "heiko:chudan",
       "samples": 892,
       "rawViolations": {},
-      "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 109.479,
-          "range": [-85, 80],
-          "excessDegrees": 29.479,
-          "time": 0,
-          "side": "L",
-          "mirrored": false
-        }
-      },
-      "maxWristCorrectionMetres": 0.234,
+      "rawHumanViolations": {},
+      "maxLimbStepMetres": 0.003,
+      "maxDirectionStepDegrees": 0.81,
+      "maxWristCorrectionMetres": 0.086,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -81,29 +42,13 @@
     {
       "name": "hachiji:chudan",
       "samples": 892,
-      "rawViolations": {
-        "forearm.rotation": {
-          "value": 82.786,
-          "range": [-85, 80],
-          "excessDegrees": 2.786,
-          "time": 3.325,
-          "side": "L",
-          "mirrored": false
-        }
-      },
-      "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 119.284,
-          "range": [-85, 80],
-          "excessDegrees": 39.284,
-          "time": 3.325,
-          "side": "L",
-          "mirrored": false
-        }
-      },
-      "maxWristCorrectionMetres": 0.234,
+      "rawViolations": {},
+      "rawHumanViolations": {},
+      "maxLimbStepMetres": 0.006,
+      "maxDirectionStepDegrees": 1.909,
+      "maxWristCorrectionMetres": 0.086,
       "maxAnkleCorrectionMetres": 0,
-      "maxFinalTorsoPenetration": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
@@ -111,43 +56,9 @@
       "samples": 892,
       "rawViolations": {
         "forearm.rotation": {
-          "value": 82.092,
+          "value": 86.224,
           "range": [-85, 80],
-          "excessDegrees": 2.092,
-          "time": 1.017,
-          "side": "L",
-          "mirrored": false
-        },
-        "ankle.dorsiflexion": {
-          "value": 48.533,
-          "range": [-50, 40],
-          "excessDegrees": 8.533,
-          "time": 1.108,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": -28.269,
-          "range": [-20, 35],
-          "excessDegrees": 8.269,
-          "time": 3.1,
-          "side": "R",
-          "mirrored": false
-        },
-        "knee.rotation": {
-          "value": 16.517,
-          "range": [-30.550820580778424, 15.148286759621651],
-          "excessDegrees": 1.368,
-          "time": 3,
-          "side": "L",
-          "mirrored": true
-        }
-      },
-      "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 110.043,
-          "range": [-85, 80],
-          "excessDegrees": 30.043,
+          "excessDegrees": 6.224,
           "time": 0,
           "side": "L",
           "mirrored": false
@@ -177,7 +88,35 @@
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.252,
+      "rawHumanViolations": {
+        "ankle.dorsiflexion": {
+          "value": 48.533,
+          "range": [-50, 40],
+          "excessDegrees": 8.533,
+          "time": 1.108,
+          "side": "L",
+          "mirrored": true
+        },
+        "ankle.inversion": {
+          "value": -28.269,
+          "range": [-20, 35],
+          "excessDegrees": 8.269,
+          "time": 3.1,
+          "side": "R",
+          "mirrored": false
+        },
+        "knee.rotation": {
+          "value": 16.517,
+          "range": [-30.550820580778424, 15.148286759621651],
+          "excessDegrees": 1.368,
+          "time": 3,
+          "side": "L",
+          "mirrored": true
+        }
+      },
+      "maxLimbStepMetres": 0.041,
+      "maxDirectionStepDegrees": 3.452,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -190,7 +129,7 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -214,20 +153,12 @@
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 112.73,
-          "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.6,
-          "side": "R",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 43.755,
           "range": [-50, 39.999999999999986],
@@ -235,6 +166,14 @@
           "time": 3.175,
           "side": "R",
           "mirrored": false
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
         },
         "ankle.inversion": {
           "value": -29.81,
@@ -248,12 +187,14 @@
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.032,
+      "maxDirectionStepDegrees": 4.742,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -266,7 +207,7 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.475,
+          "time": 3.45,
           "side": "R",
           "mirrored": true
         },
@@ -290,7 +231,7 @@
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.475,
+          "time": 3.45,
           "side": "R",
           "mirrored": true
         },
@@ -304,14 +245,6 @@
         }
       },
       "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 112.73,
-          "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.9,
-          "side": "R",
-          "mirrored": true
-        },
         "knee.rotation": {
           "value": -71.664,
           "range": [-45, 25],
@@ -328,11 +261,19 @@
           "side": "L",
           "mirrored": false
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 3.45,
+          "side": "R",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.475,
+          "time": 3.45,
           "side": "R",
           "mirrored": true
         },
@@ -345,7 +286,9 @@
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.02,
+      "maxDirectionStepDegrees": 4.923,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -358,7 +301,15 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.042,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
+        "shoulder.flexion": {
+          "value": -50.709,
+          "range": [-50, 180],
+          "excessDegrees": 0.709,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -368,23 +319,23 @@
           "excessDegrees": 0.887,
           "time": 3.008,
           "side": "L",
-          "mirrored": true
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 3.042,
-          "side": "R",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
         "forearm.rotation": {
-          "value": 112.73,
+          "value": -97.603,
           "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.6,
+          "excessDegrees": 12.603,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
+        "shoulder.flexion": {
+          "value": -50.709,
+          "range": [-50, 180],
+          "excessDegrees": 0.709,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -395,17 +346,11 @@
           "time": 3.008,
           "side": "L",
           "mirrored": true
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 3.042,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.019,
+      "maxDirectionStepDegrees": 4.619,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -418,7 +363,15 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.042,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
+        "shoulder.flexion": {
+          "value": -50.709,
+          "range": [-50, 180],
+          "excessDegrees": 0.709,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -429,22 +382,22 @@
           "time": 1.2,
           "side": "R",
           "mirrored": false
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 3.042,
-          "side": "R",
-          "mirrored": true
         }
       },
       "rawHumanViolations": {
         "forearm.rotation": {
-          "value": 112.73,
+          "value": -97.603,
           "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.6,
+          "excessDegrees": 12.603,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
+        "shoulder.flexion": {
+          "value": -50.709,
+          "range": [-50, 180],
+          "excessDegrees": 0.709,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -455,17 +408,11 @@
           "time": 1.2,
           "side": "R",
           "mirrored": false
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 3.042,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.018,
+      "maxDirectionStepDegrees": 3.693,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -478,7 +425,7 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -494,20 +441,12 @@
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 112.73,
-          "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.6,
-          "side": "R",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 54.196,
           "range": [-50, 40],
@@ -516,16 +455,26 @@
           "side": "R",
           "mirrored": false
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.035,
+      "maxDirectionStepDegrees": 4.373,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -538,7 +487,7 @@
           "value": -97.603,
           "range": [-85, 80],
           "excessDegrees": 12.603,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         },
@@ -554,20 +503,12 @@
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 112.73,
-          "range": [-85, 80],
-          "excessDegrees": 32.73,
-          "time": 3.6,
-          "side": "R",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 54.9,
           "range": [-50, 40],
@@ -576,16 +517,26 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 3,
+          "side": "R",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
-          "time": 3.042,
+          "time": 3,
           "side": "R",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.27,
+      "maxLimbStepMetres": 0.024,
+      "maxDirectionStepDegrees": 3.693,
+      "maxWristCorrectionMetres": 0.09,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -618,20 +569,20 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
           "time": 2.708,
           "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
           "mirrored": true
         }
       },
@@ -660,6 +611,14 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
@@ -667,17 +626,11 @@
           "time": 2.708,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.05,
+      "maxLimbStepMetres": 0.059,
+      "maxDirectionStepDegrees": 8.683,
+      "maxWristCorrectionMetres": 0.02,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -710,20 +663,20 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
           "time": 2.708,
           "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
           "mirrored": true
         }
       },
@@ -752,6 +705,14 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
@@ -759,17 +720,11 @@
           "time": 2.708,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.05,
+      "maxLimbStepMetres": 0.06,
+      "maxDirectionStepDegrees": 9.308,
+      "maxWristCorrectionMetres": 0.016,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -802,20 +757,20 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
           "excessDegrees": 0.709,
           "time": 2.708,
           "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
           "mirrored": true
         }
       },
@@ -844,6 +799,14 @@
           "side": "L",
           "mirrored": true
         },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 2.708,
+          "side": "L",
+          "mirrored": true
+        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
@@ -851,17 +814,11 @@
           "time": 2.708,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -136.338,
-          "range": [-85, 80],
-          "excessDegrees": 51.338,
-          "time": 2.592,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.089,
+      "maxLimbStepMetres": 0.056,
+      "maxDirectionStepDegrees": 9.932,
+      "maxWristCorrectionMetres": 0.004,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -921,7 +878,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.014,
+      "maxLimbStepMetres": 0.047,
+      "maxDirectionStepDegrees": 7.046,
+      "maxWristCorrectionMetres": 0.019,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -981,7 +940,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.01,
+      "maxLimbStepMetres": 0.046,
+      "maxDirectionStepDegrees": 8.045,
+      "maxWristCorrectionMetres": 0.014,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1041,9 +1002,11 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.089,
+      "maxLimbStepMetres": 0.041,
+      "maxDirectionStepDegrees": 9.429,
+      "maxWristCorrectionMetres": 0.001,
       "maxAnkleCorrectionMetres": 0,
-      "maxFinalTorsoPenetration": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
@@ -1073,14 +1036,6 @@
           "time": 0.9,
           "side": "L",
           "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": 158.385,
-          "range": [-85, 80],
-          "excessDegrees": 78.385,
-          "time": 1.575,
-          "side": "R",
-          "mirrored": true
         }
       },
       "rawHumanViolations": {
@@ -1107,17 +1062,11 @@
           "time": 0.9,
           "side": "L",
           "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": 158.385,
-          "range": [-85, 80],
-          "excessDegrees": 78.385,
-          "time": 1.575,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.082,
+      "maxLimbStepMetres": 0.041,
+      "maxDirectionStepDegrees": 14.477,
+      "maxWristCorrectionMetres": 0,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -1149,14 +1098,6 @@
           "time": 0.9,
           "side": "L",
           "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": 162.529,
-          "range": [-85, 80],
-          "excessDegrees": 82.529,
-          "time": 1.575,
-          "side": "R",
-          "mirrored": true
         }
       },
       "rawHumanViolations": {
@@ -1183,17 +1124,11 @@
           "time": 0.9,
           "side": "L",
           "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": 162.529,
-          "range": [-85, 80],
-          "excessDegrees": 82.529,
-          "time": 1.575,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.082,
+      "maxLimbStepMetres": 0.044,
+      "maxDirectionStepDegrees": 13.38,
+      "maxWristCorrectionMetres": 0,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -1237,6 +1172,8 @@
           "mirrored": true
         }
       },
+      "maxLimbStepMetres": 0.034,
+      "maxDirectionStepDegrees": 6.662,
       "maxWristCorrectionMetres": 0.023,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
@@ -1281,6 +1218,8 @@
           "mirrored": true
         }
       },
+      "maxLimbStepMetres": 0.022,
+      "maxDirectionStepDegrees": 5.379,
       "maxWristCorrectionMetres": 0.019,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
@@ -1308,14 +1247,6 @@
         }
       },
       "rawHumanViolations": {
-        "forearm.rotation": {
-          "value": 115.947,
-          "range": [-85, 80],
-          "excessDegrees": 35.947,
-          "time": 0.55,
-          "side": "L",
-          "mirrored": false
-        },
         "shoulder.flexion": {
           "value": -50.709,
           "range": [-50, 180],
@@ -1323,9 +1254,19 @@
           "time": 1.9,
           "side": "L",
           "mirrored": true
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 1.9,
+          "side": "L",
+          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.206,
+      "maxLimbStepMetres": 0.034,
+      "maxDirectionStepDegrees": 5.308,
+      "maxWristCorrectionMetres": 0.105,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1348,14 +1289,6 @@
           "excessDegrees": 8.125,
           "time": 1.942,
           "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -93.06,
-          "range": [-85, 80],
-          "excessDegrees": 8.06,
-          "time": 2.275,
-          "side": "R",
           "mirrored": true
         },
         "ankle.dorsiflexion": {
@@ -1384,14 +1317,6 @@
           "side": "L",
           "mirrored": true
         },
-        "forearm.rotation": {
-          "value": -93.06,
-          "range": [-85, 80],
-          "excessDegrees": 8.06,
-          "time": 2.275,
-          "side": "R",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 40.555,
           "range": [-50, 39.999999999999986],
@@ -1401,7 +1326,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.017,
+      "maxLimbStepMetres": 0.035,
+      "maxDirectionStepDegrees": 6.972,
+      "maxWristCorrectionMetres": 0.022,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1437,15 +1364,17 @@
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -99.261,
+          "value": -97.603,
           "range": [-85, 80],
-          "excessDegrees": 14.261,
-          "time": 0.708,
-          "side": "L",
+          "excessDegrees": 12.603,
+          "time": 2.14,
+          "side": "R",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.196,
+      "maxLimbStepMetres": 0.027,
+      "maxDirectionStepDegrees": 4.646,
+      "maxWristCorrectionMetres": 0.029,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1463,20 +1392,20 @@
           "mirrored": false
         },
         "shoulder.flexion": {
-          "value": -77.057,
+          "value": -50.709,
           "range": [-50, 180],
-          "excessDegrees": 27.057,
-          "time": 1.392,
-          "side": "L",
+          "excessDegrees": 0.709,
+          "time": 1.58,
+          "side": "R",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -118.329,
+          "value": -117.641,
           "range": [-85, 80],
-          "excessDegrees": 33.329,
-          "time": 1.333,
-          "side": "L",
-          "mirrored": true
+          "excessDegrees": 32.641,
+          "time": 0.88,
+          "side": "R",
+          "mirrored": false
         },
         "hip.abduction": {
           "value": 55.372,
@@ -1513,20 +1442,20 @@
           "mirrored": false
         },
         "shoulder.flexion": {
-          "value": -77.057,
+          "value": -50.709,
           "range": [-50, 180],
-          "excessDegrees": 27.057,
-          "time": 1.392,
-          "side": "L",
+          "excessDegrees": 0.709,
+          "time": 1.58,
+          "side": "R",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -118.329,
+          "value": -117.641,
           "range": [-85, 80],
-          "excessDegrees": 33.329,
-          "time": 1.333,
-          "side": "L",
-          "mirrored": true
+          "excessDegrees": 32.641,
+          "time": 0.88,
+          "side": "R",
+          "mirrored": false
         },
         "hip.abduction": {
           "value": 55.372,
@@ -1545,15 +1474,17 @@
           "mirrored": true
         },
         "shoulder.rotation": {
-          "value": 105.882,
+          "value": 106.033,
           "range": [-90, 80],
-          "excessDegrees": 25.882,
-          "time": 1.558,
+          "excessDegrees": 26.033,
+          "time": 1.58,
           "side": "L",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.418,
+      "maxLimbStepMetres": 0.089,
+      "maxDirectionStepDegrees": 13.483,
+      "maxWristCorrectionMetres": 0.128,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -1661,7 +1592,9 @@
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.218,
+      "maxLimbStepMetres": 0.069,
+      "maxDirectionStepDegrees": 10.347,
+      "maxWristCorrectionMetres": 0.008,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -1686,14 +1619,6 @@
           "side": "L",
           "mirrored": true
         },
-        "forearm.rotation": {
-          "value": 170.714,
-          "range": [-85, 80],
-          "excessDegrees": 90.714,
-          "time": 2.133,
-          "side": "L",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 40.555,
           "range": [-50, 40],
@@ -1720,14 +1645,6 @@
           "side": "L",
           "mirrored": true
         },
-        "forearm.rotation": {
-          "value": 170.714,
-          "range": [-85, 80],
-          "excessDegrees": 90.714,
-          "time": 2.133,
-          "side": "L",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 40.555,
           "range": [-50, 40],
@@ -1737,7 +1654,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.099,
+      "maxLimbStepMetres": 0.065,
+      "maxDirectionStepDegrees": 12.498,
+      "maxWristCorrectionMetres": 0.057,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1762,14 +1681,6 @@
           "side": "L",
           "mirrored": true
         },
-        "forearm.rotation": {
-          "value": 91.315,
-          "range": [-85, 80],
-          "excessDegrees": 11.315,
-          "time": 2.308,
-          "side": "R",
-          "mirrored": true
-        },
         "ankle.dorsiflexion": {
           "value": 40.555,
           "range": [-50, 39.999999999999986],
@@ -1796,14 +1707,6 @@
           "side": "L",
           "mirrored": true
         },
-        "forearm.rotation": {
-          "value": 100.069,
-          "range": [-85, 80],
-          "excessDegrees": 20.069,
-          "time": 2.308,
-          "side": "L",
-          "mirrored": false
-        },
         "ankle.dorsiflexion": {
           "value": 40.555,
           "range": [-50, 39.999999999999986],
@@ -1813,7 +1716,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.136,
+      "maxLimbStepMetres": 0.067,
+      "maxDirectionStepDegrees": 8.313,
+      "maxWristCorrectionMetres": 0.021,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1837,14 +1742,6 @@
           "time": 1.12,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": 164.752,
-          "range": [-85, 80],
-          "excessDegrees": 84.752,
-          "time": 1.367,
-          "side": "L",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
@@ -1863,17 +1760,11 @@
           "time": 1.12,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": 163.65,
-          "range": [-85, 80],
-          "excessDegrees": 83.65,
-          "time": 1.367,
-          "side": "L",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.136,
+      "maxLimbStepMetres": 0.053,
+      "maxDirectionStepDegrees": 12.358,
+      "maxWristCorrectionMetres": 0.009,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -1917,7 +1808,9 @@
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.032,
+      "maxLimbStepMetres": 0.059,
+      "maxDirectionStepDegrees": 8.336,
+      "maxWristCorrectionMetres": 0,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -1943,10 +1836,10 @@
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": 165.811,
+          "value": 84.455,
           "range": [-85, 80],
-          "excessDegrees": 85.811,
-          "time": 1.325,
+          "excessDegrees": 4.455,
+          "time": 1.083,
           "side": "R",
           "mirrored": true
         }
@@ -1969,15 +1862,17 @@
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": 165.811,
+          "value": 84.455,
           "range": [-85, 80],
-          "excessDegrees": 85.811,
-          "time": 1.325,
+          "excessDegrees": 4.455,
+          "time": 1.083,
           "side": "R",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.108,
+      "maxLimbStepMetres": 0.053,
+      "maxDirectionStepDegrees": 10.736,
+      "maxWristCorrectionMetres": 0.031,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -2001,14 +1896,6 @@
           "time": 1.07,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -95.966,
-          "range": [-85, 80],
-          "excessDegrees": 10.966,
-          "time": 1.3,
-          "side": "L",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
@@ -2027,17 +1914,11 @@
           "time": 1.07,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -95.966,
-          "range": [-85, 80],
-          "excessDegrees": 10.966,
-          "time": 1.3,
-          "side": "L",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.118,
+      "maxLimbStepMetres": 0.053,
+      "maxDirectionStepDegrees": 10.487,
+      "maxWristCorrectionMetres": 0.031,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -2046,21 +1927,13 @@
       "name": "shuto_uke:chudan",
       "samples": 614,
       "rawViolations": {
-        "shoulder.rotation": {
-          "value": 102.18,
-          "range": [-90, 80],
-          "excessDegrees": 22.18,
-          "time": 1.133,
-          "side": "L",
-          "mirrored": true
-        },
         "forearm.rotation": {
-          "value": -164.996,
+          "value": -130.687,
           "range": [-85, 80],
-          "excessDegrees": 79.996,
-          "time": 1.375,
-          "side": "L",
-          "mirrored": true
+          "excessDegrees": 45.687,
+          "time": 0,
+          "side": "R",
+          "mirrored": false
         },
         "ankle.dorsiflexion": {
           "value": 44.197,
@@ -2081,12 +1954,12 @@
       },
       "rawHumanViolations": {
         "forearm.rotation": {
-          "value": -165.179,
+          "value": -130.687,
           "range": [-85, 80],
-          "excessDegrees": 80.179,
-          "time": 1.375,
-          "side": "L",
-          "mirrored": true
+          "excessDegrees": 45.687,
+          "time": 0,
+          "side": "R",
+          "mirrored": false
         },
         "ankle.dorsiflexion": {
           "value": 44.197,
@@ -2103,17 +1976,11 @@
           "time": 0.992,
           "side": "R",
           "mirrored": false
-        },
-        "shoulder.rotation": {
-          "value": 86.592,
-          "range": [-90, 80],
-          "excessDegrees": 6.592,
-          "time": 1.392,
-          "side": "L",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.419,
+      "maxLimbStepMetres": 0.026,
+      "maxDirectionStepDegrees": 6.946,
+      "maxWristCorrectionMetres": 0,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -2145,14 +2012,6 @@
           "time": 2.5,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -106.806,
-          "range": [-85, 80],
-          "excessDegrees": 21.806,
-          "time": 0.825,
-          "side": "R",
-          "mirrored": true
         }
       },
       "rawHumanViolations": {
@@ -2179,17 +2038,11 @@
           "time": 2.5,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -106.806,
-          "range": [-85, 80],
-          "excessDegrees": 21.806,
-          "time": 0.825,
-          "side": "R",
-          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.095,
+      "maxLimbStepMetres": 0.027,
+      "maxDirectionStepDegrees": 8.681,
+      "maxWristCorrectionMetres": 0.017,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -2223,20 +2076,12 @@
           "mirrored": true
         },
         "shoulder.flexion": {
-          "value": -50.155,
+          "value": -50.087,
           "range": [-50, 180],
-          "excessDegrees": 0.155,
-          "time": 2.392,
+          "excessDegrees": 0.087,
+          "time": 2.4,
           "side": "R",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -96.589,
-          "range": [-85, 80],
-          "excessDegrees": 11.589,
-          "time": 0.808,
-          "side": "L",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
@@ -2265,23 +2110,17 @@
           "mirrored": true
         },
         "shoulder.flexion": {
-          "value": -50.144,
+          "value": -50.018,
           "range": [-50, 180],
-          "excessDegrees": 0.144,
-          "time": 2.4,
-          "side": "L",
-          "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": -105.358,
-          "range": [-85, 80],
-          "excessDegrees": 20.358,
-          "time": 0.742,
+          "excessDegrees": 0.018,
+          "time": 2.45,
           "side": "L",
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.148,
+      "maxLimbStepMetres": 0.071,
+      "maxDirectionStepDegrees": 11.263,
+      "maxWristCorrectionMetres": 0.028,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -2299,42 +2138,34 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.805,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.805,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.276,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
-          "side": "L",
-          "mirrored": true
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 1.367,
+          "excessDegrees": 34.276,
+          "time": 1.592,
           "side": "L",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -99.595,
+          "value": -97.603,
           "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
+          "excessDegrees": 12.603,
+          "time": 1.367,
+          "side": "L",
+          "mirrored": true
         },
-        "hip.flexion": {
-          "value": 155.663,
-          "range": [-30, 120],
-          "excessDegrees": 35.663,
-          "time": 0.908,
+        "shoulder.flexion": {
+          "value": -59.45,
+          "range": [-50, 180],
+          "excessDegrees": 9.45,
+          "time": 1.158,
           "side": "L",
           "mirrored": true
         }
@@ -2349,48 +2180,42 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.805,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.805,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.276,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
-          "side": "L",
-          "mirrored": true
-        },
-        "shoulder.flexion": {
-          "value": -50.709,
-          "range": [-50, 180],
-          "excessDegrees": 0.709,
-          "time": 1.367,
+          "excessDegrees": 34.276,
+          "time": 1.592,
           "side": "L",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -99.595,
+          "value": -97.603,
           "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": 155.663,
-          "range": [-30, 120],
-          "excessDegrees": 35.663,
-          "time": 0.908,
+          "excessDegrees": 12.603,
+          "time": 1.367,
           "side": "L",
           "mirrored": true
+        },
+        "shoulder.flexion": {
+          "value": -59.456,
+          "range": [-50, 180],
+          "excessDegrees": 9.456,
+          "time": 1.158,
+          "side": "R",
+          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0,
-      "maxAnkleCorrectionMetres": 0.42,
+      "maxLimbStepMetres": 0.076,
+      "maxDirectionStepDegrees": 6.776,
+      "maxWristCorrectionMetres": 0.05,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
     },
@@ -2407,18 +2232,26 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.803,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.803,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.607,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
+          "excessDegrees": 34.607,
+          "time": 1.583,
+          "side": "L",
+          "mirrored": true
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 1.367,
           "side": "L",
           "mirrored": true
         },
@@ -2429,22 +2262,6 @@
           "time": 1.367,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -99.595,
-          "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": 130.436,
-          "range": [-30, 120],
-          "excessDegrees": 10.436,
-          "time": 0.9,
-          "side": "R",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
@@ -2457,18 +2274,26 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.803,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.803,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.607,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
+          "excessDegrees": 34.607,
+          "time": 1.583,
+          "side": "L",
+          "mirrored": true
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 1.367,
           "side": "L",
           "mirrored": true
         },
@@ -2479,25 +2304,11 @@
           "time": 1.367,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -99.595,
-          "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": 130.436,
-          "range": [-30, 120],
-          "excessDegrees": 10.436,
-          "time": 0.9,
-          "side": "R",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0,
+      "maxLimbStepMetres": 0.061,
+      "maxDirectionStepDegrees": 6.776,
+      "maxWristCorrectionMetres": 0.004,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
@@ -2515,18 +2326,26 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.803,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.803,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.607,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
+          "excessDegrees": 34.607,
+          "time": 1.583,
+          "side": "L",
+          "mirrored": true
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 1.367,
           "side": "L",
           "mirrored": true
         },
@@ -2537,14 +2356,6 @@
           "time": 1.367,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -99.595,
-          "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
@@ -2557,18 +2368,26 @@
           "mirrored": false
         },
         "ankle.inversion": {
-          "value": -29.61,
+          "value": -28.803,
           "range": [-20, 35],
-          "excessDegrees": 9.61,
-          "time": 1.675,
+          "excessDegrees": 8.803,
+          "time": 1.683,
           "side": "R",
           "mirrored": false
         },
         "ankle.dorsiflexion": {
-          "value": 58.504,
+          "value": 54.607,
           "range": [-50, 20],
-          "excessDegrees": 38.504,
-          "time": 1.575,
+          "excessDegrees": 34.607,
+          "time": 1.583,
+          "side": "L",
+          "mirrored": true
+        },
+        "forearm.rotation": {
+          "value": -97.603,
+          "range": [-85, 80],
+          "excessDegrees": 12.603,
+          "time": 1.367,
           "side": "L",
           "mirrored": true
         },
@@ -2579,1170 +2398,458 @@
           "time": 1.367,
           "side": "L",
           "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -99.595,
-          "range": [-85, 80],
-          "excessDegrees": 14.595,
-          "time": 1.525,
-          "side": "R",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0,
+      "maxLimbStepMetres": 0.053,
+      "maxDirectionStepDegrees": 6.776,
+      "maxWristCorrectionMetres": 0.004,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
     },
     {
       "name": "mawashi:jodan",
-      "samples": 514,
+      "samples": 532,
       "rawViolations": {
-        "knee.rotation": {
-          "value": -79.697,
-          "range": [-45, 25],
-          "excessDegrees": 34.697,
-          "time": 1.433,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": -177.705,
-          "range": [-20, 35],
-          "excessDegrees": 157.705,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": -86.468,
-          "range": [-50, 20],
-          "excessDegrees": 36.468,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -85.697,
-          "range": [-85, 80],
-          "excessDegrees": 0.697,
-          "time": 0.7,
-          "side": "R",
-          "mirrored": false
-        },
         "hip.abduction": {
-          "value": 82.687,
+          "value": 54.925,
           "range": [-30, 45],
-          "excessDegrees": 37.687,
-          "time": 0.792,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.rotation": {
-          "value": 137.95,
-          "range": [-45, 45],
-          "excessDegrees": 92.95,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 150.02,
-          "range": [-30, 120],
-          "excessDegrees": 30.02,
-          "time": 0.82,
+          "excessDegrees": 9.925,
+          "time": 1.37,
           "side": "R",
-          "mirrored": false
+          "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "knee.rotation": {
-          "value": -79.697,
-          "range": [-45, 25],
-          "excessDegrees": 34.697,
-          "time": 1.433,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": -177.705,
-          "range": [-20, 35],
-          "excessDegrees": 157.705,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": -86.468,
-          "range": [-50, 20],
-          "excessDegrees": 36.468,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -88.877,
-          "range": [-85, 80],
-          "excessDegrees": 3.877,
-          "time": 0.675,
-          "side": "R",
-          "mirrored": false
-        },
         "hip.abduction": {
-          "value": 82.687,
+          "value": 54.925,
           "range": [-30, 45],
-          "excessDegrees": 37.687,
-          "time": 0.792,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.rotation": {
-          "value": 137.95,
-          "range": [-45, 45],
-          "excessDegrees": 92.95,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 150.02,
-          "range": [-30, 120],
-          "excessDegrees": 30.02,
-          "time": 0.82,
+          "excessDegrees": 9.925,
+          "time": 1.37,
           "side": "R",
-          "mirrored": false
+          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.105,
-      "maxAnkleCorrectionMetres": 0.636,
+      "maxLimbStepMetres": 0.065,
+      "maxDirectionStepDegrees": 6.558,
+      "maxWristCorrectionMetres": 0.029,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "mawashi:chudan",
-      "samples": 514,
-      "rawViolations": {
-        "knee.rotation": {
-          "value": 47.423,
-          "range": [-45, 25],
-          "excessDegrees": 22.423,
-          "time": 0.633,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -175.97,
-          "range": [-20, 35],
-          "excessDegrees": 155.97,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": -86.468,
-          "range": [-50, 20],
-          "excessDegrees": 36.468,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -85.697,
-          "range": [-85, 80],
-          "excessDegrees": 0.697,
-          "time": 0.7,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 82.687,
-          "range": [-30, 45],
-          "excessDegrees": 37.687,
-          "time": 0.792,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.rotation": {
-          "value": 137.95,
-          "range": [-45, 45],
-          "excessDegrees": 92.95,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 150.02,
-          "range": [-30, 120],
-          "excessDegrees": 30.02,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        }
-      },
-      "rawHumanViolations": {
-        "knee.rotation": {
-          "value": 47.423,
-          "range": [-45, 25],
-          "excessDegrees": 22.423,
-          "time": 0.633,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -175.97,
-          "range": [-20, 35],
-          "excessDegrees": 155.97,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": -86.468,
-          "range": [-50, 20],
-          "excessDegrees": 36.468,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -88.877,
-          "range": [-85, 80],
-          "excessDegrees": 3.877,
-          "time": 0.675,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 82.687,
-          "range": [-30, 45],
-          "excessDegrees": 37.687,
-          "time": 0.792,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.rotation": {
-          "value": 137.95,
-          "range": [-45, 45],
-          "excessDegrees": 92.95,
-          "time": 1.53,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 150.02,
-          "range": [-30, 120],
-          "excessDegrees": 30.02,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        }
-      },
-      "maxWristCorrectionMetres": 0.105,
-      "maxAnkleCorrectionMetres": 0.441,
+      "samples": 532,
+      "rawViolations": {},
+      "rawHumanViolations": {},
+      "maxLimbStepMetres": 0.063,
+      "maxDirectionStepDegrees": 6.558,
+      "maxWristCorrectionMetres": 0.029,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "keage:jodan",
-      "samples": 432,
+      "samples": 454,
       "rawViolations": {
-        "neck.rotation": {
-          "value": -100,
-          "range": [-80, 80],
-          "excessDegrees": 20,
-          "time": 0.96,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -55.841,
+          "value": -54.058,
           "range": [-50, 180],
-          "excessDegrees": 5.841,
-          "time": 1.08,
-          "side": "R",
+          "excessDegrees": 4.058,
+          "time": 1.5,
+          "side": "L",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -121.806,
+          "value": -100.234,
           "range": [-85, 80],
-          "excessDegrees": 36.806,
-          "time": 0.96,
+          "excessDegrees": 15.234,
+          "time": 1.02,
           "side": "R",
           "mirrored": false
         },
         "hip.abduction": {
-          "value": 56.625,
+          "value": 64.998,
           "range": [-30, 45],
-          "excessDegrees": 11.625,
-          "time": 1.508,
-          "side": "L",
+          "excessDegrees": 19.998,
+          "time": 1.14,
+          "side": "R",
           "mirrored": true
         },
         "knee.rotation": {
           "value": -71.378,
           "range": [-45, 25],
           "excessDegrees": 26.378,
-          "time": 1.64,
+          "time": 1.73,
           "side": "R",
           "mirrored": true
         },
-        "ankle.dorsiflexion": {
-          "value": 48.509,
-          "range": [-50, 20],
-          "excessDegrees": 28.509,
-          "time": 1.158,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
+        "neck.rotation": {
+          "value": -90,
+          "range": [-80, 80],
+          "excessDegrees": 10,
+          "time": 1.02,
+          "side": "",
           "mirrored": false
         },
-        "hip.rotation": {
-          "value": 172.013,
-          "range": [-45, 45],
-          "excessDegrees": 127.013,
-          "time": 1.08,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 156.581,
-          "range": [-30, 120],
-          "excessDegrees": 36.581,
-          "time": 1.08,
+        "ankle.dorsiflexion": {
+          "value": 21.937,
+          "range": [-50, 20],
+          "excessDegrees": 1.937,
+          "time": 0.617,
           "side": "L",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "neck.rotation": {
-          "value": -100,
-          "range": [-80, 80],
-          "excessDegrees": 20,
-          "time": 0.96,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -55.945,
+          "value": -53.874,
           "range": [-50, 180],
-          "excessDegrees": 5.945,
-          "time": 0.96,
-          "side": "L",
+          "excessDegrees": 3.874,
+          "time": 1.5,
+          "side": "R",
           "mirrored": false
         },
         "forearm.rotation": {
-          "value": -121.806,
+          "value": -100.234,
           "range": [-85, 80],
-          "excessDegrees": 36.806,
-          "time": 0.96,
+          "excessDegrees": 15.234,
+          "time": 1.02,
           "side": "R",
           "mirrored": false
         },
         "hip.abduction": {
-          "value": 56.625,
+          "value": 64.998,
           "range": [-30, 45],
-          "excessDegrees": 11.625,
-          "time": 1.508,
-          "side": "L",
+          "excessDegrees": 19.998,
+          "time": 1.14,
+          "side": "R",
           "mirrored": true
         },
         "knee.rotation": {
           "value": -71.378,
           "range": [-45, 25],
           "excessDegrees": 26.378,
-          "time": 1.64,
+          "time": 1.73,
           "side": "R",
           "mirrored": true
         },
-        "ankle.dorsiflexion": {
-          "value": 48.509,
-          "range": [-50, 20],
-          "excessDegrees": 28.509,
-          "time": 1.158,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
+        "neck.rotation": {
+          "value": -90,
+          "range": [-80, 80],
+          "excessDegrees": 10,
+          "time": 1.02,
+          "side": "",
           "mirrored": false
         },
-        "hip.rotation": {
-          "value": 172.013,
-          "range": [-45, 45],
-          "excessDegrees": 127.013,
-          "time": 1.08,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": 156.581,
-          "range": [-30, 120],
-          "excessDegrees": 36.581,
-          "time": 1.08,
+        "ankle.dorsiflexion": {
+          "value": 21.937,
+          "range": [-50, 20],
+          "excessDegrees": 1.937,
+          "time": 0.617,
           "side": "L",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.043,
-      "maxAnkleCorrectionMetres": 0.789,
+      "maxLimbStepMetres": 0.07,
+      "maxDirectionStepDegrees": 6.636,
+      "maxWristCorrectionMetres": 0.019,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
     },
     {
       "name": "keage:chudan",
-      "samples": 432,
+      "samples": 454,
       "rawViolations": {
-        "neck.rotation": {
-          "value": -100,
-          "range": [-80, 80],
-          "excessDegrees": 20,
-          "time": 0.96,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -55.841,
+          "value": -54.058,
           "range": [-50, 180],
-          "excessDegrees": 5.841,
-          "time": 1.08,
-          "side": "R",
+          "excessDegrees": 4.058,
+          "time": 1.5,
+          "side": "L",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -121.806,
+          "value": -100.161,
           "range": [-85, 80],
-          "excessDegrees": 36.806,
-          "time": 0.96,
-          "side": "R",
-          "mirrored": false
+          "excessDegrees": 15.161,
+          "time": 1.15,
+          "side": "L",
+          "mirrored": true
         },
         "hip.abduction": {
-          "value": 72.207,
+          "value": 55.372,
           "range": [-30, 45],
-          "excessDegrees": 27.207,
-          "time": 1.08,
-          "side": "L",
+          "excessDegrees": 10.372,
+          "time": 1.73,
+          "side": "R",
           "mirrored": true
         },
         "knee.rotation": {
           "value": -71.378,
           "range": [-45, 25],
           "excessDegrees": 26.378,
-          "time": 1.64,
+          "time": 1.73,
           "side": "R",
           "mirrored": true
         },
+        "neck.rotation": {
+          "value": -90,
+          "range": [-80, 80],
+          "excessDegrees": 10,
+          "time": 1.02,
+          "side": "",
+          "mirrored": false
+        },
         "ankle.dorsiflexion": {
-          "value": 42.306,
+          "value": 21.937,
           "range": [-50, 20],
-          "excessDegrees": 22.306,
-          "time": 0.925,
+          "excessDegrees": 1.937,
+          "time": 0.617,
           "side": "L",
           "mirrored": true
         },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
         "hip.rotation": {
-          "value": 123.564,
+          "value": -52.979,
           "range": [-45, 45],
-          "excessDegrees": 78.564,
-          "time": 0.96,
-          "side": "R",
+          "excessDegrees": 7.979,
+          "time": 1.02,
+          "side": "L",
           "mirrored": false
         }
       },
       "rawHumanViolations": {
-        "neck.rotation": {
-          "value": -100,
-          "range": [-80, 80],
-          "excessDegrees": 20,
-          "time": 0.96,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -55.945,
+          "value": -53.874,
           "range": [-50, 180],
-          "excessDegrees": 5.945,
-          "time": 0.96,
-          "side": "L",
-          "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": -121.806,
-          "range": [-85, 80],
-          "excessDegrees": 36.806,
-          "time": 0.96,
+          "excessDegrees": 3.874,
+          "time": 1.5,
           "side": "R",
           "mirrored": false
         },
-        "hip.abduction": {
-          "value": 72.207,
-          "range": [-30, 45],
-          "excessDegrees": 27.207,
-          "time": 1.08,
+        "forearm.rotation": {
+          "value": -100.161,
+          "range": [-85, 80],
+          "excessDegrees": 15.161,
+          "time": 1.15,
           "side": "L",
+          "mirrored": true
+        },
+        "hip.abduction": {
+          "value": 55.372,
+          "range": [-30, 45],
+          "excessDegrees": 10.372,
+          "time": 1.73,
+          "side": "R",
           "mirrored": true
         },
         "knee.rotation": {
           "value": -71.378,
           "range": [-45, 25],
           "excessDegrees": 26.378,
-          "time": 1.64,
+          "time": 1.73,
           "side": "R",
           "mirrored": true
         },
+        "neck.rotation": {
+          "value": -90,
+          "range": [-80, 80],
+          "excessDegrees": 10,
+          "time": 1.02,
+          "side": "",
+          "mirrored": false
+        },
         "ankle.dorsiflexion": {
-          "value": 42.306,
+          "value": 21.937,
           "range": [-50, 20],
-          "excessDegrees": 22.306,
-          "time": 0.925,
+          "excessDegrees": 1.937,
+          "time": 0.617,
           "side": "L",
           "mirrored": true
         },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
         "hip.rotation": {
-          "value": 123.564,
+          "value": -52.979,
           "range": [-45, 45],
-          "excessDegrees": 78.564,
-          "time": 0.96,
-          "side": "R",
+          "excessDegrees": 7.979,
+          "time": 1.02,
+          "side": "L",
           "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.043,
-      "maxAnkleCorrectionMetres": 0.635,
+      "maxLimbStepMetres": 0.065,
+      "maxDirectionStepDegrees": 6.492,
+      "maxWristCorrectionMetres": 0.019,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0,
       "finalViolations": 0
     },
     {
       "name": "kekomi:chudan",
-      "samples": 528,
+      "samples": 598,
       "rawViolations": {
-        "neck.rotation": {
-          "value": -105,
-          "range": [-80, 80],
-          "excessDegrees": 25,
-          "time": 1.02,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -58.125,
+          "value": -54.033,
           "range": [-50, 180],
-          "excessDegrees": 8.125,
-          "time": 1.42,
-          "side": "R",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -129.62,
-          "range": [-85, 80],
-          "excessDegrees": 44.62,
-          "time": 1.02,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 83.021,
-          "range": [-30, 45],
-          "excessDegrees": 38.021,
-          "time": 1.45,
-          "side": "R",
-          "mirrored": false
-        },
-        "knee.rotation": {
-          "value": -71.378,
-          "range": [-45, 25],
-          "excessDegrees": 26.378,
-          "time": 2.04,
-          "side": "R",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 43.724,
-          "range": [-50, 20],
-          "excessDegrees": 23.724,
-          "time": 0.967,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": 176.86,
-          "range": [-45, 45],
-          "excessDegrees": 131.86,
-          "time": 1.45,
+          "excessDegrees": 4.033,
+          "time": 2.125,
           "side": "L",
           "mirrored": true
         },
-        "hip.flexion": {
-          "value": -179.729,
-          "range": [-30, 120],
-          "excessDegrees": 149.729,
-          "time": 1.017,
-          "side": "R",
-          "mirrored": false
+        "forearm.rotation": {
+          "value": -100.174,
+          "range": [-85, 80],
+          "excessDegrees": 15.174,
+          "time": 1.617,
+          "side": "L",
+          "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "neck.rotation": {
-          "value": -105,
-          "range": [-80, 80],
-          "excessDegrees": 25,
-          "time": 1.02,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -59.119,
+          "value": -53.834,
           "range": [-50, 180],
-          "excessDegrees": 9.119,
-          "time": 1.02,
-          "side": "L",
+          "excessDegrees": 3.834,
+          "time": 2.125,
+          "side": "R",
           "mirrored": false
         },
         "forearm.rotation": {
-          "value": -129.62,
+          "value": -100.174,
           "range": [-85, 80],
-          "excessDegrees": 44.62,
-          "time": 1.02,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 83.021,
-          "range": [-30, 45],
-          "excessDegrees": 38.021,
-          "time": 1.45,
-          "side": "R",
-          "mirrored": false
-        },
-        "knee.rotation": {
-          "value": -71.378,
-          "range": [-45, 25],
-          "excessDegrees": 26.378,
-          "time": 2.04,
-          "side": "R",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 43.724,
-          "range": [-50, 20],
-          "excessDegrees": 23.724,
-          "time": 0.967,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": 176.86,
-          "range": [-45, 45],
-          "excessDegrees": 131.86,
-          "time": 1.45,
+          "excessDegrees": 15.174,
+          "time": 1.617,
           "side": "L",
           "mirrored": true
-        },
-        "hip.flexion": {
-          "value": -179.729,
-          "range": [-30, 120],
-          "excessDegrees": 149.729,
-          "time": 1.017,
-          "side": "R",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.057,
-      "maxAnkleCorrectionMetres": 0.787,
-      "maxFinalTorsoPenetration": 0,
+      "maxLimbStepMetres": 0.037,
+      "maxDirectionStepDegrees": 4.507,
+      "maxWristCorrectionMetres": 0.019,
+      "maxAnkleCorrectionMetres": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "kekomi:jodan",
-      "samples": 528,
+      "samples": 598,
       "rawViolations": {
-        "neck.rotation": {
-          "value": -105,
-          "range": [-80, 80],
-          "excessDegrees": 25,
-          "time": 1.02,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -58.125,
+          "value": -54.033,
           "range": [-50, 180],
-          "excessDegrees": 8.125,
-          "time": 1.42,
-          "side": "R",
+          "excessDegrees": 4.033,
+          "time": 2.125,
+          "side": "L",
           "mirrored": true
         },
         "forearm.rotation": {
-          "value": -129.62,
+          "value": -100.251,
           "range": [-85, 80],
-          "excessDegrees": 44.62,
-          "time": 1.02,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 62.425,
-          "range": [-30, 45],
-          "excessDegrees": 17.425,
-          "time": 1.467,
-          "side": "R",
-          "mirrored": false
-        },
-        "knee.rotation": {
-          "value": -71.378,
-          "range": [-45, 25],
-          "excessDegrees": 26.378,
-          "time": 2.04,
-          "side": "R",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 51.116,
-          "range": [-50, 20],
-          "excessDegrees": 31.116,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -179.593,
-          "range": [-45, 45],
-          "excessDegrees": 134.593,
-          "time": 1.458,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": -177.746,
-          "range": [-30, 120],
-          "excessDegrees": 147.746,
-          "time": 1.433,
+          "excessDegrees": 15.251,
+          "time": 1.608,
           "side": "L",
           "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "neck.rotation": {
-          "value": -105,
-          "range": [-80, 80],
-          "excessDegrees": 25,
-          "time": 1.02,
-          "side": "",
-          "mirrored": false
-        },
         "shoulder.flexion": {
-          "value": -59.119,
+          "value": -53.834,
           "range": [-50, 180],
-          "excessDegrees": 9.119,
-          "time": 1.02,
-          "side": "L",
+          "excessDegrees": 3.834,
+          "time": 2.125,
+          "side": "R",
           "mirrored": false
         },
         "forearm.rotation": {
-          "value": -129.62,
+          "value": -100.251,
           "range": [-85, 80],
-          "excessDegrees": 44.62,
-          "time": 1.02,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.abduction": {
-          "value": 62.425,
-          "range": [-30, 45],
-          "excessDegrees": 17.425,
-          "time": 1.467,
-          "side": "R",
-          "mirrored": false
-        },
-        "knee.rotation": {
-          "value": -71.378,
-          "range": [-45, 25],
-          "excessDegrees": 26.378,
-          "time": 2.04,
-          "side": "R",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 51.116,
-          "range": [-50, 20],
-          "excessDegrees": 31.116,
-          "time": 1.525,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.inversion": {
-          "value": 105.641,
-          "range": [-20, 35],
-          "excessDegrees": 70.641,
-          "time": 0.82,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -179.593,
-          "range": [-45, 45],
-          "excessDegrees": 134.593,
-          "time": 1.458,
-          "side": "L",
-          "mirrored": true
-        },
-        "hip.flexion": {
-          "value": -177.746,
-          "range": [-30, 120],
-          "excessDegrees": 147.746,
-          "time": 1.433,
+          "excessDegrees": 15.251,
+          "time": 1.608,
           "side": "L",
           "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.057,
-      "maxAnkleCorrectionMetres": 1.103,
-      "maxFinalTorsoPenetration": 0,
+      "maxLimbStepMetres": 0.042,
+      "maxDirectionStepDegrees": 5.288,
+      "maxWristCorrectionMetres": 0.019,
+      "maxAnkleCorrectionMetres": 0,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "ushiro:chudan",
-      "samples": 580,
+      "samples": 624,
       "rawViolations": {
-        "knee.rotation": {
-          "value": -63.582,
-          "range": [-45, 25],
-          "excessDegrees": 18.582,
-          "time": 1.933,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -36.505,
-          "range": [-20, 35],
-          "excessDegrees": 16.505,
-          "time": 1.908,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 62.064,
-          "range": [-50, 20],
-          "excessDegrees": 42.064,
-          "time": 1.6,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -85.697,
-          "range": [-85, 80],
-          "excessDegrees": 0.697,
-          "time": 0.75,
-          "side": "R",
-          "mirrored": false
-        },
         "neck.rotation": {
-          "value": -129.817,
+          "value": 110.751,
           "range": [-80, 80],
-          "excessDegrees": 49.817,
-          "time": 0.817,
+          "excessDegrees": 30.751,
+          "time": 0.858,
           "side": "",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -45.026,
-          "range": [-45, 45],
-          "excessDegrees": 0.026,
-          "time": 0.9,
-          "side": "L",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": -78.195,
-          "range": [-30, 120],
-          "excessDegrees": 48.195,
-          "time": 1.48,
-          "side": "L",
           "mirrored": true
-        },
-        "elbow.flexion": {
-          "value": 151.356,
-          "range": [0, 150],
-          "excessDegrees": 1.356,
-          "time": 1.08,
-          "side": "R",
-          "mirrored": false
         }
       },
       "rawHumanViolations": {
-        "knee.rotation": {
-          "value": -63.582,
-          "range": [-45, 25],
-          "excessDegrees": 18.582,
-          "time": 1.933,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -36.505,
-          "range": [-20, 35],
-          "excessDegrees": 16.505,
-          "time": 1.908,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 62.064,
-          "range": [-50, 20],
-          "excessDegrees": 42.064,
-          "time": 1.6,
-          "side": "L",
-          "mirrored": true
-        },
-        "forearm.rotation": {
-          "value": -88.861,
-          "range": [-85, 80],
-          "excessDegrees": 3.861,
-          "time": 0.717,
-          "side": "R",
-          "mirrored": false
-        },
         "neck.rotation": {
-          "value": -129.817,
+          "value": 110.751,
           "range": [-80, 80],
-          "excessDegrees": 49.817,
-          "time": 0.817,
+          "excessDegrees": 30.751,
+          "time": 0.858,
           "side": "",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -45.026,
-          "range": [-45, 45],
-          "excessDegrees": 0.026,
-          "time": 0.9,
-          "side": "L",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": -78.195,
-          "range": [-30, 120],
-          "excessDegrees": 48.195,
-          "time": 1.48,
-          "side": "L",
           "mirrored": true
-        },
-        "elbow.flexion": {
-          "value": 151.708,
-          "range": [0, 150],
-          "excessDegrees": 1.708,
-          "time": 1.08,
-          "side": "R",
-          "mirrored": false
         }
       },
-      "maxWristCorrectionMetres": 0.105,
-      "maxAnkleCorrectionMetres": 0.694,
+      "maxLimbStepMetres": 0.061,
+      "maxDirectionStepDegrees": 5.936,
+      "maxWristCorrectionMetres": 0.029,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "ushiro:jodan",
-      "samples": 580,
+      "samples": 624,
       "rawViolations": {
-        "knee.rotation": {
-          "value": -63.582,
-          "range": [-45, 25],
-          "excessDegrees": 18.582,
-          "time": 1.933,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -36.505,
-          "range": [-20, 35],
-          "excessDegrees": 16.505,
-          "time": 1.908,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 89.492,
-          "range": [-50, 20],
-          "excessDegrees": 69.492,
-          "time": 1.6,
-          "side": "R",
-          "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": -85.697,
-          "range": [-85, 80],
-          "excessDegrees": 0.697,
-          "time": 0.75,
-          "side": "R",
-          "mirrored": false
-        },
         "neck.rotation": {
-          "value": -129.817,
+          "value": 110.751,
           "range": [-80, 80],
-          "excessDegrees": 49.817,
-          "time": 0.817,
+          "excessDegrees": 30.751,
+          "time": 0.858,
           "side": "",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -45.026,
-          "range": [-45, 45],
-          "excessDegrees": 0.026,
-          "time": 0.9,
-          "side": "L",
-          "mirrored": false
-        },
-        "knee.flexion": {
-          "value": 154.445,
-          "range": [0, 150],
-          "excessDegrees": 4.445,
-          "time": 0.967,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": -98.338,
-          "range": [-30, 120],
-          "excessDegrees": 68.338,
-          "time": 1.48,
-          "side": "L",
           "mirrored": true
         },
-        "elbow.flexion": {
-          "value": 151.356,
-          "range": [0, 150],
-          "excessDegrees": 1.356,
-          "time": 1.08,
-          "side": "R",
-          "mirrored": false
+        "trunk.flexion": {
+          "value": -30.348,
+          "range": [-30, 90],
+          "excessDegrees": 0.348,
+          "time": 1.117,
+          "side": "",
+          "mirrored": true
         }
       },
       "rawHumanViolations": {
-        "knee.rotation": {
-          "value": -63.582,
-          "range": [-45, 25],
-          "excessDegrees": 18.582,
-          "time": 1.933,
-          "side": "R",
-          "mirrored": false
-        },
-        "ankle.inversion": {
-          "value": -36.505,
-          "range": [-20, 35],
-          "excessDegrees": 16.505,
-          "time": 1.908,
-          "side": "L",
-          "mirrored": true
-        },
-        "ankle.dorsiflexion": {
-          "value": 89.492,
-          "range": [-50, 20],
-          "excessDegrees": 69.492,
-          "time": 1.6,
-          "side": "R",
-          "mirrored": false
-        },
-        "forearm.rotation": {
-          "value": -88.861,
-          "range": [-85, 80],
-          "excessDegrees": 3.861,
-          "time": 0.717,
-          "side": "R",
-          "mirrored": false
-        },
         "neck.rotation": {
-          "value": -129.817,
+          "value": 110.751,
           "range": [-80, 80],
-          "excessDegrees": 49.817,
-          "time": 0.817,
+          "excessDegrees": 30.751,
+          "time": 0.858,
           "side": "",
-          "mirrored": false
-        },
-        "hip.rotation": {
-          "value": -45.026,
-          "range": [-45, 45],
-          "excessDegrees": 0.026,
-          "time": 0.9,
-          "side": "L",
-          "mirrored": false
-        },
-        "knee.flexion": {
-          "value": 154.445,
-          "range": [0, 150],
-          "excessDegrees": 4.445,
-          "time": 0.967,
-          "side": "R",
-          "mirrored": false
-        },
-        "hip.flexion": {
-          "value": -98.338,
-          "range": [-30, 120],
-          "excessDegrees": 68.338,
-          "time": 1.48,
-          "side": "L",
           "mirrored": true
         },
-        "elbow.flexion": {
-          "value": 151.708,
-          "range": [0, 150],
-          "excessDegrees": 1.708,
-          "time": 1.08,
-          "side": "R",
-          "mirrored": false
+        "trunk.flexion": {
+          "value": -30.348,
+          "range": [-30, 90],
+          "excessDegrees": 0.348,
+          "time": 1.117,
+          "side": "",
+          "mirrored": true
         }
       },
-      "maxWristCorrectionMetres": 0.105,
-      "maxAnkleCorrectionMetres": 0.942,
+      "maxLimbStepMetres": 0.064,
+      "maxDirectionStepDegrees": 5.936,
+      "maxWristCorrectionMetres": 0.029,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
@@ -3879,7 +2986,9 @@
           "step": 22
         }
       },
-      "maxWristCorrectionMetres": 0.221,
+      "maxLimbStepMetres": 0.07,
+      "maxDirectionStepDegrees": 8.79,
+      "maxWristCorrectionMetres": 0.194,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -3892,7 +3001,7 @@
           "value": 113.751,
           "range": [-90, 80],
           "excessDegrees": 33.751,
-          "time": 13.1,
+          "time": 13.097,
           "side": "L",
           "mirrored": true,
           "step": 8
@@ -3952,22 +3061,13 @@
           "step": 23
         },
         "knee.rotation": {
-          "value": 19.27,
-          "range": [-23.328197658981956, 10.22377113112406],
-          "excessDegrees": 9.047,
-          "time": 22.008,
+          "value": 29.955,
+          "range": [-45, 25],
+          "excessDegrees": 4.955,
+          "time": 12.55,
           "side": "R",
           "mirrored": false,
-          "step": 16
-        },
-        "hip.flexion": {
-          "value": -33.819,
-          "range": [-30, 120],
-          "excessDegrees": 3.819,
-          "time": 24.683,
-          "side": "R",
-          "mirrored": true,
-          "step": 19
+          "step": 7
         }
       },
       "rawHumanViolations": {
@@ -3975,7 +3075,7 @@
           "value": 113.751,
           "range": [-90, 80],
           "excessDegrees": 33.751,
-          "time": 13.1,
+          "time": 13.097,
           "side": "L",
           "mirrored": true,
           "step": 8
@@ -4035,32 +3135,25 @@
           "step": 23
         },
         "knee.rotation": {
-          "value": 19.27,
-          "range": [-23.328197658981956, 10.22377113112406],
-          "excessDegrees": 9.047,
-          "time": 22.008,
+          "value": 29.955,
+          "range": [-45, 25],
+          "excessDegrees": 4.955,
+          "time": 12.55,
           "side": "R",
           "mirrored": false,
-          "step": 16
-        },
-        "hip.flexion": {
-          "value": -33.819,
-          "range": [-30, 120],
-          "excessDegrees": 3.819,
-          "time": 24.683,
-          "side": "R",
-          "mirrored": true,
-          "step": 19
+          "step": 7
         }
       },
-      "maxWristCorrectionMetres": 0.191,
-      "maxAnkleCorrectionMetres": 0.059,
+      "maxLimbStepMetres": 0.067,
+      "maxDirectionStepDegrees": 7.71,
+      "maxWristCorrectionMetres": 0.155,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
       "name": "heian-sandan",
-      "samples": 13390,
+      "samples": 9832,
       "rawViolations": {
         "shoulder.rotation": {
           "value": 145.225,
@@ -4072,13 +3165,13 @@
           "step": 2
         },
         "forearm.rotation": {
-          "value": -168.675,
+          "value": -136.633,
           "range": [-85, 80],
-          "excessDegrees": 83.675,
-          "time": 42.8,
+          "excessDegrees": 51.633,
+          "time": 35.45,
           "side": "L",
-          "mirrored": true,
-          "step": 19
+          "mirrored": false,
+          "step": 20
         },
         "hip.rotation": {
           "value": -47.969,
@@ -4100,7 +3193,7 @@
         },
         "ankle.dorsiflexion": {
           "value": 70.441,
-          "range": [-50, 20.264383765938323],
+          "range": [-50, 20.264383765938543],
           "excessDegrees": 50.177,
           "time": 15.133,
           "side": "L",
@@ -4118,9 +3211,9 @@
         },
         "knee.rotation": {
           "value": 16.517,
-          "range": [-30.5512008209243, 15.14854601426657],
+          "range": [-30.550820580778396, 15.148286759621634],
           "excessDegrees": 1.368,
-          "time": 33.158,
+          "time": 33.018,
           "side": "L",
           "mirrored": true,
           "step": 19
@@ -4128,22 +3221,22 @@
       },
       "rawHumanViolations": {
         "shoulder.rotation": {
-          "value": 156.133,
+          "value": 145.225,
           "range": [-90, 80],
-          "excessDegrees": 76.133,
-          "time": 12.865,
-          "side": "R",
-          "mirrored": true,
-          "step": 7
+          "excessDegrees": 65.225,
+          "time": 9.258,
+          "side": "L",
+          "mirrored": false,
+          "step": 2
         },
         "forearm.rotation": {
-          "value": -168.675,
+          "value": -136.633,
           "range": [-85, 80],
-          "excessDegrees": 83.675,
-          "time": 42.8,
+          "excessDegrees": 51.633,
+          "time": 35.45,
           "side": "L",
-          "mirrored": true,
-          "step": 19
+          "mirrored": false,
+          "step": 20
         },
         "hip.rotation": {
           "value": -47.969,
@@ -4165,7 +3258,7 @@
         },
         "ankle.dorsiflexion": {
           "value": 70.441,
-          "range": [-50, 20.264383765938323],
+          "range": [-50, 20.264383765938543],
           "excessDegrees": 50.177,
           "time": 15.133,
           "side": "L",
@@ -4183,15 +3276,17 @@
         },
         "knee.rotation": {
           "value": 16.517,
-          "range": [-30.5512008209243, 15.14854601426657],
+          "range": [-30.550820580778396, 15.148286759621634],
           "excessDegrees": 1.368,
-          "time": 33.158,
+          "time": 33.018,
           "side": "L",
           "mirrored": true,
           "step": 19
         }
       },
-      "maxWristCorrectionMetres": 0.382,
+      "maxLimbStepMetres": 0.073,
+      "maxDirectionStepDegrees": 9.177,
+      "maxWristCorrectionMetres": 0.238,
       "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
@@ -4201,13 +3296,13 @@
       "samples": 12244,
       "rawViolations": {
         "shoulder.rotation": {
-          "value": 116.1,
+          "value": 131.485,
           "range": [-90, 80],
-          "excessDegrees": 36.1,
-          "time": 18.932,
+          "excessDegrees": 51.485,
+          "time": 17.992,
           "side": "L",
           "mirrored": false,
-          "step": 6
+          "step": 4
         },
         "forearm.rotation": {
           "value": -121.51,
@@ -4255,12 +3350,12 @@
           "step": 22
         },
         "hip.flexion": {
-          "value": 127.258,
+          "value": 120.472,
           "range": [-30, 120],
-          "excessDegrees": 7.258,
-          "time": 24.658,
-          "side": "L",
-          "mirrored": true,
+          "excessDegrees": 0.472,
+          "time": 24.65,
+          "side": "R",
+          "mirrored": false,
           "step": 12
         },
         "shoulder.flexion": {
@@ -4284,13 +3379,13 @@
       },
       "rawHumanViolations": {
         "shoulder.rotation": {
-          "value": 116.1,
+          "value": 131.485,
           "range": [-90, 80],
-          "excessDegrees": 36.1,
-          "time": 18.932,
+          "excessDegrees": 51.485,
+          "time": 17.992,
           "side": "L",
           "mirrored": false,
-          "step": 6
+          "step": 4
         },
         "forearm.rotation": {
           "value": -121.51,
@@ -4338,12 +3433,12 @@
           "step": 22
         },
         "hip.flexion": {
-          "value": 127.258,
+          "value": 120.472,
           "range": [-30, 120],
-          "excessDegrees": 7.258,
-          "time": 24.658,
-          "side": "L",
-          "mirrored": true,
+          "excessDegrees": 0.472,
+          "time": 24.65,
+          "side": "R",
+          "mirrored": false,
           "step": 12
         },
         "shoulder.flexion": {
@@ -4365,9 +3460,11 @@
           "step": 25
         }
       },
-      "maxWristCorrectionMetres": 0.376,
-      "maxAnkleCorrectionMetres": 0.002,
-      "maxFinalTorsoPenetration": 0.146,
+      "maxLimbStepMetres": 0.072,
+      "maxDirectionStepDegrees": 8.426,
+      "maxWristCorrectionMetres": 0.238,
+      "maxAnkleCorrectionMetres": 0.005,
+      "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     },
     {
@@ -4375,13 +3472,13 @@
       "samples": 10424,
       "rawViolations": {
         "shoulder.rotation": {
-          "value": 179.561,
+          "value": 140.644,
           "range": [-90, 80],
-          "excessDegrees": 99.561,
-          "time": 37.742,
+          "excessDegrees": 60.644,
+          "time": 33.097,
           "side": "L",
           "mirrored": false,
-          "step": 23
+          "step": 21
         },
         "forearm.rotation": {
           "value": -121.466,
@@ -4393,13 +3490,13 @@
           "step": 12
         },
         "hip.rotation": {
-          "value": 128.354,
+          "value": -67.263,
           "range": [-45, 45],
-          "excessDegrees": 83.354,
-          "time": 24.992,
+          "excessDegrees": 22.263,
+          "time": 28.606,
           "side": "R",
           "mirrored": false,
-          "step": 15
+          "step": 18
         },
         "shoulder.flexion": {
           "value": -50.709,
@@ -4411,60 +3508,51 @@
           "step": 16
         },
         "ankle.dorsiflexion": {
-          "value": 84.99,
-          "range": [-50, 20],
-          "excessDegrees": 64.99,
-          "time": 26.542,
+          "value": 67.928,
+          "range": [-50, 22.082927423241447],
+          "excessDegrees": 45.845,
+          "time": 19.208,
           "side": "L",
           "mirrored": true,
-          "step": 16
+          "step": 12
         },
         "ankle.inversion": {
-          "value": -169.166,
+          "value": -37.925,
           "range": [-20, 35],
-          "excessDegrees": 149.166,
-          "time": 24.3,
+          "excessDegrees": 17.925,
+          "time": 30.675,
           "side": "R",
-          "mirrored": false,
-          "step": 15
+          "mirrored": true,
+          "step": 20
         },
         "knee.rotation": {
-          "value": 179.989,
-          "range": [-45, 25],
-          "excessDegrees": 154.989,
-          "time": 24.483,
-          "side": "L",
-          "mirrored": true,
-          "step": 15
-        },
-        "hip.flexion": {
-          "value": -178.07,
-          "range": [-30, 120],
-          "excessDegrees": 148.07,
-          "time": 25.858,
+          "value": 16.517,
+          "range": [-30.550820580779998, 15.148286759622724],
+          "excessDegrees": 1.368,
+          "time": 37.367,
           "side": "R",
-          "mirrored": false,
-          "step": 15
+          "mirrored": true,
+          "step": 23
         },
         "hip.abduction": {
-          "value": 51.959,
+          "value": 46.445,
           "range": [-30, 45],
-          "excessDegrees": 6.959,
-          "time": 25.142,
+          "excessDegrees": 1.445,
+          "time": 30.55,
           "side": "L",
           "mirrored": true,
-          "step": 15
+          "step": 20
         }
       },
       "rawHumanViolations": {
         "shoulder.rotation": {
-          "value": 179.561,
+          "value": 140.644,
           "range": [-90, 80],
-          "excessDegrees": 99.561,
-          "time": 37.742,
+          "excessDegrees": 60.644,
+          "time": 33.097,
           "side": "L",
           "mirrored": false,
-          "step": 23
+          "step": 21
         },
         "forearm.rotation": {
           "value": -121.466,
@@ -4476,13 +3564,13 @@
           "step": 12
         },
         "hip.rotation": {
-          "value": 128.354,
+          "value": -67.263,
           "range": [-45, 45],
-          "excessDegrees": 83.354,
-          "time": 24.992,
+          "excessDegrees": 22.263,
+          "time": 28.606,
           "side": "R",
           "mirrored": false,
-          "step": 15
+          "step": 18
         },
         "shoulder.flexion": {
           "value": -50.709,
@@ -4494,57 +3582,50 @@
           "step": 16
         },
         "ankle.dorsiflexion": {
-          "value": 84.99,
-          "range": [-50, 20],
-          "excessDegrees": 64.99,
-          "time": 26.542,
+          "value": 67.928,
+          "range": [-50, 22.082927423241447],
+          "excessDegrees": 45.845,
+          "time": 19.208,
           "side": "L",
           "mirrored": true,
-          "step": 16
+          "step": 12
         },
         "ankle.inversion": {
-          "value": -169.166,
+          "value": -37.925,
           "range": [-20, 35],
-          "excessDegrees": 149.166,
-          "time": 24.3,
+          "excessDegrees": 17.925,
+          "time": 30.675,
           "side": "R",
-          "mirrored": false,
-          "step": 15
+          "mirrored": true,
+          "step": 20
         },
         "knee.rotation": {
-          "value": 179.989,
-          "range": [-45, 25],
-          "excessDegrees": 154.989,
-          "time": 24.483,
-          "side": "L",
-          "mirrored": true,
-          "step": 15
-        },
-        "hip.flexion": {
-          "value": -178.07,
-          "range": [-30, 120],
-          "excessDegrees": 148.07,
-          "time": 25.858,
+          "value": 16.517,
+          "range": [-30.550820580779998, 15.148286759622724],
+          "excessDegrees": 1.368,
+          "time": 37.367,
           "side": "R",
-          "mirrored": false,
-          "step": 15
+          "mirrored": true,
+          "step": 23
         },
         "hip.abduction": {
-          "value": 51.959,
+          "value": 46.445,
           "range": [-30, 45],
-          "excessDegrees": 6.959,
-          "time": 25.142,
+          "excessDegrees": 1.445,
+          "time": 30.55,
           "side": "L",
           "mirrored": true,
-          "step": 15
+          "step": 20
         }
       },
-      "maxWristCorrectionMetres": 0.376,
-      "maxAnkleCorrectionMetres": 0.598,
+      "maxLimbStepMetres": 0.073,
+      "maxDirectionStepDegrees": 10.196,
+      "maxWristCorrectionMetres": 0.238,
+      "maxAnkleCorrectionMetres": 0,
       "maxFinalTorsoPenetration": 0.001,
       "finalViolations": 0
     }
   ],
-  "totalSamples": 86174,
-  "flaggedSequences": 51
+  "totalSamples": 82924,
+  "flaggedSequences": 46
 }

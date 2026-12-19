@@ -162,6 +162,8 @@ The app bundles the following [CC0 assets from Poly Haven](https://polyhaven.com
 | [Wood Floor](https://polyhaven.com/a/wood_floor)                                                        | Dimitrios Savva                         |
 | [Coast Sand 01](https://polyhaven.com/a/coast_sand_01)                                                  | Rob Tuytel                              |
 | [Seaside Rock](https://polyhaven.com/a/seaside_rock)                                                    | Dimitrios Savva                         |
+| [Old Stone Wall 02](https://polyhaven.com/a/old_stone_wall_02)                                          | Charlotte Baglioni                      |
+| [Defense Wall 02](https://polyhaven.com/a/defense_wall_02)                                              | Rob Tuytel                              |
 | [Forest Ground 05](https://polyhaven.com/a/forest_ground_05)                                            | Charlotte Baglioni                      |
 | [Japanese Cedar Bark](https://polyhaven.com/a/japanese_cedar_bark)                                      | Charlotte Baglioni                      |
 | [Mossy Rock](https://polyhaven.com/a/mossy_rock)                                                        | Rob Tuytel                              |

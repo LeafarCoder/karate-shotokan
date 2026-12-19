@@ -119,6 +119,7 @@ export function prepareTrousers(THREE, mesh, settle) {
       rows: [...rows.values()],
       calf: bone('calf' + suffix),
       foot: bone('foot' + suffix),
+      hip: new V(sign * 0.1, 0.94, 0.003),
       knee: new V(),
       ankle: new V(),
       hand: bone('hand' + suffix),
@@ -355,6 +356,44 @@ export function prepareTrousers(THREE, mesh, settle) {
       }
     }
   }
+  // At a closed stance the two cuffs share the same height. A turn
+  // can also put one cuff against the opposite knee. Compress each panel
+  // toward its own leg on the bisector of the two closest bone segments.
+  const own = new V(),
+    opposite = new V(),
+    axis = new V(),
+    candidate = new V();
+  function project(p, knee, end, target) {
+    axis.subVectors(end, knee);
+    const t = clamp(tmp.subVectors(p, knee).dot(axis) / axis.lengthSq(), 0, 1);
+    target.copy(knee).addScaledVector(axis, t);
+  }
+  function closestLeg(p, side, result) {
+    const { hip, knee, ankle } = side;
+    project(p, knee, ankle, result);
+    project(p, knee, hip, candidate);
+    if (candidate.distanceToSquared(p) < result.distanceToSquared(p)) result.copy(candidate);
+  }
+  function separateLegs(side, other) {
+    for (const { h, points } of side.rows) {
+      if (h >= 0.73) continue;
+      for (const { i } of points) {
+        point.fromBufferAttribute(posed, i);
+        closestLeg(point, other, opposite);
+        if (point.distanceToSquared(opposite) > 0.15 ** 2) continue;
+        closestLeg(point, side, own);
+        axis.subVectors(own, opposite);
+        const span = axis.length();
+        if (span < 1e-6) continue;
+        axis.multiplyScalar(1 / span);
+        const depth = tmp.subVectors(point, own).dot(axis) + span / 2;
+        if (depth >= 0.025) continue;
+        const gap = 0.003 + 0.022 * Math.exp((depth - 0.025) / 0.022);
+        point.addScaledVector(axis, (gap - depth) * (1 - smoothstep(h, 0.61, 0.73)));
+        posed.setXYZ(i, point.x, point.y, point.z);
+      }
+    }
+  }
   return (contact, highLeg, dt) => {
     toPelvis
       .multiplyMatrices(skeleton.bones[pelvis].matrixWorld, skeleton.boneInverses[pelvis])
@@ -390,6 +429,8 @@ export function prepareTrousers(THREE, mesh, settle) {
           .addScaledVector(tmp.fromBufferAttribute(posed, i), 1 - blend);
         posed.setXYZ(i, point.x, point.y, point.z);
       }
+    separateLegs(sides[0], sides[1]);
+    separateLegs(sides[1], sides[0]);
     surface.computeVertexNormals();
     pressLines();
     for (let i = 0; i < position.count; i++) {

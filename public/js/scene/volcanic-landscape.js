@@ -2,6 +2,13 @@
 export const TOWER_BEARING = (154 * Math.PI) / 180;
 export const TOWER_RANGE = 132;
 
+// Low ash obscures the lava and its banks together where the cone meets
+// the shaded foot of the caldera wall.
+export const valleyHaze = `
+  vec3 valleyHaze(vec3 color, float height) {
+    return mix(color, vec3(.218,.178,.165), smoothstep(6.,25.,-height));
+  }`;
+
 export function volcanicNoise(x, z) {
   const hash = (a, b) => {
     const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
@@ -62,12 +69,16 @@ function ridgeMaterial(THREE, noise) {
 // Sample the exposed face and the skyline most densely. The hidden backs of
 // the ridges only need a handful of rings to close the valleys.
 const profile = [-1, -0.63, -0.43, -0.29, -0.19, -0.11, -0.05, 0, 0.05, 0.15, 0.39, 1];
+// Continue the valley floor under the cone even where the inner ridge
+// bends away from it. Steep camera angles can see all the way to its foot.
+const innerProfile = [-1.65, ...profile];
 
 export function createVolcanicLandscape({ THREE, addM, noise }) {
   const material = ridgeMaterial(THREE, noise);
   const bearing = 1.5 * Math.PI - TOWER_BEARING;
   const sectors = 944;
   for (let layer = 0; layer < 3; layer++) {
+    const rings = layer === 0 ? innerProfile : profile;
     const positions = [],
       uvs = [],
       indices = [];
@@ -89,7 +100,7 @@ export function createVolcanicLandscape({ THREE, addM, noise }) {
       const gorge = Math.exp(-((pass / 0.205) ** 2));
       const cut = [10.5, 18.3, 15.2][layer] * gorge;
       const peak = 37 + broad * 27 + layer * 12 - cut;
-      for (const across of profile) {
+      for (const across of rings) {
         const distance = spine + across * width;
         const x = dx * distance,
           z = dz * distance;
@@ -122,7 +133,7 @@ export function createVolcanicLandscape({ THREE, addM, noise }) {
           height = Math.max(height, crag);
         }
         const a = positions.length / 3,
-          b = a + profile.length;
+          b = a + rings.length;
         positions.push(x, height, z);
         uvs.push(
           (offset / Math.PI + 1) * (8 + layer * 6),

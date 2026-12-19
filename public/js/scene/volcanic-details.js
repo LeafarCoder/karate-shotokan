@@ -10,7 +10,8 @@ export const fallX = -0.48,
   fallZ = Math.sqrt(1 - fallX * fallX);
 const halfWidth = 1.19;
 const lip = crater.radius + 0.08;
-const length = 44;
+// Carry the flow and its banks beneath the far side of the valley.
+const length = 56;
 // Thirty degrees below horizontal. The banks and molten surface use
 // exactly the same grade, including under the broken edges of the crust.
 const grade = Math.tan(Math.PI / 6);

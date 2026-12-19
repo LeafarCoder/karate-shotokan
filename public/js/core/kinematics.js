@@ -1,3 +1,4 @@
+import { handForm } from './hand-gestures.js';
 import { pelvicVector, tiltVector } from './pelvis-frame.js';
 import { clearKataArms } from './kata-arm-clearance.js';
 import { add, sub, mul, cross, len, nrm, lerp, ortho, anyPerp, rotY } from './math.js';
@@ -84,9 +85,24 @@ function solve(ps) {
   };
   const shL = shoulder('L', 1),
     shR = shoulder('R', -1);
-  const wl = add(pel, rotY(clearShoulder(clearBody(ps.LH.p), 1, ps.LH.shoulderProtraction), T)),
-    wr = add(pel, rotY(clearShoulder(clearBody(ps.RH.p), -1, ps.RH.shoulderProtraction), T));
-  const elbowPole = (sh, w, A) => cross(nrm(sub(w, sh)), nrm(rotY(A, T)));
+  // Keep the guard in the leaning chest frame while the supporting
+  // hip turns under a kick. A world-space wrist can cross the ribs.
+  const kick = !ps.kataClearance && (ps.L.kick || ps.R.kick);
+  const chest = (v) =>
+    kick
+      ? tiltVector(rotY(v, T), [
+          ps.lean[0] / (B.shY + ps.lean[1]),
+          0,
+          ps.lean[2] / (B.shY + ps.lean[1]),
+        ])
+      : rotY(v, T);
+  const wristTarget = (h, sign) => {
+    const target = clearShoulder(clearBody(h.p), sign, h.shoulderProtraction);
+    return kick ? add(S, chest(sub(target, [0, B.shY, 0]))) : add(pel, rotY(target, T));
+  };
+  const wl = wristTarget(ps.LH, 1),
+    wr = wristTarget(ps.RH, -1);
+  const elbowPole = (sh, w, A) => cross(nrm(sub(w, sh)), nrm(chest(A)));
   function arm(sh, wrist, h) {
     if (!h.jointPath) return ik2(sh, wrist, B.upper, B.fore, elbowPole(sh, wrist, h.e));
     const mid = add(sh, mul(rotY(h.jointPath.upper, T), B.upper));
@@ -101,14 +117,15 @@ function solve(ps) {
       const neutral = nrm(ortho(sub(sh, el), f));
       t = add(mul(neutral, Math.cos(h.roll)), mul(cross(f, neutral), Math.sin(h.roll)));
     } else {
-      t = ortho(rotY(h.jointPath?.thumb ?? h.t, T), f);
+      t = ortho(chest(h.jointPath?.thumb ?? h.t), f);
       t = len(t) < 1e-3 ? anyPerp(f) : nrm(t);
     }
     return {
       w,
       f,
       t,
-      open: h.open,
+      open: handForm(h.gesture)?.open ?? h.open,
+      ...(h.gesture && { gesture: h.gesture }),
       ...(h.shoulderProtraction && { shoulderProtraction: h.shoulderProtraction }),
       ...(h.palmContact && { palmContact: h.palmContact }),
       ...(h.gripInset && { gripInset: h.gripInset }),

@@ -3,17 +3,22 @@ import { cross, nrm, rotY } from './math.js';
 // Turn around the planted ankle in the body's rotating frame. A straight
 // world-space blend sends the stepping leg through the support leg on a half turn.
 export function pivotKataFeet(pose, from, to, t, support) {
-  const anchor = from[support].p.map((v, i) => v + (to[support].p[i] - v) * t);
+  // A jumping turn has no planted foot. In that case carry both
+  // ankles around the moving pelvis, preserving their vertical arcs.
+  const centered = support === 'pel';
+  const start = centered ? from.pel : from[support].p;
+  const end = centered ? to.pel : to[support].p;
+  const anchor = start.slice(0, 3).map((v, i) => v + (end[i] - v) * t);
   const swing = support === 'L' ? 'R' : 'L';
   for (const key of ['pel', 'L', 'R']) {
     const a = key === 'pel' ? from.pel : from[key].p;
     const b = key === 'pel' ? to.pel : to[key].p;
     const localA = rotY(
-      a.slice(0, 3).map((v, i) => v - from[support].p[i]),
+      a.slice(0, 3).map((v, i) => v - start[i]),
       -from.pel[3],
     );
     const localB = rotY(
-      b.slice(0, 3).map((v, i) => v - to[support].p[i]),
+      b.slice(0, 3).map((v, i) => v - end[i]),
       -to.pel[3],
     );
     const offset = rotY(
@@ -23,7 +28,8 @@ export function pivotKataFeet(pose, from, to, t, support) {
     const point = offset.map((v, i) => v + anchor[i]);
     if (key === 'pel') pose.pel = [...point, pose.pel[3]];
     else {
-      if (key === swing) point[1] += 0.08 * Math.sin(Math.PI * t);
+      if (centered) point[1] = pose[key].p[1];
+      else if (key === swing && b[1] < 0.1) point[1] += 0.08 * Math.sin(Math.PI * t);
       pose[key].p = point;
     }
   }

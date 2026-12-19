@@ -1,4 +1,4 @@
-import { createCharacter } from './character-legacy.js';
+import { createDojoCharacter } from './dojo-character.js';
 import { sampleDojoPractice, DOJO_PRACTICE_DURATION } from './dojo-student-motion.js';
 
 // A quiet corner practice partner, independent of the selected lesson and playback.
@@ -32,7 +32,9 @@ export function createDojoStudent({ THREE, envGroup, std }) {
   const skin = std({ color: 0xc28b69, roughness: 0.88 });
   const hair = std({ color: 0x241c19, roughness: 0.95 });
   const belt = std({ color: 0x151719, roughness: 1 });
-  const student = createCharacter({
+  const student = createDojoCharacter({
+    id: 'mat',
+    onMat: true,
     THREE,
     scene: body,
     M: { gi, skin, hair, belt, eye: std({ color: 0x302a25 }) },
@@ -40,47 +42,14 @@ export function createDojoStudent({ THREE, envGroup, std }) {
   });
   student.group.name = 'dojo-woman-black-belt';
 
-  // A high tied ponytail keeps her silhouette readable at a distance.
-  const head = new THREE.Group();
-  body.add(head);
-  const ponytail = new THREE.Group();
-  ponytail.name = 'dojo-student-ponytail';
-  ponytail.position.set(0, 0.055, -0.095);
-  head.add(ponytail);
-  const hairGeo = new THREE.SphereGeometry(1, 12, 10);
-  const part = (parent, material, position, scale) => {
-    const mesh = new THREE.Mesh(hairGeo, material);
-    mesh.position.set(...position);
-    mesh.scale.set(...scale);
-    mesh.castShadow = true;
-    parent.add(mesh);
-    return mesh;
-  };
-  part(ponytail, hair, [0, 0, -0.025], [0.049, 0.049, 0.06]);
-  part(ponytail, belt, [0, -0.015, -0.062], [0.036, 0.027, 0.027]);
-  const tail = part(ponytail, hair, [0.06, -0.11, -0.085], [0.045, 0.14, 0.042]);
-  tail.rotation.x = 0.3;
-  tail.rotation.z = 0.4;
-  part(ponytail, hair, [0.11, -0.235, -0.11], [0.026, 0.065, 0.025]);
-
   let time = 0;
   let inView = true;
-  function draw() {
-    const { joints, phase, practiceTime, repetition, mode } = sampleDojoPractice(time);
+  function draw(dt = 0) {
+    const { joints, phase, repetition, mode } = sampleDojoPractice(time);
     student.group.userData.practicePhase = phase;
     student.group.userData.repetition = repetition;
     student.group.userData.mode = mode;
-    student.draw(joints);
-    head.position.set(...joints.S);
-    const bow = ((joints.bow || 0) * Math.PI) / 180;
-    head.position.y += 0.205 * Math.cos(bow);
-    head.position.z += 0.205 * Math.sin(bow);
-    head.rotation.order = 'YXZ';
-    head.rotation.x = bow;
-    head.rotation.y = (joints.head * Math.PI) / 180;
-    const flight = Math.max(0, Math.min(1, (practiceTime - 1.9) / 0.5));
-    ponytail.rotation.x = Math.sin(flight * Math.PI * 2) * 0.18;
-    ponytail.rotation.z = Math.sin(flight * Math.PI) * 0.08;
+    student.draw(joints, dt);
   }
   draw();
 
@@ -88,10 +57,14 @@ export function createDojoStudent({ THREE, envGroup, std }) {
   const projection = new THREE.Matrix4();
   const bounds = new THREE.Sphere(corner.position.clone().add(new THREE.Vector3(0, 0.95, 0)), 1.7);
   return {
+    setModel(template) {
+      student.setModel(template);
+      draw();
+    },
     update(dt) {
       if (!inView || document.hidden) return;
       time = (time + Math.max(0, dt)) % DOJO_PRACTICE_DURATION;
-      draw();
+      draw(dt);
     },
     prepare(camera, reducedMotion = false) {
       if (reducedMotion && time !== 0) {
@@ -101,7 +74,7 @@ export function createDojoStudent({ THREE, envGroup, std }) {
       camera.updateMatrixWorld();
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
       frustum.setFromProjectionMatrix(projection);
-      inView = frustum.intersectsSphere(bounds);
+      body.visible = inView = frustum.intersectsSphere(bounds);
     },
   };
 }

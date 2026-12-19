@@ -1,3 +1,5 @@
+import { reefs, surfPhase } from './coastal-surf.js';
+
 // Seamless noise shared by the sky, water and floor. Hardware mipmaps
 // soften the finer layers at grazing angles and distant horizons.
 export function cloudTexture(THREE, random) {
@@ -47,6 +49,36 @@ const panoramas = {
   neve: ['snow_field', 0.69],
   vulcao: ['wasteland_clouds', 0.265],
 };
+
+// Project one wind-driven layer onto the sky and its reflection. Perspective
+// compresses the distant banks into ribbons, with small gaps near the sun.
+const sunsetClouds = `
+  vec3 sunsetClouds(vec3 clearSky, vec3 ray, sampler2D fieldMap, float time){
+    float h=max(0.,ray.y);
+    vec2 p=ray.xz*vec2(.132,.178)/(h+.074)+vec2(.00089*time+.19,.37);
+    float bank=texture2D(fieldMap,p*.49).r;
+    p+=.045*(bank-.5);
+    float broken=texture2D(fieldMap,p*1.52,-.65).r;
+    float tuft=texture2D(fieldMap,p*3.86,-.8).r;
+    float detail=texture2D(fieldMap,p*11.41,-1.).r;
+    float density=bank*.46+broken*.27+tuft*.17+detail*.10;
+    float coverage=smoothstep(.514,.554,density)*smoothstep(.006,.029,h);
+    // Thin sunlit edges, a golden underside and cooler shadows higher up.
+    float glow=pow(max(0.,dot(ray,normalize(vec3(-30.,2.4,-125.)))),4.);
+    float depth=smoothstep(.53,.65,density);
+    float sunward=texture2D(fieldMap,p*.49-vec2(.004,.016)).r;
+    float relief=clamp(.52+4.8*(bank-sunward)+1.4*(tuft-.5)+.73*(detail-.5),0.,1.);
+    float highCloud=smoothstep(.045,.51,h);
+    vec3 core=mix(vec3(.871,.335,.167),vec3(.34,.242,.356),highCloud);
+    vec3 lit=mix(vec3(1.,.61,.27),vec3(1.,.489,.364),highCloud);
+    vec3 edge=mix(vec3(1.,.64,.41),vec3(1.,.876,.55),glow);
+    vec3 body=mix(lit,core,clamp(.78*depth+.47*relief,0.,1.));
+    body+=vec3(.09,.073,.019)*glow;
+    vec3 cloud=mix(edge,body,smoothstep(.523,.572,density));
+    return mix(clearSky,cloud,coverage*.95);
+  }
+`;
+
 export function createSky(THREE, kind, noise) {
   const [file, azimuth] = panoramas[kind];
   const loaded = { value: 0 };
@@ -80,6 +112,8 @@ export function createSky(THREE, kind, noise) {
     void main(){
       ray=position;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      // The outer ridge and the distant ocean extend beyond the sky sphere.
+      ${kind === 'vulcao' || kind === 'praia' ? 'gl_Position.z=gl_Position.w;' : ''}
     }`,
       fragmentShader: `
     varying vec3 ray;
@@ -87,6 +121,7 @@ export function createSky(THREE, kind, noise) {
     uniform float loaded,azimuth;
     uniform vec3 horizon,low,high,shade,light;
     uniform float clock;
+    ${kind === 'praia' ? sunsetClouds : ''}
     void main(){
       vec3 v=normalize(ray);
       float y=max(0.,v.y);
@@ -96,13 +131,6 @@ export function createSky(THREE, kind, noise) {
       float n=texture2D(cloudMap,uv).r*.74+texture2D(cloudMap,uv*2.7).r*.26;
       float cloud=smoothstep(.435,.676,n)*smoothstep(.008,.088,y);
       col=mix(col,mix(light,shade,smoothstep(.42,.72,n)),.69*cloud);
-      ${
-        kind === 'praia'
-          ? `
-        float sun=length(v-normalize(vec3(-30.,2.4,-125.)));
-        col+=vec3(.17,.082,.036)*exp(-sun*4.)+vec3(.33,.145,.05)*exp(-sun*21.);`
-          : ''
-      }
       float lon=atan(v.x,-v.z)*.15915494+azimuth;
       float lat=asin(min(1.,y))*.63661977;
       // The longitude jumps by a full turn behind the camera. Prevent the
@@ -112,9 +140,12 @@ export function createSky(THREE, kind, noise) {
       ${
         kind === 'praia'
           ? `
-        sky*=vec3(1.07,.83,.76);
-        sky+=vec3(.14,.08,.019)*exp(-sun*4.);
-        col=mix(col,sky,.74*loaded*smoothstep(0.,.048,y)+.12*loaded);`
+        float sun=length(v-normalize(vec3(-30.,2.4,-125.)));
+        vec3 clearSky=mix(vec3(1.,.697,.384),vec3(.96,.578,.502),smoothstep(.0,.13,y));
+        clearSky=mix(clearSky,vec3(.289,.372,.58),smoothstep(.055,.41,y));
+        clearSky=mix(clearSky,sky,.15*loaded);
+        clearSky+=vec3(.31,.237,.104)*exp(-sun*4.)+vec3(.29,.194,.13)*exp(-sun*21.);
+        col=sunsetClouds(clearSky,v,cloudMap,clock);`
           : kind === 'vulcao'
             ? `
         sky=sky*vec3(.67,.47,.39)+vec3(.215,.082,.043)*exp(-y*6.);
@@ -142,14 +173,40 @@ export function createSky(THREE, kind, noise) {
 
 // Tighter spacing over the first metres resolves the curl of the breakers
 // without subdividing the whole ocean at shoreline density.
+export const seaCenterZ = -106.6;
 export function seaGeometry(THREE) {
-  const sea = new THREE.PlaneGeometry(400, 200, 192, 104);
-  const p = sea.attributes.position;
-  for (let i = 0; i < p.count; i++) {
-    const u = p.getX(i) / 200,
-      v = (p.getY(i) + 100) / 200;
-    p.setXYZ(i, 20 * u + 180 * u * u * u, -100 + 6 * v + 194 * v * v * v, 0);
+  function axis(n, at, lo, hi) {
+    const values = [at(0)];
+    for (let i = 1; i <= n; i++) {
+      const start = values[values.length - 1],
+        end = at(i / n);
+      const steps = end > lo && start < hi ? Math.ceil((end - start) / 0.41) : 1;
+      for (let j = 1; j <= steps; j++) values.push(start + ((end - start) * j) / steps);
+    }
+    return values;
   }
+  const east = axis(96, (t) => 20 * t + 180 * t ** 3, 27, 46);
+  const xs = east
+    .slice(1)
+    .reverse()
+    .map((x) => -x)
+    .concat(east);
+  const zs = axis(104, (t) => seaCenterZ + 100 - 6 * (1 - t) - 194 * (1 - t) ** 3, -32, -14);
+  const sea = new THREE.PlaneGeometry(400, 200, xs.length - 1, zs.length - 1);
+  const p = sea.attributes.position;
+  const distance = new Float32Array(p.count);
+  for (let i = 0; i < p.count; i++) {
+    const x = xs[i % xs.length],
+      z = zs[Math.floor(i / xs.length)];
+    p.setXYZ(i, x, seaCenterZ - z, 0);
+    // Precompute the distance to the breakers instead of searching for
+    // individual rocks in the water shader on every frame.
+    let squaredDistance = 12 ** 2;
+    for (const [rx, rz] of reefs)
+      squaredDistance = Math.min(squaredDistance, (x - rx) ** 2 + (z - rz) ** 2);
+    distance[i] = Math.sqrt(squaredDistance);
+  }
+  sea.setAttribute('reefDistance', new THREE.BufferAttribute(distance, 1));
   return sea;
 }
 
@@ -158,6 +215,8 @@ export function sunsetSea(THREE, noise) {
   // normals and the mesh so reflected highlights ride the tops of the swells.
   const swell = `
     uniform float clock;
+    ${surfPhase}
+    varying float reef;
     vec2 phase(vec2 p){
       return vec2(dot(p,vec2(.31,1.08))-1.16*clock,dot(p,vec2(-.49,.81))-.91*clock);
     }
@@ -172,24 +231,41 @@ export function sunsetSea(THREE, noise) {
     }
   `;
   return new THREE.ShaderMaterial({
-    uniforms: { waves: { value: noise }, clock: { value: 0 } },
+    uniforms: {
+      waves: { value: noise },
+      clock: { value: 0 },
+      wake: { value: new THREE.Vector3() },
+    },
     vertexShader: `
     ${swell}
     varying vec3 seaPoint;
+    attribute float reefDistance;
     void main(){
+      reef=reefDistance;
       seaPoint=(modelMatrix*vec4(position,1.)).xyz;
       seaPoint.y+=offshore(seaPoint.z)*dot(sin(phase(seaPoint.xz)),vec2(.026,.015));
       float distanceToSand=edge(seaPoint.x)-seaPoint.z;
       float crest=smoothstep(.35,1.,sin(breakerPhase(seaPoint.xz)));
       seaPoint.y+=.088*crest*smoothstep(.1,.83,distanceToSand)
         *(1.-smoothstep(1.3,4.7,distanceToSand));
+      if(reef<11.){
+        float age=mod(waveAge(seaPoint.xz)+1.,period)-1.;
+        float lift=exp(-age*age*6.);
+        seaPoint.y+=(.53*lift-.055)*(1.-smoothstep(1.,11.,reef));
+      }
+      // Stretch only the outer water, beyond the whale. Project the distant
+      // water just inside the far plane, keeping the near shore at real depth.
+      seaPoint.xz*=1.+10.*smoothstep(142.,198.,length(seaPoint.xz));
       gl_Position=projectionMatrix*viewMatrix*vec4(seaPoint,1.);
+      gl_Position.z=min(gl_Position.z,.99999*gl_Position.w);
     }`,
     fragmentShader: `
     ${swell}
     varying vec3 seaPoint;
     uniform sampler2D waves, panorama;
+    uniform vec3 wake;
     uniform float loaded,azimuth;
+    ${sunsetClouds}
     float field(vec2 p){return texture2D(waves,p).r;}
     float strip(float x,float width){
       return 1.-smoothstep(width*.55,width*1.35,abs(x));
@@ -232,7 +308,8 @@ export function sunsetSea(THREE, noise) {
       float lon=atan(reflected.x,-reflected.z)*.15915494+azimuth;
       float lat=asin(min(1.,skyHeight))*.63661977;
       vec3 cloud=texture2D(panorama,vec2(lon,clamp(lat,.003,.999)),.46).rgb;
-      sky=mix(sky,cloud*vec3(1.07,.83,.76),loaded*(.15+.28*smoothstep(0.,.079,skyHeight)));
+      sky=mix(sky,cloud*vec3(1.07,.83,.76),loaded*.16);
+      sky=mix(sky,sunsetClouds(sky,reflected,waves,clock),.58);
       vec3 sea=mix(vec3(.054,.194,.247),vec3(.105,.373,.404),.54+roll+chop);
       vec3 water=mix(sea,sky,fresnel);
       water+=vec3(.11,.092,.102)*(chop+eddy+micro+.62*capillary);
@@ -272,6 +349,30 @@ export function sunsetSea(THREE, noise) {
         water=mix(shallows+.15*flare+.21*glitter+.09*eddy,water,smoothstep(.27,2.4,depth));
         vec3 white=mix(vec3(.865,.868,.88),vec3(1.,.981,.932),.34+.66*bubbles);
         water=mix(water,white,min(1.,foam));
+      }
+      // A steep green face just ahead of the break, with a much longer
+      // trail of aerated water that stays caught between the rocks.
+      if(reef<11.){
+        float age=mod(waveAge(p)+.41*eddy+.2*micro+1.,period)-1.;
+        float shoal=1.-smoothstep(1.5,10.5,reef);
+        float lace=field(p*.67+vec2(.09,-.18)*clock+.36*eddy);
+        float froth=clamp(.53+eddy+micro+.62*(lace-.5),0.,1.);
+        float lip=smoothstep(-.26,.08,age)*(1.-smoothstep(.15,1.38,age));
+        float surge=1.-smoothstep(1.1,3.8,reef+eddy*1.6);
+        float foam=lip*(.45+froth)+surge*(.38+.69*froth);
+        vec3 face=mix(vec3(.09,.24,.29),vec3(.28,.55,.55),froth);
+        water=mix(water,face,shoal*(.48+.38*exp(-9.*age*age)));
+        water=mix(water,vec3(.91,.95,.98)*(.74+.32*lace+.18*micro),min(1.,foam*shoal));
+      }
+      // Foam peels away from the back and lingers after the dive.
+      if(wake.z>0.){
+        vec2 delta=p-wake.xy;
+        float aft=3.-delta.x;
+        float trail=smoothstep(-1.,1.,aft)*(1.-smoothstep(5.,12.,aft));
+        float rim=abs(abs(delta.y)-(.64+.16*aft+.46*eddy+.17*micro));
+        float reflection=1.-smoothstep(.1,1.,length(vec2(delta.x*.22,(delta.y+1.6*chop)*.34)));
+        water=mix(water,vec3(.09,.13,.17),reflection*wake.z*.72);
+        water=mix(water,vec3(.88,.9,.91),wake.z*trail*(1.-smoothstep(.05,.88,rim))*(.74+chop));
       }
       gl_FragColor=vec4(water,1.);
     }`,

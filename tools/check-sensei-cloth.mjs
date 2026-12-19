@@ -1,3 +1,4 @@
+import { collisionTest } from './mesh-intersections.mjs';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { loadTestModel } from './load-test-model.mjs';
@@ -69,99 +70,6 @@ function surface(mesh) {
   };
 }
 
-// A triangle can overlap several 25 mm grid cells. Only test pairs that
-// share at least one cell, including edges crossing the opposite surface.
-function visit(triangles, callback) {
-  for (const triangle of triangles) {
-    const [a, b, c] = triangle;
-    triangle.x0 = Math.min(a.x, b.x, c.x);
-    triangle.x1 = Math.max(a.x, b.x, c.x);
-    triangle.y0 = Math.min(a.y, b.y, c.y);
-    triangle.y1 = Math.max(a.y, b.y, c.y);
-    triangle.z0 = Math.min(a.z, b.z, c.z);
-    triangle.z1 = Math.max(a.z, b.z, c.z);
-    const minX = Math.floor(triangle.x0 * 40),
-      maxX = Math.floor(triangle.x1 * 40);
-    const minY = Math.floor(triangle.y0 * 40),
-      maxY = Math.floor(triangle.y1 * 40);
-    const minZ = Math.floor(triangle.z0 * 40),
-      maxZ = Math.floor(triangle.z1 * 40);
-    for (let x = minX; x <= maxX; x++)
-      for (let y = minY; y <= maxY; y++)
-        for (let z = minZ; z <= maxZ; z++)
-          if (callback(x + 2048 * (y + 2048 * z), triangle)) return true;
-  }
-  return false;
-}
-const hit = new THREE.Vector3(),
-  ray = new THREE.Ray();
-function pierces(a, b, c, d, e) {
-  ray.origin.copy(a);
-  ray.direction.subVectors(b, a);
-  const length = ray.direction.lengthSq();
-  ray.direction.normalize();
-  return ray.intersectTriangle(c, d, e, false, hit) && hit.distanceToSquared(a) < length;
-}
-function intersect(a, b, c, d, e, f) {
-  return (
-    pierces(a, b, d, e, f) ||
-    pierces(b, c, d, e, f) ||
-    pierces(c, a, d, e, f) ||
-    pierces(d, e, a, b, c) ||
-    pierces(e, f, a, b, c) ||
-    pierces(f, d, a, b, c)
-  );
-}
-function overlaps(t, candidates, skip, self) {
-  const [a, b, c] = t;
-  for (const other of candidates) {
-    if (
-      t.x0 > other.x1 ||
-      t.x1 < other.x0 ||
-      t.y0 > other.y1 ||
-      t.y1 < other.y0 ||
-      t.z0 > other.z1 ||
-      t.z1 < other.z0
-    )
-      continue;
-    const [d, e, f] = other;
-    // Faces sharing a sewn vertex meet by construction. Check every
-    // other pair, including folds within a single trouser leg.
-    if (
-      self &&
-      (a === d ||
-        a === e ||
-        a === f ||
-        b === d ||
-        b === e ||
-        b === f ||
-        c === d ||
-        c === e ||
-        c === f)
-    )
-      continue;
-    if (skip && skip(d, e, f)) continue;
-    if (intersect(a, b, c, d, e, f)) return true;
-  }
-  return false;
-}
-function collisionTest(triangles, checkSelf = false) {
-  const cells = new Map();
-  let crossed = false;
-  visit(triangles, (key, t) => {
-    let list = cells.get(key);
-    if (!list) cells.set(key, (list = []));
-    else if (checkSelf && !crossed) crossed = overlaps(t, list, null, true);
-    list.push(t);
-  });
-  const hits = (other, skip) =>
-    visit(other, (key, t) => {
-      const candidates = cells.get(key);
-      return candidates && overlaps(t, candidates, skip, false);
-    });
-  hits.crossed = crossed;
-  return hits;
-}
 const uwagi = surface(jacket),
   zubon = surface(trousers),
   arms = surface(human),
@@ -195,7 +103,7 @@ const fps = 60;
 for (const technique of TECHS.filter(
   (t) =>
     (t.cat === 'geri' && t.levels.includes('jodan')) ||
-    ['gyaku', 'age_uke', 'shuto_uke'].includes(t.id),
+    ['gyaku', 'age_uke', 'shuto_uke', 'empi'].includes(t.id),
 )) {
   const frames = getSeq(
     technique.id,
@@ -225,5 +133,62 @@ for (const { id, model: kata } of KATA_CATALOG) {
     if (height >= -0.12) check(id + ' ' + i);
   }
 }
+// Each kata enters shutō-uke from a different guard. Track moving sleeves
+// through the preparation as well as the actual block.
+let blocks = 0;
+for (const { id, model: kata, info } of KATA_CATALOG) {
+  for (const { k, tA, tB } of kata.steps) {
+    if (!/shutō-uke/i.test(info[k]?.rom)) continue;
+    blocks++;
+    for (let i = 0; i < (tA - tB) * fps; i++) {
+      const pose = evalSeq(kata.frames, tB + i / fps).pose;
+      model.draw(constrainJoints(solve(pose)), i ? 1 / fps : 1);
+      check(id + ' shutō-uke ' + k + ' frame ' + i);
+    }
+  }
+}
+assert.ok(blocks >= 14, 'include all Heian knife-hand blocks');
+// In Sandan the pressing hand passes the other cuff as the spear hand
+// withdraws behind the waist. Check both sides of that change of direction.
+const sandan = KATA_CATALOG.find(({ id }) => id === 'heian-sandan').model;
+const nukite = sandan.steps.find(({ k }) => k === 8);
+const escape = sandan.steps.find(({ k }) => k === 9);
+const first = Math.floor(nukite.tB * fps);
+const finish = Math.ceil((escape.tB + sandan.frames[escape.first].t) * fps);
+for (let i = first; i <= finish; i++) {
+  const pose = evalSeq(sandan.frames, i / fps).pose;
+  model.draw(constrainJoints(solve(pose)), i === first ? 1 : 1 / fps);
+  check('Sandan nukite and wrist escape ' + i);
+}
+// The leading thumb passes the opposite cuff twice as the crossed
+// wrists rise into jūji-uke and turn over into the pressing block.
+const godan = KATA_CATALOG.find(({ id }) => id === 'heian-godan').model;
+const rise = godan.steps.find(({ k }) => k === 9);
+const press = godan.steps.find(({ k }) => k === 10);
+const startRise = Math.floor(rise.tB * fps);
+for (let i = startRise; i <= Math.ceil(press.tA * fps); i++) {
+  const pose = evalSeq(godan.frames, i / fps).pose;
+  model.draw(constrainJoints(solve(pose)), i === startRise ? 1 : 1 / fps);
+  check('Godan crossed wrists ' + i);
+}
+// Also include all levels, closed stances and turns. Sample each key
+// directly (including those with zero hold) and the midpoint on entry.
+function checkSequence(label, frames) {
+  let start = 0;
+  for (const [i, frame] of frames.entries()) {
+    if (i && frame.t) {
+      const midpoint = evalSeq(frames, start + frame.t / 2).pose;
+      model.draw(constrainJoints(solve(midpoint)), 1);
+      check(label + ' transition ' + i);
+    }
+    model.draw(constrainJoints(solve(frame.p)), 1);
+    check(label + ' key ' + i);
+    start += frame.t + frame.h;
+  }
+}
+for (const { id, cat, levels } of TECHS)
+  for (const level of levels.length ? levels : ['chudan'])
+    checkSequence(id + ' ' + level, getSeq(id, cat, level));
+for (const { id, model: kata } of KATA_CATALOG) checkSequence(id, kata.frames);
 assert.deepEqual(errors, []);
 console.log('Sensei cloth clearance passed across ' + samples + ' poses.');

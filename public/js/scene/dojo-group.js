@@ -1,5 +1,6 @@
+import { dojoProfiles, fitDojoBuild } from './dojo-build.js';
 import { softShadows } from './training-light.js';
-import { createCharacter } from './character-legacy.js';
+import { createDojoCharacter } from './dojo-character.js';
 import { DOJO_GROUP_STUDENTS, sampleDojoGroupStudent } from './dojo-group-motion.js';
 import { DOJO_PARTNER_STUDENTS, sampleDojoPartner } from './dojo-partner-motion.js';
 
@@ -23,7 +24,10 @@ export function createDojoGroup({ THREE, envGroup, std }) {
     root.scale.setScalar(config.scale);
     (paired ? partners : group).add(root);
     const skin = std({ color: config.skin, roughness: 0.85 });
-    const student = createCharacter({
+    const build = dojoProfiles[config.id];
+    const student = createDojoCharacter({
+      build,
+      id: config.id,
       THREE,
       scene: root,
       detail: 'background',
@@ -43,6 +47,7 @@ export function createDojoGroup({ THREE, envGroup, std }) {
     });
     return {
       root,
+      build,
       student,
       index,
       sample: paired ? sampleDojoPartner : sampleDojoGroupStudent,
@@ -53,32 +58,42 @@ export function createDojoGroup({ THREE, envGroup, std }) {
   });
   let time = 0,
     reduced = false;
-  function draw(actor) {
+  function draw(actor, dt = 0) {
     const sample = actor.sample(actor.sampleIndex, time, reduced);
     actor.root.userData.technique = sample.technique;
     actor.root.userData.practicePhase = sample.phase;
     actor.root.userData.localTime = sample.localTime;
-    actor.student.draw(sample.joints);
+    actor.student.draw(fitDojoBuild(sample.joints, actor.build), dt);
     projectFeet(actor, sample.joints);
   }
-  actors.forEach(draw);
+  actors.forEach((actor) => draw(actor));
   const frustum = new THREE.Frustum(),
     projection = new THREE.Matrix4();
   return {
+    setModel(template) {
+      for (const actor of actors) {
+        actor.student.setModel(template);
+        draw(actor);
+      }
+    },
     update(dt) {
       if (reduced || document.hidden || !actors.some((actor) => actor.inView)) return;
       time += Math.max(0, dt);
-      for (const actor of actors) if (actor.inView) draw(actor);
+      for (const actor of actors) if (actor.inView) draw(actor, dt);
     },
     prepare(camera, reducedMotion = false) {
       if (reduced !== reducedMotion) {
         reduced = reducedMotion;
-        actors.forEach(draw);
+        actors.forEach((actor) => draw(actor));
       }
       camera.updateMatrixWorld();
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
       frustum.setFromProjectionMatrix(projection);
-      for (const actor of actors) actor.inView = frustum.intersectsSphere(actor.bounds);
+      for (const actor of actors) {
+        const visible = frustum.intersectsSphere(actor.bounds);
+        if (visible && !actor.inView) draw(actor);
+        actor.root.visible = actor.inView = visible;
+      }
     },
   };
 }

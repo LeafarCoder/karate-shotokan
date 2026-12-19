@@ -155,6 +155,16 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
   envGroup.add(light);
 
   const hot = new THREE.MeshBasicMaterial({ color: 0xffaa32 });
+  // A rear orbit can cross the spray. Shrink drops near the lens so they
+  // never fill the frame or abruptly clip against the camera.
+  hot.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+       float depthToDrop=-(modelViewMatrix*instanceMatrix[3]).z;
+       transformed*=smoothstep(.45,7.5,depthToDrop);`,
+    );
+  };
   const bubbles = [];
   for (let i = 0; i < 12; i++) {
     const a = random() * Math.PI * 2,
@@ -175,7 +185,7 @@ export function createVolcanicSummit({ THREE, envGroup, std, addM, rng, noiseTex
       radius: 0.095 + random() * 0.21,
     });
   }
-  const splashes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.031, 0), hot, 46);
+  const splashes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.031, 1), hot, 46);
   splashes.name = 'lava-splashes';
   splashes.frustumCulled = false;
   splashes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

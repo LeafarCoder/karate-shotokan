@@ -111,9 +111,19 @@ export function applyScans(THREE, group, kind, renderer) {
       }
     } else
       switch (mesh.name) {
+        case 'fortress-masonry':
+          surface('old_stone_wall_02', 1, 1, 0.48, 1.72, 1.97, 2.37);
+          texture('defense_wall_02', 1, 1, (map) => {
+            m.userData.erosion.value = map;
+            m.defines.FORT_EROSION = 1;
+            m.needsUpdate = true;
+          });
+          break;
         case 'beach-dunes':
           texture('seaside_rock', 2, 1, (map) => {
             m.userData.reef.value = map;
+            m.defines.COAST_ROCK = 1;
+            m.needsUpdate = true;
           });
           surface('coast_sand_01', 31, 22, 0.31, 1.57, 1.61, 1.67);
           break;

@@ -68,10 +68,21 @@ export function prepareSleeves(THREE, mesh, settle) {
     const shoulder = bone('upperarm'),
       elbow = bone('lowerarm'),
       wrist = bone('hand');
-    const oppositeElbow = skeleton.bones.find(
-      (b) => b.name === (sign > 0 ? 'lowerarm_r' : 'lowerarm_l'),
-    );
-    const other = new V();
+    const opposite = (name) =>
+      skeleton.bones.find((b) => b.name === name + '_' + (sign > 0 ? 'r' : 'l'));
+    const oppositeElbow = opposite('lowerarm'),
+      oppositeHand = opposite('hand'),
+      oppositeThumb = opposite('thumb_03'),
+      oppositeKnuckle = opposite('thumb_02'),
+      oppositeIndex = opposite('index_03'),
+      oppositePinky = opposite('pinky_03');
+    const thumb = new V(),
+      thumbJoint = new V(),
+      index = new V(),
+      pinky = new V();
+    const other = new V(),
+      hand = new V(),
+      reachAxis = new V();
     const start = new V(),
       joint = new V(),
       end = new V(),
@@ -335,10 +346,17 @@ export function prepareSleeves(THREE, mesh, settle) {
         }
       }
     }
-    function wrapArm(length, bend, tan, raise, legs) {
+    function wrapArm(length, bend, tan, raise, legs, palmContact) {
       const crossing =
         smoothstep(-u.dot(out), 0.214, 0.408) * smoothstep(u.dot(worldFront), 0.28, 0.68);
       other.setFromMatrixPosition(oppositeElbow.matrixWorld).sub(joint);
+      hand.setFromMatrixPosition(oppositeHand.matrixWorld);
+      reachAxis.copy(hand).sub(joint).sub(other).normalize();
+      thumbJoint.setFromMatrixPosition(oppositeThumb.matrixWorld);
+      if (palmContact) thumb.copy(thumbJoint).addScaledVector(reachAxis, -0.01);
+      thumbJoint.lerp(delta.setFromMatrixPosition(oppositeKnuckle.matrixWorld), 0.6);
+      index.setFromMatrixPosition(oppositeIndex.matrixWorld);
+      pinky.setFromMatrixPosition(oppositePinky.matrixWorld);
       const separation = other.length();
       other.normalize();
       const squeeze = 1 - smoothstep(separation, 0.127, 0.17);
@@ -489,11 +507,42 @@ export function prepareSleeves(THREE, mesh, settle) {
               -press * squeeze * smoothstep(j, 15, 21) * (1 - smoothstep(j, 33, 38)),
             );
           }
+          // Press the sleeve around the opposite wrist, knuckles and
+          // fingertips before enforcing the lining's own minimum radius.
+          if (j >= 28) {
+            const t = clamp(delta.subVectors(p, hand).dot(reachAxis), -0.09, 0.17);
+            const dist = delta.addScaledVector(reachAxis, -t).length();
+            const dent =
+              0.034 + 0.026 * smoothstep(t, 0, 0.06) * (1 - smoothstep(t, 0.132, 0.17)) - dist;
+            if (dent > 0) {
+              const amount = smoothstep(j, 27, 32) * dent;
+              if (j < 34) p.addScaledVector(delta, amount / Math.max(0.001, dist));
+              else p.addScaledVector(radial, -amount * 1.24);
+            }
+          }
+          // Either edge of a turning hand can reach the opposite cuff
+          // before the palm. Follow the actual finger joints.
+          if (j >= 32) {
+            const dent = Math.max(
+              0.046 - p.distanceTo(thumbJoint),
+              0.041 - p.distanceTo(index),
+              0.027 - p.distanceTo(pinky),
+            );
+            if (dent > 0) p.addScaledVector(radial, -dent * 1.4 * smoothstep(j, 31, 35));
+          }
+          // During mae-empi the folded thumb presses farther into the
+          // opposite sleeve than the flat palm. Compress the cloth over
+          // the elbow before enforcing the lining clearance below.
+          if (palmContact && j >= 20) {
+            const dent = 0.06 - p.distanceTo(thumb);
+            if (dent > 0) p.addScaledVector(radial, -Math.min(0.032, dent * 1.5) * palmContact);
+          }
           if (j >= 34) {
             // Preserve a layer of cloth outside the forearm even when
             // the elbow is folded back against the ribs.
             const axial = delta.subVectors(control, joint).dot(f);
-            const minimum = 0.036 - 0.006 * smoothstep(axial, 0.155, 0.2);
+            const minimum =
+              0.016 + 0.02 * smoothstep(axial, 0.11, 0.145) - 0.006 * smoothstep(axial, 0.155, 0.2);
             const thickness = j < 49 ? 0.0025 : j === 49 ? 0.0015 : j === 50 ? -0.0005 : -0.002;
             const pressure = delta.subVectors(p, control).dot(radial);
             const width = delta.subVectors(control, joint).dot(radial);
@@ -504,7 +553,7 @@ export function prepareSleeves(THREE, mesh, settle) {
         }
       }
     }
-    return (chest, legs, dt) => {
+    return (chest, legs, dt, palmContact) => {
       start.setFromMatrixPosition(shoulder.matrixWorld);
       joint.setFromMatrixPosition(elbow.matrixWorld);
       end.setFromMatrixPosition(wrist.matrixWorld);
@@ -543,7 +592,7 @@ export function prepareSleeves(THREE, mesh, settle) {
           .add(correction(morph.position, i))
           .applyMatrix4(skin(i, work));
       }
-      wrapArm(length, bend, tan, raise, legs);
+      wrapArm(length, bend, tan, raise, legs, palmContact);
       smoothCap();
       gatherSleeve(pull, raise, bend);
       blendSeam();
@@ -562,7 +611,7 @@ export function prepareSleeves(THREE, mesh, settle) {
     ])
       legs.push({ start: bone(a), end: bone(b), r, a: new V(), dir: new V() });
   }
-  return (active, dt) => {
+  return (active, dt, pose) => {
     for (let j = 0; j < matrices.length; j++)
       matrices[j].multiplyMatrices(skeleton.bones[j].matrixWorld, skeleton.boneInverses[j]);
     if (active)
@@ -571,8 +620,8 @@ export function prepareSleeves(THREE, mesh, settle) {
         leg.length = leg.dir.setFromMatrixPosition(leg.end.matrixWorld).sub(leg.a).length();
         leg.dir.normalize();
       }
-    left(matrices[chest], active ? legs : null, dt);
-    right(matrices[chest], active ? legs : null, dt);
+    left(matrices[chest], active ? legs : null, dt, pose.hR.palmContact);
+    right(matrices[chest], active ? legs : null, dt, pose.hL.palmContact);
     color.needsUpdate = normal.needsUpdate = position.needsUpdate = true;
   };
 }

@@ -1,4 +1,7 @@
-import { add } from './math.js';
+import { poseKick } from './kick-motion.js';
+import { solve } from './kinematics.js';
+import { legKey, constrainJoints } from './joint-limits.js';
+import { add, rotY } from './math.js';
 import { FRONT_STANCE as FRONT } from '../data/posture.js';
 import { frontStance } from './front-stance.js';
 import {
@@ -18,7 +21,6 @@ import {
   SHOMEN,
   LEFT_HANMI,
   ft,
-  air,
   H,
   W,
   HK,
@@ -116,11 +118,12 @@ function getSeq(id, cat, lv) {
       return { ...f, p: postures.get(f.p) };
     }),
   );
-  if (id === 'gyaku') {
-    for (const { p } of frames) setHandRollKeys(p);
-  }
-  if (id === 'choku' || id === 'age_uke' || id === 'shuto_uchi') {
+  // Blend rotations, including the roll around the forearm. Blending
+  // opposite thumb vectors through zero can flip the palm in one frame.
+  if (cat === 'dachi' || ['choku', 'age_uke', 'shuto_uchi', 'shuto_uke', 'uraken'].includes(id)) {
     for (const frame of frames) frame.jointArms = true;
+  } else {
+    for (const { p } of frames) setHandRollKeys(p);
   }
   if (['choku', 'gyaku', 'oi', 'age', 'ura'].includes(id)) {
     for (const frame of frames) frame.closeChamber = true;
@@ -434,135 +437,174 @@ const SEQ = {
     ];
   },
   mawashi(lv) {
-    const R0 = P({ ...zenL(), ...KAMAE, label: 'Kamae' });
-    const C = P({
-      pel: [0.08, 0.82, 0.36, 45],
-      L: ft(R0.L.p[0], R0.L.p[2], 45),
-      R: air([-0.5, 0.78, 0.4], [-0.53, -0.21, -0.82], [0.84, 0, -0.54]),
-      RK: [0, 0.25, 1],
-      LH: GUARD_L,
-      RH: GUARD_R,
-      label: 'Joelho ao lado',
-    });
-    const pos = { chudan: [0.05, 0.95, 1.25], jodan: [0.05, 1.32, 1.15] }[lv];
-    const E = P({
-      pel: [0.1, 0.84, 0.35, 80],
-      lean: [0.05, -0.02, -0.04],
-      L: ft(R0.L.p[0], R0.L.p[2], 100),
-      R: air(pos, [0, 0, 1], [1, 0, 0]),
-      RK: [1, 0.3, 0],
-      LH: GUARD_L,
-      RH: GUARD_R,
-      label: 'Kime',
-    });
-    return [
-      F(R0, 0, 0.5),
-      F(C, 0.32, 0),
-      F(E, 0.16, 0.35, { e: 'out', kime: 1 }),
-      F({ ...C, label: 'Hiki-ashi (recolher)' }, 0.2, 0),
-      F({ ...R0, label: 'Pousar' }, 0.45, 0),
-    ];
+    const high = lv === 'jodan';
+    const start = P({ ...zenL(), ...KAMAE, label: 'Kamae' });
+    const pivot = (yaw) => ft(start.L.p[0], start.L.p[2], yaw);
+    const chamber = kickPose(
+      {
+        pel: [0.09, 0.93, 0.4, 45],
+        pelvicTilt: [0.18, 0, -0.43],
+        lean: [0.035, -0.01, -0.07],
+        L: pivot(55),
+        LH: GUARD_L,
+        RH: GUARD_R,
+        label: 'Joelho ao lado',
+      },
+      [51, 42, 26, 111, 0, -27, 0],
+    );
+    const strike = kickPose(
+      {
+        pel: [0.125, 1.01, 0.415, 73],
+        pelvicTilt: [0, 0, high ? -1.57 : -0.92],
+        lean: [0.065, -0.055, high ? -0.26 : -0.175],
+        L: pivot(105),
+        LH: GUARD_L,
+        RH: GUARD_R,
+        label: 'Kime',
+      },
+      [17, 44, 5, 16, 0, -45, 0],
+    );
+    return kickSequence(start, chamber, strike, 0.32, 0.2, 0.35, 0.23, 0.45);
   },
   keage(lv) {
-    const K0 = P({ ...KIBA, head: -90, LH: HK(1), RH: HK(-1), label: 'Kiba-dachi' });
-    const C = P({
-      pel: [0.3, 0.8, 0, 15],
-      head: -80,
-      L: ft(0.42, 0, 30),
-      R: air([0.1, 0.5, 0.06], [0, -0.4, 1], [1, 0, 0]),
-      LK: [1, 0, 0.4],
-      RK: [-0.3, 0.5, 1],
-      LH: HK(1),
-      RH: HK(-1, 0.3),
-      label: 'Joelho em cima',
-    });
-    const pos = { chudan: [-0.56, 0.94, 0.1], jodan: [-0.46, 1.28, 0.1] }[lv];
-    const E = P({
-      pel: [0.3, 0.8, 0, 20],
-      lean: [0.1, -0.03, 0],
-      head: -80,
-      L: ft(0.42, 0, 55),
-      R: air(pos, [0, -0.2, 1], [1, 0, 0]),
-      RK: [0, 0, 1],
-      LK: [1, 0, 0.4],
-      LH: HK(1),
-      RH: HK(-1, 0.3),
-      label: 'Kime (estalo)',
-    });
-    return [
-      F(K0, 0, 0.5),
-      F(C, 0.32, 0),
-      F(E, 0.14, 0.12, { e: 'out', kime: 1 }),
-      F({ ...C, label: 'Hiki-ashi (recolher)' }, 0.16, 0),
-      F({ ...K0, label: 'Pousar' }, 0.4, 0),
-    ];
+    return sideSnap(lv);
   },
   kekomi(lv) {
-    const K0 = P({ ...KIBA, head: -90, LH: HK(1), RH: HK(-1), label: 'Kiba-dachi' });
-    const C = P({
-      pel: [0.3, 0.8, 0, 15],
-      head: -80,
-      L: ft(0.42, 0, 30),
-      R: air([0.1, 0.5, 0.06], [0, -0.4, 1], [1, 0, 0]),
-      LK: [1, 0, 0.4],
-      RK: [-0.3, 0.5, 1],
-      LH: HK(1),
-      RH: HK(-1, 0.3),
-      label: 'Joelho em cima',
-    });
-    const pos = { chudan: [-0.6, 0.92, 0.02], jodan: [-0.5, 1.25, 0.04] }[lv];
-    const E = P({
-      pel: [0.32, 0.8, 0, 25],
-      lean: [0.14, -0.04, 0],
-      head: -80,
-      L: ft(0.42, 0, 70),
-      R: air(pos, [0, -0.35, 1], [1, 0, 0]),
-      RK: [0, 0, 1],
-      LK: [1, 0, 0.4],
-      LH: HK(1),
-      RH: HK(-1, 0.3),
-      label: 'Kime (empurrar)',
-    });
-    return [
-      F(K0, 0, 0.5),
-      F(C, 0.32, 0),
-      F(E, 0.2, 0.4, { e: 'out', kime: 1 }),
-      F({ ...C, label: 'Hiki-ashi (recolher)' }, 0.22, 0),
-      F({ ...K0, label: 'Pousar' }, 0.4, 0),
-    ];
+    return sideThrust(lv);
   },
   ushiro(lv) {
-    const R0 = P({ ...zenL(), ...KAMAE, label: 'Kamae' });
-    const C = P({
-      pel: [0.23, 0.8, 0.42, -180],
-      head: -280,
-      L: ft(R0.L.p[0], R0.L.p[2], -120),
-      R: air([0.31, 0.48, 0.38], [0, -1, -0.2], [0, 0.2, -1]),
-      RK: [0, 0.4, -1],
-      LH: GUARD_L,
-      RH: GUARD_R,
-      label: 'Rodar e olhar',
-    });
-    const pos = { chudan: [0.3, 0.95, 1.24], jodan: [0.3, 1.25, 1.12] }[lv];
-    const E = P({
-      pel: [0.23, 0.82, 0.4, -180],
-      lean: [0, -0.05, -0.15],
-      head: -280,
-      L: ft(R0.L.p[0], R0.L.p[2], -165),
-      R: air(pos, [0, -1, -0.15], [0, 0.15, -1]),
-      RK: [0, -1, 0.15],
-      LH: GUARD_L,
-      RH: GUARD_R,
-      label: 'Kime',
-    });
-    return [
-      F(R0, 0, 0.5),
-      F(C, 0.4, 0),
-      F(E, 0.18, 0.4, { e: 'out', kime: 1 }),
-      F({ ...C, label: 'Hiki-ashi (recolher)' }, 0.22, 0),
-      F({ ...R0, label: 'Voltar' }, 0.55, 0),
-    ];
+    const high = lv === 'jodan';
+    const start = P({ ...zenL(), ...KAMAE, label: 'Kamae' });
+    const pivot = (yaw) => ft(start.L.p[0], start.L.p[2], yaw);
+    const chamber = kickPose(
+      {
+        pel: [0.23, 0.91, 0.42, -180],
+        head: -260,
+        L: pivot(-140),
+        LH: GUARD_L,
+        RH: GUARD_R,
+        label: 'Rodar e olhar',
+      },
+      [63, 7, 0, 122, 0, -12, 0],
+    );
+    const strike = kickPose(
+      {
+        pel: [0.23, 0.94, 0.42, -180],
+        head: -260,
+        pelvicTilt: [0, 0, high ? -2.8 : -1.38],
+        lean: [0, high ? -0.17 : -0.09, high ? -0.39 : -0.28],
+        L: pivot(-165),
+        LH: GUARD_L,
+        RH: GUARD_R,
+        label: 'Kime',
+      },
+      [-28, 0, 0, 16, 0, 9, 0],
+    );
+    return kickSequence(start, chamber, strike, 0.45, 0.25, 0.4, 0.29, 0.55);
   },
 };
+
+// Hip flexion, abduction and rotation, knee bend, shin rotation,
+// ankle pitch and roll, all in degrees in the moving pelvis frame.
+function kickPose(body, key) {
+  const pose = P({ ...body, R: ft(0, 0) });
+
+  return poseKick(pose, 'R', key);
+}
+function kickSequence(start, chamber, strike, lift, extend, hold, fold, land) {
+  const entry = legKey(constrainJoints(solve(start)), 'R');
+  poseKick(start, 'R', entry);
+  return [
+    F(start, 0, 0.5),
+    F(chamber, lift, 0),
+    F(strike, extend, hold, { kime: 1 }),
+    F({ ...chamber, label: 'Hiki-ashi (recolher)' }, fold, 0),
+    F({ ...start, label: 'Pousar' }, land, 0),
+  ];
+}
+
+function sideSnap(lv) {
+  const high = lv === 'jodan';
+  const start = P({ ...KIBA, head: -80, LH: HK(1), RH: HK(-1), label: 'Kiba-dachi' });
+  const guard = { head: -80, LH: HK(1), RH: HK(-1, 0.3) };
+  const chamber = kickPose(
+    {
+      ...guard,
+      pel: [0.32, 0.92, 0, 5],
+      pelvicTilt: [0.27, 0, 0],
+      lean: [0.075, 0, 0],
+      L: ft(0.42, 0, 35),
+      label: 'Joelho em cima',
+    },
+    [71, 31, 5, 132, -12, 0, 4],
+  );
+  const strike = kickPose(
+    {
+      ...guard,
+      pel: [0.425, 1.01, 0, 10],
+      pelvicTilt: [high ? 1.52 : 0.9, 0, 0],
+      lean: [high ? 0.27 : 0.18, -0.055, 0],
+      L: ft(0.42, 0, 70),
+      label: 'Kime (estalo)',
+    },
+    [37, 44, 0, 29, 0, -12, 8],
+  );
+  return kickSequence(start, chamber, strike, 0.34, 0.18, 0.12, 0.19, 0.4);
+}
+
+function sideThrust(lv) {
+  const high = lv === 'jodan';
+  // Start with the knees already tracking inside the hip limits. Otherwise
+  // the solver has to swivel the support thigh during the weight transfer.
+  const start = P({
+    ...KIBA,
+    L: ft(0.42, 0, 3),
+    R: ft(-0.42, 0, -3),
+    LK: [0.95, 0, 1],
+    RK: [-0.95, 0, 1],
+    head: -80,
+    LH: HK(1),
+    RH: HK(-1),
+    label: 'Kiba-dachi',
+  });
+  const guard = { head: -80, LH: HK(1), RH: HK(-1, 0.3) };
+  const chamber = kickPose(
+    {
+      ...guard,
+      pel: [0.375, 1, -0.065, 14],
+      cy: -14,
+      pelvicTilt: [0.55, 0, -0.19],
+      lean: [0.1, 0, 0],
+      L: ft(0.42, 0, 53),
+      LA: rotY([1, 0, 0], 47),
+      label: 'Joelho em cima',
+    },
+    [74, 37, -1, 122, -15, 11, 7],
+  );
+  // Turn the pelvis under the guard. Keep the planted knee's hinge distinct
+  // from toe yaw so the pivot continues through extension at either height.
+  const strike = kickPose(
+    {
+      ...guard,
+      pel: high ? [0.407, 1.03, -0.046, 24] : [0.416, 1.025, -0.007, 17],
+      cy: high ? -24 : -17,
+      pelvicTilt: high ? [1.71, 0, 0.2] : [0.98, 0, -0.04],
+      lean: [high ? 0.29 : 0.19, -0.055, 0],
+      L: ft(0.42, 0, 70),
+      LA: rotY([1, 0, 0], high ? 55 : 60),
+      label: 'Kime (empurrar)',
+    },
+    high ? [2, 43, -13, 14, 5, 10, 9] : [0, 43, -8, 14, -1, 10, 9],
+  );
+  // Keep the knee high while the heel drives out. Retrace the same arc
+  // during hiki-ashi, with no sudden stop at the chamber or impact.
+  strike.R.kickArc = [17, 4, 20, 18, -12, 7.5, 0];
+  const frames = kickSequence(start, chamber, strike, 0.43, 0.3, 0.35, 0.32, 0.43);
+  // Release the loaded ankle pitch as the foot leaves the floor, before
+  // the unloaded dorsiflexion limit takes effect. Offsets are midpoint degrees.
+  start.R.kickArc = [0, 0, 0, 0, 0, -13, 0];
+  for (const frame of frames.slice(1)) frame.dynamics = { kind: 'flow' };
+  return frames;
+}
 
 export { LV, zenL, KAMAE, KIBA, HACHI, ST, F, fixAxes, getSeq, stanceSeq, punchR, punchL, SEQ };

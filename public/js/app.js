@@ -68,10 +68,8 @@ const state = {
   character: 'legacy',
   orbitSpeed: 1,
   showTarget: true,
-  sceneryMotion: true,
 };
 try {
-  state.sceneryMotion = localStorage.getItem('kihon3d.sceneryMotion') !== 'false';
   state.showTarget = localStorage.getItem('kihon3d.showTarget') !== 'false';
 } catch {}
 $('showTarget').checked = state.showTarget;
@@ -79,19 +77,6 @@ $('showTarget').addEventListener('change', (event) => {
   state.showTarget = event.target.checked;
   try {
     localStorage.setItem('kihon3d.showTarget', String(state.showTarget));
-  } catch {}
-});
-const motionSetting = window.matchMedia('(prefers-reduced-motion: reduce)');
-function syncSceneryMotion() {
-  $('sceneryMotion').disabled = motionSetting.matches;
-  $('sceneryMotion').checked = state.sceneryMotion && !motionSetting.matches;
-}
-motionSetting.addEventListener('change', syncSceneryMotion);
-syncSceneryMotion();
-$('sceneryMotion').addEventListener('change', (event) => {
-  state.sceneryMotion = event.target.checked;
-  try {
-    localStorage.setItem('kihon3d.sceneryMotion', String(state.sceneryMotion));
   } catch {}
 });
 const pathToggles = [$('movementKataPath')];
@@ -363,7 +348,11 @@ let soundUnlocked = false;
 let soundBlocked = false;
 let automaticSpeech = false;
 function syncAmbience() {
-  ambience.update(state.env, ambienceSwitch.checked && soundUnlocked && state.playing);
+  ambience.update(
+    state.env,
+    ambienceSwitch.checked && soundUnlocked && state.playing,
+    state.reactor,
+  );
 }
 function selectEnvironment(name) {
   dojoPanel.close();
@@ -940,7 +929,9 @@ if (KATA_CATALOG.some((kata) => kata.id === requestedKata)) {
 selectKata(savedKata);
 const previewSensei = localModels && new URLSearchParams(location.search).get('model') === 'sensei';
 setCharacterModel(previewSensei ? 'sensei' : 'legacy');
-selectEnvironment(savedEnv);
+selectEnvironment(
+  new URLSearchParams(location.search).get('env') === 'reator' ? 'reator' : savedEnv,
+);
 applyTheme();
 setMode(savedMode === 'kata' ? 'kata' : 'kihon');
 const welcoming = initWalkthrough(state.mode === 'kata' ? selectedKata : null, () => {

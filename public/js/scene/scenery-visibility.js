@@ -121,7 +121,7 @@ export function sceneryVisibility(THREE, group) {
   });
   const ocean = group.getObjectByName('beach-sea');
   if (ocean) {
-    const box = new THREE.Box3().setFromObject(ocean).expandByScalar(0.35);
+    const box = new THREE.Box3().setFromObject(ocean).expandByScalar(0.6);
     // The sea is much wider than the view. When looking inland opposite
     // corners can pass separate plane tests even with all rays pointing away.
     const corner = new THREE.Vector3();

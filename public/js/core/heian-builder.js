@@ -71,7 +71,10 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
     }
     if (move.travel === 'still') target = { ...target, L: frames.at(-1).p.L, R: frames.at(-1).p.R };
     const previous = frames.at(-1).p;
-    const positioned = (pose, label, yaw = move.yaw) => P(placeIn({ ...pose, label }, yaw, nextC));
+    const positioned = (pose, label, yaw = move.yaw) => ({
+      ...P(placeIn({ ...pose, label }, yaw, nextC)),
+      kataPivot: pose.kataPivot,
+    });
     const keepKickGuard = (pose) =>
       ['mae', 'mae-high'].includes(move.tech)
         ? { ...pose, LH: previous.LH, RH: previous.RH, kihonArms: true }
@@ -100,23 +103,48 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
         frames.push(F(positioned(arc, 'Arco exterior do pontapé'), 0.22, 0));
       }
     } else if (move.tech === 'stamp-empi') {
-      frames.push(F(positioned(stampLift(raw, move), 'Joelho junto à perna de apoio'), 0.45, 0));
+      frames.push(
+        F(
+          positioned(
+            { ...stampLift(raw, move), kataPivot: move.active === 'L' ? 'R' : 'L' },
+            'Joelho junto à perna de apoio',
+          ),
+          0.45,
+          0,
+        ),
+      );
     } else if (move.travel === 'jump') {
       const [crouch, tuck, descent] = jumpPhases(raw);
-      frames.push(F(positioned(crouch, 'Flexão para impulsionar', facing), 0.25, 0));
+      frames.push({
+        ...F(positioned(crouch, 'Flexão para impulsionar', facing), 0.25, 0),
+        armArc: { stagger: 0.18 },
+      });
       frames.push(
-        F(positioned(tuck, 'Salto: recolher os dois joelhos', (facing + move.yaw) / 2), 0.3, 0),
+        F(
+          positioned(
+            { ...tuck, kataPivot: 'pel' },
+            'Salto: recolher os dois joelhos',
+            (facing + move.yaw) / 2,
+          ),
+          0.3,
+          0,
+        ),
       );
       frames.push(F(positioned(descent, 'Preparar a aterragem', move.yaw), 0.2, 0));
     } else if (move.spin) {
-      frames.push(
-        F(
+      // Withdraw the pressing hand first. Leave the spear hand extended
+      // until it has cleared the jacket on the way behind the back.
+      frames.push({
+        ...F(
           positioned(wristEscape(raw), 'Libertar o pulso por trás das costas', facing + 90),
           0.4,
           0,
         ),
+        armArc: { L: 24, shoulder: true, stagger: -0.3, extension: { R: 0.55 } },
+      });
+      frames.push(
+        F(positioned({ ...raw, kataPivot: 'pel' }, 'Rodar e abrir o braço', move.yaw - 90), 0.4, 0),
       );
-      frames.push(F(positioned(raw, 'Rodar e abrir o braço', move.yaw - 90), 0.4, 0));
     } else if (move.tech === 'grab-zuki' || move.sweep) {
       const sweep = rawPose({
         ...move,
@@ -126,14 +154,32 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
       });
       frames.push(
         F(
-          positioned(move.sweep ? sweep : { ...raw, ...hands('shuto') }, 'Mão aberta e controlo'),
+          positioned(
+            move.sweep ? { ...sweep, kataPivot: 'pel' } : { ...raw, ...hands('shuto') },
+            'Mão aberta e controlo',
+          ),
           0.65,
           0.1,
         ),
       );
     } else {
       const prep = preparationHands(move);
-      if (prep) frames.push(F(positioned({ ...raw, ...prep }, 'Preparar a técnica'), 0.3, 0));
+      if (prep) {
+        const frame = F(positioned({ ...raw, ...prep }, 'Preparar a técnica'), 0.3, 0);
+        // Allow the rising knife hand to pass in front of the other
+        // forearm when unfolding the paired guard after the side kick.
+        if (move.tech === 'shuto' && previous.authoredLegAxes)
+          frame.armArc = move.active === 'L' ? { L: 48, R: -25 } : { L: 25, R: -48 };
+        // Uncross the spear-hand guard before lifting the knife hand.
+        if (move.tech === 'shuto' && definition.moves[index - 1]?.tech === 'nukite')
+          frame.armArc = { L: 30, R: -30, shoulder: true, stagger: 0.29 };
+        // Give the thumb room as the crossed hands start to press down.
+        if (move.tech === 'osae') frame.armArc = { L: -5, R: 6, shoulder: true };
+        // Clear the stacked fists when leaving mizu-gamae.
+        if (move.tech === 'uchi' && definition.moves[index - 1]?.tech === 'mizu')
+          frame.armArc = move.active === 'L' ? { L: 32 } : { R: -32 };
+        frames.push(frame);
+      }
     }
     const kiai = definition.kiai.includes(n);
     frames.push({
@@ -145,6 +191,21 @@ export function buildHeianVariant(definition, openingModel, openingInfo) {
       ),
       ...(['empi', 'empi-palm'].includes(move.tech) && {
         leadingArm: move.active === 'L' ? 'R' : 'L',
+      }),
+      // Spread the arms before folding the pressing hand under nukite.
+      ...(move.tech === 'nukite' &&
+        definition.moves[index + 1]?.spin && {
+          armArc: { L: 20, R: -35, shoulder: true, stagger: -0.16 },
+        }),
+      // Lead slightly with the left hand on the rise so its tucked thumb
+      // clears the right cuff before the wrists cross in jūji-uke.
+      ...(['juji-high', 'osae'].includes(move.tech) && {
+        armArc: {
+          L: 15,
+          R: move.tech === 'osae' ? -25 : -38,
+          shoulder: true,
+          stagger: move.tech === 'juji-high' ? -0.05 : 0,
+        },
       }),
       kiai,
     });

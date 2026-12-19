@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createDojoGroup } from '../public/js/scene/dojo-group.js';
+import { dojoProfiles, fitDojoBuild } from '../public/js/scene/dojo-build.js';
 import {
   DOJO_GROUP_STUDENTS,
   sampleDojoGroupStudent,
@@ -14,6 +15,7 @@ import { len, sub } from '../public/js/core/math.js';
 
 const solo = DOJO_GROUP_STUDENTS;
 const paired = DOJO_PARTNER_STUDENTS;
+const students = [...solo, ...paired];
 assert.equal(solo.length, 4);
 assert.equal(paired.length, 4);
 assert(
@@ -59,8 +61,11 @@ for (let time = 0; time <= 60; time += 0.15) {
       contactChecks++;
     }
   }
-  for (const { joints: j } of [...individual, ...partners]) {
+  for (const [index, { joints: j }] of [...individual, ...partners].entries()) {
+    const fit = fitDojoBuild(j, dojoProfiles[students[index].id]);
     for (const side of ['L', 'R']) {
+      assert.deepEqual(fit['h' + side].w, j['h' + side].w, 'build preserves wrist targets');
+      assert.deepEqual(fit['foot' + side], j['foot' + side], 'build preserves foot placement');
       for (const [a, b, expected] of [
         ['hip' + side, 'knee' + side, B.thigh],
         ['sh' + side, 'el' + side, B.upper],

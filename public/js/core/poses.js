@@ -42,7 +42,7 @@ function air(p, d, u, toeLift = 0) {
 }
 // hand: wrist position relative to pelvis (torso frame unless w), elbow pole, thumb direction
 function H(p, e, t, o = {}) {
-  return { p, e, t, open: !!o.open, w: !!o.w };
+  return { p, e, t, open: !!o.open, w: !!o.w, ...(o.gesture && { gesture: o.gesture }) };
 }
 const W = (p, e, t, o = {}) => H(p, e, t, { ...o, w: true });
 const HK = (s, height = HIKITE.height) => ({
@@ -87,6 +87,7 @@ function P(o) {
     let a = cross(nrm(c.e), u);
     if (len(a) < 0.3) a = cross(nrm(c.e), [0, -1, 0]);
     c.e = nrm(a);
+    if (h.gesture) c.gesture = h.gesture;
     if (h.shoulderProtraction) c.shoulderProtraction = h.shoulderProtraction;
     if (h.palmContact) c.palmContact = h.palmContact;
     if (h.gripInset) c.gripInset = h.gripInset;
@@ -141,6 +142,7 @@ function mirror(p) {
     e: [h.e[0], -h.e[1], -h.e[2]],
     t: m(h.t),
     open: h.open,
+    ...(h.gesture && { gesture: h.gesture }),
     straight: h.straight,
     ...(h.shoulderProtraction && { shoulderProtraction: h.shoulderProtraction }),
     ...(h.palmContact && { palmContact: h.palmContact }),
@@ -202,7 +204,7 @@ function lerpFoot(a, b, t, oa, ob, continuousDetour = false) {
     // crescent step (forward/backward steps pass close to the supporting foot)
     if (oa && Math.abs(dz) > Math.abs(dx) && hd > 0.3) {
       const ox = lerp(oa.p[0], ob.p[0], t),
-        side = Math.sign(p[0] - ox) || 1;
+        side = Math.max(-1, Math.min(1, (p[0] - ox) / 0.09));
       p[0] = lerp(p[0], ox + side * 0.09, 0.55 * arc);
     }
     // the moving foot walks around the supporting foot instead of through it
@@ -265,6 +267,8 @@ const clamp01 = (x) => Math.min(1, Math.max(0, x));
 function lerpHand(a, b, ka, kt) {
   let rollProgress = ka;
   const p = lerp3(a.p, b.p, ka);
+  // Lead the receiving hand around the sleeve on the way to mae-empi.
+  if (a.palmContact || b.palmContact) p[2] += 0.1 * Math.sin(Math.PI * ka);
   if ((a.lowGuard && b.hikite) || (a.hikite && b.lowGuard)) {
     // The straight path to the hip cuts across the raised thigh.
     p[1] += 0.1 * Math.sin(Math.PI * ka);
@@ -278,6 +282,7 @@ function lerpHand(a, b, ka, kt) {
     e: lerp3(a.e, b.e, ka),
     t: lerp3(a.t, b.t, kt),
     open: ka < 0.5 ? a.open : b.open,
+    ...((a.gesture || b.gesture) && { gesture: ka < 0.5 ? a.gesture : b.gesture }),
     ...((a.shoulderProtraction || b.shoulderProtraction) && {
       shoulderProtraction: lerp(a.shoulderProtraction || 0, b.shoulderProtraction || 0, ka),
     }),

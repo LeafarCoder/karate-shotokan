@@ -62,7 +62,7 @@ To add a technique, define its keyframe sequence in `core/techniques.js` and its
 
 ## Practice views
 
-Open **Cenário** to choose a setting. Turn off **Movimento de fundo** to freeze the scenery while the technique or kata keeps playing. The app remembers both choices on this device. The system’s reduced motion setting also pauses scenery.
+Open **Cenário** to choose a setting. The app remembers your choice on this device. The scenery stays animated while you practise, including when you pause a technique or kata.
 
 Scroll or pinch to zoom. Outdoors, you can zoom out to see three times as much width at the practice area. Tilt the camera down for a bird’s-eye view.
 

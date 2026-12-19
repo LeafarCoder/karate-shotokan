@@ -9,11 +9,15 @@ import { evalSeq } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
 import { constrainJoints } from '../public/js/core/joint-limits.js';
 import { mirror } from '../public/js/core/poses.js';
-const [asset, metadata] = await loadTestModel();
+const rig = process.argv[2] || 'mpfb-human';
+const [asset, metadata] = await loadTestModel(rig);
 const model = createMpfbCharacter({ THREE, scene: new THREE.Scene(), root: asset.scene, metadata });
 asset.scene.updateMatrixWorld(true);
 const head = model.bones.get('head'),
   neck = model.bones.get('neck_01');
+const headBind = head.getWorldQuaternion(new THREE.Quaternion()).invert();
+const neckBind = neck.getWorldQuaternion(new THREE.Quaternion()).invert();
+const up = new THREE.Vector3(0, 1, 0);
 const links = [head].map((b) => ({
   bone: b,
   local: b.position.clone(),
@@ -33,6 +37,8 @@ asset.scene.traverse((mesh) => {
   const ids = mesh.geometry.attributes.skinIndex,
     weights = mesh.geometry.attributes.skinWeight,
     pos = mesh.geometry.attributes.position;
+  // Keep the original MPFB sample and cap oversampling on dense hair meshes.
+  const stride = rig === 'mpfb-human' ? 11 : Math.max(11, Math.ceil(pos.count / 500));
   for (let i = 0; i < pos.count; i++) {
     let sum = 0;
     for (let n = 0; n < 4; n++)
@@ -43,7 +49,7 @@ asset.scene.traverse((mesh) => {
       .boneTransform(i, new THREE.Vector3().fromBufferAttribute(pos, i))
       .applyMatrix4(mesh.matrixWorld);
     if (world.y < metadata.bones.head.head[1] - 0.02) continue;
-    if (i % 11 === 0) vertices.push({ mesh, index: i, local: head.worldToLocal(world) });
+    if (i % stride === 0) vertices.push({ mesh, index: i, local: head.worldToLocal(world) });
   }
 });
 assert.ok(vertices.length > 100, 'sample actual face/scalp/head skin vertices');
@@ -73,6 +79,16 @@ for (const kata of sequences) {
       const raw = evalSeq(kata.frames, time).pose;
       const joints = constrainJoints(solve(flipped ? mirror(raw) : raw));
       model.draw(joints, 1 / 60);
+      const gaze = head.getWorldQuaternion(new THREE.Quaternion()).multiply(headBind).normalize();
+      const lower = neck.getWorldQuaternion(new THREE.Quaternion()).multiply(neckBind).normalize();
+      const turn = THREE.MathUtils.degToRad(joints.head - joints.T);
+      const upper = lower.invert().multiply(gaze);
+      const expected = new THREE.Quaternion().setFromAxisAngle(up, turn * 0.6);
+      assert.ok(upper.angleTo(expected) < 1e-6, kata.id + ': skull shares the neck turn');
+      if (joints.pelvicTilt || Math.hypot(...joints.lean) < 1e-6) {
+        expected.setFromAxisAngle(up, THREE.MathUtils.degToRad(joints.head));
+        assert.ok(gaze.angleTo(expected) < 1e-5, kata.id + ': preserve the intended gaze');
+      }
       if (kata.id === 'heian-nidan' && kata.extra.includes(time)) {
         const side = flipped ? 'l' : 'r';
         const toes = model.bones
@@ -124,5 +140,5 @@ for (const kata of sequences) {
     }
 }
 console.log(
-  `Human head checks passed: ${samples} mirrored kata/kihon poses, ${vertices.length} face/scalp vertices; fixed neck attachments and rigid head shape (max drift ${worst.toExponential(2)}m).`,
+  `${rig} head checks passed: ${samples} mirrored kata/kihon poses, ${vertices.length} face/scalp vertices, shared turn, fixed neck attachments and rigid head shape (max drift ${worst.toExponential(2)}m).`,
 );

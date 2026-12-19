@@ -1,8 +1,9 @@
+import { sceneSurprise } from '../public/js/scene/scene-surprises.js';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { solve } from '../public/js/core/kinematics.js';
 import { getSeq } from '../public/js/core/techniques.js';
-import { cloudTexture } from '../public/js/scene/atmosphere.js';
+import { cloudTexture, sunsetSea } from '../public/js/scene/atmosphere.js';
 import { trainingLight } from '../public/js/scene/training-light.js';
 import { volcanicRockMaterial } from '../public/js/scene/volcanic-rock.js';
 import { sceneryVisibility } from '../public/js/scene/scenery-visibility.js';
@@ -368,3 +369,64 @@ assert(
 console.log(
   'Lighthouse beacon passed: 30-second rotation, fixed source, short local light, fog-aware beam and static initial state.',
 );
+
+// Exercise multiple complete cycles without a wall-clock timer or live renderer.
+for (const [kind, feature] of Object.entries({
+  praia: 'whale-back',
+  natureza: 'stream-butterflies',
+  vulcao: 'lava-fountain',
+  neve: 'snow-hare',
+  dojo: 'origami-crane',
+  ferroviarios: 'stray-basketball',
+})) {
+  const group = new THREE.Group();
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(), sunsetSea(THREE, new THREE.Texture()));
+  sea.name = 'beach-sea';
+  if (kind === 'praia') group.add(sea);
+  const tick = sceneSurprise(THREE, group, kind, rng(715));
+  const event = group.getObjectByName('scene-surprise');
+  const subject = event.getObjectByName(feature);
+  assert(subject && !event.visible);
+  let previous = false,
+    visibleFrames = 0;
+  const starts = [];
+  for (let i = 1; i <= 240 * 20; i++) {
+    tick(0.05);
+    if (event.visible && !previous) starts.push(i / 20);
+    previous = event.visible;
+    if (!event.visible) {
+      assert.equal(sea.material.uniforms.wake.value.z, 0);
+      continue;
+    }
+    const age = i / 20 - starts.at(-1);
+    if (age > 2.45 && age < 2.6) {
+      if (kind === 'praia') {
+        const blow = event.getObjectByName('whale-blow');
+        const wake = sea.material.uniforms.wake.value;
+        assert(subject.position.y > -1);
+        assert(
+          subject.position.z < -110 && subject.position.z > -142,
+          'whale stays far offshore and clear of the stretched horizon',
+        );
+        assert.equal(wake.y, subject.position.z);
+        assert.equal(wake.x, subject.position.x);
+        assert.equal(blow.position.z, subject.position.z);
+        assert(wake.z > 0.9);
+        assert(blow.material.uniforms.clock.value > 2.4);
+      }
+      if (kind === 'neve')
+        assert(subject.position.x < -6, 'hare pauses clear of the default sightline');
+    }
+    if (!subject.visible || subject.count === 0) continue;
+    visibleFrames++;
+    assert([...subject.position.toArray(), ...subject.scale.toArray()].every(Number.isFinite));
+    if (subject.isInstancedMesh) {
+      assert(subject.instanceMatrix.array.every(Number.isFinite));
+      assert(subject.instanceColor.array.every(Number.isFinite));
+    }
+  }
+  assert(visibleFrames > 60);
+  assert(starts.length >= 3 && starts.length <= 4);
+  for (let i = 1; i < starts.length; i++) assert(Math.abs(starts[i] - starts[i - 1] - 60) < 6.1);
+}
+console.log('All six scene surprises recur about once per minute and clear between visits.');

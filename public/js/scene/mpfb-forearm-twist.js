@@ -1,6 +1,6 @@
 // The exported game rig has one forearm bone. Spread pronation over its length
 // while using the original elbow transform at the proximal end.
-export function createForearmTwist({ THREE, root, bones, rest }) {
+export function createForearmTwist({ THREE, root, bones, rest, prepared = false }) {
   const skins = [];
   root.traverse((mesh) => {
     if (mesh.isSkinnedMesh) skins.push(mesh);
@@ -27,6 +27,12 @@ export function createForearmTwist({ THREE, root, bones, rest }) {
           forearm.add(bone);
           return bone;
         });
+    if (hasAuthored && !prepared) {
+      for (const mesh of skins) {
+        if (mesh.name === 'MPFB_Human')
+          blendTwistWeights(THREE, mesh, [forearm, ...helpers], bind.position, span);
+      }
+    }
     const firstIndices = new Map();
     for (const mesh of hasAuthored ? [] : skins) {
       const skeleton = mesh.skeleton,
@@ -91,4 +97,38 @@ export function createForearmTwist({ THREE, root, bones, rest }) {
     helpers.forEach((bone) => bone.updateWorldMatrix(true, false));
   }
   return (dt) => updates.forEach((update) => update(dt));
+}
+
+// Quantizing the skin to the nearest twist helper pinches short edges across
+// ring boundaries. Interpolate the same six rotations in bind space. Preserve
+// all other weights (especially the hand) and the authored cloth response.
+function blendTwistWeights(THREE, mesh, chain, elbow, span) {
+  const { skinIndex, skinWeight } = mesh.geometry.attributes;
+  const ids = chain.map((bone) => mesh.skeleton.bones.indexOf(bone));
+  if (ids.includes(-1)) return;
+  const point = new THREE.Vector3();
+  const indices = skinIndex.array,
+    weights = skinWeight.array;
+  const slots = [];
+  for (let i = 0; i < skinIndex.count; i++) {
+    slots.length = 0;
+    let total = 0;
+    for (let j = 4 * i; j < 4 * i + 4; j++) {
+      if (!weights[j] || ids.includes(indices[j])) {
+        slots.push(j);
+        total += weights[j];
+      }
+    }
+    if (!total || slots.length < 2) continue;
+    const [first, second] = slots;
+    mesh.boneTransform(i, point).applyMatrix4(mesh.matrixWorld);
+    for (let k = 2; k < slots.length; k++) weights[slots[k]] = 0;
+    const fraction = point.sub(elbow).dot(span) / span.lengthSq();
+    const step = (chain.length - 1) * THREE.MathUtils.smoothstep(fraction, 0.18, 0.94);
+    const lower = Math.floor(step);
+    indices[first] = ids[lower];
+    indices[second] = ids[Math.min(lower + 1, chain.length - 1)];
+    weights[second] = total * (step - lower);
+    weights[first] = total - weights[second];
+  }
 }

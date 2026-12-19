@@ -49,6 +49,9 @@ export function rawHeianPose(move, chamber = false) {
   }
   // Keep the rear ankle reachable as hanmi changes the hip-socket position.
   if (move.stance === 'zen') pose.pel[2] = frontStancePelvisZ(pose.pel[3]);
+  // In reverse hanmi the rear hip turns forward. Sit back over the
+  // supporting foot through the turn so the rear knee can stay unlocked.
+  if (move.stance === 'zen' && tech === 'uchi' && active !== front) pose.pel[2] -= 0.11;
   if (move.stance === 'kiba') {
     // These are lateral strikes. Hip/chest facing and the line of travel are
     // separate: the raised fist must not be used as the body-facing direction.
@@ -153,8 +156,8 @@ export function rawHeianPose(move, chamber = false) {
     }
     if (tech === 'mae' || tech === 'mae-high') {
       const high = tech === 'mae-high' || move.kickLevel === 'jodan';
-      pose.pel = [0, high ? 0.96 : 0.94, -0.08, 0];
-      pose.pelvicTilt = [0, 0, high && !chamber ? -0.5 : 0];
+      pose.pel = [0, high ? 0.96 : 0.94, high ? -0.115 : -0.08, 0];
+      pose.pelvicTilt = [0, 0, high ? (chamber ? -0.26 : -0.5) : 0];
       pose.lean = [0, 0, high && !chamber ? -0.08 : 0];
     }
     pose.L = active === 'L' ? raised : support;

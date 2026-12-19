@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { KATA_CATALOG } from '../public/js/data/kata-catalog.js';
-import { evalSeq } from '../public/js/core/animation.js';
+import { getSeq } from '../public/js/core/techniques.js';
+import { fitSupportFoot } from '../public/js/scene/mpfb-feet.js';
+import { evalSeq, seqDuration } from '../public/js/core/animation.js';
 import { solve } from '../public/js/core/kinematics.js';
 import { mirror } from '../public/js/core/poses.js';
 import { hipAngles, hipDirection, hipNeutralHinge } from '../public/js/core/hip-motion.js';
@@ -161,3 +163,57 @@ for (const flipped of [false, true]) {
 console.log(
   `Side-kick checks passed: joint coordinates, extended Nidan 7, both sides, planted support ankle, fixed strike target and ${samples} transition samples.`,
 );
+
+// A valid final pose can hide an abrupt knee swivel on the way to it.
+// Mirror the keys before evaluating, as the technique player does.
+for (const level of ['chudan', 'jodan']) {
+  for (const flipped of [false, true]) {
+    const sequence = getSeq('kekomi', 'geri', level).map((frame) =>
+      flipped ? { ...frame, p: mirror(frame.p) } : frame,
+    );
+    const side = flipped ? 'L' : 'R',
+      support = flipped ? 'R' : 'L',
+      sign = flipped ? -1 : 1;
+    const planted = sequence[0].p[support].p;
+    const impact = sequence.findIndex((frame) => frame.kime);
+    const fps = 240;
+    let last;
+    for (let i = 0; i < seqDuration(sequence) * fps; i++) {
+      const { pose, idx, kime } = evalSeq(sequence, i / fps);
+      const raw = solve(pose);
+      const label = 'kekomi ' + level + ' ' + side + ' frame ' + i;
+      assert.deepEqual(
+        jointViolations(raw).filter(({ joint }) => ['hip', 'knee', 'ankle'].includes(joint)),
+        [],
+        label + ' leg path needs limit correction',
+      );
+      const j = constrainJoints(raw);
+      const base = fitSupportFoot(j, support);
+      const pivot = sign * Math.atan2(base.d[0], base.d[2]);
+      const ankle = j['foot' + side].p;
+      const knee = j['knee' + support];
+      assert.ok(len(sub(base.p, planted)) < 1e-6 && base.u[1] > 0.999, label + ' support drift');
+      if (kime) {
+        assert.ok(pivot > Math.PI / 3, label + ' unfinished pivot');
+        assert.ok(ankle[1] > (level === 'jodan' ? 1.2 : 1), label + ' target height');
+      }
+      const velocity = last && sub(ankle, last.ankle).map((x) => x * fps);
+      if (last) {
+        const direction = idx <= impact ? 1 : -1;
+        assert.ok(direction * (pivot - last.pivot) > -1e-6, label + ' pivot reversed');
+        assert.ok(len(sub(knee, last.knee)) * fps < 1.2, label + ' support knee jerk');
+        if (idx === impact || idx === impact + 1) {
+          assert.ok(direction * velocity[1] >= -1e-5, label + ' heel dips');
+          assert.ok(direction * sign * velocity[0] <= 1e-5, label + ' heel doubles back');
+        }
+        if (last.velocity)
+          assert.ok(
+            len(sub(velocity, last.velocity)) < 0.35,
+            label + ' abrupt ankle velocity change',
+          );
+      }
+      last = { ankle, knee, pivot, velocity };
+    }
+  }
+}
+console.log('Kekomi pivot, thrust and recoil passed on both sides at both heights.');

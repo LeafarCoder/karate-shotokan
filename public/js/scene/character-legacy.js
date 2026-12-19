@@ -2,14 +2,15 @@ import { palmFrame } from '../core/poses.js';
 import { pelvicVector } from '../core/pelvis-frame.js';
 import { D2R, add, sub, mul, cross, len, nrm, ortho, anyPerp, rotate, rotY } from '../core/math.js';
 
-export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
+export function createCharacter({ THREE, scene, M, MAT, detail = 'full', customHead, build }) {
+  const { chest = 1, waist = 1, hips = waist, arms = 1, legs = 1 } = build || {};
   const fig = new THREE.Group();
   scene.add(fig);
   const background = detail === 'background';
   const G = {
     cyl: new THREE.CylinderGeometry(0.82, 1, 1, background ? 10 : 18),
     cylS: new THREE.CylinderGeometry(1, 1, 1, background ? 12 : 24),
-    chest: new THREE.CylinderGeometry(1, 0.8, 1, background ? 12 : 24),
+    chest: new THREE.CylinderGeometry(1, (0.8 * waist) / chest, 1, background ? 12 : 24),
     sph: new THREE.SphereGeometry(1, background ? 12 : 22, background ? 8 : 16),
     box: new THREE.BoxGeometry(1, 1, 1),
   };
@@ -57,6 +58,7 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
     setM(m, p, [1, 0, 0], [0, 1, 0], [0, 0, 1], r, r, r);
   }
 
+  if (customHead) fig.add(customHead);
   const P3 = {
     abd: mk(G.cylS, M.gi),
     chest: mk(G.chest, M.gi),
@@ -66,10 +68,10 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
     tailA: mk(G.box, M.belt),
     tailB: mk(G.box, M.belt),
     neck: mk(G.cylS, M.skin),
-    head: mk(G.sph, M.skin),
-    hair: mk(G.sph, M.hair),
-    eyeL: mk(G.sph, M.eye),
-    eyeR: mk(G.sph, M.eye),
+    head: !customHead && mk(G.sph, M.skin),
+    hair: !customHead && mk(G.sph, M.hair),
+    eyeL: !customHead && mk(G.sph, M.eye),
+    eyeR: !customHead && mk(G.sph, M.eye),
     shL: mk(G.sph, M.gi),
     shR: mk(G.sph, M.gi),
     uaL: mk(G.cyl, M.gi),
@@ -141,17 +143,17 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
       P3.abd,
       add(torsoBase, mul(torsoUp, -0.05)),
       top,
-      0.155,
+      0.155 * waist,
       j.torsoUp ? torsoFront : fwdP,
-      0.105,
+      0.105 * waist,
     );
     seg(
       P3.chest,
       add(top, mul(torsoUp, -0.03)),
       add(j.S, mul(torsoUp, 0.05)),
-      0.19,
+      0.19 * chest,
       torsoFront,
-      0.115,
+      0.115 * chest,
     );
     const pelvisUp = pelvicVector([0, 1, 0], j.yaw, j.pelvicTilt);
     const floorStretch = j.floorStretch || 0;
@@ -159,16 +161,23 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
       P3.pelv,
       add(p, mul(pelvisUp, -0.1 + 0.015 * floorStretch)),
       add(p, mul(pelvisUp, 0.06)),
-      0.17,
+      0.17 * hips,
       fwdP,
-      0.115,
+      0.115 * hips,
     );
     const bc = add(
       add(p, [0, 0.11 - 0.035 * floorStretch, 0]),
       mul(j.lean, 0.2 * (1 - floorStretch)),
     );
-    seg(P3.belt, add(bc, [0, -0.028, 0]), add(bc, [0, 0.028, 0]), 0.166, fwdP, 0.12);
-    const kn = add(bc, mul(fwdP, 0.12)),
+    seg(
+      P3.belt,
+      add(bc, [0, -0.028, 0]),
+      add(bc, [0, 0.028, 0]),
+      0.166 * waist,
+      fwdP,
+      0.12 * waist,
+    );
+    const kn = add(bc, mul(fwdP, 0.12 * waist)),
       [bx, by, bz] = basisY([0, 1, 0], fwdP);
     setM(P3.knot, kn, bx, by, bz, 0.075, 0.05, 0.03);
     const tailBasis = floorStretch
@@ -202,32 +211,42 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
     };
     const hc = add(j.S, tiltHead([0, 0.205, 0])),
       hf = rotY(tiltHead([0, 0, 1]), j.head);
-    seg(P3.neck, j.S, add(j.S, tiltHead([0, 0.13, 0])), 0.048);
-    ball(P3.head, hc, 0.105);
-    setM(
-      P3.hair,
-      add(hc, add(tiltHead([0, 0.022, 0]), mul(hf, -0.025))),
-      ...basisY(tiltHead([0, 1, 0]), hf),
-      0.109,
-      0.1,
-      0.109,
+    seg(
+      P3.neck,
+      j.S,
+      add(j.S, tiltHead([0, 0.13, 0])),
+      0.048 * ((build?.female ? 0.84 : 1) + (chest - 1) * 0.55),
     );
-    ball(P3.eyeL, add(hc, rotY(tiltHead([0.036, 0.015, 0.097]), j.head)), 0.012);
-    ball(P3.eyeR, add(hc, rotY(tiltHead([-0.036, 0.015, 0.097]), j.head)), 0.012);
-    ball(P3.shL, j.shL, 0.062);
-    ball(P3.shR, j.shR, 0.062);
-    seg(P3.uaL, j.shL, j.elL, 0.052, fwdT);
-    seg(P3.uaR, j.shR, j.elR, 0.052, fwdT);
-    ball(P3.elL, j.elL, 0.045);
-    ball(P3.elR, j.elR, 0.045);
-    seg(P3.faL, j.elL, j.hL.w, 0.043, fwdT);
-    seg(P3.faR, j.elR, j.hR.w, 0.043, fwdT);
+    if (customHead) {
+      customHead.position.set(...hc);
+      customHead.rotation.set(pitch, j.head * D2R, 0, 'YXZ');
+    } else {
+      ball(P3.head, hc, 0.105);
+      setM(
+        P3.hair,
+        add(hc, add(tiltHead([0, 0.022, 0]), mul(hf, -0.025))),
+        ...basisY(tiltHead([0, 1, 0]), hf),
+        0.109,
+        0.1,
+        0.109,
+      );
+      ball(P3.eyeL, add(hc, rotY(tiltHead([0.036, 0.015, 0.097]), j.head)), 0.012);
+      ball(P3.eyeR, add(hc, rotY(tiltHead([-0.036, 0.015, 0.097]), j.head)), 0.012);
+    }
+    ball(P3.shL, j.shL, 0.062 * arms);
+    ball(P3.shR, j.shR, 0.062 * arms);
+    seg(P3.uaL, j.shL, j.elL, 0.052 * arms, fwdT);
+    seg(P3.uaR, j.shR, j.elR, 0.052 * arms, fwdT);
+    ball(P3.elL, j.elL, 0.045 * arms);
+    ball(P3.elR, j.elR, 0.045 * arms);
+    seg(P3.faL, j.elL, j.hL.w, 0.043 * arms, fwdT);
+    seg(P3.faR, j.elR, j.hR.w, 0.043 * arms, fwdT);
     ball(P3.wrL, j.hL.w, 0.032);
     ball(P3.wrR, j.hR.w, 0.032);
     drawHand(P3.handL, P3.thL, palmFrame(j.hL, 'L'));
     drawHand(P3.handR, P3.thR, palmFrame(j.hR, 'R'));
-    ball(P3.hipL, j.hipL, 0.085);
-    ball(P3.hipR, j.hipR, 0.085);
+    ball(P3.hipL, j.hipL, 0.085 * legs);
+    ball(P3.hipR, j.hipR, 0.085 * legs);
     for (const side of ['L', 'R']) {
       const hip = j['hip' + side],
         knee = j['knee' + side],
@@ -235,9 +254,9 @@ export function createCharacter({ THREE, scene, M, MAT, detail = 'full' }) {
       const thigh = sub(knee, hip),
         shin = sub(ankle, knee);
       const hinge = nrm(cross(thigh, shin));
-      seg(P3['thigh' + side], hip, knee, 0.085, cross(thigh, hinge));
-      ball(P3['knee' + side], knee, 0.066);
-      seg(P3['shin' + side], knee, ankle, 0.064, cross(shin, hinge));
+      seg(P3['thigh' + side], hip, knee, 0.085 * legs, cross(thigh, hinge));
+      ball(P3['knee' + side], knee, 0.066 * legs);
+      seg(P3['shin' + side], knee, ankle, 0.064 * legs, cross(shin, hinge));
     }
     ball(P3.ankL, j.footL.p, 0.042);
     ball(P3.ankR, j.footR.p, 0.042);

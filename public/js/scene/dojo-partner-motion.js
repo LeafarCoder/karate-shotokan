@@ -49,8 +49,8 @@ export const DOJO_PARTNER_STUDENTS = pairs.flatMap((pair, pairIndex) =>
     position: [pair.x + (role === 'defender' ? 0.16 : 0), 0, role === 'attacker' ? -2.75 : -1.25],
     yaw: role === 'attacker' ? 0 : Math.PI,
     scale: pair.scale,
-    skin: [0xc99573, 0x956a50, 0xd4a17d, 0xb68565][pairIndex * 2 + roleIndex],
-    hair: [0x31271e, 0x231e1a, 0x493729, 0x27221e][pairIndex * 2 + roleIndex],
+    skin: [0xc99573, 0x80563e, 0xd4a17d, 0xb68565][pairIndex * 2 + roleIndex],
+    hair: [0x201c1a, 0x161415, 0x502e20, 0x4e4541][pairIndex * 2 + roleIndex],
     belt: pair.belts[roleIndex],
   })),
 );

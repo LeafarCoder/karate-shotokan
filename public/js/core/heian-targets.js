@@ -42,13 +42,13 @@ export function heianHands(tech, stance) {
     case 'nukite':
       // Canonical left spear-hand, right palm immediately beneath its elbow.
       return pair(
-        arm([0, 0.43, 0.52], [0.16, 0.39, 0.28], [0, 1, 0], true),
+        { ...arm([0, 0.43, 0.52], [0.16, 0.39, 0.28], [0, 1, 0], true), gesture: 'nukite' },
         arm([0.14, 0.31, 0.3], [-0.2, 0.29, 0.16], [0, 0, -1], true),
       );
     case 'morote':
       return pair(
         arm([0.18, 0.55, 0.38], [0.18, 0.3, 0.22], [1, 0, 0], false, true),
-        W([0.04, 0.32, 0.22], [-1, -0.3, 1], [0, 1, 0]),
+        W([-0.045, 0.225, 0.218], [-1, -0.3, 1], [0, 1, 0]),
       );
     case 'uchi-gedan':
       return pair(
@@ -100,18 +100,18 @@ export function heianHands(tech, stance) {
       );
     case 'juji-low':
       return pair(
-        W([-0.04, 0.22, 0.32], [1, -1, 0.3], [-1, 0, 0]),
-        W([0.04, 0.245, 0.34], [-1, -1, 0.3], [1, 0, 0]),
+        W([-0.034, 0.2, 0.295], [1, -1, 0.3], [-1, 0, 0]),
+        W([0.034, 0.26, 0.385], [-1, -1, 0.3], [1, 0, 0]),
       );
     case 'juji-high':
       return pair(
-        arm([-0.055, 0.8, 0.35], [0.22, 0.6, 0.23], [-1, 0, 0], true, true),
-        arm([0.055, 0.83, 0.37], [-0.22, 0.6, 0.23], [1, 0, 0], true, true),
+        arm([-0.03, 0.8, 0.29], [0.22, 0.6, 0.23], [-1, 0, 0], true, true),
+        arm([0.03, 0.815, 0.405], [-0.22, 0.6, 0.23], [1, 0, 0], true, true),
       );
     case 'osae':
       return pair(
-        arm([-0.035, 0.36, 0.42], [0.2, 0.36, 0.21], [-1, 0, 0], true, true),
-        arm([0.035, 0.39, 0.44], [-0.2, 0.36, 0.21], [1, 0, 0], true, true),
+        arm([-0.015, 0.31, 0.38], [0.2, 0.36, 0.21], [-1, 0, 0], true, true),
+        arm([0.015, 0.435, 0.455], [-0.2, 0.36, 0.21], [1, 0, 0], true, true),
       );
     case 'gedan-side':
       return pair(arm([0.47, 0.06, 0.04], [0.3, 0.23, 0.02], [-1, 0, 0]), HK(-1));
@@ -126,7 +126,7 @@ export function heianHands(tech, stance) {
     case 'nagashi-gedan':
       return pair(
         arm([0.03, 0.8, 0.32], [0.28, 0.57, 0.24], [0, -1, 0], true, true),
-        arm([-0.2, 0.05, 0.34], [-0.25, 0.25, 0.15], [1, 0, 0], true, true),
+        arm([-0.2, 0.05, 0.34], [-0.26, 0.23, 0.055], [1, 0, 0], true, true),
       );
     case 'manji':
       return pair(

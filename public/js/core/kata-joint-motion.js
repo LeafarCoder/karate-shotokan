@@ -22,7 +22,7 @@ export function captureKataJoint(j, side) {
 function wristOffset({ upper, fore }) {
   return add(mul(upper, B.upper), mul(fore, B.fore));
 }
-export function interpolateKataJoints(pose, from, to, progress, turns, leadingArm) {
+export function interpolateKataJoints(pose, from, to, progress, turns, leadingArm, armArc) {
   for (const side of ['L', 'R']) {
     const start = from[side + 'H'],
       end = to[side + 'H'];
@@ -32,7 +32,12 @@ export function interpolateKataJoints(pose, from, to, progress, turns, leadingAr
     // A hand coming up from a closed chamber needs a head start to pass
     // in front of the fist. An already-open hand can move with the elbow.
     const lead = start.open ? 1.5 : 4.5;
-    const t = side === leadingArm ? 1 - (1 - progress) ** lead : progress;
+    // Let the right forearm pass first when uncrossing the hands.
+    const stagger = (armArc?.stagger ?? 0) * Math.sin(Math.PI * progress);
+    const t =
+      side === leadingArm
+        ? 1 - (1 - progress) ** lead
+        : progress + (side === 'L' ? -stagger : stagger);
     const rollT = turns?.[side] ?? t;
     if (to.closeChamber && (start.hikite || end.hikite)) {
       // Interpolating shoulder rotations alone swings the wrist out in a wide arc.
@@ -60,14 +65,21 @@ export function interpolateKataJoints(pose, from, to, progress, turns, leadingAr
       upper,
       signed(transported, b.hinge, b.upper) * t,
     );
-    const fore = rotate(upper, hinge, a.flex + (b.flex - a.flex) * t);
+    // A temporary reduction in elbow flexion (radians) clears the waist
+    // during the wrist escape. Keep the elbow bent throughout the arc.
+    const extension = armArc?.extension?.[side] ?? 0;
+    const flex = a.flex + (b.flex - a.flex) * t - extension * Math.sin(Math.PI * t);
+    const fore = rotate(upper, hinge, Math.max(0.22, flex));
     const thumb = rotate(cross(hinge, fore), fore, a.roll + (b.roll - a.roll) * rollT);
     // Let the receiving forearm unfold in front of the closing fist, then
     // settle onto the parallel contact pose. Reverse the arc on departure.
     const target = { upper, fore, thumb };
-    if (leadingArm) {
-      const arc = side === leadingArm ? 30 : 20;
-      const yaw = (leadingArm === 'L' ? arc : -arc) * Math.sin(Math.PI * progress);
+    const arc = leadingArm
+      ? (leadingArm === 'L' ? 1 : -1) * (side === leadingArm ? 30 : 20)
+      : armArc?.[side];
+    if (arc) {
+      const yaw = arc * Math.sin(Math.PI * progress);
+      if (armArc?.shoulder) target.upper = rotY(upper, yaw);
       target.fore = rotY(fore, yaw);
       target.thumb = rotY(thumb, yaw);
     }

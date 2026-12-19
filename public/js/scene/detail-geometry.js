@@ -38,5 +38,12 @@ export function detailGeometry(THREE) {
       geo.setAttribute(name, new THREE.Float32BufferAttribute(values, n));
     return geo;
   }
-  return { add, box, finish };
+  return {
+    add,
+    box,
+    finish,
+    get vertexCount() {
+      return positions.length / 3;
+    },
+  };
 }

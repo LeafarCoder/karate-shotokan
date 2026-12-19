@@ -4,6 +4,8 @@ import { beachHeight, createBeachLandscape } from '../public/js/scene/beach-land
 import { createCoastalPines } from '../public/js/scene/coastal-pines.js';
 import { createOutdoorDetails } from '../public/js/scene/outdoor-details.js';
 import { birdFlights } from '../public/js/scene/bird-flights.js';
+import { seaGeometry, seaCenterZ, sunsetSea } from '../public/js/scene/atmosphere.js';
+import { createCoastalSpray, reefs } from '../public/js/scene/coastal-surf.js';
 
 const rng = (seed) => () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -22,7 +24,7 @@ function addM(geometry, material, x, y, z, options = {}) {
 const scene = { THREE, envGroup, rng, addM, std, kind: 'praia' };
 createBeachLandscape({ ...scene, sandMaterial: std() });
 createCoastalPines({ ...scene, heightAt: beachHeight });
-createOutdoorDetails(scene);
+const updateBeach = createOutdoorDetails(scene);
 const land = envGroup.getObjectByName('beach-dunes').geometry;
 assert(land.index.count / 3 < 26000);
 const { position, coast } = land.attributes;
@@ -32,20 +34,138 @@ for (let i = 0; i < position.count; i++) {
     z = position.getZ(i);
   assert(Math.abs(beachHeight(x, z) - position.getY(i)) < 0.0001);
   if (Math.hypot(x, z) < 6) assert.equal(position.getY(i), 0);
+  if (x < 0) assert.equal(coast.getX(i), 0, 'sand continues up the western hill');
+  if (Math.hypot(x - 47, z + 8) < 2) assert.equal(coast.getX(i), 1, 'stone under the lighthouse');
 }
+assert(beachHeight(-39, 2) > 1, 'the sand hill retains its elevation');
 const tower = envGroup.getObjectByName('beach-lighthouse');
 assert.equal(tower.position.y, beachHeight(tower.position.x, tower.position.z));
 assert(tower.position.y > 3);
+const fort = envGroup.getObjectByName('beach-fortress');
+const walls = fort.getObjectByName('fortress-masonry');
+const flag = fort.getObjectByName('portuguese-flag');
+const bounds = new THREE.Box3().setFromObject(fort);
+assert(
+  tower.position.x > 0 && bounds.max.x < -30,
+  'fort occupies the cape opposite the lighthouse',
+);
+assert(bounds.max.z - bounds.min.z > 25, 'ramparts extend along the western shore');
+assert(bounds.max.y > 8 && bounds.min.y < 0, 'tower and foundations span the cliff');
+const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
+for (const [x, z] of [
+  [-44, -5.5],
+  [-44, -12],
+  [-44, -20],
+  [-44, -25],
+]) {
+  ray.ray.origin.set(x, 12, z);
+  const top = ray.intersectObject(walls)[0];
+  assert(top && top.point.y > beachHeight(x, z), 'fort rises above its headland');
+}
+const cloth = flag.geometry.attributes.position;
+const initialCloth = cloth.array.slice();
+const beacon = envGroup.getObjectByName('lighthouse-beacon');
+const bearing = beacon.rotation.y;
+updateBeach(0.44);
+assert.notEqual(beacon.rotation.y, bearing, 'the lighthouse still turns');
+let flutter = 0;
+for (let i = 0; i < cloth.count; i++) {
+  const start = new THREE.Vector3().fromArray(initialCloth, 3 * i);
+  const shift = start.distanceTo(new THREE.Vector3().fromBufferAttribute(cloth, i));
+  if (flag.geometry.attributes.uv.getX(i) === 0)
+    assert.equal(shift, 0, 'the hoist stays pinned to its mast');
+  flutter = Math.max(flutter, shift);
+}
+assert(flutter > 0.1, 'the flag moves in the wind');
 const mat = new THREE.Matrix4(),
   point = new THREE.Vector3();
+const grass = envGroup.getObjectByName('dune-grass');
+for (let i = 0; i < grass.count; i++) {
+  grass.getMatrixAt(i, mat);
+  assert(point.setFromMatrixPosition(mat).z >= 9, 'grass stays on the inland dunes');
+}
+const scree = envGroup.getObjectByName('lighthouse-scree');
+assert(scree.count > 0);
+for (let i = 0; i < scree.count; i++) {
+  scree.getMatrixAt(i, mat);
+  point.setFromMatrixPosition(mat);
+  ray.ray.origin.set(point.x, 12, point.z);
+  const surface = ray.intersectObject(envGroup.getObjectByName('beach-dunes'))[0].point.y;
+  assert(
+    point.x > 30 && surface < 1 && point.y <= surface,
+    'each loose stone intersects the rendered foot of the cliff',
+  );
+}
+const crabs = envGroup.getObjectByName('shore-crabs');
+assert(crabs.count > 1);
+const walks = Array.from({ length: crabs.count }, () => ({ x: 0, moved: 0, rested: false }));
+for (let frame = 0; frame < 1200; frame++) {
+  updateBeach(0.05);
+  for (let i = 0; i < walks.length; i++) {
+    crabs.getMatrixAt(i, mat);
+    point.setFromMatrixPosition(mat);
+    const walk = walks[i];
+    assert(
+      point.z > -7 && Math.hypot(point.x, point.z) > 6,
+      'stay between the surf and training area',
+    );
+    assert.equal(point.y, beachHeight(point.x, point.z));
+    if (frame) {
+      const step = Math.abs(point.x - walk.x);
+      assert(step < 0.06, 'crabs move continuously');
+      walk.moved += step;
+      if (step === 0) walk.rested = true;
+    }
+    walk.x = point.x;
+  }
+}
+assert(
+  walks.every((w) => w.rested && w.moved > 3),
+  'each crab scuttles and stops independently',
+);
 const ledges = envGroup.getObjectByName('cape-outcrops');
+const rockCenters = [];
 for (let i = 0; i < ledges.count; i++) {
   ledges.getMatrixAt(i, mat);
   point.setFromMatrixPosition(mat);
+  rockCenters.push(point.clone());
   assert(
     Math.abs(point.x) > 22 && point.y < 0.26,
     'cape rocks stay at the foot of the cliff and clear the lesson',
   );
+}
+const sea = new THREE.Mesh(seaGeometry(THREE), sunsetSea(THREE, new THREE.Texture()));
+const spray = createCoastalSpray(THREE, sea, rng(3871));
+assert.equal(
+  spray.material.uniforms.clock,
+  sea.material.uniforms.clock,
+  'spray and sea share a clock',
+);
+const water = sea.geometry.attributes;
+// Sea level, less the two swell amplitudes and the drawdown before a breaker.
+const lowestTrough = 0.015 - 0.026 - 0.015 - 0.055;
+for (const [x, z] of reefs) {
+  assert(
+    rockCenters.some((p) => Math.hypot(p.x - x, p.z - z) < 0.001),
+    'each splash starts at a rock',
+  );
+  ray.ray.origin.set(x, 12, z);
+  const bottom = ray.intersectObject(envGroup.getObjectByName('beach-dunes'))[0];
+  assert(bottom && bottom.point.y < lowestTrough, 'the dune stays submerged beneath the breakers');
+  let closest = Infinity;
+  let nearest;
+  for (let i = 0; i < water.position.count; i++) {
+    const distance = Math.hypot(
+      water.position.getX(i) - x,
+      seaCenterZ - water.position.getY(i) - z,
+    );
+    if (distance < closest) {
+      closest = distance;
+      nearest = i;
+    }
+  }
+  assert(closest < 0.32, 'water mesh resolves the crest at each rock');
+  assert(Math.abs(water.reefDistance.getX(nearest) - closest) < 0.001, 'foam follows the reef');
 }
 const trunks = envGroup.children.filter((m) => m.name === 'coastal-pine-trunk');
 assert(trunks.length >= 5);
@@ -128,5 +248,5 @@ for (const kind of ['praia', 'natureza']) {
   assert(kind === 'praia' ? hz > 3 && hz < 4.2 : hz > 4.4 && hz < 6.7);
 }
 console.log(
-  'Beach checks passed for connected pines, shore placement and 90 seconds of flight in each outdoor scene.',
+  'Beach checks passed for the cliff, crab walks, connected pines, shore placement and 90 seconds of flight in each outdoor scene.',
 );

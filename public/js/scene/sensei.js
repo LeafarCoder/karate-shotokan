@@ -149,7 +149,7 @@ export function prepareSensei(THREE, root, rest) {
     const highLeg = Math.max(knees.L.y, knees.R.y, ankles.L.y, ankles.R.y) > 0.86;
     seat(contact, highLeg, dt);
     drape.draw(dt);
-    sleeves(highLeg, dt);
+    sleeves(highLeg, dt, pose);
     belt.draw(legs, inverse, dt);
   };
 }

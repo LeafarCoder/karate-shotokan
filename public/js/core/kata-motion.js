@@ -1,3 +1,5 @@
+import { poseKick } from './kick-motion.js';
+import { legKey } from './joint-limits.js';
 import { applyKataRhythm } from './kata-rhythm.js';
 import { solve } from './kinematics.js';
 import { captureKataJoint, kataJointTarget } from './kata-joint-motion.js';
@@ -35,14 +37,24 @@ export function prepareKataMotion(model, id, { timing = true } = {}) {
       frame.p[side + 'H'].kataJointTarget = kataJointTarget(key);
     }
   }
-  // The crescent foot crosses the hip line. A fixed foot lateral axis becomes
-  // parallel to the leg there; retain the independently captured knee plane.
+  // Keep the outside arc and the palm contact on the same side of
+  // the knee hinge. Capture the adjacent stances for a continuous landing.
   if (id === 'heian-godan') {
-    const kick = model.steps[15];
-    for (let i = kick.first - 1; i <= kick.last + 1; i++) {
-      frames[i].p.authoredLegAxes = true;
-      frames[i].p.R.bendAligned = true;
-    }
+    const { first, last } = model.steps[15];
+    const contact = [120, 9, -33, 80, -2, 13, 10];
+    const keys = [
+      legKey(solve(frames[first - 1].p), 'R'),
+      [76, 12, 12, 114, 0, -8, 0],
+      [106, 34, 3, 73, 0, 9, 0],
+      contact,
+      [105, 12, 17, 111, 0, 1, 0],
+      legKey(solve(frames[last + 2].p), 'R'),
+    ];
+    keys.forEach((key, i) => {
+      const pose = frames[first - 1 + i].p;
+      pose.authoredLegAxes = true;
+      poseKick(pose, 'R', key);
+    });
   }
   applyKataRhythm(frames, model.steps, id);
   const extensions = new Map();

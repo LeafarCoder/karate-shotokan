@@ -13,7 +13,7 @@ export const DOJO_GROUP_STUDENTS = [
     speed: 0.82,
     pause: 0.85,
     skin: 0xcc9977,
-    hair: 0x29231e,
+    hair: 0x372219,
     belt: 0xc07b36,
   },
   {
@@ -24,8 +24,8 @@ export const DOJO_GROUP_STUDENTS = [
     phase: 1.48,
     speed: 0.88,
     pause: 1.15,
-    skin: 0x9d7158,
-    hair: 0x211c19,
+    skin: 0x956146,
+    hair: 0x191617,
     belt: 0x3e6b45,
   },
   {
@@ -36,8 +36,8 @@ export const DOJO_GROUP_STUDENTS = [
     phase: 2.12,
     speed: 0.78,
     pause: 1.05,
-    skin: 0xd7ac89,
-    hair: 0x4c3827,
+    skin: 0xdab49c,
+    hair: 0x643523,
     belt: 0x375c86,
   },
   {
@@ -49,7 +49,7 @@ export const DOJO_GROUP_STUDENTS = [
     speed: 0.85,
     pause: 0.7,
     skin: 0xb88b6d,
-    hair: 0x31271e,
+    hair: 0x77736d,
     belt: 0x6a4b30,
   },
 ];

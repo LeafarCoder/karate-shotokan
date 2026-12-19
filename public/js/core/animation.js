@@ -1,3 +1,4 @@
+import { interpolateKick } from './kick-motion.js';
 import { blendKneeAxis } from './leg-motion.js';
 import { impactProgress, smoothProgress, armProgress, forearmProgress } from './motion-dynamics.js';
 import { interpolateKataJoints } from './kata-joint-motion.js';
@@ -37,22 +38,17 @@ function evalSeq(fr, time) {
       if (tt < f.t) {
         const fraction = tt / f.t,
           from = fr[i - 1].p;
-        const pose = lerpPose(from, f.p, fraction, segEase(fr, i));
+        const easing = segEase(fr, i),
+          k = easing(fraction);
+        const pose = lerpPose(from, f.p, fraction, easing);
         if (f.p.kataClearance) {
           pose.kataClearance = true;
-          if (f.p.kataPivot)
-            pivotKataFeet(pose, from, f.p, segEase(fr, i)(fraction), f.p.kataPivot);
+          if (f.p.kataPivot) pivotKataFeet(pose, from, f.p, k, f.p.kataPivot);
           if (pose.authoredLegAxes)
             for (const side of ['L', 'R'])
-              pose[side + 'K'] = blendKneeAxis(
-                from[side + 'K'],
-                f.p[side + 'K'],
-                segEase(fr, i)(fraction),
-              );
-          orientKataFeet(pose, from, f.p, segEase(fr, i)(fraction));
-          const progress = f.dynamics
-            ? armProgress(fraction, f.dynamics)
-            : segEase(fr, i)(fraction);
+              pose[side + 'K'] = blendKneeAxis(from[side + 'K'], f.p[side + 'K'], k);
+          orientKataFeet(pose, from, f.p, k);
+          const progress = f.dynamics ? armProgress(fraction, f.dynamics) : k;
           const turns = f.dynamics
             ? Object.fromEntries(
                 ['L', 'R'].map((s) => [
@@ -68,6 +64,7 @@ function evalSeq(fr, time) {
             progress,
             turns,
             f.leadingArm ?? fr[i - 1].leadingArm,
+            f.armArc,
           );
         } else if (f.jointArms)
           interpolateArms(
@@ -77,6 +74,7 @@ function evalSeq(fr, time) {
             fraction * fraction * (3 - 2 * fraction),
             f.closeChamber,
           );
+        interpolateKick(pose, from, f.p, k);
         if (f.closeChamber) {
           for (const key of ['LH', 'RH']) {
             if (Boolean(from[key].hikite) !== Boolean(f.p[key].hikite)) {

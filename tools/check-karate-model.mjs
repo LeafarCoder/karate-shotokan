@@ -136,8 +136,14 @@ function check(pose) {
   model.draw(joints, 0.1);
   if (sensei) {
     for (const [name, bone] of model.bones) {
+      // The denser Sensei web needs a different thumb tuck. Its local
+      // attachments must still match the prototype at all three joints.
+      // check-hand-library also checks the axes and angles on each mesh.
+      const reference = baseline.bones.get(name);
       assert.ok(
-        bone.matrixWorld.equals(baseline.bones.get(name).matrixWorld),
+        name.startsWith('thumb_')
+          ? bone.position.distanceTo(reference.position) < 1e-6
+          : bone.matrixWorld.equals(reference.matrixWorld),
         name + ' deviated from the original rig at sample ' + samples,
       );
     }
@@ -285,5 +291,5 @@ if (sensei) {
 if (!sensei && process.argv.includes('--review'))
   writeFileSync('/private/tmp/karate-model-poses.json', JSON.stringify({ bind, poses: review }));
 console.log(
-  `${sensei ? 'Sensei (all bone matrices matched)' : 'Karate prototype'}: ${samples} technique/kata samples; 2 sewn surfaces; ${cloth} clothing meshes; 65 authored bones; masked anatomy; normalized weights and finite bounded deformation.`,
+  `${sensei ? 'Sensei (matched thumb anchors and all other bone matrices)' : 'Karate prototype'}: ${samples} technique/kata samples; 2 sewn surfaces; ${cloth} clothing meshes; 65 authored bones; masked anatomy; normalized weights and finite bounded deformation.`,
 );

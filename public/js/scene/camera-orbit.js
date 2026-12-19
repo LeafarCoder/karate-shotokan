@@ -1,15 +1,42 @@
+import { VOLCANIC_CRATER } from './volcanic-details.js';
+
 export function clampOrbitDistance(env, distance) {
   const indoor = env === 'dojo' || env === 'ferroviarios';
   return Math.min(indoor ? 8 : 24, Math.max(2.2, distance));
 }
 
-// At eye level keep the lens inside the clearing and widen the field of view.
-// As the orbit rises above nearby props, transition to a physical pullback.
-export function orbitRadius(env, distance, elevation) {
-  if (distance <= 8) return distance;
-  const clearAngle = env === 'natureza' || env === 'neve' ? 65 : 36;
-  const t = Math.max(0, Math.min(1, (elevation - 5) / (clearAngle - 5)));
-  return 8 + (distance - 8) * t * t * (3 - 2 * t);
+// Keep the focus and orbit length fixed when the low end of the arc would
+// enter the stream bank or pass through the crater on its way to the athlete.
+export function clearOutdoorOrbit(env, target, azimuth, elevation, radius) {
+  if (env !== 'natureza' && env !== 'vulcao') return elevation;
+  const ramp = (t) => {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  };
+  let clearance;
+  if (env === 'natureza') {
+    clearance = 0.88 * ramp((radius - 4.1) / 2.4);
+  } else {
+    // Measure to the whole sightline, including orbits beyond the far rim.
+    const dx = VOLCANIC_CRATER.x - target.x,
+      dz = VOLCANIC_CRATER.z - target.z;
+    const x = Math.sin(azimuth),
+      z = Math.cos(azimuth);
+    const along = Math.max(0, Math.min(radius, dx * x + dz * z));
+    const distance = Math.hypot(dx - along * x, dz - along * z);
+    const overlap = ramp((VOLCANIC_CRATER.radius + 2.4 - distance) / 2.2);
+    clearance = overlap * (1.55 + Math.max(0, radius - along) * 0.14);
+  }
+  // Ease out of the regular floor limit as the camera approaches the bank.
+  const minimum = Math.asin(Math.min(0.96, Math.max(-1, (clearance - target.y) / radius)));
+  return elevation + ramp(clearance / 0.39) * Math.max(0, minimum - elevation);
+}
+
+// Tilt must never change the radius or lens. The summit allows a full
+// pullback. Stay inside the clearing elsewhere and use the lens for the
+// remaining zoom so trees and dunes can't cross the line of sight.
+export function orbitRadius(env, distance) {
+  return env === 'vulcao' ? distance : Math.min(distance, 8);
 }
 
 // Keep the lens inside the screens and clear of the display shelf.

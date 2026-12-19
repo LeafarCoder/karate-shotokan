@@ -1095,17 +1095,6 @@ body[data-mode='kata'] #techniqueTray .opts {
   background: var(--ink);
   color: var(--surface);
 }
-.tool-tray .sound-option.scenery-toggle {
-  justify-content: space-between;
-  width: 100%;
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-.scenery-toggle:has(:disabled) {
-  color: var(--muted);
-  cursor: default;
-}
 .camera-heading {
   display: flex;
   align-items: center;

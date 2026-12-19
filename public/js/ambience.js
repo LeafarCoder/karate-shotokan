@@ -1,8 +1,15 @@
+import { reactorAudio } from './reactor-audio.js';
 import { startVolcanicTexture } from './volcanic-audio.js';
 
 // Each layer filters stereo noise into a different frequency band. Independent
 // swells keep the larger sounds moving without replaying a fixed recording.
 const environments = {
+  reator: {
+    layers: [
+      [185, 0.29, 7.3],
+      [840, 0.086, 11.6],
+    ],
+  },
   dojo: {
     layers: [
       [520, 0.13, 16],
@@ -114,6 +121,7 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
       : environment === 'vulcao'
         ? startVolcanicTexture(ctx, output)
         : [];
+  const sync = environment === 'reator' ? reactorAudio(ctx, output, sources) : null;
   for (const [cutoff, level, period] of layers) {
     const source = ctx.createBufferSource();
     source.buffer = noise;
@@ -201,26 +209,29 @@ function startScene(ctx, noise, environment, master, getGullRecording) {
     }, delay * 1000);
   }
   if (detail) scheduleDetail(between(2, 6));
-  return () => {
-    clearTimeout(timer);
-    const time = ctx.currentTime;
-    const end = time + 0.22;
-    output.gain.cancelScheduledValues(time);
-    output.gain.setValueAtTime(0.52 * Math.min(1, (time - now) / 0.7), time);
-    output.gain.linearRampToValueAtTime(0, end);
-    for (const source of sources) source.stop(end);
-    const previousEnd = sources[0]?.onended;
-    if (sources[0])
-      sources[0].onended = () => {
-        previousEnd?.();
-        output.disconnect();
-      };
-    else output.disconnect();
+  return {
+    sync,
+    stop() {
+      clearTimeout(timer);
+      const time = ctx.currentTime;
+      const end = time + 0.22;
+      output.gain.cancelScheduledValues(time);
+      output.gain.setValueAtTime(0.52 * Math.min(1, (time - now) / 0.7), time);
+      output.gain.linearRampToValueAtTime(0, end);
+      for (const source of sources) source.stop(end);
+      const previousEnd = sources[0]?.onended;
+      if (sources[0])
+        sources[0].onended = () => {
+          previousEnd?.();
+          output.disconnect();
+        };
+      else output.disconnect();
+    },
   };
 }
 
 export function createAmbience() {
-  let ctx, noise, current, stop, master;
+  let ctx, noise, current, active, master;
   let volume = 0.3;
   let gullRecording;
   let loadingGull = false;
@@ -247,11 +258,11 @@ export function createAmbience() {
     volume = value;
     if (master) master.gain.setTargetAtTime(volume, ctx.currentTime, 0.015);
   }
-  function update(environment, enabled) {
+  function update(environment, enabled, reactor) {
     const wanted = enabled ? environment : null;
     if (wanted !== current) {
-      stop?.();
-      stop = null;
+      active?.stop();
+      active = null;
       current = null;
     }
     const Audio = window.AudioContext || window.webkitAudioContext;
@@ -264,11 +275,12 @@ export function createAmbience() {
       master.connect(ctx.destination);
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
-    if (!stop) {
+    if (!active) {
       current = wanted;
       if (wanted === 'praia') getGullRecording();
-      stop = startScene(ctx, noise, wanted, master, getGullRecording);
+      active = startScene(ctx, noise, wanted, master, getGullRecording);
     }
+    if (reactor) active.sync?.(reactor);
   }
   return { update, setVolume };
 }

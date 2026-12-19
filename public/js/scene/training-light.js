@@ -1,6 +1,7 @@
 // Floor light is evaluated in metres. The pattern stays put as the camera
 // follows a kata, including when a technique crosses a texture seam.
 const light = {
+  reator: '', // The deck supplies its own reflected light before foot contact.
   dojo: `
     // A garden opening 4.8 m wide, with a penumbra from the maple and lintel.
     float court=1.-smoothstep(2.1,2.7,abs(p.x+5.7-.58*(p.y+9.)));
@@ -141,6 +142,19 @@ export function trainingLight(THREE) {
           `
         groundXZ=(modelMatrix*vec4(transformed,1.)).xz;
         #include <project_vertex>`,
+        );
+      if (kind === 'neve')
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `
+        #ifdef USE_MAP
+          // Break up the repeated tracks in the scan with wind-deposited
+          // powder. Keep the deliberate trail to the gate legible.
+          float driftCover=smoothstep(.33,.63,grain(groundXZ*.39));
+          vec3 packed=texture2D(map,vUv).rgb;
+          vec3 powder=texture2D(map,mat2(.63,-.52,.52,.63)*vUv).rgb;
+          diffuseColor.rgb*=mix(packed,powder,driftCover)*.61+vec3(.39)*.84;
+        #endif`,
         );
       if (kind === 'natureza')
         shader.fragmentShader = shader.fragmentShader.replace(

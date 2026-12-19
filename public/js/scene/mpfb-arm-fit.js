@@ -17,7 +17,12 @@ function envelope(y) {
   // A hard upper edge let the optimizer jump an elbow above the collider.
   const cap =
     y > 0.36 ? Math.sqrt(1 - ((y - 0.36) / 0.24) ** 2) : y < 0 ? Math.sqrt(1 - (y / 0.16) ** 2) : 1;
-  return { x: (0.21 + chest * 0.025) * cap, z: (0.178 + chest * 0.012) * cap };
+  // Include the flare above the belt when an arm hangs by the side.
+  const waist = Math.max(0, Math.min(1, (0.22 - y) / 0.1));
+  return {
+    x: (0.21 + chest * 0.025 + 0.029 * waist) * cap,
+    z: (0.178 + chest * 0.012 + 0.019 * waist) * cap,
+  };
 }
 
 function penetration(point, pose) {
@@ -67,7 +72,14 @@ function fitArm(pose, side) {
   const tucked = hand.chamberBlend ?? 0;
   const outward = rotY([sign, 0, 0], pose.T);
   let elbowOffset = 0;
-  const maxPasses = tucked ? 72 : 12;
+  // The sleeve joins the torso at the shoulder. Taper the allowance
+  // to zero by the elbow, including on entry to and exit from chamber.
+  const clearance = (arm) =>
+    Math.max(
+      segmentPenetration(arm.mid, arm.end, pose),
+      segmentPenetration(shoulder, arm.mid, pose, 0.4, 0.3),
+    );
+  const maxPasses = 72;
   let wrist = projectWrist(hand.w, pose, 1.035),
     solved;
   for (let pass = 0; pass < maxPasses; pass++) {
@@ -79,11 +91,6 @@ function fitArm(pose, side) {
     // Across-body chambers need the elbow to swivel around a fixed wrist.
     // Pushing that wrist toward its own side erases the technique's chamber.
     if (hand.oppositeHip && lateral < -0.02 && bodyPoint(hand.w, pose)[1] < 0.32) {
-      const clearance = (arm) =>
-        Math.max(
-          segmentPenetration(arm.mid, arm.end, pose),
-          segmentPenetration(shoulder, arm.mid, pose, 0.4, 0.3 * tucked),
-        );
       if (clearance(solved) >= 0.001) {
         let found = false;
         for (let step = 1; step <= 36 && !found; step++) {
@@ -104,16 +111,11 @@ function fitArm(pose, side) {
         }
       }
     }
-    const overlap = Math.max(
-      segmentPenetration(solved.mid, solved.end, pose),
-      // The sleeve attaches to the torso. During a chamber transition let
-      // the upper arm stay close there, tapering the allowance to zero at the elbow.
-      segmentPenetration(shoulder, solved.mid, pose, 0.4, 0.3 * tucked),
-    );
+    const overlap = clearance(solved);
     if (overlap < 0.001) break;
     // A small elbow correction clears the ribs without carrying the fist
     // out with it. Move the wrist only as far as the remaining overlap needs.
-    elbowOffset = Math.min(0.06, elbowOffset + 0.18 * overlap * tucked);
+    elbowOffset = Math.min(0.06, elbowOffset + 0.18 * overlap);
     wrist = projectWrist(
       add(wrist, mul(clearanceDirection, overlap * (1 - 0.65 * tucked))),
       pose,

@@ -1,3 +1,5 @@
+import { createReactor } from './reactor.js';
+import { sceneSurprise } from './scene-surprises.js';
 import { forestDeer } from './forest-deer.js';
 import { onTrail } from './forest-layout.js';
 import { sceneryVisibility } from './scenery-visibility.js';
@@ -6,12 +8,13 @@ import { lightInterior } from './interior-light.js';
 import { sceneParticles } from './scene-particles.js';
 import { landscapeContacts, stoneGeometry, applyScans } from './scenic-materials.js';
 import { trainingLight, softShadows } from './training-light.js';
-import { cloudTexture, createSky, seaGeometry, sunsetSea } from './atmosphere.js';
+import { cloudTexture, createSky, seaGeometry, seaCenterZ, sunsetSea } from './atmosphere.js';
 import { addWoodland } from './woodland.js';
 import { createSceneAccents } from './scene-accents.js';
 import { createForestVegetation } from './forest-vegetation.js';
 import { createOutdoorDetails } from './outdoor-details.js';
 import { createBeachLandscape, beachHeight } from './beach-landscape.js';
+import { createCoastalSpray } from './coastal-surf.js';
 import { createFerroviariosHall } from './ferroviarios-hall.js';
 import { createDojoGarden } from './dojo-garden.js';
 import { createDojoSurfaces } from './dojo-surfaces.js';
@@ -29,7 +32,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   const envGroup = new THREE.Group();
   scene.add(envGroup);
   const light = trainingLight(THREE);
-  let sky, noise, visibility;
+  let sky, noise, visibility, reactor;
   const envLight = { sx: 2.2, sy: 5.2, sz: 3.2 };
   function rng(seed) {
     return () => {
@@ -88,17 +91,27 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   let animateEnvironment = () => {};
   let dojoCeiling = null;
   let ferroviariosHall = null;
+  let dojoModel = null;
+  function setDojoModel(template) {
+    dojoModel = template;
+    dojoStudent?.setModel(template);
+    dojoGroup?.setModel(template);
+  }
   let dojoStudent = null;
   let dojoGroup = null;
   let dojoSurfaces = null;
   let beachSun = null;
   const sunDirection = new THREE.Vector3(-30, 2.4, -125);
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function clearEnv() {
     visibility = null;
+    reactor = null;
+    state.reactor = null;
     animateEnvironment = () => {};
     dojoCeiling = null;
     ferroviariosHall = null;
+    // Release only student-owned buffers before the scenery disposal walk.
+    dojoStudent?.setModel(null);
+    dojoGroup?.setModel(null);
     dojoStudent = null;
     dojoGroup = null;
     dojoSurfaces = null;
@@ -388,6 +401,29 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
         );
       }
     },
+    reator() {
+      scene.background = new THREE.Color(0x070916);
+      scene.fog = new THREE.FogExp2(0x0b1026, 0.019);
+      hemi.color.set(0xd0d5ff);
+      hemi.groundColor.set(0x7771af);
+      hemi.intensity = 0.71;
+      sun.color.set(0xffeddf);
+      sun.intensity = 0.81;
+      rim.position.set(-5, 3, -4);
+      rim.intensity = 0.67;
+      Object.assign(envLight, { sx: 4, sy: 6, sz: 4 });
+      state.reactor = { time: 0, power: 1 };
+      reactor = createReactor({
+        THREE,
+        envGroup,
+        scene,
+        renderer,
+        random: rng(727),
+        rim,
+        signal: state.reactor,
+      });
+      animateEnvironment = reactor.update;
+    },
     vulcao() {
       hemi.color.set(0xb9c0c3);
       hemi.groundColor.set(0x39322a);
@@ -450,9 +486,9 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
 
       const sea = new THREE.Mesh(seaGeometry(THREE), sunsetSea(THREE, noise));
       sea.rotation.x = -Math.PI / 2;
-      sea.position.set(0, 0.015, -106.6);
+      sea.position.set(0, 0.015, seaCenterZ);
       sea.name = 'beach-sea';
-      envGroup.add(sea);
+      envGroup.add(sea, createCoastalSpray(THREE, sea, rng(3871)));
       const heightAt = createBeachLandscape({
         THREE,
         envGroup,
@@ -501,7 +537,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       addM(cap, blk, tx, 3.058, tz, { cast: false });
       addM(new THREE.BoxGeometry(0.14, 0.6, 0.14), red, tx, 2.6, tz, { cast: false });
       for (const dx of [-0.85, 0.85]) {
-        addM(new THREE.CylinderGeometry(0.156, 0.173, 0.46, 16), blk, tx + dx, 0.18, tz, {
+        addM(new THREE.CylinderGeometry(0.156, 0.173, 0.64, 16), blk, tx + dx, 0.09, tz, {
           cast: false,
         });
         addM(new THREE.BoxGeometry(0.37, 0.105, 0.35), blk, tx + dx, 2.76, tz, { cast: false });
@@ -565,7 +601,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       top: extent,
     });
     sun.shadow.camera.updateProjectionMatrix();
-    if (name !== 'dojo' && name !== 'ferroviarios') {
+    if (name !== 'dojo' && name !== 'ferroviarios' && name !== 'reator') {
       sky = createSky(THREE, name, noise);
       envGroup.add(sky);
       if (name === 'praia') {
@@ -580,6 +616,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     if (name === 'neve' || name === 'natureza')
       addWoodland(THREE, envGroup, rng(391), name === 'neve');
     const floors = {
+      reator: ['reactor-deck'],
       dojo: ['dojo-wood-floor'],
       ferroviarios: ['ferroviarios-training-floor', 'ferroviarios-blue-perimeter'],
       natureza: ['forest-floor'],
@@ -615,12 +652,15 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     applyScans(THREE, envGroup, name, renderer);
     if (name === 'neve' || name === 'natureza') landscapeContacts(THREE, envGroup, name);
     if (name === 'dojo' || name === 'ferroviarios') lightInterior(envGroup, name, noise);
+    if (name === 'dojo') setDojoModel(dojoModel);
     const particles = sceneParticles(THREE, envGroup, name, rng(3931));
-    visibility = sceneryVisibility(THREE, envGroup);
+    const surprise = reactor ? null : sceneSurprise(THREE, envGroup, name, rng(715));
+    visibility = reactor ? reactor.prepare : sceneryVisibility(THREE, envGroup);
     const advance = animateEnvironment;
     animateEnvironment = (dt) => {
       advance(dt);
       particles(dt);
+      surprise?.(dt);
     };
     floor.visible = false;
     document
@@ -632,15 +672,14 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
   }
 
   function updateEnvironment(dt) {
-    if (reducedMotion.matches || state.sceneryMotion === false) return;
     if (sky) sky.material.uniforms.clock.value += dt;
     animateEnvironment(dt);
   }
   function prepareEnvironment(camera) {
     visibility?.(camera);
     if (sky) sky.position.copy(camera.position);
-    dojoStudent?.prepare(camera, reducedMotion.matches);
-    dojoGroup?.prepare(camera, reducedMotion.matches);
+    dojoStudent?.prepare(camera);
+    dojoGroup?.prepare(camera);
     ferroviariosHall?.prepare(camera);
     // A sky body has a fixed direction, without shoreline parallax when panning.
     if (beachSun) {
@@ -652,5 +691,12 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
     if (dojoCeiling) dojoCeiling.visible = camera.position.y < 4;
   }
 
-  return { setEnv, envLight, updateEnvironment, prepareEnvironment, trackFeet: light.track };
+  return {
+    setEnv,
+    setDojoModel,
+    envLight,
+    updateEnvironment,
+    prepareEnvironment,
+    trackFeet: light.track,
+  };
 }

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createReactor } from '../public/js/scene/reactor.js';
+import { gateCharge, gateCount } from '../public/js/scene/reactor-fields.js';
 import { addWoodland } from '../public/js/scene/woodland.js';
 import { createPolarBear } from '../public/js/scene/polar-bear.js';
 import { volcanicBuffer } from '../public/js/volcanic-audio.js';
@@ -110,6 +112,18 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
         }),
       'a lava stream descends beside the left side of the training area',
     );
+    const ridges = group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge');
+    // At a steep orbit the upper part of the view looks into the valley
+    // between the cone and the nearest wall. No ray should reach the sky.
+    const valleyRay = new THREE.Raycaster(new THREE.Vector3(0, 15, 0));
+    for (let degrees = 0; degrees < 360; degrees += 5) {
+      const a = THREE.MathUtils.degToRad(degrees);
+      valleyRay.ray.direction.set(Math.cos(a), -1.65, Math.sin(a)).normalize();
+      assert(
+        valleyRay.intersectObject(platform).length || valleyRay.intersectObject(ridges[0]).length,
+        'closed valley at ' + degrees + ' degrees',
+      );
+    }
     const outletWidths = [];
     for (const stream of group.children.filter((mesh) => mesh.name === 'lava-stream')) {
       assert.equal(
@@ -129,6 +143,11 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
           Math.abs(source.getY(i) - VOLCANIC_CRATER.level) < 0.025,
           'each outlet meets the lava level',
         );
+      }
+      for (let i = source.count - 3; i < source.count; i++) {
+        ray.ray.origin.set(source.getX(i), 1, source.getZ(i));
+        const wall = ray.intersectObject(ridges[0])[0];
+        assert(wall && wall.point.y > source.getY(i), 'the entire stream end lies under rock');
       }
       if (!stream.userData.nearbyRiver) {
         const widths = [];
@@ -206,7 +225,7 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
     const tower = group.getObjectByName('caldera-observatory');
     const head = tower.getObjectByName('solar-searchlight');
     const range = Math.hypot(tower.position.x, tower.position.z);
-    const outer = group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge').at(-1);
+    const outer = ridges.at(-1);
     const down = new THREE.Raycaster(tower.position, new THREE.Vector3(0, -1, 0));
     const base = down.intersectObject(outer)[0];
     assert(range > 125 && range < 145 && base, 'the tower stands on the outermost caldera wall');
@@ -238,9 +257,7 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
       sightline.distanceTo(middle),
     );
     assert(
-      !sightRay.intersectObjects(
-        group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge'),
-      ).length,
+      !sightRay.intersectObjects(ridges).length,
       'the middle of the shaft is visible through the pass',
     );
     const summitPitch = Math.atan2(tower.position.y - sightline.y, range);
@@ -281,7 +298,6 @@ for (const factory of [createVolcanicSummit, createWinterSanctuary]) {
     assert.ok(group.children.some((mesh) => mesh.name === 'volcanic-fissure'));
     assert.equal(group.children.filter((mesh) => mesh.name === 'lava-bubble').length, 12);
     assert.ok(pool.material.fog, 'distant lava recedes into the surrounding ash haze');
-    const ridges = group.children.filter((mesh) => mesh.name === 'volcanic-caldera-ridge');
     assert.equal(ridges.length, 3, 'three continuous layers surround the volcanic summit');
     for (const ridge of ridges) {
       assert.ok(ridge.geometry.attributes.position.count > 7000);
@@ -531,3 +547,155 @@ for (const seed of [13, 87, 391]) {
 console.log(
   'Polar bear passed: random curved walks, repeated pauses, gentle turns and a protected distance over 30 simulated minutes.',
 );
+
+// Check the rotated deck in world coordinates, including each foot's reach
+// beyond its ankle, and the same timing signal used by the ambient sound.
+{
+  const { envGroup, rng } = fixture();
+  const signal = {};
+  const reactor = createReactor({
+    THREE,
+    envGroup,
+    random: rng(727),
+    rim: new THREE.DirectionalLight(),
+    signal,
+  });
+  envGroup.updateMatrixWorld(true);
+  const bridge = envGroup.getObjectByName('reactor-deck');
+  const local = new THREE.Vector3();
+  for (const kata of KATA_CATALOG) {
+    for (const { p } of kata.model.frames) {
+      for (const foot of [p.L, p.R]) {
+        bridge.worldToLocal(local.fromArray(foot.p));
+        assert(
+          Math.abs(local.x) + 0.24 < 3.42 && Math.abs(local.z) + 0.24 < 20,
+          kata.id + ' fits inside deck lights',
+        );
+      }
+    }
+  }
+  const patrol = envGroup.getObjectByName('reactor-patrol');
+  assert(patrol.count <= patrol.instanceMatrix.count);
+  const start = patrol.instanceMatrix.array.slice();
+  const gates = envGroup
+    .getObjectByName('reactor-hall')
+    .children.filter((mesh) => mesh.name === 'energy-curtain');
+  assert.equal(gates.length, 6);
+  assert.equal(signal.power, 1);
+  for (let i = 1; i < gates.length; i++)
+    assert(Math.abs(gates[i - 1].position.z - gates[i].position.z - 4) < 1e-6);
+  // Every emitter has time to finish before the next one starts.
+  const sweeps = [];
+  let last = -1;
+  for (let frame = 0; frame < 23 * 60; frame++) {
+    let active = -1;
+    for (let i = 0; i < gateCount; i++) {
+      const charge = gateCharge(frame / 60, i);
+      if (charge > 0 && charge < 1) {
+        assert.equal(active, -1, 'only one field moves at a time');
+        active = i;
+      }
+    }
+    if (active >= 0 && active !== last) sweeps.push(active);
+    last = active;
+  }
+  assert.deepEqual(sweeps, [0, 1, 2, 3, 4, 5, 5, 4, 3, 2, 1, 0]);
+  reactor.update(5.5);
+  assert.deepEqual(
+    gates.map((g) => g.visible),
+    [false, false, false, true, true, true],
+  );
+  assert.notDeepEqual(patrol.instanceMatrix.array, start);
+  assert(patrol.instanceMatrix.array.every(Number.isFinite));
+  reactor.update(2.5);
+  assert.equal(signal.power, 0);
+  // The gatehouse only spans the deck. Check the unobstructed view down
+  // the open passage and the much longer sightlines on either side of it.
+  const hall = envGroup.getObjectByName('reactor-hall');
+  const structure = hall.children.filter(
+    (mesh) => mesh.isMesh && !mesh.isInstancedMesh && !mesh.material.transparent,
+  );
+  for (const x of [-5, 0, 5]) {
+    const ray = new THREE.Raycaster(
+      hall.localToWorld(new THREE.Vector3(x, 1.3, 0)),
+      new THREE.Vector3(0, 0, -1).transformDirection(hall.matrixWorld),
+    );
+    const [hit] = ray.intersectObjects(structure);
+    if (x === 0) assert(hit.distance > -gates.at(-1).position.z, 'all six doors are clear');
+    else {
+      assert.equal(hit.object.name, 'reactor-shaft');
+      assert(hit.distance > 40, 'the outer galleries are beyond the gatehouse');
+    }
+  }
+  reactor.update(6);
+  assert.equal(signal.power, 0);
+  reactor.update(1.5);
+  assert.deepEqual(
+    gates.map((g) => g.visible),
+    [false, false, false, false, true, true],
+  );
+  reactor.update(7.5);
+  assert.equal(signal.power, 1);
+  assert.equal(signal.time, 23);
+  // Sample an entire stride of each leader. Their planted soles must
+  // stay put in walkway space even while the body advances.
+  const matrix = new THREE.Matrix4(),
+    vertex = new THREE.Vector3();
+  const arms = envGroup.getObjectByName('guard-forearm');
+  const heads = envGroup.getObjectByName('droid-head');
+  const crown = envGroup.getObjectByName('droid-crown');
+  const insignia = envGroup.getObjectByName('droid-insignia');
+  assert.equal(crown.count, 1);
+  assert.equal(insignia.count, 1);
+  assert.equal(envGroup.getObjectByName('droid-brace').count, patrol.count);
+  const props = envGroup.getObjectByName('guard-blaster');
+  const grip = new THREE.Vector3();
+  assert.equal(props.count, envGroup.getObjectByName('guard-body').count);
+  assert.equal(arms.count, props.count * 2);
+  for (const name of ['guard-boot', 'droid-boot']) {
+    const boots = envGroup.getObjectByName(name);
+    const positions = boots.geometry.attributes.position;
+    let plantedX,
+      peak = 0,
+      contacts = 0;
+    for (let frame = 0; frame < 90; frame++) {
+      reactor.update(1 / 60);
+      assert.deepEqual(crown.instanceMatrix.array, heads.instanceMatrix.array.subarray(0, 16));
+      assert.deepEqual(insignia.instanceMatrix.array, patrol.instanceMatrix.array.subarray(0, 16));
+      if (name === 'guard-boot') {
+        for (let id = 0; id < props.count; id++) {
+          arms.getMatrixAt(id * 2 + 1, matrix);
+          vertex.set(0, -0.354, 0).applyMatrix4(matrix);
+          props.getMatrixAt(id, matrix);
+          grip.setFromMatrixPosition(matrix);
+          assert(vertex.distanceTo(grip) < 1e-5, 'blaster stays in the right palm');
+          assert(matrix.elements[1] < 0, 'patrol carries the barrel pointed down');
+        }
+      }
+      let grounded = 0;
+      for (let leg = 0; leg < 2; leg++) {
+        boots.getMatrixAt(leg, matrix);
+        let sole = Infinity;
+        for (let i = 0; i < positions.count; i++) {
+          vertex.fromBufferAttribute(positions, i).applyMatrix4(matrix);
+          sole = Math.min(sole, vertex.y - 5.15);
+        }
+        assert(sole >= -1e-5, name + ' above gantry');
+        peak = Math.max(peak, sole);
+        const flat = Math.abs(matrix.elements[1]) < 1e-7;
+        if (flat && sole < 1e-5) grounded++;
+        if (leg === 0) {
+          if (flat && sole < 1e-5) {
+            if (plantedX !== undefined)
+              assert(Math.abs(plantedX - matrix.elements[12]) < 1e-5, name + ' does not slide');
+            plantedX = matrix.elements[12];
+            contacts++;
+          } else plantedX = undefined;
+        }
+      }
+      assert(grounded >= 1, name + ' always has a support foot');
+    }
+    assert(contacts > 20 && peak > 0.07, name + ' has a distinct swing phase');
+  }
+  console.log('Reactor bridge fits all five kata. Patrol and six-field cycle passed.');
+}

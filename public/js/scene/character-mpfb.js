@@ -1,13 +1,16 @@
+import { repairKentoShoulders } from './kento-shoulders.js';
 import { prepareSensei } from './sensei.js';
 import { palmFrame } from '../core/poses.js';
+import { createMpfbFeet, fitSupportFoot } from './mpfb-feet.js';
 import { createForearmTwist } from './mpfb-forearm-twist.js';
-import { createMpfbHands } from './mpfb-hands.js';
+import { createMpfbHands, prepareHandSkin } from './mpfb-hands.js';
 import { fitConstrainedMpfbArms } from './mpfb-arm-fit.js';
 import { refineMpfbEyes } from './mpfb-eyes.js';
+import { prepareNeckSkin } from './mpfb-neck.js';
 
 // Retarget solved karate landmarks onto an authored MPFB game_engine skeleton.
 // Skinning, topology, face, hair, hands, and clothes all come from the GLB asset.
-export function createMpfbCharacter({ THREE, scene, root, metadata }) {
+export function createMpfbCharacter({ THREE, scene, root, metadata, studentRest }) {
   const isKento = metadata.rig === 'kento-mixamo';
   const isSensei = metadata.appearance === 'sensei';
   if (isSensei) root.name = 'character-sensei';
@@ -16,7 +19,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
   refineMpfbEyes({ THREE, root });
   root.updateMatrixWorld(true);
   const bones = new Map(),
-    rest = new Map();
+    rest = studentRest || new Map();
   const v = (a) => new THREE.Vector3(...a);
   const up = new THREE.Vector3(0, 1, 0),
     forward = new THREE.Vector3(0, 0, 1);
@@ -41,19 +44,20 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
     z.normalize();
     return new THREE.Quaternion().setFromRotationMatrix(matrix.makeBasis(y.clone().cross(z), y, z));
   }
-  for (const [name, bone] of bones) {
-    const data = metadata.bones[name];
-    if (!data) throw new Error(`Missing MPFB bind data: ${name}`);
-    const position = bone.getWorldPosition(new THREE.Vector3());
-    const direction = v(data.tail).sub(position);
-    rest.set(name, {
-      position,
-      direction,
-      worldQuaternion: bone.getWorldQuaternion(new THREE.Quaternion()),
-      localQuaternion: bone.quaternion.clone(),
-      localPosition: bone.position.clone(),
-    });
-  }
+  if (!studentRest)
+    for (const [name, bone] of bones) {
+      const data = metadata.bones[name];
+      if (!data) throw new Error(`Missing MPFB bind data: ${name}`);
+      const position = bone.getWorldPosition(new THREE.Vector3());
+      const direction = v(data.tail).sub(position);
+      rest.set(name, {
+        position,
+        direction,
+        worldQuaternion: bone.getWorldQuaternion(new THREE.Quaternion()),
+        localQuaternion: bone.quaternion.clone(),
+        localPosition: bone.position.clone(),
+      });
+    }
   const required = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head'];
   for (const side of ['l', 'r'])
     for (const part of [
@@ -69,13 +73,15 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       required.push(`${part}_${side}`);
   for (const name of required) if (!bones.has(name)) throw new Error(`Missing MPFB bone: ${name}`);
 
-  function place(name, position, quaternion) {
+  function place(name, position, quaternion, parentRotation) {
     const bone = bones.get(name),
       parent = bone.parent;
     parent.updateWorldMatrix(true, false);
     bone.position.copy(parent.worldToLocal(position.clone()));
     bone.quaternion.copy(
-      parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(quaternion),
+      (parentRotation?.clone() ?? parent.getWorldQuaternion(new THREE.Quaternion()))
+        .invert()
+        .multiply(quaternion),
     );
     bone.updateMatrix();
     bone.updateWorldMatrix(false, false);
@@ -87,9 +93,13 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       .multiply(bind.worldQuaternion);
     place(name, start, q);
   }
-  const updateUniform = isSensei ? prepareSensei(THREE, root, rest) : null;
-  const poseHand = createMpfbHands({ THREE, rest, aim, place });
-  const updateForearms = createForearmTwist({ THREE, root, bones, rest });
+  const updateUniform = isSensei && !studentRest ? prepareSensei(THREE, root, rest) : null;
+  if (!studentRest) prepareNeckSkin({ THREE, root, bones, rest, isSensei });
+  if (!isKento && !studentRest) prepareHandSkin(THREE, root, rest);
+  const poseHand = createMpfbHands({ THREE, rest, aim, place, isKento, isSensei });
+  const updateFeet = isKento || studentRest ? null : createMpfbFeet({ THREE, root, bones, rest });
+  if (isKento && !studentRest) repairKentoShoulders(THREE, root);
+  const updateForearms = createForearmTwist({ THREE, root, bones, rest, prepared: !!studentRest });
   const armPlanes = {};
   const kneePlanes = {};
   const toeAxes = {};
@@ -119,7 +129,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
           .cross(rest.get('calf_' + side).direction)
           .normalize();
   }
-  scene.add(root);
+  scene?.add(root);
   const shoulderCenter = rest
     .get('upperarm_l')
     .position.clone()
@@ -138,7 +148,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
   const spineTwist = [0, 0.35, 0.7, 1];
   const yawRotation = (degrees) =>
     new THREE.Quaternion().setFromAxisAngle(up, (degrees * Math.PI) / 180);
-  function torsoPoint(bindPosition, pel, shoulder, rotation, authoredLean) {
+  function torsoPoint(bindPosition, pel, shoulder, rotation, authoredLean, fold) {
     const offset = bindPosition.clone().sub(pelvisBind);
     const heightFraction = offset.y / torsoHeight;
     offset.y = heightFraction * (shoulder.y - pel.y);
@@ -149,6 +159,10 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       offset.x -= shoulderOffset.x * heightFraction;
       offset.z -= shoulderOffset.z * heightFraction;
     }
+    if (fold) {
+      offset.y = heightFraction * shoulder.distanceTo(pel);
+      return offset.applyQuaternion(rotation).applyQuaternion(fold).add(pel);
+    }
     offset.applyQuaternion(rotation);
     // Preserve the sagittal curve and add the authored torso lean gradually.
     offset.x += authoredLean.x * heightFraction;
@@ -156,7 +170,8 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
     return offset.add(pel);
   }
   function draw(j, dt = 1 / 60) {
-    j = fitConstrainedMpfbArms(j);
+    // Dojo drills have their own planted contacts and deep kneeling poses.
+    if (!studentRest) j = fitConstrainedMpfbArms(j);
     const pel = v(j.pel),
       shoulder = v(j.S),
       fwd = v([Math.sin((j.T * Math.PI) / 180), 0, Math.cos((j.T * Math.PI) / 180)]);
@@ -172,15 +187,27 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       pel.add(waistAboveHips.clone().applyQuaternion(hipTilt.multiply(hipRotation)));
     }
     const authoredLean = v(j.lean);
-    const lean = new THREE.Quaternion().setFromUnitVectors(
-      up,
-      new THREE.Vector3(authoredLean.x, shoulder.y - pel.y, authoredLean.z).normalize(),
-    );
+    // In a full forward fold the shoulders can fall below the hips. Rotate
+    // the bind spine as a unit instead of scaling its vertical span to zero.
+    const fold = j.torsoUp && new THREE.Quaternion().setFromUnitVectors(up, v(j.torsoUp));
+    const lean =
+      fold ||
+      new THREE.Quaternion().setFromUnitVectors(
+        up,
+        new THREE.Vector3(authoredLean.x, shoulder.y - pel.y, authoredLean.z).normalize(),
+      );
     // Spine bones are not a straight chain in the authored rig. Keep each bind
     // rotation and curved offset; only distribute the hip-to-chest twist.
     spineNames.forEach((name, index) => {
       const rotation = hipRotation.clone().slerp(upperRotation, spineTwist[index]);
-      const position = torsoPoint(rest.get(name).position, pel, shoulder, rotation, authoredLean);
+      const position = torsoPoint(
+        rest.get(name).position,
+        pel,
+        shoulder,
+        rotation,
+        authoredLean,
+        fold,
+      );
       place(
         name,
         position,
@@ -195,23 +222,27 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
           .multiply(rest.get(name).worldQuaternion),
       );
     });
-    const headRotation = (j.pelvicTilt ? new THREE.Quaternion() : lean.clone()).multiply(
-      yawRotation(j.head),
-    );
-    // Anchor the neck above the solved shoulder line and keep its head link
-    // at bind length. Extrapolating torsoPoint above the shoulders while counter-rotating the head shears
-    // the skin shared by neck/head and stretches the visible neck.
+    const headLean = fold
+      ? new THREE.Quaternion().setFromAxisAngle(
+          new THREE.Vector3(1, 0, 0),
+          THREE.MathUtils.degToRad(j.bow),
+        )
+      : j.pelvicTilt
+        ? new THREE.Quaternion()
+        : lean;
+    const headYaw = yawRotation(j.head);
+    const headRotation = headLean.clone().multiply(headYaw);
+    // Approximate the upper cervical contribution (~60% of the turn, PMID
+    // 30990826) at the skull base. Turning the whole link from the shoulders
+    // swings the head sideways by its full forward bind offset.
+    const neckRotation = headLean.clone().multiply(upperRotation.clone().slerp(headYaw, 0.4));
     const neckPosition = rest
       .get('neck_01')
       .position.clone()
       .sub(shoulderCenter)
       .applyQuaternion(lean.clone().multiply(upperRotation))
       .add(shoulder);
-    place(
-      'neck_01',
-      neckPosition,
-      headRotation.clone().multiply(rest.get('neck_01').worldQuaternion),
-    );
+    place('neck_01', neckPosition, neckRotation.multiply(rest.get('neck_01').worldQuaternion));
     const neck = bones.get('neck_01');
     const headPosition = neck.localToWorld(rest.get('head').localPosition.clone());
     place('head', headPosition, headRotation.clone().multiply(rest.get('head').worldQuaternion));
@@ -227,7 +258,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
         handForward = v(hand.f);
       const hip = v(j['hip' + key]),
         knee = v(j['knee' + key]),
-        foot = j['foot' + key];
+        foot = isKento || studentRest ? j['foot' + key] : fitSupportFoot(j, key);
       const ankle = v(foot.p),
         toeDirection = v(foot.d),
         instep = v(foot.u);
@@ -237,6 +268,7 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
         shoulder,
         upperRotation,
         authoredLean,
+        fold,
       );
       aim('clavicle_' + side, clavicle, sh, fwd);
       // A shared bend plane gives the elbow one hinge. Independent upper/forearm
@@ -271,9 +303,10 @@ export function createMpfbCharacter({ THREE, scene, root, metadata }) {
       ball.quaternion.copy(rest.get('ball_' + side).localQuaternion);
       ball.rotateOnAxis(toeAxes[side], THREE.MathUtils.degToRad(foot.toeLift ?? 0));
     }
+    updateFeet?.();
     updateForearms(dt);
     updateUniform?.(j, bones.get('pelvis'), dt);
     root.updateMatrixWorld(true);
   }
-  return { group: root, draw, bones };
+  return { group: root, draw, bones, rest };
 }

@@ -1,3 +1,5 @@
+import { valleyHaze } from './volcanic-landscape.js';
+
 // Every molten surface samples the same field in metres, including across mesh seams.
 export function createLavaMaterial(THREE, crater, fallX, fallZ) {
   return new THREE.ShaderMaterial({
@@ -13,13 +15,13 @@ export function createLavaMaterial(THREE, crater, fallX, fallZ) {
       source: { value: new THREE.Vector2(crater.x, crater.z) },
     },
     vertexShader: `
-      varying vec2 vLavaPosition;
+      varying vec3 vLavaPosition;
       varying float crown, bank;
       uniform float level;
       #include <fog_pars_vertex>
       void main() {
         vec4 world = modelMatrix * vec4(position, 1.);
-        vLavaPosition = world.xz;
+        vLavaPosition = world.xyz;
         bank = uv.x*2.-1.;
         crown = smoothstep(.002,.135,world.y-level);
         vec4 mvPosition = viewMatrix * world;
@@ -27,11 +29,12 @@ export function createLavaMaterial(THREE, crater, fallX, fallZ) {
         #include <fog_vertex>
       }`,
     fragmentShader: `
-      varying vec2 vLavaPosition;
+      varying vec3 vLavaPosition;
       varying float crown, bank;
       uniform float time;
       uniform vec2 source, fall, speed;
       #include <fog_pars_fragment>
+      ${valleyHaze}
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
@@ -39,7 +42,7 @@ export function createLavaMaterial(THREE, crater, fallX, fallZ) {
           mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
       }
       void main() {
-        vec2 offset = vLavaPosition - source;
+        vec2 offset = vLavaPosition.xz - source;
         vec2 drift = offset / max(length(offset), 1.);
         // A thin dark skin breaks into drifting plates. Both the wide
         // glowing margin and the yellow fissure use the same distance field.
@@ -49,7 +52,7 @@ export function createLavaMaterial(THREE, crater, fallX, fallZ) {
         float side = dot(offset,vec2(fall.y,-fall.x));
         float cascade = smoothstep(3.84,4.52,run)*(1.-smoothstep(1.15,1.58,abs(side)));
         float slow=time*.29;
-        vec2 p = vLavaPosition*1.64 - drift*sin(slow*.25)*.46;
+        vec2 p = vLavaPosition.xz*1.64 - drift*sin(slow*.25)*.46;
         p += cascade*(offset-fall*run)*.85;
         p -= fall*cascade*(.18*(run-4.)+sin(slow*.8)*.16);
         p+=vec2(noise(p*.74+slow*.09),noise(p*.7-slow*.12))*.65;
@@ -80,6 +83,7 @@ export function createLavaMaterial(THREE, crater, fallX, fallZ) {
         molten+=vec3(.0,.35,.36)*smoothstep(.86,1.,heat);
         gl_FragColor=vec4(mix(crust,molten,smoothstep(.33,.69,heat)),1.);
         #include <fog_fragment>
+        gl_FragColor.rgb = valleyHaze(gl_FragColor.rgb, vLavaPosition.y);
       }`,
   });
 }

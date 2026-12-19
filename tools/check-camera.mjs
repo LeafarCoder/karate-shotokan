@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
+import { summitHeight, VOLCANIC_CRATER } from '../public/js/scene/volcanic-summit.js';
 import {
   clampOrbitDistance,
+  clearOutdoorOrbit,
   orbitRadius,
   keepOrbitAboveFloor,
   keepOrbitInsideRoom,
@@ -9,17 +11,56 @@ import {
   DOJO_CAMERA_BOUNDS,
 } from '../public/js/scene/camera-orbit.js';
 
+// Sweep the lowest requested orbit through the crater and past its far lip.
+const crater = VOLCANIC_CRATER;
+const centre = new THREE.Vector3(0, 0.82, 0);
+for (let degrees = 0; degrees < 360; degrees++) {
+  const a = (degrees * Math.PI) / 180;
+  for (const r of [2.2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20, 24]) {
+    const e = clearOutdoorOrbit('vulcao', centre, a, -Math.PI / 6, r);
+    const target = centre.clone();
+    const camera = target
+      .clone()
+      .add(
+        new THREE.Vector3(
+          Math.sin(a) * Math.cos(e) * r,
+          Math.sin(e) * r,
+          Math.cos(a) * Math.cos(e) * r,
+        ),
+      );
+    keepOrbitAboveFloor(camera, target);
+    const sample = new THREE.Vector3();
+    for (let i = 1; i <= 100; i++) {
+      const { x, y, z } = sample.lerpVectors(target, camera, i / 100);
+      const surface =
+        Math.hypot(x - crater.x, z - crater.z) < crater.radius + 0.1
+          ? crater.level
+          : summitHeight(x, z);
+      assert(y > surface + 0.05, 'unobstructed view over the crater and surrounding rock');
+    }
+  }
+  for (const r of [6, 7, 8]) {
+    const e = clearOutdoorOrbit('natureza', centre, a, -Math.PI / 6, r);
+    assert(centre.y + r * Math.sin(e) > 0.75, 'forest camera clears low plants and stones');
+    for (const env of ['natureza', 'vulcao'])
+      assert.equal(
+        clearOutdoorOrbit(env, centre, a, Math.PI / 15, r),
+        Math.PI / 15,
+        'normal framing is unchanged',
+      );
+  }
+}
+
 for (const env of ['natureza', 'neve', 'praia', 'vulcao', 'dojo', 'ferroviarios']) {
   const limit = env === 'dojo' || env === 'ferroviarios' ? 8 : 24;
   assert.equal(clampOrbitDistance(env, 1), 2.2);
   assert.equal(clampOrbitDistance(env, 50), limit);
-  assert.equal(orbitRadius(env, limit, 0), 8);
-  assert.equal(orbitRadius(env, limit, 85), limit);
-  for (let el = -30; el <= 85; el++) {
-    assert.equal(orbitRadius(env, 6, el), 6);
-    const radius = orbitRadius(env, limit, el);
-    assert(radius >= 8 && radius <= limit);
-    assert(radius >= orbitRadius(env, limit, el - 1));
+  for (const distance of [2.2, 6, 8]) assert.equal(orbitRadius(env, distance), distance);
+  if (limit > 8) {
+    for (const distance of [12, 18, limit]) {
+      const radius = orbitRadius(env, distance);
+      assert.equal(radius, env === 'vulcao' ? distance : 8, env + ' preserves orbit clearance');
+    }
   }
 }
 

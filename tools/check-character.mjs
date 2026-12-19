@@ -1,5 +1,5 @@
 // Exercise actual Three.js geometry without WebGL. The geometry fingerprint
-// includes the lower front stances, rib-level hikite and shoulder-height mae-empi.
+// includes the lower front stances, rib-level hikite and the receiving hand arc in mae-empi.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
@@ -356,15 +356,17 @@ for (const pose of poses()) {
         'DIP flexion limit',
       );
       const palmNormal = new THREE.Vector3(...hand.f).cross(new THREE.Vector3(...hand.t));
-      assert.ok(
-        Math.abs(directions[0].clone().cross(directions[1]).dot(palmNormal)) < 1e-6,
-        'PIP stays in the finger hinge plane',
-      );
+      for (let i = 1; i <= 2; i++)
+        assert.ok(
+          Math.abs(directions[i - 1].clone().cross(directions[i]).dot(palmNormal)) < 1e-6,
+          'PIP and DIP stay in the individual knuckle hinge plane',
+        );
     }
     if (hand.open) {
       const origin = new THREE.Vector3(...hand.w);
       const thumbAxis = new THREE.Vector3(...hand.t);
-      const fingerOffsets = [];
+      const fingerOffsets = [],
+        knuckles = [];
       for (const finger of ['index', 'middle', 'ring', 'pinky']) {
         const name = finger + '_03_' + side;
         const tip = mpfb.bones.get(name).localToWorld(fingerTips.get(name).clone()).sub(origin);
@@ -372,12 +374,15 @@ for (const pose of poses()) {
           .get(finger + '_01_' + side)
           .getWorldPosition(new THREE.Vector3())
           .sub(origin);
+        knuckles.push(knuckle.dot(thumbAxis));
+        const inward = knuckle.dot(thumbAxis) - tip.dot(thumbAxis);
         assert.ok(
-          Math.abs(tip.dot(thumbAxis) - knuckle.dot(thumbAxis)) < 0.001,
-          'open fingers stay aligned instead of fanning out',
+          Math.abs(inward) < 0.01 && (finger === 'index' ? inward >= 0 : inward <= 0),
+          'open fingers taper toward one another',
         );
         fingerOffsets.push(tip.dot(thumbAxis));
       }
+      assert.ok(knuckles[0] - knuckles[3] > 0.063, 'open knuckles maintain palm width');
       for (let i = 1; i < fingerOffsets.length; i++)
         assert.ok(
           Math.abs(fingerOffsets[i] - fingerOffsets[i - 1]) < 0.025,
@@ -388,6 +393,16 @@ for (const pose of poses()) {
         .localToWorld(fingerTips.get('thumb_03_' + side).clone())
         .sub(origin);
       assert.ok(thumbTip.dot(thumbAxis) < 0.045, 'open-hand thumb tucks toward the palm');
+      const indexBase = mpfb.bones
+        .get('index_01_' + side)
+        .getWorldPosition(new THREE.Vector3())
+        .sub(origin);
+      const offset = thumbTip.clone().sub(indexBase);
+      assert.ok(offset.dot(thumbAxis) >= -0.003, 'thumb stays at the outer edge of the palm');
+      assert.ok(
+        offset.dot(new THREE.Vector3(...hand.f)) <= 0,
+        'thumb tip stays below the index base',
+      );
       continue;
     }
     const origin = new THREE.Vector3(...hand.w);
@@ -473,7 +488,7 @@ for (const level of mae.levels) {
 }
 assert.equal(
   fingerprint.digest('hex'),
-  'c6c668c06dc795da452e86c88e7388f8a91258a3e9937b77416727b06bfef351',
+  '235abccd80ca7ab24886e13ecae98a04205c7ee407299b900bd9029c5474f6e9',
 );
 // Opening and closing the hand must not introduce a transient finger fan.
 {
@@ -502,9 +517,10 @@ assert.equal(
         const knuckle = mpfb.bones
           .get(finger + '_01_' + side)
           .getWorldPosition(new THREE.Vector3());
+        const inward = tip.sub(knuckle).dot(axis) * (finger === 'index' ? -1 : 1);
         assert.ok(
-          Math.abs(tip.sub(knuckle).dot(axis)) < 0.001,
-          'opening/closing fingers remain adducted',
+          inward >= -0.001 && inward < 0.01,
+          'opening and closing stay within the fitted finger taper',
         );
       }
     }
