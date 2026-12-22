@@ -17,22 +17,34 @@ export function createBearWalk({ bear, heightAt, random = Math.random }) {
   const radius = 4 + random() * 0.4;
   const centerX = -1.3;
   const top = -19.5 - radius;
-  let bottom, straight, length, bends;
-  let distance = 0,
-    travelled = 0,
-    speed = 0;
-  let phase = 'pause',
-    remaining = 2 + random() * 3;
-  let cruising = 0.65 + random() * 0.15;
   function newLap() {
-    bottom = -44 - random() * 5;
-    straight = top - bottom;
-    length = straight * 2 + Math.PI * radius * 2;
-    bends = [(random() - 0.5) * 0.8, (random() - 0.5) * 0.8];
+    const bottom = -44 - random() * 5;
+    const straight = top - bottom;
+    return {
+      bottom,
+      straight,
+      length: straight * 2 + Math.PI * radius * 2,
+      bends: [(random() - 0.5) * 0.8, (random() - 0.5) * 0.8],
+    };
   }
+  let pause = 2 + random() * 3;
+  let previous,
+    lap = newLap(),
+    next = newLap();
+  let distance = radius * 0.78;
   // Traverse the loop in reverse, starting three quarters into the near
   // bend. The first steps approach the clearing on the shrine side.
   function sample(distanceAlong) {
+    // A planted foot may still be on the previous lap, or reaching into the next.
+    let route = lap;
+    if (distanceAlong < 0) {
+      route = previous;
+      distanceAlong += route.length;
+    } else if (distanceAlong >= lap.length) {
+      distanceAlong -= lap.length;
+      route = next;
+    }
+    const { length, straight, bends, bottom } = route;
     const s = length - distanceAlong;
     let x, z, dx, dz;
     if (s < straight) {
@@ -63,49 +75,77 @@ export function createBearWalk({ bear, heightAt, random = Math.random }) {
     }
     return { x, z, yaw: Math.atan2(-dz, dx) };
   }
-  newLap();
-  distance = radius * 0.78;
-  const start = sample(distance);
-  bear.position.set(start.x, heightAt(start.x, start.z), start.z);
-  bear.rotation.y = start.yaw;
-  function tick(dt) {
-    remaining -= dt;
-    if (remaining <= 0) {
-      if (phase === 'pause') {
-        phase = 'walk';
-        remaining = 16 + random() * 14;
-        cruising = 0.65 + random() * 0.15;
-      } else if (phase === 'walk') phase = 'brake';
-    }
-    const target = phase === 'walk' ? cruising : 0;
-    const previous = speed;
-    speed += Math.max(-dt * 0.5, Math.min(dt * 0.5, target - speed));
-    const step = (speed + previous) * 0.5 * dt;
-    if (step > 0) {
-      distance += step;
-      travelled += step;
-      if (distance >= length) {
-        distance -= length;
-        newLap();
-      }
-      const point = sample(distance);
-      bear.position.set(point.x, heightAt(point.x, point.z), point.z);
-      bear.rotation.y += turn(point.yaw - bear.rotation.y);
-    }
-    if (phase === 'brake' && speed === 0) {
-      phase = 'pause';
-      remaining = 3 + random() * 5;
-    }
+
+  // Start and finish on four feet. Integrating a one-cycle acceleration
+  // ramp at either end also shortens the first and last steps naturally.
+  const stride = 1.21;
+  let cycle = 0,
+    cycles = 0,
+    period = 1;
+  function travel(c) {
+    if (c < 1) return stride * 0.5 * Math.max(0, c) ** 2;
+    if (c > cycles - 1) return stride * (cycles - 1 - 0.5 * Math.max(0, cycles - c) ** 2);
+    return stride * (c - 0.5);
   }
+
+  // A lateral couplet walk. The hind paw lifts first on each side.
+  // Place each print halfway through its support interval on the curved
+  // route. Both its centre and heading stay fixed until the next toe-off.
+  function footprint(offset, x, z) {
+    const swing = 0.345;
+    // Hold the last landing through the pause, including the leading hind paw.
+    const step = Math.min(cycles - 1, Math.floor(cycle - offset));
+    const start = step + offset;
+    const halfStance = (1 - swing) / 2;
+    const from = step <= 0 ? 0 : travel(start - halfStance);
+    const to = step >= cycles - 1 ? travel(cycles) : travel(start + 1 - halfStance);
+    const u = step < 0 || !cycles ? 0 : Math.min(1, (cycle - start) / swing);
+    const blend = u * u * (3 - 2 * u);
+    const pose = sample(distance + (from + (to - from) * blend - travel(cycle)));
+    const lift = Math.sin(Math.PI * u) ** 2 * Math.min(1, (to - from) / 0.65);
+    const side = z + Math.sign(z) * lift * 0.044;
+    const sin = Math.sin(pose.yaw),
+      cos = Math.cos(pose.yaw);
+    return {
+      x: pose.x + x * cos + side * sin,
+      z: pose.z - x * sin + side * cos,
+      yaw: pose.yaw,
+      lift,
+      pitch: lift * (0.14 + 0.38 * Math.cos(Math.PI * u)),
+    };
+  }
+
   return (dt) => {
-    if (Number.isFinite(dt) && dt > 0) {
-      let left = Math.min(dt, 60);
-      while (left > 1e-8) {
-        const step = Math.min(left, 0.05);
-        tick(step);
-        left -= step;
+    let left = Number.isFinite(dt) ? Math.min(dt, 60) : 0;
+    while (left > 0) {
+      if (pause > 0) {
+        const elapsed = Math.min(left, pause);
+        pause -= elapsed;
+        left -= elapsed;
+        if (pause > 0) break;
+        period = stride / (0.65 + random() * 0.15);
+        cycles = Math.round((16 + random() * 14) / period) + 1;
+        cycle = 0;
+      }
+      const elapsed = Math.min(left, (cycles - cycle) * period);
+      left -= elapsed;
+      const before = travel(cycle);
+      cycle = Math.min(cycles, cycle + elapsed / period);
+      if (cycles - cycle < 1e-8) {
+        cycle = cycles;
+        pause = 3 + random() * 5;
+      }
+      distance += travel(cycle) - before;
+      if (distance >= lap.length) {
+        distance -= lap.length;
+        previous = lap;
+        lap = next;
+        next = newLap();
       }
     }
-    return { travelled, motion: Math.min(1, speed / 0.65) };
+    const point = sample(distance);
+    bear.position.set(point.x, heightAt(point.x, point.z), point.z);
+    bear.rotation.y += turn(point.yaw - bear.rotation.y);
+    return { cycle, motion: Math.min(1, cycle, cycles - cycle), footprint };
   };
 }

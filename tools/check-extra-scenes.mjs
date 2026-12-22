@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createReactor } from '../public/js/scene/reactor.js';
-import { gateCharge, gateCount } from '../public/js/scene/reactor-fields.js';
+import { gateCharge, gateCount, gateCycle, gateTurn } from '../public/js/scene/reactor-fields.js';
 import { addWoodland } from '../public/js/scene/woodland.js';
 import { createPolarBear } from '../public/js/scene/polar-bear.js';
 import { volcanicBuffer } from '../public/js/volcanic-audio.js';
@@ -582,17 +582,51 @@ console.log(
     .children.filter((mesh) => mesh.name === 'energy-curtain');
   assert.equal(gates.length, 6);
   assert.equal(signal.power, 1);
+  const hinges = envGroup.getObjectByName('gate-hinges');
+  const lenses = envGroup.getObjectByName('gate-lenses');
+  assert.equal(hinges.count, 2 * gateCount);
+  assert.equal(lenses.count, hinges.count);
+  function checkGate(index, turn, charge) {
+    const curtain = gates[index];
+    assert.equal(curtain.visible, charge > 0);
+    assert.equal(curtain.material.uniforms.charge.value, charge);
+    const points = curtain.geometry.attributes.position;
+    const angle = ((15 + turn * 75) * Math.PI) / 180;
+    const axle = new THREE.Matrix4(),
+      lens = new THREE.Matrix4();
+    for (let i = 0; i < 2; i++) {
+      hinges.getMatrixAt(2 * index + i, axle);
+      lenses.getMatrixAt(2 * index + i, lens);
+      assert(axle.equals(lens), 'lamps turn with their mount');
+      const direction = new THREE.Vector3(0, 0, 1).transformDirection(lens);
+      assert(Math.abs(direction.x - (1 - 2 * i) * Math.sin(angle)) < 1e-6);
+      assert(Math.abs(direction.z - Math.cos(angle)) < 1e-6);
+      const face = new THREE.Vector3(0, 0, 0.255).applyMatrix4(lens);
+      const edge = i ? 5 : 0,
+        tip = i ? 4 : 1;
+      assert(Math.abs(points.getX(edge) * curtain.scale.x - face.x) < 1e-5);
+      assert(Math.abs(curtain.position.z - face.z) < 1e-5);
+      face.addScaledVector(direction, charge * curtain.scale.x);
+      assert(Math.abs(points.getX(tip) * curtain.scale.x - face.x) < 1e-5);
+      assert(Math.abs(points.getZ(tip) + curtain.position.z - face.z) < 1e-5);
+    }
+    if (charge === 1) assert(points.getX(1) === points.getX(4), 'beams meet at closure');
+    else assert(points.getX(1) < points.getX(4), 'opening between beams');
+  }
+  gates.forEach((_, i) => checkGate(i, 1, 1));
   for (let i = 1; i < gates.length; i++)
     assert(Math.abs(gates[i - 1].position.z - gates[i].position.z - 4) < 1e-6);
   // Every emitter has time to finish before the next one starts.
   const sweeps = [];
   let last = -1;
-  for (let frame = 0; frame < 23 * 60; frame++) {
+  for (let frame = 0; frame < gateCycle * 60; frame++) {
     let active = -1;
     for (let i = 0; i < gateCount; i++) {
+      const turn = gateTurn(frame / 60, i);
       const charge = gateCharge(frame / 60, i);
-      if (charge > 0 && charge < 1) {
-        assert.equal(active, -1, 'only one field moves at a time');
+      assert.equal(charge > 0, turn > 0.5, 'beam only in the inward half of the turn');
+      if (turn > 0 && turn < 1) {
+        assert.equal(active, -1, 'only one pair of hinges moves at a time');
         active = i;
       }
     }
@@ -600,15 +634,30 @@ console.log(
     last = active;
   }
   assert.deepEqual(sweeps, [0, 1, 2, 3, 4, 5, 5, 4, 3, 2, 1, 0]);
-  reactor.update(5.5);
+  const advanceTo = (time) => reactor.update(time - signal.time);
+  // Sample the front hinges at quarter intervals in both directions. The
+  // second half of opening must still animate after the curtain vanishes.
+  const poses = [
+    [1, 1],
+    [0.84375, 0.5],
+    [0.5, 0],
+    [0.15625, 0],
+    [0, 0],
+  ];
+  for (let i = 0; i < poses.length; i++) {
+    advanceTo(2.625 + (i * 1.25) / 4);
+    checkGate(0, ...poses[i]);
+  }
+  advanceTo(7.25);
   assert.deepEqual(
     gates.map((g) => g.visible),
     [false, false, false, true, true, true],
   );
   assert.notDeepEqual(patrol.instanceMatrix.array, start);
   assert(patrol.instanceMatrix.array.every(Number.isFinite));
-  reactor.update(2.5);
+  advanceTo(12);
   assert.equal(signal.power, 0);
+  gates.forEach((_, i) => checkGate(i, 0, 0));
   // The gatehouse only spans the deck. Check the unobstructed view down
   // the open passage and the much longer sightlines on either side of it.
   const hall = envGroup.getObjectByName('reactor-hall');
@@ -627,16 +676,20 @@ console.log(
       assert(hit.distance > 40, 'the outer galleries are beyond the gatehouse');
     }
   }
-  reactor.update(6);
+  advanceTo(16);
   assert.equal(signal.power, 0);
-  reactor.update(1.5);
+  advanceTo(20.5);
   assert.deepEqual(
     gates.map((g) => g.visible),
     [false, false, false, false, true, true],
   );
-  reactor.update(7.5);
+  for (let i = 0; i < poses.length; i++) {
+    advanceTo(25.125 + (i * 1.25) / 4);
+    checkGate(0, ...poses[poses.length - 1 - i]);
+  }
+  advanceTo(gateCycle);
   assert.equal(signal.power, 1);
-  assert.equal(signal.time, 23);
+  assert.equal(signal.time, gateCycle);
   // Sample an entire stride of each leader. Their planted soles must
   // stay put in walkway space even while the body advances.
   const matrix = new THREE.Matrix4(),
@@ -649,20 +702,33 @@ console.log(
   assert.equal(insignia.count, 1);
   assert.equal(envGroup.getObjectByName('droid-brace').count, patrol.count);
   const props = envGroup.getObjectByName('guard-blaster');
+  const shins = envGroup.getObjectByName('guard-shin');
   const grip = new THREE.Vector3();
   assert.equal(props.count, envGroup.getObjectByName('guard-body').count);
   assert.equal(arms.count, props.count * 2);
   for (const name of ['guard-boot', 'droid-boot']) {
     const boots = envGroup.getObjectByName(name);
     const positions = boots.geometry.attributes.position;
-    let plantedX,
-      peak = 0,
-      contacts = 0;
+    const plantedX = [];
+    let peak = 0,
+      contacts = 0,
+      doubleSupport = 0,
+      heelStrike = false,
+      pushOff = false;
     for (let frame = 0; frame < 90; frame++) {
       reactor.update(1 / 60);
       assert.deepEqual(crown.instanceMatrix.array, heads.instanceMatrix.array.subarray(0, 16));
       assert.deepEqual(insignia.instanceMatrix.array, patrol.instanceMatrix.array.subarray(0, 16));
       if (name === 'guard-boot') {
+        for (let i = 0; i < boots.count; i++) {
+          shins.getMatrixAt(i, matrix);
+          vertex.set(0, -0.465, 0).applyMatrix4(matrix);
+          boots.getMatrixAt(i, matrix);
+          assert(
+            vertex.distanceTo(grip.setFromMatrixPosition(matrix)) < 1e-5,
+            'shin reaches ankle',
+          );
+        }
         for (let id = 0; id < props.count; id++) {
           arms.getMatrixAt(id * 2 + 1, matrix);
           vertex.set(0, -0.354, 0).applyMatrix4(matrix);
@@ -675,26 +741,35 @@ console.log(
       let grounded = 0;
       for (let leg = 0; leg < 2; leg++) {
         boots.getMatrixAt(leg, matrix);
-        let sole = Infinity;
+        let sole = Infinity,
+          anchor;
         for (let i = 0; i < positions.count; i++) {
           vertex.fromBufferAttribute(positions, i).applyMatrix4(matrix);
-          sole = Math.min(sole, vertex.y - 5.15);
+          if (vertex.y - 5.15 < sole) {
+            sole = vertex.y - 5.15;
+            // Recover the planted boot's flat position from its contact point,
+            // even as the heel or toe pivots and the ankle moves.
+            anchor = vertex.x - positions.getX(i);
+          }
         }
         assert(sole >= -1e-5, name + ' above gantry');
         peak = Math.max(peak, sole);
-        const flat = Math.abs(matrix.elements[1]) < 1e-7;
-        if (flat && sole < 1e-5) grounded++;
-        if (leg === 0) {
-          if (flat && sole < 1e-5) {
-            if (plantedX !== undefined)
-              assert(Math.abs(plantedX - matrix.elements[12]) < 1e-5, name + ' does not slide');
-            plantedX = matrix.elements[12];
-            contacts++;
-          } else plantedX = undefined;
-        }
+        if (sole < 1e-5) {
+          grounded++;
+          const tilt = matrix.elements[1];
+          if (leg === 0 && Math.abs(tilt) < 1e-7) contacts++;
+          if (tilt > 0.1) heelStrike = true;
+          if (tilt < -0.25) pushOff = true;
+          if (plantedX[leg] !== undefined)
+            assert(Math.abs(plantedX[leg] - anchor) < 1e-5, name + ' does not slide');
+          plantedX[leg] = anchor;
+        } else plantedX[leg] = undefined;
       }
       assert(grounded >= 1, name + ' always has a support foot');
+      if (grounded === 2) doubleSupport++;
     }
+    if (name === 'guard-boot')
+      assert(heelStrike && pushOff && doubleSupport > 10, 'guards transfer weight heel to toe');
     assert(contacts > 20 && peak > 0.07, name + ' has a distinct swing phase');
   }
   console.log('Reactor bridge fits all five kata. Patrol and six-field cycle passed.');

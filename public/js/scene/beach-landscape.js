@@ -1,3 +1,4 @@
+import { capeOffset } from './coastal-surf.js';
 import { pines } from './coastal-pines.js';
 
 function ease(a, b, x) {
@@ -7,8 +8,8 @@ function ease(a, b, x) {
 
 // Continuous shore, including the two headlands. The seaward face follows
 // broken rock shelves, while the landward side broadens into low dunes.
-export function beachHeight(x, z) {
-  const dune = (cx, cz, w, d, h) => h * Math.exp(-(((x - cx) / w) ** 2) - ((z - cz) / d) ** 2);
+export function beachHeight(worldX, z) {
+  const dune = (cx, cz, w, d, h) => h * Math.exp(-(((worldX - cx) / w) ** 2) - ((z - cz) / d) ** 2);
   const inland =
     ease(7, 15, z) *
     (dune(-11, 16, 8, 8, 2.3) +
@@ -17,7 +18,9 @@ export function beachHeight(x, z) {
       dune(21, 40, 17, 15, 4.1) +
       dune(-2, 49, 26, 14, 3.2));
   const shore = inland - 0.66 * ease(9, 12, -z);
-  if (Math.abs(x) < 22 || z > 32) return shore;
+  if (Math.abs(worldX) < 22 + capeOffset || z > 32) return shore;
+  // Evaluate the cliff in its original coordinates so its fissures and ledges move together.
+  const x = worldX - Math.sign(worldX) * capeOffset;
   const east = x > 0;
   const along = z + (east ? 9 : 13);
   const cross = Math.abs(x) - (east ? 48 : 44) + 0.12 * along + 1.6 * Math.sin(along * 0.33);
@@ -28,36 +31,18 @@ export function beachHeight(x, z) {
   const radius =
     Math.hypot(cross / (east ? 13 : 18), along / (along > 0 ? 31 : 21)) + 0.064 * weather;
   const slope = ease(-3, 12, z);
-  // Cut the cliff directly into the shore. Deep folds in the upper wall
-  // die out on the wave-cut shelf, keeping the outer reefs submerged.
-  let crest;
-  if (east) {
-    const fault =
-      Math.sin(z * 1.33 + 0.23 * x + 0.84 * Math.sin(z * 1.83)) +
-      0.42 * Math.sin(z * 3.47 + x * 0.71) +
-      0.21 * Math.cos(x * 4.24 - z * 2.7);
-    const rim = radius + 0.044 * fault + 0.033 * Math.sin(0.73 * z - x * 0.62);
-    const shelf = 1 - ease(0.69, 1.19, radius);
-    const wall = 1 - ease(0.54, 0.724, rim);
-    const top = 1 - ease(0.36, 0.6, rim);
-    const relief = 1.27 * shelf + 3.45 * wall + 0.96 * top;
-    const erosion =
-      0.6 * weather +
-      0.45 * Math.sin(z * 0.46) +
-      0.24 * Math.cos(z * 1.29 + x * 0.33) -
-      0.62 * (1 - ease(0, 0.27, Math.abs(fault))) +
-      0.13 * Math.sin(x * 5.7 + z * 2.6);
-    crest =
-      (relief + erosion * ease(0.12, 1.75, relief) * ease(1.1, 4, Math.hypot(x - 47, z + 8))) *
-      ease(-28, -23, z);
-  } else {
-    const relief =
-      2.6 * (0.74 * (1 - ease(0.38, 1.04, radius)) + 0.26 * (1 - ease(0.69, 1.19, radius)));
-    const roughness =
-      weather * 0.57 + 0.44 * Math.sin(z * 0.29) + 0.23 * Math.sin(0.61 * z + 0.21 * x);
-    crest = relief + roughness * ease(0, 1.5, relief);
-  }
-  const apron = dune(east ? 42 : -42, 6, 12, 10, east ? 0.48 : 1.55);
+  // The upper shelf ends abruptly below the lighthouse. A lower shelf
+  // slopes into the wash. Both share the same continuous terrain mesh.
+  const ledge = 1 - ease(0.69, 1.19, radius);
+  const relief = east
+    ? 3.41 * (1 - ease(0.39, 0.77, radius)) + 1.48 * ledge + 0.79 * (1 - ease(0.72, 0.93, radius))
+    : 2.6 * (0.74 * (1 - ease(0.38, 1.04, radius)) + 0.26 * ledge);
+  const roughness =
+    weather * 0.57 + 0.44 * Math.sin(z * 0.29) + 0.23 * Math.sin(0.61 * z + 0.21 * x);
+  const crest =
+    relief +
+    (east ? 1.36 : 1) * roughness * ease(0, 1.5, relief) * ease(0.8, 5, Math.hypot(x - 47, z + 8));
+  const apron = dune(east ? 42 + capeOffset : -42 - capeOffset, 6, 12, 10, east ? 0.48 : 1.55);
   // The western battery sits above a low, rocky foreshore.
   const foreshore = east ? 0 : ease(-42, -35, x) * ease(-27, -16, z) * (1 - ease(-4, 5, z));
   // The dune ends at the lower battery. Keep the seabed below the troughs
@@ -83,20 +68,20 @@ function shoreGeometry(THREE) {
     return values;
   };
   const xs = axis(-100, [
-    [-61, 4],
-    [-24, 31],
-    [31, 24],
-    [35, 6],
-    [45, 45],
-    [62, 12],
-    [100, 3],
+    [-61 - capeOffset, 7],
+    [-24 - capeOffset, 32],
+    [-24, 5],
+    [29, 34],
+    [29 + capeOffset, 5],
+    [62 + capeOffset, 47],
+    [100, 7],
   ]);
   const zs = axis(-43, [
-    [-28, 4],
-    [-9, 36],
-    [10, 38],
-    [45, 17],
-    [131, 8],
+    [-28, 7],
+    [-9, 24],
+    [13, 27],
+    [45, 22],
+    [131, 14],
   ]);
   const geo = new THREE.PlaneGeometry(1, 1, xs.length - 1, zs.length - 1);
   const { position, uv } = geo.attributes;
@@ -117,22 +102,16 @@ function shoreGeometry(THREE) {
         ((dz + lean * Math.sin(angle) - 2.15) / 3.45) ** 2;
       light -= 0.36 * Math.exp(-canopy / scale) + 0.33 * Math.exp(-(dx * dx + dz * dz) / 1.44);
     }
-    // Darken recessed folds where the rock itself blocks the setting sun.
-    if (x > 30 && x < 61 && z < 14) {
-      const obstruction = Math.max(
-        0,
-        beachHeight(x - 0.24, z - 0.65) - y - 0.18,
-        beachHeight(x - 0.43, z - 1.6) - y - 0.52,
-      );
-      const hollow = Math.max(0, (beachHeight(x, z - 0.68) + beachHeight(x, z + 0.68)) * 0.5 - y);
-      light -= 0.33 * ease(0, 1.3, obstruction) + 0.24 * ease(0, 0.71, hollow);
-    }
     // Ground contact under the tower and its landward shadow.
     light -=
-      0.46 * Math.exp(-((x - 47) ** 2 + (z + 8) ** 2)) +
-      0.21 * Math.exp(-((x - 47.4) ** 2 + (z + 6.6) ** 2 * 0.36));
+      0.46 * Math.exp(-((x - 47 - capeOffset) ** 2 + (z + 8) ** 2)) +
+      0.21 * Math.exp(-((x - 47.4 - capeOffset) ** 2 + (z + 6.6) ** 2 * 0.36));
     // Contact shade below the long west rampart.
-    light -= 0.52 * Math.exp(-(((x + 35) / 2.2) ** 2)) * ease(-24, -16, z) * (1 - ease(-2, 4, z));
+    light -=
+      0.52 *
+      Math.exp(-(((x + 35 + capeOffset) / 2.2) ** 2)) *
+      ease(-24, -16, z) *
+      (1 - ease(-2, 4, z));
     light -=
       0.29 *
       Math.exp(-(((x - boardwalkX(z)) / 0.94) ** 2)) *
@@ -142,15 +121,13 @@ function shoreGeometry(THREE) {
     colors.push(light, light, light);
   }
   geo.computeVertexNormals();
-
   for (let i = 0; i < position.count; i++) {
     const x = position.getX(i),
       z = position.getZ(i),
       y = position.getY(i);
-    // Sand runs up to the fort. Windblown sand also covers the foot of the rock.
-    const area = ease(23, 32, x) * (1 - ease(5, 22, z));
-    const rock = area * ease(-0.2, 0.78, y);
-    land.push(rock, y);
+    const area = ease(23, 32, x - capeOffset) * (1 - ease(5, 22, z));
+    // Exposed rock fades straight into sand, even on level ledges.
+    land.push(area * ease(-0.2, 0.78, y), y);
   }
   geo.setAttribute('coast', new THREE.Float32BufferAttribute(land, 2));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
@@ -184,25 +161,16 @@ function coastMaterial(material) {
        diffuseColor.rgb*=mix(coarse,fine,.14+.72*mixSand);
      #endif
      if(shore.x>.001){
-       // Project onto the cliff face so cracks continue up the steepest slopes.
-       vec2 face=vec2(groundXZ.y+.23*groundXZ.x,shore.y+.15*groundXZ.x);
-       float grainFine=grain(face*6.2)-.5;
-       float weather=grain(face*1.27);
-       float warp=(weather-.5)*.49+grainFine*.17;
-       float bedding=face.y+.116*face.x+warp;
+       float weather=grain(groundXZ*.83);
+       float bedding=shore.y+.15*groundXZ.y+.23*weather;
+       vec2 ledgeUV=vec2(groundXZ.y+.29*groundXZ.x,bedding+.45*groundXZ.x)*.18;
        #ifdef COAST_ROCK
-         vec3 shelf=texture2D(reef,vec2(face.x,bedding)*.16).rgb;
+         vec3 shelf=texture2D(reef,ledgeUV).rgb;
        #else
          vec3 shelf=vec3(.29,.27,.25);
        #endif
-       // The layer boundaries occasionally open into darker vertical joints.
-       float vein=abs(grain(vec2(face.x*.69+.082*face.y,face.y*.24)+warp*.57)-.5);
-       float joint=(1.-smoothstep(.003,.026,vein))*smoothstep(.21,.56,grain(face*.77));
-       float strata=abs(sin(bedding*3.7+.51*grainFine));
-       float split=(1.-smoothstep(.02,.35,strata))*smoothstep(.28,.65,weather);
-       vec3 bedrock=shelf*vec3(1.68,1.61,1.55)
-         *(.71+.49*weather+.18*grainFine-.54*joint-.42*split);
-       bedrock*=.71+.29*smoothstep(.15,1.45,shore.y);
+       float split=smoothstep(.71,.96,sin(bedding*10.+2.6*weather));
+       vec3 bedrock=shelf*vec3(1.46,1.43,1.4)*(.88+.21*weather-.19*split);
        diffuseColor.rgb=mix(diffuseColor.rgb,bedrock,smoothstep(.0,.9,shore.x+.44*(weather-.5)));
      }`,
       );

@@ -1,5 +1,5 @@
 self.__PRECACHE = {
-  revision: '1431caef9982de7a',
+  revision: '3babe0e3026ac7e3',
   files: [
     './css/kata-chooser.css',
     './css/library.css',
@@ -178,6 +178,8 @@ self.__PRECACHE = {
     './js/scene/outdoor-details.js',
     './js/scene/outdoor-water.js',
     './js/scene/patrol-models.js',
+    './js/scene/polar-bear-coat.js',
+    './js/scene/polar-bear-face.js',
     './js/scene/polar-bear-walk.js',
     './js/scene/polar-bear.js',
     './js/scene/reactor-deck.js',

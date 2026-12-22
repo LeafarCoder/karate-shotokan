@@ -6,7 +6,7 @@ import { stoneGeometry } from './scenic-materials.js';
 import { createLighthouseBeacon } from './lighthouse-beacon.js';
 import { beachHeight } from './beach-landscape.js';
 import { createBeachFortress } from './beach-fortress.js';
-import { reefs } from './coastal-surf.js';
+import { capeOffset, reefs } from './coastal-surf.js';
 
 function endGrain(THREE) {
   const n = 96,
@@ -61,40 +61,83 @@ function fallenLog(THREE, addM, std, x, z, length, angle, y = 0) {
   return log;
 }
 
+// Fractured slabs share the reef material. Widen their lower faces into
+// the slope so even the projecting lip rests on a solid base.
+function lighthouseLedges(THREE, stone, random) {
+  const slab = stoneGeometry(THREE, 1, 19, 4);
+  const { position, color } = slab.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i),
+      y = position.getY(i),
+      z = position.getZ(i);
+    const cut = Math.max(x + 0.18 * z, -x - 0.09 * z, z - 0.28 * x, -z + 0.34 * x);
+    const face = Math.min(1, (0.71 - 0.12 * y) / Math.max(0.01, cut));
+    const top = Math.min(y, 0.39 + 0.12 * x - 0.14 * z);
+    const fracture = Math.cos(22 * top + 0.8 * z);
+    const width = face * (1 + 0.046 * fracture + 0.029 * Math.sin(16 * z + 7 * y));
+    position.setXYZ(
+      i,
+      x * width + 0.18 * top,
+      top + 0.78 * Math.min(0, top) + 0.034 * Math.sin(9 * x + 12 * z),
+      z * width,
+    );
+    const value = (0.82 + 0.21 * top + 0.09 * fracture) * (y > top ? 1.2 : 1);
+    color.setXYZ(i, value, value, value);
+  }
+  slab.computeVertexNormals();
+  const upperCount = 27,
+    lowerCount = 41;
+  const strata = new THREE.InstancedMesh(slab, stone, upperCount + lowerCount);
+  strata.name = 'lighthouse-strata';
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < strata.count; i++) {
+    const upper = i < upperCount;
+    const a = (upper ? i / upperCount : (i - upperCount) / lowerCount) * Math.PI * 2;
+    const radius = (upper ? 0.51 : 0.79) + 0.11 * (random() - 0.5);
+    const along = Math.sin(a) * radius * (Math.sin(a) > 0 ? 27 : 21);
+    const z = along - 9;
+    const x =
+      48 + capeOffset - 0.12 * along - 1.6 * Math.sin(along * 0.33) + 13 * radius * Math.cos(a);
+    const scale = (upper ? 1.64 : 0.74) + 1.21 * random();
+    dummy.position.set(x, beachHeight(x, z) - 0.19 * scale, z);
+    dummy.rotation.set(0.11 - 0.22 * random(), 0.15 + 0.91 * random(), 0.23 * random() - 0.18);
+    dummy.scale.set(scale, scale * (0.74 + 0.45 * random()), scale * (1.11 + 0.9 * random()));
+    dummy.updateMatrix();
+    strata.setMatrixAt(i, dummy.matrix);
+    strata.setColorAt(i, new THREE.Color(0xfff1de).multiplyScalar(0.68 + 0.36 * random()));
+  }
+  return strata;
+}
+
 function beachLandmarks({ THREE, envGroup, std, addM, rng }) {
   const stone = std({ color: 0x6a6d65, roughness: 1, flatShading: true });
   const r = rng(125);
   // Broken shelves at the foot of the cape meet the moving wash.
-  const westCount = 4,
-    eastCount = 16,
-    perReef = 5;
+  const perReef = 5;
   const ledges = new THREE.InstancedMesh(
     stoneGeometry(THREE, 1, 23, 1),
     stone,
-    westCount + eastCount + perReef * reefs.length,
+    47 + perReef * reefs.length,
   );
   ledges.name = 'cape-outcrops';
   const dummy = new THREE.Object3D();
-  let index = 0;
-  for (let i = 0; i < westCount + eastCount; i++) {
-    const west = i < westCount,
+  for (let i = 0; i < 47; i++) {
+    const west = i < 12,
       sign = west ? -1 : 1;
-    // Leave the exposed stretch between the two eastern shelves to the breakers.
-    const j = i - westCount;
-    const z = west ? -10 - i * 1.65 : j < 10 ? -5 - j * 0.77 : -27.4 - (j - 10) * 0.77;
+    const z = west ? -10 - i * 1.65 : -5 - (i - 12) * 0.77;
     // Search from the bay up to the waterline, then bury each rock's foot.
-    let x = 23;
-    while (x < 48 && beachHeight(sign * x, z) < 0.135) x += 0.17;
+    let x = 23 + capeOffset;
+    while (x < 48 + capeOffset && beachHeight(sign * x, z) < 0.135) x += 0.17;
     x = sign * (x - 0.3 - r() * 1.42);
     const scale = 0.33 + r() ** 2 * 1.18;
     dummy.position.set(x, Math.max(-0.24, beachHeight(x, z)) - 0.095 * scale, z);
     dummy.rotation.set(0.16 * r(), r() * Math.PI, 0.19 - r() * 0.42);
     dummy.scale.set(scale * (1.1 + r() * 0.49), scale * (0.46 + r() * 0.32), scale);
     dummy.updateMatrix();
-    const color = new THREE.Color(0xffffff).multiplyScalar(0.69 + r() * 0.32);
-    ledges.setMatrixAt(index, dummy.matrix);
-    ledges.setColorAt(index++, color);
+    ledges.setMatrixAt(i, dummy.matrix);
+    ledges.setColorAt(i, new THREE.Color(0xffffff).multiplyScalar(0.69 + r() * 0.32));
   }
+  let index = 47;
   // Partially submerged rock shelves break up the base of each headland.
   for (const [x, z] of reefs) {
     for (let i = 0; i < perReef; i++) {
@@ -111,29 +154,9 @@ function beachLandmarks({ THREE, envGroup, std, addM, rng }) {
       ledges.setColorAt(index++, new THREE.Color(0x9ca5ab).multiplyScalar(0.6 + r() * 0.36));
     }
   }
-  envGroup.add(ledges);
-  // Loose stones collect below the wall in small fans. Keep the centre
-  // buried in the shallow apron, never partway up the cliff face.
-  const rubble = new THREE.InstancedMesh(stoneGeometry(THREE, 1, 19, 2), stone, 116);
-  rubble.name = 'lighthouse-scree';
-  const random = rng(892);
-  for (let i = 0; i < rubble.count; i++) {
-    const fan = Math.floor(i / 10);
-    const z = -13.1 + fan * 1.93 + 1.55 * (random() - 0.5) + 0.69 * Math.sin(fan * 4);
-    let x = 30;
-    while (x < 47 && beachHeight(x, z) < 0.71) x += 0.12;
-    const size = i % 10 === 0 ? 0.54 + random() * 0.32 : 0.089 + 0.42 * random() ** 2;
-    x -= 0.25 + 2.9 * random() ** 2;
-    dummy.position.set(x, beachHeight(x, z) - 0.035 - 0.16 * size, z);
-    dummy.rotation.set(0.38 * random(), Math.PI * random(), 0.35 * random() - 0.21);
-    dummy.scale.set(size * (0.88 + 0.67 * random()), size * (0.6 + 0.54 * random()), size);
-    dummy.updateMatrix();
-    rubble.setMatrixAt(i, dummy.matrix);
-    rubble.setColorAt(i, new THREE.Color(0xffeed9).multiplyScalar(0.52 + 0.53 * random()));
-  }
-  envGroup.add(rubble);
+  envGroup.add(ledges, lighthouseLedges(THREE, stone, rng(1067602371)));
   // A small coastal beacon distinguishes the right-hand promontory.
-  const x = 47,
+  const x = 47 + capeOffset,
     z = -8,
     y = beachHeight(x, z);
   const tower = detailGeometry(THREE);

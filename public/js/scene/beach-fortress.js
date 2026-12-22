@@ -1,5 +1,6 @@
 import { detailGeometry } from './detail-geometry.js';
 import { stoneGeometry } from './scenic-materials.js';
+import { capeOffset } from './coastal-surf.js';
 import { beachHeight } from './beach-landscape.js';
 
 // Weathering follows each projecting course, with a shared tide line across
@@ -86,7 +87,7 @@ function flagMap(THREE) {
 export function createBeachFortress({ THREE, envGroup, std, rng }) {
   const fort = new THREE.Group();
   fort.name = 'beach-fortress';
-  fort.position.set(-44, 0, -12);
+  fort.position.set(-44 - capeOffset, 0, -12);
   fort.rotation.y = Math.PI / 2;
   envGroup.add(fort);
 

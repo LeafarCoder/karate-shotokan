@@ -213,6 +213,47 @@ export function fitPortrait(THREE, geometry, face, rig) {
   fitSide(THREE, geometry, face.id, faceMetrics[rig], rig);
 }
 
+// Median RGB of clear cheek and forehead patches in each front and side
+// portrait. Divide out the studio skin colour so the model supplies the tone.
+const referenceSkin = {
+  'oi-front': [
+    [182, 131, 113],
+    [176, 126, 104],
+  ],
+  'oi-rear': [
+    [149, 100, 81],
+    [148, 100, 76],
+  ],
+  'age-front': [
+    [186, 137, 125],
+    [185, 140, 121],
+  ],
+  'age-rear': [
+    [176, 127, 107],
+    [170, 124, 102],
+  ],
+  'high-attacker': [
+    [186, 140, 122],
+    [192, 148, 128],
+  ],
+  'high-defender': [
+    [148, 101, 85],
+    [144, 99, 79],
+  ],
+  'middle-attacker': [
+    [188, 134, 119],
+    [186, 137, 116],
+  ],
+  'middle-defender': [
+    [172, 120, 105],
+    [170, 119, 99],
+  ],
+  mat: [
+    [188, 144, 126],
+    [192, 148, 127],
+  ],
+};
+
 // The shader samples UVs attached to the vertices before morphs or skinning.
 // Only the face gets the second colour layer. Keep native normal, roughness
 // and shadow response, including the eyelids during a blink.
@@ -225,6 +266,19 @@ export function studentSkin(THREE, material, face, rig, torso = false) {
     if (!torso) {
       shader.uniforms.profileAtlas = { value: profileTexture(THREE) };
       shader.uniforms.profileReady = profileReady;
+      const [front, side] = referenceSkin[face.id];
+      // Use the neck tint from this rig's native texture, decoded just as
+      // the body is. Sampling the original face here would double its lips,
+      // nose and eye shadows under the new portrait. Figura is untextured.
+      const base = new THREE.Color();
+      if (material.map) {
+        base.setHex(rig === 'kento' ? 0xd2a29e : 0xe0a785);
+        if (material.map.encoding === THREE.sRGBEncoding) base.convertSRGBToLinear();
+      }
+      const gain = ([r, g, b]) =>
+        new THREE.Vector3((255 * base.r) / r, (255 * base.g) / g, (255 * base.b) / b);
+      shader.uniforms.frontGain = { value: gain(front) };
+      shader.uniforms.sideGain = { value: gain(side) };
     }
     shader.uniforms.portraitReady = ready;
     shader.vertexShader =
@@ -250,6 +304,7 @@ export function studentSkin(THREE, material, face, rig, torso = false) {
       uniform float profileReady;
       uniform sampler2D studentPortrait;
       uniform float portraitReady;
+      uniform vec3 frontGain, sideGain;
     ` +
       shader.fragmentShader.replace(
         '#include <color_fragment>',
@@ -259,11 +314,11 @@ export function studentSkin(THREE, material, face, rig, torso = false) {
         torso
           ? ''
           : `
-        vec3 pigment = texture2D(studentPortrait,vPortrait.xy,-.42).rgb;
-        diffuseColor.rgb=mix(diffuseColor.rgb, pigment*vec3(1.18,1.2,1.22),
-          portraitReady*vPortrait.z)*vPortrait.w;
-        vec3 temple=texture2D(profileAtlas,vProfile.xy,-.3).rgb;
-        diffuseColor.rgb=mix(diffuseColor.rgb,temple*vec3(1.18,1.20,1.22),.87*vProfile.z*profileReady);
+        vec3 pigment = texture2D(studentPortrait,vPortrait.xy,-.42).rgb * frontGain;
+        vec3 temple = texture2D(profileAtlas,vProfile.xy,-.3).rgb * sideGain;
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuse*pigment, portraitReady*vPortrait.z);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuse*temple, .87*vProfile.z*profileReady);
+        diffuseColor.rgb *= vPortrait.w;
       `
       }
       ${
@@ -276,20 +331,6 @@ export function studentSkin(THREE, material, face, rig, torso = false) {
       }
     `,
       );
-    if (!torso) {
-      // The reference already contains soft shadows under the eyes and
-      // cheekbones. Weight indirect light more here to avoid doubling
-      // those shadows, while still following changes in scene lighting.
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <aomap_fragment>',
-        `
-        #include <aomap_fragment>
-        float portraitWeight=max(portraitReady*vPortrait.z,profileReady*vProfile.z);
-        reflectedLight.indirectDiffuse*=1.+.21*portraitWeight;
-        reflectedLight.directDiffuse*=1.-.29*portraitWeight;
-      `,
-      );
-    }
   };
 }
 

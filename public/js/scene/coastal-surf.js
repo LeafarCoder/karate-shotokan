@@ -1,3 +1,6 @@
+// Widen the bay equally on both sides, keeping the capes and breakers together.
+export const capeOffset = 16;
+
 // Exposed reefs on each headland, from the outer point into the bay.
 // Each entry gives the world X/Z of a rock and the upward speed of the spray.
 export const reefs = [
@@ -15,13 +18,13 @@ export const reefs = [
   [36.8, -17.8, 5.7],
   [36.9, -15.6, 4.2],
   [36.4, -13.1, 3.5],
-];
+].map(([x, z, speed]) => [x + Math.sign(x) * capeOffset, z, speed]);
 
 // Seconds since a crest crossed this point. Use the same wave front for
 // shoaling, white water and the moment spray leaves each rock.
 export const surfPhase = `
   float waveAge(vec2 p){
-    vec2 d=vec2(39.-abs(p.x),p.y+26.1);
+    vec2 d=vec2(${(39 + capeOffset).toFixed(1)}-abs(p.x),p.y+26.1);
     return clock+.72-dot(d,vec2(-.52,1.))*.38+.11*sin(d.x*1.35+.47*d.y);
   }
   const float period=4.65;
@@ -46,7 +49,7 @@ export function createCoastalSpray(THREE, sea, random) {
     sea.material.uniforms,
     origins,
     seeds,
-    new THREE.Sphere(new THREE.Vector3(2, 1, -21), 48),
+    new THREE.Sphere(new THREE.Vector3(2, 1, -21), 48 + capeOffset),
     `
         float arrival=waveAge(origin.xy)-.42*seed.x;
         float age=mod(arrival,period);

@@ -488,6 +488,7 @@ export function createEnvironments({ THREE, scene, renderer, hemi, sun, rim, flo
       sea.rotation.x = -Math.PI / 2;
       sea.position.set(0, 0.015, seaCenterZ);
       sea.name = 'beach-sea';
+      sea.renderOrder = -1; // Draw the shallow wash before the transparent spray.
       envGroup.add(sea, createCoastalSpray(THREE, sea, rng(3871)));
       const heightAt = createBeachLandscape({
         THREE,

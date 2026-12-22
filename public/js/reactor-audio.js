@@ -1,4 +1,4 @@
-import { gateCharge, gateCount } from './scene/reactor-fields.js';
+import { beamDuration, gateCharge, gateCount } from './scene/reactor-fields.js';
 
 // A slow beating turbine chord beneath a brighter electrical hum. Only the
 // moving fields excite the resonant sweeps. No independent timer to drift
@@ -44,6 +44,7 @@ export function reactorAudio(ctx, output, sources) {
   }
   function sweep(closing, index) {
     const now = ctx.currentTime;
+    const end = now + beamDuration;
     for (const [harmonic, level] of [
       [1, 0.132],
       [2.015, 0.057],
@@ -53,13 +54,14 @@ export function reactorAudio(ctx, output, sources) {
         gain = ctx.createGain();
       const f = harmonic * (1 - 0.017 * index);
       voice.frequency.setValueAtTime((closing ? 84 : 360) * f, now);
-      voice.frequency.exponentialRampToValueAtTime((closing ? 315 : 74) * f, now + 0.255);
+      voice.frequency.exponentialRampToValueAtTime((closing ? 315 : 74) * f, end);
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(level, now + 0.052);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.63);
+      gain.gain.exponentialRampToValueAtTime(level * 0.28, end);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end + 0.16);
       voice.connect(gain).connect(strike);
       voice.start(now);
-      voice.stop(now + 0.64);
+      voice.stop(end + 0.17);
     }
   }
   let previous, lastBearing, lastPower;

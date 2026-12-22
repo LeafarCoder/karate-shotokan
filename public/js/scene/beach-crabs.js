@@ -54,14 +54,14 @@ function crabGeometry(THREE) {
 }
 
 export function beachCrabs(THREE, group, random) {
-  // Separate patches of dry, level sand between the wrack and the practice area.
+  // Three separate stretches of dry sand on each side, well beyond the driftwood.
   const paths = [
-    [-15.6, -12.1, -5.13],
-    [-9.2, -6.1, -6.01],
-    [-5.2, -1.7, -6.58],
-    [1.9, 4.7, -6.37],
-    [6.1, 8.5, -5.39],
-    [11.3, 15.2, -6.13],
+    [-31.6, -27.9],
+    [-26.9, -22.2],
+    [-20.1, -16.25],
+    [16.6, 20.7],
+    [22.4, 25.1],
+    [27.6, 31.3],
   ];
   const geo = crabGeometry(THREE);
   const steps = new THREE.InstancedBufferAttribute(new Float32Array(paths.length * 2), 2);
@@ -87,9 +87,10 @@ export function beachCrabs(THREE, group, random) {
     mesh.frustumCulled = false;
     group.add(mesh);
   }
-  const animals = paths.map(([lo, hi, z], i) => {
+  const animals = paths.map(([lo, hi], i) => {
     crabs.setColorAt(i, new THREE.Color([0xffdbbb, 0xdfa984, 0xffeee0][i % 3]));
-    const x = lo + (hi - lo) * (0.21 + 0.55 * random());
+    const x = lo + (hi - lo) * random();
+    const z = -5.35 + random() * 3.8;
     return {
       lo,
       hi,
@@ -99,6 +100,8 @@ export function beachCrabs(THREE, group, random) {
       to: x,
       scale: 0.82 + 0.34 * random(),
       offset: random() * 6,
+      bend: 0.16 + random() * 0.21,
+      frequency: 0.8 + random() * 0.9,
       elapsed: 0,
       duration: 0,
       rest: i % 2 ? 0.44 + random() * 2 : 0,
@@ -120,13 +123,13 @@ export function beachCrabs(THREE, group, random) {
       }
       const t = c.duration ? Math.min(1, c.elapsed / c.duration) : 1;
       c.x = c.from + (c.to - c.from) * t * t * (3 - 2 * t);
-      const bend = c.offset + c.x * 1.56;
-      const z = c.z + 0.24 * Math.sin(bend);
+      const bend = c.offset + c.x * c.frequency;
+      const z = c.z + c.bend * Math.sin(bend);
       const speed = Math.min(1, 9 * t * (1 - t));
       const phase = (c.x * 2 * Math.PI) / (0.153 * c.scale);
       steps.setXY(i, -0.032 * speed * Math.cos(phase), 0.026 * speed * Math.sin(phase));
       pose.position.set(c.x, 0, z);
-      pose.rotation.y = -Math.atan(0.24 * 1.56 * Math.cos(bend));
+      pose.rotation.y = -Math.atan(c.bend * c.frequency * Math.cos(bend));
       pose.scale.setScalar(c.scale);
       pose.updateMatrix();
       crabs.setMatrixAt(i, pose.matrix);

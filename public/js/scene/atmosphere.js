@@ -1,4 +1,4 @@
-import { reefs, surfPhase } from './coastal-surf.js';
+import { capeOffset, reefs, surfPhase } from './coastal-surf.js';
 
 // Seamless noise shared by the sky, water and floor. Hardware mipmaps
 // soften the finer layers at grazing angles and distant horizons.
@@ -185,13 +185,14 @@ export function seaGeometry(THREE) {
     }
     return values;
   }
-  const east = axis(96, (t) => 20 * t + 180 * t ** 3, 27, 46);
+  const east = axis(96, (t) => 20 * t + 180 * t ** 3, 27 + capeOffset, 46 + capeOffset);
   const xs = east
     .slice(1)
     .reverse()
     .map((x) => -x)
     .concat(east);
-  const zs = axis(104, (t) => seaCenterZ + 100 - 6 * (1 - t) - 194 * (1 - t) ** 3, -32, -14);
+  // Extend the shallow end to the edge of the six-metre practice area.
+  const zs = axis(104, (t) => -6 - 6.6 * (1 - t) - 194 * (1 - t) ** 3, -32, -14);
   const sea = new THREE.PlaneGeometry(400, 200, xs.length - 1, zs.length - 1);
   const p = sea.attributes.position;
   const distance = new Float32Array(p.count);
@@ -217,20 +218,33 @@ export function sunsetSea(THREE, noise) {
     uniform float clock;
     ${surfPhase}
     varying float reef;
-    vec2 phase(vec2 p){
-      return vec2(dot(p,vec2(.31,1.08))-1.16*clock,dot(p,vec2(-.49,.81))-.91*clock);
+    // Gently bend each train of swells so their intersections drift apart.
+    const mat2 direction=mat2(.31,-.49,1.08,.81);
+    const mat2 current=mat2(.18,.12,-.07,.15);
+    const vec2 bend=vec2(.93,1.16);
+    const vec2 height=vec2(.026,.015);
+    vec2 driftPhase(vec2 p){return current*p-vec2(.24,.31)*clock;}
+    vec2 phase(vec2 p,vec2 drift){
+      return direction*p-vec2(1.16,.91)*clock+bend*sin(drift);
     }
     float offshore(float z){return smoothstep(9.8,15.2,-z);}
-    float tidePhase(float x){return 1.04*clock+.31*x+.24*sin(.87*x);}
-    float edge(float x){
-      float a=tidePhase(x);
-      return -8.23+.24*sin(.39*x)+.47*sin(a)+.082*sin(2.*a)+.071*sin(x*2.7+.61*clock);
+    // Alongshore variation in arrival time, wave strength and sand contours.
+    // Interpolate the unwrapped cycle so a crest never jumps at a mesh edge.
+    varying vec3 shore;
+    float reach(float cycle){
+      float t=fract(cycle);
+      return smoothstep(.0,.34,t)*(1.-smoothstep(.34,1.,t));
     }
-    float breakerPhase(vec2 p){
-      return 2.37*(-8.17-p.y)+2.08*clock+.42*sin(.92*p.x)+.31*cos(1.7*p.x+.72*clock);
+    float wetEdge(vec3 wave){
+      return wave.z+reach(wave.x)*(.98+1.62*wave.y);
+    }
+    float breakerPhase(vec3 wave,float z){
+      return 6.283185*(wave.x+(wave.z-z)*.189-.038);
     }
   `;
   return new THREE.ShaderMaterial({
+    // Let the sand show through the thin film at the end of each run-up.
+    transparent: true,
     uniforms: {
       waves: { value: noise },
       clock: { value: 0 },
@@ -243,11 +257,20 @@ export function sunsetSea(THREE, noise) {
     void main(){
       reef=reefDistance;
       seaPoint=(modelMatrix*vec4(position,1.)).xyz;
-      seaPoint.y+=offshore(seaPoint.z)*dot(sin(phase(seaPoint.xz)),vec2(.026,.015));
-      float distanceToSand=edge(seaPoint.x)-seaPoint.z;
-      float crest=smoothstep(.35,1.,sin(breakerPhase(seaPoint.xz)));
-      seaPoint.y+=.088*crest*smoothstep(.1,.83,distanceToSand)
-        *(1.-smoothstep(1.3,4.7,distanceToSand));
+      seaPoint.y+=offshore(seaPoint.z)*dot(sin(phase(seaPoint.xz,driftPhase(seaPoint.xz))),height);
+      shore=vec3(0.);
+      if(seaPoint.z>-17.){
+        float x=seaPoint.x;
+        float cycle=.216*clock+.031*x+.121*sin(.59*x+.37*clock)
+          +.045*sin(1.32*x-.29*clock)+.053*sin(.64*clock);
+        float power=.51+.26*sin(.74*clock-.25*x)+.17*cos(.63*x+.44*clock)
+          +.06*sin(1.74*x-.58*clock);
+        shore=vec3(cycle,power,-9.13+.21*sin(.48*x)+.085*sin(1.64*x));
+        float depth=wetEdge(shore)-seaPoint.z;
+        float crest=smoothstep(.48,1.,cos(breakerPhase(shore,seaPoint.z)));
+        seaPoint.y+=(.051+.108*power)*crest*smoothstep(.04,.77,depth)
+          *(1.-smoothstep(1.45,4.65,depth));
+      }
       if(reef<11.){
         float age=mod(waveAge(seaPoint.xz)+1.,period)-1.;
         float lift=exp(-age*age*6.);
@@ -286,17 +309,26 @@ export function sunsetSea(THREE, noise) {
       vec2 p=seaPoint.xz;
       // Broaden only the distant waves along the line of sight. This keeps
       // some chop when a pixel covers several metres near the horizon.
-      vec2 q=vec2(.174*p.x,-3.3*log(-p.y))-vec2(.024,.094)*clock;
-      float roll=field(q*.39+vec2(.051*clock,0.))-.5;
-      float chop=field(q+roll*.23)-.5;
-      float eddy=field(p*vec2(.36,.39)+vec2(.045,-.108)*clock)-.5;
-      float micro=field(q*vec2(2.12,2.38)+vec2(-.08,.14)*clock+eddy*.23)-.5;
-      float crossChop=field(q*mat2(.39,.66,-1.23,.54)+vec2(.042,.013)*clock)-.5;
-      float capillary=texture2D(waves,vec2(p.x*1.72,q.y*3.23)+vec2(-.21,.193)*clock+chop*.39,-.82).r-.5;
+      vec2 q=vec2(p.x,-15.7*log(-p.y));
+      // Large, slow currents bend the ripples in two independent directions.
+      // Sample across the wind as well as along it to break up the noise grid.
+      float roll=field(mat2(.021,.014,-.017,.032)*q+vec2(.009,-.018)*clock)-.5;
+      float gust=field(mat2(-.013,.026,.043,.018)*q-vec2(.024,.008)*clock)-.5;
+      vec2 drift=q+vec2(2.13*roll,1.52*gust);
+      float chop=field(mat2(.106,.109,-.126,.238)*drift+vec2(.067,-.122)*clock)-.5;
+      float crossChop=field(mat2(.173,-.165,.115,.319)*drift-vec2(.082,.157)*clock)-.5;
+      float eddy=field(mat2(.31,.217,-.204,.343)*p+vec2(.045,-.108)*clock)-.5;
+      vec2 ripple=q+vec2(.51*crossChop,.37*chop)+vec2(roll,gust);
+      float micro=texture2D(waves,mat2(.39,.273,-.187,.537)*ripple+vec2(.072,-.192)*clock,-.65).r-.5;
+      float capillary=texture2D(waves,mat2(1.03,-.74,.61,.83)*ripple-vec2(.16,.29)*clock,-1.05).r-.5;
       // The shortest capillary waves fade into a softer reflection near the horizon.
       float resolved=smoothstep(.018,.138,-ray.y);
-      vec2 slope=offshore(p.y)*(cos(phase(p))*mat2(.008,-.007,.028,.012));
-      slope+=vec2(.15*eddy-.107*micro-.13*crossChop-.16*capillary,.26*chop+.15*eddy+.195*micro+.173*crossChop+.135*capillary)*(.49+.51*resolved);
+      vec2 driftAngle=driftPhase(p);
+      vec2 gradient=height*cos(phase(p,driftAngle));
+      vec2 slope=offshore(p.y)*(gradient*direction+(gradient*bend*cos(driftAngle))*current);
+      float wind=clamp(1.+1.32*gust-.56*roll,.58,1.43);
+      slope+=vec2(.13*eddy-.136*crossChop+.058*chop,.21*chop+.109*eddy+.185*crossChop)*(.53+.47*resolved);
+      slope+=vec2(.135*micro-.17*capillary,.226*micro+.174*capillary)*wind*(.42+.58*resolved);
       vec3 normal=normalize(vec3(-slope.x,1.,-slope.y));
       vec3 reflected=reflect(ray,normal);
       float fresnel=.07+.93*pow(clamp(1.+dot(ray,normal),0.,1.),5.);
@@ -323,30 +355,42 @@ export function sunsetSea(THREE, noise) {
       water=mix(water,vec3(.296,.106,.088),.75*torii(reflected,ray));
       water=mix(water,vec3(1.,.764,.558),.73*(1.-smoothstep(.005,.063,-ray.y)));
 
-      // Wind-frayed breaking waves spill a lacy wash across the wet sand.
-      // Keep the advancing edge continuous, then separate it into cells
-      // and streaks that drain back with a different velocity.
-      float tide=tidePhase(p.x);
-      float depth=edge(p.x)-p.y+.36*eddy+.17*micro+.058*capillary;
-      if(depth<0.) discard;
-      if(depth<5.4){
-        float surge=.5+.5*cos(tide);
-        vec2 wash=vec2(p.x+.12*clock,depth-.39*sin(tide-.63));
-        float cells=field(wash*vec2(.76,.49)+vec2(micro,eddy)*.39);
-        float bubbles=field(wash*vec2(2.04,1.71)+.14*cells+vec2(.04,-.18)*clock);
-        float textureFoam=.65*cells+.35*bubbles+.22*eddy;
-        float foamWidth=.24+.36*surge+.25*cells;
-        float lip=1.-smoothstep(.055,foamWidth,depth+.19*micro);
-        float runoff=(1.-smoothstep(.12,1.48,depth+.25*eddy))*(1.-.56*surge);
-        float lace=1.-smoothstep(.017,.115,abs(textureFoam-.506));
-        float froth=smoothstep(.31,.61,textureFoam);
-        float crest=sin(breakerPhase(p)+.68*eddy+.38*micro);
-        float breaker=smoothstep(.4,.96,crest+.54*eddy+.27*micro)
-          *(1.-smoothstep(1.5,5.25,depth))*smoothstep(.3,.85,depth);
-        float foam=lip*(.77+.29*froth)+runoff*(.36*froth+.6*lace)
-          +breaker*(.32+.54*froth+.34*lace);
-        vec3 shallows=mix(vec3(.673,.445,.316),vec3(.39,.465,.499),smoothstep(.0,1.32,depth));
-        water=mix(shallows+.15*flare+.21*glitter+.09*eddy,water,smoothstep(.27,2.4,depth));
+      // A quick uprush fans out on the sand. The backwash stretches the
+      // remaining foam into narrow, intermittent trails as the water drains.
+      float opacity=1.;
+      if(p.y>-15.){
+        float age=fract(shore.x);
+        float rush=1.-smoothstep(.23,.48,age)+smoothstep(.87,1.,age);
+        float run=reach(shore.x);
+        float edge=wetEdge(shore);
+        float scallop=field(vec2(p.x*.174,.071*clock)+.08*eddy)-.5;
+        float depth=edge-p.y+clamp(.63*scallop+.27*eddy+.17*micro,-.216,.216);
+        // A thin sheet stays on the sand behind the retreating waterline.
+        float drain=max(0.,reach(shore.x-.13)-run);
+        float film=depth+drain*(.64+.96*shore.y);
+        if(film<0.) discard;
+        vec2 wash=vec2(p.x+.09*clock,p.y-.65*edge);
+        float cells=field(wash*vec2(.56,.39)+vec2(micro,eddy)*.28);
+        float bubbles=field(wash*vec2(2.07,1.56)+cells*.12+vec2(.06,-.13)*clock);
+        float streaks=field(vec2(.86*p.x,.19*p.y+.083*clock)+.17*eddy);
+        float froth=.55*cells+.28*bubbles+.17*streaks+.16*eddy;
+        float lace=1.-smoothstep(.018,.105,abs(froth-.5));
+        float foamPatch=smoothstep(.30,.66,froth);
+        float lip=1.-smoothstep(.012,.14+.43*rush+.23*foamPatch,depth+.13*micro);
+        float runoff=(1.-smoothstep(.12,1.72,depth+.39*eddy))
+          *smoothstep(.3,.62,streaks+.37*micro)*(.34+.66*run);
+        float phase=breakerPhase(shore,p.y)+.86*eddy+.54*micro+.53*scallop;
+        float curl=cos(phase);
+        float crest=smoothstep(.52,.98,curl+.31*eddy+.29*micro)
+          *(1.-smoothstep(1.6,4.6,depth))*smoothstep(.14,.66,depth);
+        float breaker=crest*(.42+.76*shore.y)*(.24+.67*foamPatch+.39*lace);
+        float foam=lip*(.22+.78*rush)*(.12+.79*foamPatch+.27*lace)
+          +runoff*(.16+.42*lace+.25*foamPatch)+breaker;
+        foam*=smoothstep(-.4,.02,depth)*(.74+.26*smoothstep(.22,.58,bubbles));
+        float sheet=mix(.19,1.,smoothstep(-.06,.53,depth));
+        opacity=smoothstep(.0,.08,film)*mix(sheet,1.,min(1.,foam));
+        vec3 shallows=mix(vec3(.592,.418,.334),vec3(.32,.454,.48),smoothstep(.0,1.38,depth));
+        water=mix(shallows+.14*flare+.17*glitter+.12*eddy,water,smoothstep(.19,2.4,depth));
         vec3 white=mix(vec3(.865,.868,.88),vec3(1.,.981,.932),.34+.66*bubbles);
         water=mix(water,white,min(1.,foam));
       }
@@ -374,7 +418,7 @@ export function sunsetSea(THREE, noise) {
         water=mix(water,vec3(.09,.13,.17),reflection*wake.z*.72);
         water=mix(water,vec3(.88,.9,.91),wake.z*trail*(1.-smoothstep(.05,.88,rim))*(.74+chop));
       }
-      gl_FragColor=vec4(water,1.);
+      gl_FragColor=vec4(water,opacity);
     }`,
   });
 }

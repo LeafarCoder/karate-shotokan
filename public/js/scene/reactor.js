@@ -1,6 +1,14 @@
 import { detailGeometry } from './detail-geometry.js';
 import { reactorDeck } from './reactor-deck.js';
-import { gateCharge, gateCount, gateCurtain, gateZ, plasmaColumn } from './reactor-fields.js';
+import {
+  gateCharge,
+  gateCount,
+  gateCurtain,
+  gateRotors,
+  gateTurn,
+  gateZ,
+  plasmaColumn,
+} from './reactor-fields.js';
 import { gatehouse, reactorShaft, serviceBridges } from './reactor-shaft.js';
 import { reactorPatrol } from './reactor-patrol.js';
 
@@ -44,12 +52,9 @@ export function createReactor({ THREE, envGroup, scene, renderer, random, rim, s
           lamps.box(0xffdfc1, 0.036, 0.064, 1.75, s * 1.32, h, between);
         }
       }
-      steel.box(0x535369, 0.28, 5.25, 0.29, s * 1.33, 2.625, z);
-      lamps.box(0xff856f, 0.038, 5.28, 0.042, s * 1.178, 2.64, z);
-      for (const h of [1.32, 1.72, 3.06, 3.46]) {
-        steel.box(0x121224, 0.24, 0.31, 0.41, s * 1.205, h, z);
-        const emitter = new THREE.CylinderGeometry(0.102, 0.102, 0.18, 12).rotateX(Math.PI / 2);
-        lamps.add(emitter, 0xffdfbc, s * 1.235, h, z + 0.19);
+      steel.box(0x535369, 0.18, 5.25, 0.32, s * 1.34, 2.625, z);
+      for (const h of [0.22, 2.38, 4.92]) {
+        steel.box(0x26263b, 0.23, 0.145, 0.208, s * 1.25, h, z);
       }
     }
   }
@@ -64,6 +69,7 @@ export function createReactor({ THREE, envGroup, scene, renderer, random, rim, s
   lamps.box(0x7d89a6, 1.56, 0.06, length, 0, 5.21, midZ);
   const curtains = Array.from({ length: gateCount }, (_, i) => gateCurtain(THREE, clock, i));
   group.add(...curtains);
+  const turnGate = gateRotors(THREE, group);
   reactorShaft(THREE, group, steel, lamps, random);
   // Crossings sit in front of the light shafts, with a clear path for patrols.
   for (const [y, z] of [
@@ -182,8 +188,7 @@ export function createReactor({ THREE, envGroup, scene, renderer, random, rim, s
     let sum = 0;
     curtains.forEach((mesh, i) => {
       const charge = gateCharge(clock.value, i);
-      mesh.material.uniforms.charge.value = charge;
-      mesh.visible = charge > 0;
+      turnGate(mesh, i, gateTurn(clock.value, i), charge);
       sum += charge;
     });
     signal.time = clock.value;

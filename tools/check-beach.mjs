@@ -28,36 +28,38 @@ const updateBeach = createOutdoorDetails(scene);
 const land = envGroup.getObjectByName('beach-dunes').geometry;
 assert(land.index.count / 3 < 26000);
 const { position, coast } = land.attributes;
+const tower = envGroup.getObjectByName('beach-lighthouse');
+const fort = envGroup.getObjectByName('beach-fortress');
 assert.equal(position.count, coast.count);
+assert.equal(coast.itemSize, 2, 'the coast carries only stone coverage and elevation');
 for (let i = 0; i < position.count; i++) {
   const x = position.getX(i),
     z = position.getZ(i);
   assert(Math.abs(beachHeight(x, z) - position.getY(i)) < 0.0001);
   if (Math.hypot(x, z) < 6) assert.equal(position.getY(i), 0);
   if (x < 0) assert.equal(coast.getX(i), 0, 'sand continues up the western hill');
-  if (Math.hypot(x - 47, z + 8) < 2) assert.equal(coast.getX(i), 1, 'stone under the lighthouse');
+  if (Math.hypot(x - tower.position.x, z - tower.position.z) < 2)
+    assert.equal(coast.getX(i), 1, 'stone under the lighthouse');
 }
-assert(beachHeight(-39, 2) > 1, 'the sand hill retains its elevation');
-const tower = envGroup.getObjectByName('beach-lighthouse');
+assert(beachHeight(fort.position.x + 5, 2) > 1, 'the sand hill retains its elevation');
 assert.equal(tower.position.y, beachHeight(tower.position.x, tower.position.z));
-assert(tower.position.y > 3);
-const fort = envGroup.getObjectByName('beach-fortress');
+assert(
+  tower.position.y > 5 && tower.position.y < 6,
+  'the lighthouse sits on the broad upper rock shelf',
+);
+
 const walls = fort.getObjectByName('fortress-masonry');
 const flag = fort.getObjectByName('portuguese-flag');
 const bounds = new THREE.Box3().setFromObject(fort);
 assert(
-  tower.position.x > 0 && bounds.max.x < -30,
+  tower.position.x >= 60 && bounds.max.x < -45,
   'fort occupies the cape opposite the lighthouse',
 );
 assert(bounds.max.z - bounds.min.z > 25, 'ramparts extend along the western shore');
 assert(bounds.max.y > 8 && bounds.min.y < 0, 'tower and foundations span the cliff');
 const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
-for (const [x, z] of [
-  [-44, -5.5],
-  [-44, -12],
-  [-44, -20],
-  [-44, -25],
-]) {
+for (const z of [-5.5, -12, -20, -25]) {
+  const x = fort.position.x;
   ray.ray.origin.set(x, 12, z);
   const top = ray.intersectObject(walls)[0];
   assert(top && top.point.y > beachHeight(x, z), 'fort rises above its headland');
@@ -84,18 +86,6 @@ for (let i = 0; i < grass.count; i++) {
   grass.getMatrixAt(i, mat);
   assert(point.setFromMatrixPosition(mat).z >= 9, 'grass stays on the inland dunes');
 }
-const scree = envGroup.getObjectByName('lighthouse-scree');
-assert(scree.count > 0);
-for (let i = 0; i < scree.count; i++) {
-  scree.getMatrixAt(i, mat);
-  point.setFromMatrixPosition(mat);
-  ray.ray.origin.set(point.x, 12, point.z);
-  const surface = ray.intersectObject(envGroup.getObjectByName('beach-dunes'))[0].point.y;
-  assert(
-    point.x > 30 && surface < 1 && point.y <= surface,
-    'each loose stone intersects the rendered foot of the cliff',
-  );
-}
 const crabs = envGroup.getObjectByName('shore-crabs');
 assert(crabs.count > 1);
 const walks = Array.from({ length: crabs.count }, () => ({ x: 0, moved: 0, rested: false }));
@@ -105,10 +95,7 @@ for (let frame = 0; frame < 1200; frame++) {
     crabs.getMatrixAt(i, mat);
     point.setFromMatrixPosition(mat);
     const walk = walks[i];
-    assert(
-      point.z > -7 && Math.hypot(point.x, point.z) > 6,
-      'stay between the surf and training area',
-    );
+    assert(point.z > -5.73 && Math.abs(point.x) >= 16, 'stay between the surf and training area');
     assert.equal(point.y, beachHeight(point.x, point.z));
     if (frame) {
       const step = Math.abs(point.x - walk.x);
@@ -123,6 +110,15 @@ assert(
   walks.every((w) => w.rested && w.moved > 3),
   'each crab scuttles and stops independently',
 );
+const strata = envGroup.getObjectByName('lighthouse-strata');
+assert(strata.count > 0);
+for (let i = 0; i < strata.count; i++) {
+  strata.getMatrixAt(i, mat);
+  point.setFromMatrixPosition(mat);
+  ray.ray.origin.set(point.x, 12, point.z);
+  const surface = ray.intersectObject(envGroup.getObjectByName('beach-dunes'))[0].point.y;
+  assert(point.x > 46 && point.y < surface, 'each rock ledge is embedded in the rendered cape');
+}
 const ledges = envGroup.getObjectByName('cape-outcrops');
 const rockCenters = [];
 for (let i = 0; i < ledges.count; i++) {
@@ -130,7 +126,7 @@ for (let i = 0; i < ledges.count; i++) {
   point.setFromMatrixPosition(mat);
   rockCenters.push(point.clone());
   assert(
-    Math.abs(point.x) > 22 && point.y < 0.26,
+    Math.abs(point.x) > 38 && point.y < 0.26,
     'cape rocks stay at the foot of the cliff and clear the lesson',
   );
 }
@@ -142,6 +138,10 @@ assert.equal(
   'spray and sea share a clock',
 );
 const water = sea.geometry.attributes;
+let beachEnd = -Infinity;
+for (let i = 0; i < water.position.count; i++)
+  beachEnd = Math.max(beachEnd, seaCenterZ - water.position.getY(i));
+assert(Math.abs(beachEnd + 6) < 1e-4, 'run-up mesh ends at the edge of the practice area');
 // Sea level, less the two swell amplitudes and the drawdown before a breaker.
 const lowestTrough = 0.015 - 0.026 - 0.015 - 0.055;
 for (const [x, z] of reefs) {
